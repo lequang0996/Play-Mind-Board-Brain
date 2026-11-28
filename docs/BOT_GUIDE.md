@@ -855,7 +855,7 @@ Cú pháp: `d<độ sâu>` / `n<số nút>`, `p` xác suất nhiễu, `x` delta 
 | Cờ caro | d1, nhiễu rộng p0.5 | d1, nhiễu rộng p0.15 | d1 p0.2 x800 e3 | n250 p0.03 x200 e12 | n1000 e24 | n4000 e24 | toàn lực e24 |
 | Cờ vây 19×19 | chưa chốt | chưa chốt | chưa chốt | chưa chốt | chưa chốt | chưa chốt | chưa chốt |
 | Quoridor | d1 p0.97 x100 e100 | d1 p0.75 x100 e100 | d1 p0.5 x100 e100 | d1 e80 | d1 p0.1 x150 e25 (g24) | n300 | toàn lực |
-| Cờ cối xay (chỉnh trên máy, chờ g26) | d1 p0.9 x300 | d1 p0.5 x150 | d2 p0.6 x150 | d4 | d6 | n250000 | toàn lực |
+| Cờ cối xay (chỉnh sau g26, chờ CI) | d1 p0.85 x300 | d1 p0.5 x150 | d2 p0.45 x120 | d3 | d5 | n80000 | toàn lực |
 | Lục giác trí nhớ (nhớ đúng / tìm / nhớ bộ đã gọi) | 45% / 34 s / 35% | 60% / 30 s / 60% | 72% / 22 s / 70% | 82% / 16 s / 80% | 86% / 13,5 s / 85% | 90% / 11,5 s / 90% | 93% / 10 s / 95% |
 | Wall Go | d1 p1.0 x700 | d1 p0.9 x400 | d1 p0.8 x250 | d1 | d2 | d3 | toàn lực |
 | Công thức cao thấp (tạm) | MC 4 mẫu p0.7 | MC 8 p0.4 | MC 16 p0.2 | MC 40 p0.08 | MC 100 p0.03 | MC 200 | MC 400 |
@@ -868,38 +868,48 @@ Tỉ lệ điểm đo được (khoảng 200 ván; 400 ván cho Trung bình vs D
 | Game | Trung bình vs Dễ (93–98%) | Khá vs Trung bình (81–95%) | Giỏi vs Khá (85–96%) | Cao thủ vs Giỏi (64–88%) | Thách đấu vs Cao thủ (64–88%) | Siêu việt vs Thách đấu (76–93%) |
 |---|---|---|---|---|---|---|
 | Cờ vua | 97,3% (g16) | 83,8% (g16) | 92,2% (g16) | 72,3% (g16) | 67,4% (g16) | 80,6% (g16) |
-| Cờ tướng | 96,9% (g12) | 87,3% (g12) | 90,7% (g12) | 68,4% (g13) | 73,5% (g13) | 83,6% (g13) |
+| Cờ tướng (trọng số xiangqi-t2) | 98,0% (g26) | 84,8% (g26) | 88,5% (g26) | 69,6% (g26) | 74,8% (g26) | 77,6% (g26) |
 | Cờ caro | 94,1% (g11) | 84,3% (g12) | 89,2% (g12) | 81,4% (g11) | 72,1% (g11) | 76,9% (g11) |
 | Cờ vây 19×19 | chưa đo | chưa đo | chưa đo | chưa đo | chưa đo | chưa đo |
 | Quoridor (engine v3) | 94,1% (g22) | 88,2% (g22) | 88,7% (g22) | 78,2% (g22) | 82,4% (g24, Cao thủ mới) | 88,4% (g22) |
 | Wall Go | 93,3% (g12) | 91,7% (g15) | 88,0% (g15, 408 ván) | 81,9% (g12) | 86,5% (g12) | 89,8% (g12) |
-| Công thức cao thấp (8 người, máy tính) | 95,0% | 93,3% | 78,3% | 66,7% ✗ | 48,3% ✗ | 55,0% ✗ |
-| Lãnh địa đồng cỏ (8 người, máy tính) | 74,0% ✗ | 93,0% | 49,5% ✗ | 60,5% ✗ | 55,0% ✗ | 53,0% ✗ |
+| Cờ cối xay (cấu hình cũ) | 99,5% ✗ (g26) | 71,1% ✗ (g26) | 99,5% ✗ (g26) | 85,3% (g26) | 75,2% (g26) | 71,2% ✗ (g26) |
+| Lục giác trí nhớ | 97,0% (g26) | 84,1% (g26) | 90,0% (g26) | 76,4% (g26) | 84,6% (g26) | 84,1% (g26) |
+| Công thức cao thấp (8 người, bot cũ) | 95,4% (g26) | 87,0% (g26) | 82,4% ✗ (g26) | 63,0% ✗ (g26) | 56,5% ✗ (g26) | 46,3% ✗ (g26) |
+| Lãnh địa đồng cỏ (8 người, bot cũ) | 71,3% ✗ (g26) | 94,0% (g26) | 58,3% ✗ (g26) | 61,1% ✗ (g26) | 59,7% ✗ (g26) | 56,9% ✗ (g26) |
+
+Cờ cối xay sau g26 chỉnh trên máy (80 ván mỗi cặp): Dễ p0.85 → 1v0 95,6%; Khá d2 p0.5 x120 → 2v1 89,4%; Giỏi d3, Cao thủ d5,
+Thách đấu n100000 → 3v2 96,9%, 4v3 76,3%, 5v4 70,6%, 6v5 73,1%, 4v2 98,8%, 5v3 80,6%, 6v4 91,9%. Đã chốt Khá p0.45 (3v2 dịu
+lại) và Thách đấu n80000 (6v5 lên), chờ đo lại trên CI sau g27.
 
 Cặp cách hai cấp, mức tối thiểu ghi dưới tên cặp:
 
 | Game | Khá vs Dễ (≥ 97%) | Giỏi vs Trung bình (≥ 94%) | Cao thủ vs Khá (≥ 88%) | Thách đấu vs Giỏi (≥ 70%) | Siêu việt vs Cao thủ (≥ 80%) |
 |---|---|---|---|---|---|
 | Cờ vua | 99,3% (g18, 408 ván) | 96,1% (g16) | 100% (g16) | 89,7% (g16) | 95,8% (g16) |
-| Cờ tướng | 98,0% (g12) | 95,1% (g12) | 98,0% (g15) | 93,1% (g13) | 94,4% (g13) |
+| Cờ tướng (trọng số xiangqi-t2) | 100% (g26) | 97,2% (g26) | 97,2% (g26) | 83,8% (g26) | 91,7% (g26) |
 | Cờ caro | 100% (g11) | 98,0% (g12) | 96,1% (g12) | 87,3% (g11) | 97,2% (g11) |
 | Quoridor (engine v3) | 99,0% (g22) | 100% (g22) | 98,0% (g22) | 94,4% (g22) | 92,6% (g22) |
 | Wall Go | 100% (g12) | 99,0% (g13) | 99,0% (g13) | 98,0% (g12) | 96,3% (g12) |
+| Cờ cối xay (cấu hình cũ) | 100% (g26) | 100% (g26) | 100% (g26) | 89,8% (g26) | 82,5% (g26) |
+| Lục giác trí nhớ | 98,8% (g26) | 97,5% (g26) | 98,3% (g26) | 97,5% (g26) | 98,3% (g26) |
+| Công thức cao thấp (8 người, bot cũ) | 99,1% (g26) | 99,1% (g26) | 85,2% ✗ (g26) | 75,0% (g26) | 54,6% ✗ (g26) |
+| Lãnh địa đồng cỏ (8 người, bot cũ) | 97,2% (g26) | 94,0% (g26) | 68,1% ✗ (g26) | 67,6% ✗ (g26) | 61,6% ✗ (g26) |
 
 ### 13.3. Các hạng mục còn lại
 
 | Game | Luật | Cổng chiến thuật | Bộ thế không được sai (7 cấp) | Khoảng cách tối thiểu | 1000 ván tự đấu | `k` đã đo | Điện thoại (p99, RAM, nóng máy) | Nguồn bot | Kết luận |
 |---|---|---|---|---|---|---|---|---|---|
 | Cờ vua | đạt (`SelfCheck`) | đạt (`SelfCheck`) | đạt (lớp an toàn) | đạt (g16, g18) | chưa | chưa | chưa | tự làm; Stockfish `UCI_Elo` 2800: 58,3% (chess-t4) | còn phần đo trên điện thoại |
-| Cờ tướng | đạt | đạt | đạt | đạt (g12, g13); đo lại với trọng số xiangqi-t2 ở g26 | chưa | chưa | chưa | tự làm; trọng số xiangqi-t2 +38 Elo (g22 + g24, 816 ván); Pikafish 20k nút: 12,5% (trọng số cũ) | chờ g26, còn phần đo trên điện thoại |
+| Cờ tướng | đạt | đạt | đạt | đạt (g26, trọng số xiangqi-t2) | chưa | chưa | chưa | tự làm; trọng số xiangqi-t2 +38 Elo (g22 + g24, 816 ván); Pikafish 20k nút: 20,0% (g26, xiangqi-t2) | còn phần đo trên điện thoại |
 | Cờ caro | đạt | đạt (VCF, phòng VCF) | đạt | đạt (g11, g12) | chưa | chưa | chưa | tự làm; +232 Elo so với engine cũ | còn phần đo trên điện thoại |
 | Cờ vây 19×19 | đạt | chưa | chưa | chưa | chưa | chưa | chưa | KataGo (mục 8.3a) | chưa xong |
 | Quoridor | đạt | đạt | đạt | đạt (engine v3, g22) | chưa | chưa | chưa | tự làm; engine v3 +340 Elo so với engine cũ (mục 9.4) | còn phần đo trên điện thoại |
 | Wall Go | đạt | đạt | đạt | đạt (g12, g13, g15) | chưa | chưa | chưa | tự làm; +124 Elo so với engine cũ | còn phần đo trên điện thoại |
 | Công thức cao thấp | đạt (`SelfCheck`) | chưa | chưa | chưa | chưa | chưa | chưa | tự làm, Monte Carlo trên thẻ chưa thấy | chưa xong: Cao thủ trở lên gần như ngang nhau (mục 13.5) |
 | Lãnh địa đồng cỏ | đạt (`SelfCheck`) | chưa | chưa | chưa | chưa | chưa | chưa | tự làm, đánh giá một lớp | chưa xong: cấp Khá trở lên gần như ngang nhau, cần bot có tìm kiếm (mục 13.5) |
-| Cờ cối xay | đạt (`SelfCheck`) | chưa | chưa | chờ g26 | chưa | chưa | chưa | tự làm, alpha-beta + TT + tìm tiếp nước ăn quân | chờ g26 |
-| Lục giác trí nhớ | đạt (`SelfCheck`) | không áp dụng | không áp dụng | đạt trên máy (150 cặp), chờ g26 | chưa | không áp dụng | không áp dụng | tự làm, mô phỏng trí nhớ và tốc độ | chờ g26 |
+| Cờ cối xay | đạt (`SelfCheck`) | chưa | chưa | g26 trượt 4 cặp kề; cấu hình mới chờ CI | chưa | chưa | chưa | tự làm, alpha-beta + TT + tìm tiếp nước ăn quân | chờ đo lại |
+| Lục giác trí nhớ | đạt (`SelfCheck`) | không áp dụng | không áp dụng | đạt (g26, 402 ván mỗi cặp) | chưa | không áp dụng | không áp dụng | tự làm, mô phỏng trí nhớ và tốc độ | còn chuẩn Siêu việt riêng (mục 13.6) |
 | *(game mới)* | | | | | | | | | |
 
 ### 13.4. Chuẩn chung: cờ vua
@@ -988,15 +998,15 @@ hơn các cấp dưới đúng khoảng. Cờ vua đạt: Stockfish `UCI_Elo` 28
 | Game | Tổng Elo Dễ → Siêu việt | Lệch so với cờ vua | Siêu việt vs tham chiếu ×8 thời gian | Siêu việt so với chuẩn cờ vua |
 |---|---|---|---|---|
 | Cờ vua | 1877 (g16) | chuẩn | không cần | đạt (Stockfish 2800: 58,3%) |
-| Cờ tướng | 1923 (trọng số cũ; đo lại g26) | +46 | chờ g27 | chưa: Pikafish 20k nút 12,5% (trọng số cũ) |
+| Cờ tướng | 1878 (g26, xiangqi-t2) | +1 | chờ g27 | chưa: Pikafish 20k nút 20,0% (−241 Elo); g27 dò 5k/10k/40k |
 | Cờ caro (và caro mù) | 1770 (g11, g12) | −107 | chờ g27 | chờ g27 |
 | Quoridor | 2031 (g22, g24) | +154 ✗ | chờ g27 | chờ g27 |
 | Wall Go | 2184 (g12-g15) | +307 ✗ | chờ g27 | chưa: dải cấp rộng hơn cờ vua |
 | Cờ vây | bảng đề xuất chép khoảng cách cờ vua (~1877, mục 8.3a) | | | chờ g27 (chuỗi xác nhận) |
-| Cờ cối xay | chờ g26 | | chờ g27 | chờ g26, g27 |
-| Công thức cao thấp | chờ g26 | | chờ g27 | chưa: cấp trên gần như ngang nhau |
-| Lãnh địa đồng cỏ | chờ g26 | | chờ g27 | chưa: cấp trên gần như ngang nhau |
-| Lục giác trí nhớ | chờ g26 | | không áp dụng (không có ngân sách thời gian) | chờ g26 |
+| Cờ cối xay | 2651 (g26, cấu hình cũ) | +774 ✗ | chờ g27 | chưa: đã chỉnh dải cấp, chờ đo lại |
+| Công thức cao thấp | 1237 (g26, bot cũ) | −640 ✗ | chờ g27 | chưa: cấp trên gần như ngang nhau (mục 13.5) |
+| Lãnh địa đồng cỏ | 889 (g26, bot cũ) | −988 ✗ | chờ g27 | chưa: cấp trên gần như ngang nhau (mục 13.5) |
+| Lục giác trí nhớ | 2064 (g26) | +187 ✗ (nhẹ) | không áp dụng (không có ngân sách thời gian) | chưa: cần thu hẹp nhẹ hai cấp trên và chuẩn Siêu việt riêng (đấu bot nhớ đúng 100%, tìm ngay) |
 
 Kế hoạch g27 (đẩy sau khi g26 bắt đầu chạy): `ladder <game> 6 6 ... props=pm.ladder.msB=<8 × ms>` cho caro, Quoridor,
 Wall Go, Cờ cối xay, Công thức cao thấp, Lãnh địa đồng cỏ; `gauge xiangqi` ở vài mức nút Pikafish (5k, 10k, 40k) để dò
