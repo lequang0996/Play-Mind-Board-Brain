@@ -495,7 +495,7 @@ class MeadowGame(val players: Int = 8) : BoardGame, LeveledEngine, AutoOnTimeout
  * Bot Lãnh địa đồng cỏ: đánh giá một nước đặt bằng điểm hình vuông thật, "tiềm năng hình vuông" (cửa sổ k×k không vướng
  * đất đối thủ, đá hay ô sát đất đối thủ; tiềm năng = (k-1) × độ lấp đầy²) và ô đặc biệt chiếm được.
  * Cấp: Dễ/TB/Khá đi ngẫu nhiên với xác suất [noise]; từ Cao thủ biết dùng phiếu đổi gạch; từ Thách đấu cản người dẫn đầu,
- * đặt đá và cướp mảnh có tính toán; Siêu việt nhìn thêm mảnh kế tiếp của mình trong hàng chờ.
+ * đặt đá và cướp mảnh có tính toán; từ Cao thủ nhìn trước các mảnh kế tiếp của mình trong hàng chờ (Siêu việt 2 lớp).
  */
 internal class MeadowBot(private val g: MeadowGame, private val lv: Int, private val noise: Double, private val rnd: Random) {
     private val me = g.turn
@@ -558,22 +558,31 @@ internal class MeadowBot(private val g: MeadowGame, private val lv: Int, private
             }
             return MeadowGame.DISCARD
         }
-        // Siêu việt: cộng giá trị mảnh kế tiếp của mình (ước lượng vị trí trong hàng chờ sau một vòng)
-        if (lv >= 6 && base.size > 1) {
-            val next = g.queue.getOrNull(g.pickOff + g.players)
-            if (next != null) {
-                var bv = Double.NEGATIVE_INFINITY
-                for ((m, v) in base.sortedByDescending { it.second }.take(6)) {
-                    val cs = g.cellsOf(shape, MeadowGame.placeOrient(m), MeadowGame.placeCell(m)) ?: continue
-                    for (c in cs) g.owner[c] = me
-                    val v2 = g.placements(me, next).maxOfOrNull { evalAfter(next, it) } ?: v
-                    for (c in cs) g.owner[c] = -1
-                    val tot = v + .6 * (v2 - v).coerceAtLeast(0.0)
-                    if (tot > bv) { bv = tot; bestMove = m to v }
-                }
+        // Cao thủ trở lên: tìm kiếm nhiều lớp trên hàng chờ công khai — cộng giá trị các mảnh kế tiếp của mình
+        // (mỗi vòng hàng chờ tiến [players] mảnh). Cao thủ nhìn 1 mảnh / 4 ứng viên, Thách đấu 1 mảnh / 8, Siêu việt 2 mảnh / 8.
+        val depth = when { lv >= 6 -> 2; lv >= 4 -> 1; else -> 0 }
+        if (depth > 0 && base.size > 1) {
+            val width = if (lv >= 5) 8 else 4
+            var bv = Double.NEGATIVE_INFINITY
+            for ((m, v) in base.sortedByDescending { it.second }.take(width)) {
+                val tot = lookahead(shape, m, v, 1, depth)
+                if (tot > bv) { bv = tot; bestMove = m to v }
             }
         }
         return bestMove!!.first
+    }
+
+    /** Giá trị của nước [m] cộng phần tăng (chiết khấu .6 mỗi lớp) nhờ mảnh thứ [k] của mình trong hàng chờ, tới [depth] lớp. */
+    private fun lookahead(shape: Int, m: Int, v: Double, k: Int, depth: Int): Double {
+        val next = g.queue.getOrNull(g.pickOff + k * g.players) ?: return v
+        val cs = g.cellsOf(shape, MeadowGame.placeOrient(m), MeadowGame.placeCell(m)) ?: return v
+        for (c in cs) g.owner[c] = me
+        val cand = g.placements(me, next).map { it to evalAfter(next, it) }
+        val v2 = if (cand.isEmpty()) v
+            else if (k >= depth) cand.maxOf { it.second }
+            else cand.sortedByDescending { it.second }.take(3).maxOf { (m2, x) -> lookahead(next, m2, x, k + 1, depth) }
+        for (c in cs) g.owner[c] = -1
+        return v + .6 * (v2 - v).coerceAtLeast(0.0)
     }
 
     private fun placeBest(shape: Int, allowRandom: Boolean): Int? {

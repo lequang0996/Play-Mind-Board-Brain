@@ -928,6 +928,51 @@ Công thức cao thấp dùng cùng lệnh (`ladder hilo ...`): A được 1 đi
 chính sách cược (ngưỡng theo phần pot kỳ vọng, chưa mô hình hóa đối thủ chọn cửa nào). Việc tiếp theo: ước lượng cửa đối thủ
 từ thẻ ngửa, cược theo vị trí và kích cỡ pot, rồi chia lại 7 cấp.
 
+**Lần nâng bot 28/11/2026.**
+
+- **Lãnh địa:** từ Cao thủ, bot tìm kiếm nhiều lớp trên hàng chờ công khai (`MeadowBot.lookahead`): cộng phần tăng nhờ các
+  mảnh kế tiếp của mình, chiết khấu 0,6 mỗi lớp.
+
+  | Cấp | Số mảnh nhìn trước | Số ứng viên xét |
+  |---|---|---|
+  | Cao thủ | 1 | 4 |
+  | Thách đấu | 1 | 8 |
+  | Siêu việt | 2 | 8 |
+
+- **Công thức cao thấp:** từ Giỏi, bot ước lượng cửa của từng đối thủ. Người đã chọn thì lấy đúng cửa đó, người chưa chọn
+  thì đoán là cửa họ gần đích hơn. Bot chỉ phải thắng những người cùng cửa, ăn cả pot nếu cửa kia không có ai, và Swing
+  được tính bằng phần pot kỳ vọng.
+
+Đo trên máy, 8 người, 60 ván mỗi cặp:
+
+| Cặp | Công thức cao thấp | Lãnh địa |
+|---|---|---|
+| 3v2 | 78% | 49% |
+| 4v3 | 60% | 72% |
+| 5v4 | 43% | 52,5% |
+| 6v5 | 43% | 40% |
+
+Cặp 4v3 của Lãnh địa vào khoảng chuẩn; các cặp trên cùng vẫn chưa tách.
+
+Thử thang nhiễu dốc hơn qua `-Dpm.level.<game>.<cấp>`:
+
+- Công thức cao thấp, nhiễu .9 / .7 / .45 / .25 / .13 / .06 / 0;
+- Lãnh địa, nhiễu 1 / .55 / .35 / .22 / .13 / .06 / 0.
+
+| Cặp | Cao thấp, 8 người | Cao thấp, 2 người | Lãnh địa, 8 người | Lãnh địa, 2 người |
+|---|---|---|---|---|
+| 1v0 | 83% | 78% | 92% | 80% |
+| 2v1 | 90% | 82% | 93% | 63% |
+| 3v2 | 95% | 70% | 56% | 52% |
+| 4v3 | 55% | 65% | 63% | 91% |
+| 5v4 | 52% | 58% | 62,5% | 63% |
+| 6v5 | 48% | 62% | 53% | 55% |
+
+Kết luận tạm: ở hai game này may rủi (bài chia, thứ tự mảnh) che phần lớn chênh lệch kỹ năng giữa các cấp cao, kể cả khi
+chỉ có 2 người. Nhiễu nhỏ dần không còn tạo khác biệt đo được. Muốn đạt khoảng chuẩn cờ vua cho Cao thủ → Siêu việt cần
+cấp yếu hơn có điểm yếu mang tính cấu trúc (ví dụ cấp dưới không mô hình hóa đối thủ, không nhìn hàng chờ), không chỉ dựa
+vào nhiễu. Cấu hình trong app giữ nguyên `BotLevels.hilo` / `BotLevels.meadow` cho tới khi có cấu hình đạt.
+
 ### 13.6. Siêu việt so với chuẩn cờ vua
 
 Yêu cầu (11/2026): Siêu việt của mọi game 2+ người có 7 cấp phải **ngang sức Siêu việt cờ vua (khoảng 2800)**, không chỉ

@@ -522,7 +522,8 @@ internal class HiLoBot(private val g: HiLoGame, private val lv: Int, private val
 
     private fun noisy() = noise > 0 && rnd.nextDouble() < noise
 
-    /** [pH, pL, pBoth]: xác suất mình tốt nhất ở cửa High / Low / cả hai giữa những người còn trong ván. */
+    /** Phần pot kỳ vọng [High, Low, Swing] nếu mình chọn từng cửa. Đối thủ đã chọn cửa thì dùng cửa đó,
+     *  chưa chọn thì đoán theo cửa họ gần đích hơn; thắng một cửa mà không ai ở cửa kia thì ăn cả pot. */
     private fun odds(myOps: IntArray = g.opsOf(me), n: Int = samples): DoubleArray {
         val act = (0 until g.players).filter { g.active(it) }
         val seen = HashSet<Int>()
@@ -530,7 +531,7 @@ internal class HiLoBot(private val g: HiLoGame, private val lv: Int, private val
         for (p in act) if (p != me) seen.addAll(g.openCards[p].filter { HiLoGame.isNumber(it) })
         for (p in 0 until g.players) if (!g.active(p)) seen.addAll(g.openCards[p].filter { HiLoGame.isNumber(it) })
         val pool = (0 until HiLoGame.NUMS).filter { it !in seen }.toIntArray()
-        var h = 0; var l = 0; var b = 0
+        var sh = 0.0; var sl = 0.0; var ss = 0.0
         repeat(n) {
             // xáo một phần pool
             var k = 0
@@ -547,16 +548,21 @@ internal class HiLoBot(private val g: HiLoGame, private val lv: Int, private val
                 res[p] = d; cardsOf[p] = cards
                 if (p == me) { myH = d[0]; myL = d[1]; myCards = cards }
             }
-            var winH = true; var winL = true
+            var winH = true; var winL = true; var anyH = false; var anyL = false
             for (p in act) {
                 if (p == me) continue
                 val d = res[p]!!; val c = cardsOf[p]!!
-                if (d[0] < myH - HiLoGame.EPS || (abs(d[0] - myH) <= HiLoGame.EPS && HiLoGame.tieKeyHigh(c) > HiLoGame.tieKeyHigh(myCards))) winH = false
-                if (d[1] < myL - HiLoGame.EPS || (abs(d[1] - myL) <= HiLoGame.EPS && HiLoGame.tieKeyLow(c) > HiLoGame.tieKeyLow(myCards))) winL = false
+                val sd = if (g.side[p] >= 0) g.side[p] else if (lv >= 3 && d[1] < d[0]) HiLoGame.SIDE_LOW else if (lv >= 3) HiLoGame.SIDE_HIGH else HiLoGame.SIDE_SWING
+                val bh = !(d[0] < myH - HiLoGame.EPS || (abs(d[0] - myH) <= HiLoGame.EPS && HiLoGame.tieKeyHigh(c) > HiLoGame.tieKeyHigh(myCards)))
+                val bl = !(d[1] < myL - HiLoGame.EPS || (abs(d[1] - myL) <= HiLoGame.EPS && HiLoGame.tieKeyLow(c) > HiLoGame.tieKeyLow(myCards)))
+                if (sd != HiLoGame.SIDE_LOW) { anyH = true; if (!bh) winH = false }
+                if (sd != HiLoGame.SIDE_HIGH) { anyL = true; if (!bl) winL = false }
             }
-            if (winH) h++; if (winL) l++; if (winH && winL) b++
+            if (winH) sh += if (anyL) 0.5 else 1.0
+            if (winL) sl += if (anyH) 0.5 else 1.0
+            if (winH && winL) ss += 1.0
         }
-        return doubleArrayOf(h.toDouble() / n, l.toDouble() / n, b.toDouble() / n)
+        return doubleArrayOf(sh / n, sl / n, ss / n)
     }
 
     private fun opponentOps(p: Int): IntArray {
@@ -565,8 +571,8 @@ internal class HiLoBot(private val g: HiLoGame, private val lv: Int, private val
         return o.take(3).toIntArray()
     }
 
-    /** Phần pot kỳ vọng (0..1) nếu chọn cửa tốt nhất. */
-    private fun share(o: DoubleArray) = maxOf(0.55 * o[0], 0.55 * o[1], o[2])
+    /** Phần pot kỳ vọng (0..1) nếu chọn cửa tốt nhất (cấp dưới Giỏi không tính Swing). */
+    private fun share(o: DoubleArray) = if (lv >= 3) maxOf(o[0], o[1], o[2]) else maxOf(o[0], o[1])
 
     private fun discard(): Int {
         val opts = g.ops[me].filter { it != HiLoGame.OP_MUL }.distinct()
@@ -617,10 +623,9 @@ internal class HiLoBot(private val g: HiLoGame, private val lv: Int, private val
     private fun declare(): Int {
         if (noisy() || lv == 0) return rnd.nextInt(2)
         val o = odds()
-        val vH = 0.55 * o[0]; val vL = 0.55 * o[1]
-        // Swing chỉ khi rất chắc thắng cả hai (cấp cao)
-        if (lv >= 3 && o[2] > maxOf(vH, vL) && o[2] > 0.5) return HiLoGame.SIDE_SWING
-        return if (vH >= vL) HiLoGame.SIDE_HIGH else HiLoGame.SIDE_LOW
+        // Swing chỉ ở cấp Giỏi trở lên, khi phần pot kỳ vọng hơn hẳn chọn một cửa
+        if (lv >= 3 && o[2] > maxOf(o[0], o[1]) + 0.05) return HiLoGame.SIDE_SWING
+        return if (o[0] >= o[1]) HiLoGame.SIDE_HIGH else HiLoGame.SIDE_LOW
     }
 
     private fun build(): Int {
