@@ -25,7 +25,7 @@ Theo mẫu BOT_GUIDE mục 12.2. Sinh bởi `tools/bot-bench/make_profiles.py`; 
 | Trung bình | độ sâu 1; nhiễu p = 0.75, δ = 100 |
 | Khá | độ sâu 1; nhiễu p = 0.50, δ = 100 |
 | Giỏi | độ sâu 1 |
-| Cao thủ | độ sâu 1; nhiễu p = 0.20, δ = 150 |
+| Cao thủ | độ sâu 1; nhiễu p = 0.10, δ = 150 |
 | Thách đấu | 300 nút |
 | Siêu việt | toàn lực, thời gian botMillis |
 

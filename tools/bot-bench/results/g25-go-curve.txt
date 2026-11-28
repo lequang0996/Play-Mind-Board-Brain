@@ -1,0 +1,13 @@
+# date: 2026-11-28
+# note: Cờ vây: g23 chưa đạt (CT-Giỏi 100%, TĐ-CT 96%, TB-Dễ 90%). Đo đường cong sức mạnh từng bước (nhiệt độ chính sách, số lượt b6, đổi mạng b6→b10, số lượt b10) để ghép bảng 7 cấp theo khoảng đạt.
+exp ladder go 1v0 ms=60000 props=pm.kata.1=b6,v1,t0.9,raw;pm.kata.0=b6,v1,t1.4,raw n=48  W/D/L=48/0/0  S=1.000 [1.000,1.000]  elo=-  plies~425  {'TERRITORY': 48}
+exp ladder go 1v0 ms=60000 props=pm.kata.1=b6,v1,t0.45,raw;pm.kata.0=b6,v1,t0.9,raw n=48  W/D/L=46/0/2  S=0.958 [0.901,1.015]  elo=+545  plies~400  {'TERRITORY': 48}
+exp ladder go 1v0 ms=60000 props=pm.kata.1=b6,v4,t0.2;pm.kata.0=b6,v1,t0.45,raw n=48  W/D/L=43/0/5  S=0.896 [0.808,0.983]  elo=+374  plies~383  {'TERRITORY': 48}
+exp ladder go 1v0 ms=60000 props=pm.kata.1=b6,v8,t0.2;pm.kata.0=b6,v4,t0.2 n=48  W/D/L=34/0/14  S=0.708 [0.578,0.838]  elo=+154  plies~281  {'TERRITORY': 48}
+exp ladder go 1v0 ms=60000 props=pm.kata.1=b6,v16,t0;pm.kata.0=b6,v8,t0.2 n=48  W/D/L=41/0/7  S=0.854 [0.753,0.955]  elo=+307  plies~300  {'TERRITORY': 48}
+exp ladder go 1v0 ms=60000 props=pm.kata.1=b10,v16,t0;pm.kata.0=b6,v16,t0 n=48  W/D/L=46/0/2  S=0.958 [0.901,1.015]  elo=+545  plies~362  {'TERRITORY': 48}
+exp ladder go 1v0 ms=60000 props=pm.kata.1=b10,v40,t0;pm.kata.0=b10,v16,t0 n=54  W/D/L=48/0/6  S=0.889 [0.804,0.973]  elo=+361  plies~314  {'TERRITORY': 54}
+exp ladder go 1v0 ms=60000 props=pm.kata.1=b10,v100,t0;pm.kata.0=b10,v40,t0 n=54  W/D/L=44/0/10  S=0.815 [0.710,0.919]  elo=+257  plies~307  {'TERRITORY': 54}
+exp ladder go 1v0 ms=60000 props=pm.kata.1=b10,v200,t0;pm.kata.0=b10,v100,t0 n=48  W/D/L=39/0/9  S=0.812 [0.701,0.924]  elo=+255  plies~301  {'TERRITORY': 48}
+exp ladder go 1v0 ms=60000 props=pm.kata.1=b10,v400,t0;pm.kata.0=b10,v200,t0 n=60  W/D/L=49/0/11  S=0.817 [0.718,0.915]  elo=+260  plies~316  {'TERRITORY': 60}
+exp ladder go 1v0 ms=60000 props=pm.kata.1=b10,v800,t0;pm.kata.0=b10,v400,t0 n=36  W/D/L=25/0/11  S=0.694 [0.542,0.847]  elo=+143  plies~329  {'TERRITORY': 36}
