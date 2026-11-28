@@ -634,7 +634,12 @@ Cờ vây dùng **cả kích thước mạng lẫn số lượt** làm công c�
 **Đo trên CI (11/2026, `ladder go`, KataGo 1.18.2 Eigen, mạng g170 b6/b10):**
 * g21 (Dễ b6 1 lượt nhiệt độ 1.6, TB 0.8, Khá b6 12 lượt, Giỏi b10 40, CT b10 160, TĐ b10 480, SV b10 800): ba cặp dưới 100%, Giỏi–Khá 98,1%, CT–Giỏi 95,8%, SV–TĐ 63,9%. Gấp 4 lần số lượt cùng mạng thắng khoảng 96–98%.
 * g23 (Dễ/TB/Khá lấy mẫu chính sách b6 nhiệt độ 1.2/0.9/0.6, Giỏi b6 8 lượt, CT b10 40, TĐ b10 200, SV b10 800): TB–Dễ 89,6% (thấp, cần 93–98%), Khá–TB 89,6%, Giỏi–Khá 97,9% (hơi cao), CT–Giỏi 100% ✗, TĐ–CT 95,8% ✗, SV–TĐ 88,9%. Nhảy từ b6 sang b10 cộng gấp 5 lượt là quá xa cho khoảng cách 200 Elo.
-* g25 đang đo đường cong từng bước (nhiệt độ, b6 4→8→16 lượt, b6→b10 cùng 16 lượt, b10 16→40→100→200→400→800) để ghép bảng theo khoảng đạt thay vì đoán.
+* g25 (đường cong, 36-60 ván mỗi bước, Elo của bước sau so với bước trước): chính sách t1.4 → t0.9 100%; t0.9 → t0.45 +545;
+  t0.45 → b6 4 lượt +374; → b6 8 +154; → b6 16 +307; b6 16 → b10 16 +545; b10 16 → 40 +361; → 100 +257; → 200 +255; → 400 +260;
+  → 800 +143. Mỗi lần gấp đôi số lượt của b10 cho khoảng +250 Elo, tới 800 lượt thì chậm lại.
+* Bảng đề xuất sau g25 (nội suy trên đường cong, chép đúng khoảng cách Elo từng cặp của cờ vua 621/285/428/167/126/247 để tổng
+  Dễ → Siêu việt bằng cờ vua, mục 13.6): Dễ b6 12 lượt t0.1, TB b10 14, Khá b10 30, Giỏi b10 130, Cao thủ b10 200,
+  Thách đấu b10 300, Siêu việt b10 800. Đo xác nhận 6 cặp kề và 5 cặp cách hai cấp ở g27 trước khi chốt vào `KataLevels.base`.
 
 Khi đo trên máy chủ, định nghĩa Siêu việt bằng **số lượt cố định** (lượt/giây bền trên máy thấp nhất × `botMillis`), không bằng thời gian, để kết quả không phụ thuộc phần cứng đo. Số lượt, nhiệt độ và kích thước mạng của từng hàng chỉ chốt sau khi qua vòng chỉnh mục 4.3.
 
@@ -942,7 +947,7 @@ hơn các cấp dưới đúng khoảng. Cờ vua đạt: Stockfish `UCI_Elo` 28
 | Cờ caro (và caro mù) | 1770 (g11, g12) | −107 | chờ g27 | chờ g27 |
 | Quoridor | 2031 (g22, g24) | +154 ✗ | chờ g27 | chờ g27 |
 | Wall Go | 2184 (g12-g15) | +307 ✗ | chờ g27 | chưa: dải cấp rộng hơn cờ vua |
-| Cờ vây | chưa (g25) | | | chờ g25, g27 |
+| Cờ vây | bảng đề xuất chép khoảng cách cờ vua (~1877, mục 8.3a) | | | chờ g27 (chuỗi xác nhận) |
 | Cờ cối xay | chờ g26 | | chờ g27 | chờ g26, g27 |
 | Công thức cao thấp | chờ g26 | | chờ g27 | chưa: cấp trên gần như ngang nhau |
 | Lãnh địa đồng cỏ | chờ g26 | | chờ g27 | chưa: cấp trên gần như ngang nhau |
