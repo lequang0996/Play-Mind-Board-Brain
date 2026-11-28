@@ -6,8 +6,8 @@ Sinh tự động bởi `tools/bot-bench/make_reports.py` từ `tools/bot-bench/
 
 | Mục | Giá trị |
 |---|---|
-| Số đợt đo | 6 |
-| Tổng số ván đã đấu | 4720 |
+| Số đợt đo | 7 |
+| Tổng số ván đã đấu | 6514 |
 | Cặp kề đạt (kết quả mới nhất) | 5/6 |
 | Nghiệm thu | Chưa đạt (cần đủ 6 cặp kề với đủ số ván, 5 cặp cách hai cấp và đo trên điện thoại thật) |
 
@@ -20,10 +20,10 @@ Neo cấp Dễ = 800 theo thang quy ước của guide (mục 1.2), rồi cộng
 | Dễ | 800 | 800 | (neo) |
 | Trung bình | 1350 | ~1721 | +371 |
 | Khá | 1700 | ~2172 | +472 |
-| Giỏi | 2100 | ~2564 | +464 |
-| Cao thủ | 2300 | 2697 | +397 |
-| Thách đấu | 2500 | 2874 | +374 |
-| Siêu việt | 2800 | ~3154 | +354 |
+| Giỏi | 2100 | ~2523 | +423 |
+| Cao thủ | 2300 | 2667 | +367 |
+| Thách đấu | 2500 | 2854 | +354 |
+| Siêu việt | 2800 | 3069 | +269 |
 
 ## Kết quả mới nhất từng cặp kề
 
@@ -31,10 +31,10 @@ Neo cấp Dễ = 800 theo thang quy ước của guide (mục 1.2), rồi cộng
 |---|---|---|---|---|---|---|---|---|
 | Trung bình vs Dễ | r2 | 100 (400) | 100/0/0 | 100,0% | 100,0%–100,0% | 93,0%–98,0% | ~+921 (550) | Không đạt (hai cấp quá xa), sơ bộ |
 | Khá vs Trung bình | r2 | 100 (200) | 93/1/6 | 93,5% | 88,7%–98,3% | 81,0%–95,0% | ~+451 (350) | Đạt, sơ bộ |
-| Giỏi vs Khá | g12-accept-2 | 204 (200) | 185/0/19 | 90,7% | 86,7%–94,7% | 85,0%–96,0% | ~+391 (400) | Đạt |
-| Cao thủ vs Giỏi | g13-accept-3-chess-t3 | 204 (200) | 136/7/61 | 68,4% | 62,1%–74,7% | 64,0%–88,0% | +133 (200) | Đạt |
-| Thách đấu vs Cao thủ | g13-accept-3-chess-t3 | 204 (200) | 140/20/44 | 73,5% | 67,9%–79,2% | 64,0%–88,0% | +176 (200) | Đạt |
-| Siêu việt vs Thách đấu | g13-accept-3-chess-t3 | 216 (200) | 160/41/15 | 83,6% | 79,6%–87,6% | 76,0%–93,0% | ~+281 (300) | Đạt |
+| Giỏi vs Khá | g26-all-games-chess-standard | 204 (200) | 180/1/23 | 88,5% | 84,1%–92,8% | 85,0%–96,0% | ~+351 (400) | Đạt |
+| Cao thủ vs Giỏi | g26-all-games-chess-standard | 204 (200) | 138/8/58 | 69,6% | 63,4%–75,8% | 64,0%–88,0% | +143 (200) | Đạt |
+| Thách đấu vs Cao thủ | g26-all-games-chess-standard | 216 (200) | 149/25/42 | 74,8% | 69,4%–80,1% | 64,0%–88,0% | +188 (200) | Đạt |
+| Siêu việt vs Thách đấu | g26-all-games-chess-standard | 210 (200) | 141/44/25 | 77,6% | 72,9%–82,3% | 76,0%–93,0% | +215 (300) | Đạt |
 
 "Sơ bộ" = chưa đủ số ván guide yêu cầu nên kết luận chỉ để tham khảo.
 
@@ -80,6 +80,19 @@ Quoridor: cấp mới dùng "quên tường" (extra = % nước chỉ đi quân)
 
 | Cặp | Thời gian Siêu việt (PC) | Số ván | Thắng/Hòa/Thua | Tỉ lệ điểm | Đi trước / đi sau | Kết luận |
 |---|---|---|---|---|---|---|
+
+### Đợt g26-all-games-chess-standard (2026-11-28)
+
+Nghiệm thu theo chuẩn cờ vua (cùng khoảng đạt 6 cặp kề, 5 cặp cách hai cấp): cờ tướng với trọng số xiangqi-t2 (đo lại cả chuỗi + gauge Pikafish 20k nút), Cờ cối xay (cấu hình đã chỉnh trên máy), Công thức cao thấp (8 người), Lãnh địa đồng cỏ (8 người), Lục giác trí nhớ. Quoridor đã đạt sau g24; cờ vây chờ g25.
+
+| Cặp | Thời gian Siêu việt (PC) | Số ván | Thắng/Hòa/Thua | Tỉ lệ điểm | Đi trước / đi sau | Kết luận |
+|---|---|---|---|---|---|---|
+| Trung bình vs Dễ | 2000 ms | 204 | 200/0/4 | 98,0% | 1.00 / 0.96 | Đạt, sơ bộ |
+| Khá vs Trung bình | 2000 ms | 204 | 173/0/31 | 84,8% | 0.84 / 0.85 | Đạt |
+| Giỏi vs Khá | 2000 ms | 204 | 180/1/23 | 88,5% | 0.90 / 0.87 | Đạt |
+| Cao thủ vs Giỏi | 2000 ms | 204 | 138/8/58 | 69,6% | 0.71 / 0.69 | Đạt |
+| Thách đấu vs Cao thủ | 2000 ms | 216 | 149/25/42 | 74,8% | 0.75 / 0.74 | Đạt |
+| Siêu việt vs Thách đấu | 2000 ms | 210 | 141/44/25 | 77,6% | 0.84 / 0.71 | Đạt |
 
 ### Đợt r1 (2026-11-27)
 

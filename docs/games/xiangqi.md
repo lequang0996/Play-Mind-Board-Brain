@@ -35,10 +35,10 @@ Theo mẫu BOT_GUIDE mục 12.2. Sinh bởi `tools/bot-bench/make_profiles.py`; 
 |---|---|---|---|---|---|---|---|
 | Trung bình vs Dễ | 100 | 100/0/0 | 1.000 | 1.00–1.00 | 93%–98% | 1.00 / 1.00 | cao hơn khoảng |
 | Khá vs Trung bình | 100 | 93/1/6 | 0.935 | 0.89–0.98 | 81%–95% | 0.95 / 0.92 | trong khoảng |
-| Giỏi vs Khá | 204 | 185/0/19 | 0.907 | 0.87–0.95 | 85%–96% | 0.91 / 0.90 | trong khoảng |
-| Cao thủ vs Giỏi | 204 | 136/7/61 | 0.684 | 0.62–0.75 | 64%–88% | 0.74 / 0.63 | trong khoảng |
-| Thách đấu vs Cao thủ | 204 | 140/20/44 | 0.735 | 0.68–0.79 | 64%–88% | 0.74 / 0.73 | trong khoảng |
-| Siêu việt vs Thách đấu | 216 | 160/41/15 | 0.836 | 0.80–0.88 | 76%–93% | 0.84 / 0.83 | trong khoảng |
+| Giỏi vs Khá | 204 | 180/1/23 | 0.885 | 0.84–0.93 | 85%–96% | 0.90 / 0.87 | trong khoảng |
+| Cao thủ vs Giỏi | 204 | 138/8/58 | 0.696 | 0.63–0.76 | 64%–88% | 0.71 / 0.69 | trong khoảng |
+| Thách đấu vs Cao thủ | 216 | 149/25/42 | 0.748 | 0.69–0.80 | 64%–88% | 0.75 / 0.74 | trong khoảng |
+| Siêu việt vs Thách đấu | 210 | 141/44/25 | 0.776 | 0.73–0.82 | 76%–93% | 0.84 / 0.71 | trong khoảng |
 
 Siêu việt đo trên máy phát triển ở thời gian botMillis ÷ 4 (mục 3.2, k giả định). Số ván mỗi cặp ít hơn yêu cầu nghiệm thu (200, cặp Trung bình vs Dễ 400).
 
