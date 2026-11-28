@@ -342,6 +342,17 @@ private fun MyHand(vm: SessionViewModel, info: GameInfo, g: HiLoGame, me: Int, t
 
 @Composable
 private fun ActionPanel(vm: SessionViewModel, info: GameInfo, g: HiLoGame, me: Int, act: Boolean, tick: Int) {
+    // mọi bảng thao tác nằm trên nền tối để chữ sáng luôn dễ đọc (nền màn hình sáng)
+    val shape = RoundedCornerShape(18.dp)
+    Column(
+        Modifier.fillMaxWidth().clip(shape).background(Brush.verticalGradient(listOf(Color(0xFF2A2347), Color(0xFF17132B))))
+            .border(1.dp, Color.White.copy(alpha = .14f), shape).padding(10.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) { ActionContent(vm, info, g, me, act, tick) }
+}
+
+@Composable
+private fun ActionContent(vm: SessionViewModel, info: GameInfo, g: HiLoGame, me: Int, act: Boolean, tick: Int) {
     @Suppress("UNUSED_EXPRESSION") tick
     if (!act) {
         val who = seatName(vm, info, g.turn)
@@ -362,18 +373,24 @@ private fun ActionPanel(vm: SessionViewModel, info: GameInfo, g: HiLoGame, me: I
             }
         }
         HiLoPhase.BET -> BetPanel(vm, g, me, tick)
-        HiLoPhase.DECLARE -> Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        HiLoPhase.DECLARE -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Prompt(stringResource(R.string.hl_declare_title))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                // High: thẻ đen viền vàng; Low: thẻ trắng chữ đen; Swing: thẻ tím. Chữ to, tương phản rõ.
                 for ((s, label) in listOf(HiLoGame.SIDE_HIGH to R.string.hl_high, HiLoGame.SIDE_LOW to R.string.hl_low, HiLoGame.SIDE_SWING to R.string.hl_swing)) {
-                    val sh = RoundedCornerShape(14.dp)
+                    val sh = RoundedCornerShape(16.dp)
+                    val (bg, fg, edge) = when (s) {
+                        HiLoGame.SIDE_HIGH -> Triple(Brush.verticalGradient(listOf(Color(0xFF2B2833), Color(0xFF0F0E14))), Color.White, Color(0xFFFFD54F))
+                        HiLoGame.SIDE_LOW -> Triple(Brush.verticalGradient(listOf(Color.White, Color(0xFFEDE9F5))), Color(0xFF15131C), Color.White)
+                        else -> Triple(Brush.verticalGradient(listOf(Color(0xFF8B6CFF), Color(0xFF5B3FA8))), Color.White, Color(0xFFCDB8FF))
+                    }
                     Column(
-                        Modifier.weight(1f).clip(sh).background(Color.White.copy(alpha = .1f)).border(1.dp, Color.White.copy(alpha = .25f), sh)
-                            .clickable { vm.playMove(HiLoGame.DECLARE + s) }.padding(vertical = 8.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp),
+                        Modifier.weight(1f).height(108.dp).lift(sh, 6.dp).clip(sh).background(bg).border(2.dp, edge, sh)
+                            .clickable { vm.playMove(HiLoGame.DECLARE + s) }.padding(horizontal = 6.dp, vertical = 10.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.SpaceBetween,
                     ) {
-                        SideMarker(s, 34.dp)
-                        Text(stringResource(label), color = Color.White, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center)
+                        SideMarker(s, 44.dp)
+                        Text(stringResource(label), color = fg, fontSize = 14.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, maxLines = 2)
                     }
                 }
             }
@@ -385,7 +402,7 @@ private fun ActionPanel(vm: SessionViewModel, info: GameInfo, g: HiLoGame, me: I
 
 @Composable
 private fun Prompt(text: String) {
-    Text(text, Modifier.fillMaxWidth(), color = Color(0xFFFFE08A), style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
+    Text(text, Modifier.fillMaxWidth(), color = Color(0xFFFFE08A), fontSize = 15.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
 }
 
 @Composable

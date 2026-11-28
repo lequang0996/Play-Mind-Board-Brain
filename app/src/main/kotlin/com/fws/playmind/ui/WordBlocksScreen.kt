@@ -148,14 +148,12 @@ fun WordBlocksScreen(app: PlayMindApp, vm: SessionViewModel, info: GameInfo, onE
     val foundSet = g.found.map { it.first }.toSet()
 
     Column(Modifier.fillMaxSize()) {
-        TopBar(stringResource(info.name), { if (over) onExit() else confirmLeave = true }) {
-            HelpPill(info.topic.color) { showHelp = true }
-        }
+        TopBar(stringResource(info.name), { if (over) onExit() else confirmLeave = true })
         Column(
             Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 14.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            ThemeHeader(info, stringResource(themeName(g.theme.id)), vm.wbSeconds, g.found.size)
+            ThemeHeader(info, stringResource(themeName(g.theme.id)), vm.wbSeconds, g.found.size) { showHelp = true }
             // bảng đáp án: tờ giấy kem, 7 ô theo thứ tự đáp án (từ ghép đúng vào đúng ô của nó)
             Column(
                 Modifier.fillMaxWidth().lift(RoundedCornerShape(18.dp), 8.dp).clip(RoundedCornerShape(18.dp)).background(Paper)
@@ -268,23 +266,9 @@ private fun feedbackText(r: WordBlocksGame.Submit?): Int? = when (r) {
     else -> null
 }
 
-/** Nút "Cách chơi" gọn ở góc trên: viên thuốc màu chủ đề có biểu tượng ?. */
-@Composable
-private fun HelpPill(color: Color, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(50)
-    Row(
-        Modifier.clip(shape).background(color.copy(alpha = .16f)).border(1.dp, color.copy(alpha = .5f), shape)
-            .clickable(onClick = onClick).padding(start = 8.dp, end = 12.dp, top = 6.dp, bottom = 6.dp),
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp),
-    ) {
-        Icon(Ic.Help, null, Modifier.size(18.dp), tint = color.onLight(.3f))
-        Text(stringResource(R.string.wb_howto_title), style = MaterialTheme.typography.labelLarge, color = color.onLight(.45f))
-    }
-}
-
 /** Bảng chủ đề: nhãn "Chủ đề", tên chủ đề lớn, 7 chấm tiến độ và đồng hồ vòng đếm ngược. */
 @Composable
-private fun ThemeHeader(info: GameInfo, theme: String, seconds: Int, found: Int) {
+private fun ThemeHeader(info: GameInfo, theme: String, seconds: Int, found: Int, onHelp: () -> Unit) {
     val shape = RoundedCornerShape(22.dp)
     val c = info.topic.color
     val danger = seconds <= 60
@@ -296,7 +280,19 @@ private fun ThemeHeader(info: GameInfo, theme: String, seconds: Int, found: Int)
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(stringResource(R.string.wb_theme_label).uppercase(), style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 1.5.sp), color = Color.White.copy(alpha = .85f))
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(R.string.wb_theme_label).uppercase(), style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 1.5.sp), color = Color.White.copy(alpha = .85f))
+                // nút "Cách chơi" nằm ngay trong thẻ chủ đề
+                val pill = RoundedCornerShape(50)
+                Row(
+                    Modifier.clip(pill).background(Color.White.copy(alpha = .22f)).border(1.dp, Color.White.copy(alpha = .55f), pill)
+                        .clickable(onClick = onHelp).padding(start = 6.dp, end = 10.dp, top = 3.dp, bottom = 3.dp),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    Icon(Ic.Help, null, Modifier.size(15.dp), tint = Color.White)
+                    Text(stringResource(R.string.wb_howto_title), style = MaterialTheme.typography.labelMedium, color = Color.White)
+                }
+            }
             Text(theme, style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.ExtraBold), color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                 for (k in 0 until WordBlocks.WORDS) Box(
