@@ -5,19 +5,13 @@
 #   ab     <game> <A> <B> games=<số ván> ms=<ms/nước> shards=<số máy> [nodes=<giới hạn nút>]   (A, B: new | smpN | ref | old; thêm @spec, ví dụ new@corr64)
 #   Mọi dòng thêm được props=k1=v1;k2=v2 (thuộc tính hệ thống, ví dụ pm.level.chess.5=n15000 để thử cấu hình cấp).
 # Cấp: 0 Dễ, 1 Trung bình, 2 Khá, 3 Giỏi, 4 Cao thủ, 5 Thách đấu, 6 Siêu việt.
-tag=g34-quoridor-wallgo
-note=Sau g32, g33: Quoridor bật mạng qnn-1 mặc định (A/B cùng 2 s +120) -> đo lại 6 cặp kề (tổng cũ 2031) và ×8. Wall Go thang mới mặc định (phương án C, Dễ p0.9 x550, ước ~1880) -> 6 cặp kề và ×8 ở 4 s thêm 300 ván (g30 33,3% / 240 ván; 2 s 23,9%).
+tag=g35-quoridor
+note=g34: Quoridor bật mạng mọi cấp -> thang hẹp (tổng ~1438); Wall Go thang mới đạt (tổng ~1946, ×8 ở 4 s 32,1%). Nay Quoridor chỉ dùng mạng từ Thách đấu (cấp dưới giữ đánh giá thủ công như g22/g24): đo lại 6 cặp kề; ước tổng ~2150 nên thử Dễ mạnh hơn (p0.9, p0.8).
 ladder quoridor 1 0 pairs=54 ms=2000 shards=3
 ladder quoridor 2 1 pairs=54 ms=2000 shards=3
 ladder quoridor 3 2 pairs=54 ms=2000 shards=3
 ladder quoridor 4 3 pairs=54 ms=2000 shards=3
 ladder quoridor 5 4 pairs=54 ms=2000 shards=3
 ladder quoridor 6 5 pairs=54 ms=2000 shards=3
-ladder quoridor 6 6 pairs=100 ms=2000 shards=5 props=pm.ladder.msB=16000
-ladder wallgo 1 0 pairs=54 ms=2000 shards=3
-ladder wallgo 2 1 pairs=54 ms=2000 shards=3
-ladder wallgo 3 2 pairs=54 ms=2000 shards=3
-ladder wallgo 4 3 pairs=54 ms=2000 shards=3
-ladder wallgo 5 4 pairs=54 ms=2000 shards=3
-ladder wallgo 6 5 pairs=54 ms=2000 shards=3
-ladder wallgo 6 6 pairs=150 ms=4000 shards=20 props=pm.ladder.msB=32000
+ladder quoridor 1 0 pairs=54 ms=2000 shards=3 props=pm.level.quoridor.0=d1,p0.9,x100,e100
+ladder quoridor 1 0 pairs=54 ms=2000 shards=3 props=pm.level.quoridor.0=d1,p0.8,x100,e100

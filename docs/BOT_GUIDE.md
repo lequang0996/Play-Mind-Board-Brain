@@ -873,7 +873,7 @@ Tỉ lệ điểm đo được (khoảng 200 ván; 400 ván cho Trung bình vs D
 | Cờ caro | 94,1% (g11) | 84,3% (g12) | 89,2% (g12) | 81,4% (g11) | 72,1% (g11) | 76,9% (g11) |
 | Cờ vây 19×19 (KataGo) | 97,9% (g28) | 95,8% ✗ sát (g28) | 93,8% (g28) | 68,5% (g28) | 79,2% (g28) | 76,4% (g28) |
 | Quoridor (engine v3) | 94,1% (g22) | 88,2% (g22) | 88,7% (g22) | 78,2% (g22) | 82,4% (g24, Cao thủ mới) | 88,4% (g22) |
-| Wall Go | 93,3% (g12) | 91,7% (g15) | 88,0% (g15, 408 ván) | 81,9% (g12) | 86,5% (g12) | 89,8% (g12) |
+| Wall Go | 93,5% (g34) | 79,6% (g34) | 90,7% (g34) | 87,0% (g34) | 78,7% (g34) | 84,3% (g34) |
 | Cờ cối xay (cấu hình mới) | 98,0% (g28) | 91,2% (g28) | 97,1% ✗ sát (g28) | 77,8% (g28) | 71,5% (g28) | 76,9% (g28) |
 | Lục giác trí nhớ (thang nhanh hơn 20%) | 96,1% (g28) | 80,9% sát (g28) | 89,2% (g28) | 81,1% (g28) | 76,5% (g28) | 81,9% (g28) |
 | Công thức cao thấp (8 người, chuẩn may rủi: > 50% có ý nghĩa) | 92,6% (g28) | 88,9% (g28) | 86,1% (g28) | 73,1% (g28) | 66,7% (g28) | 66,7% (g28) |
@@ -1002,8 +1002,8 @@ hơn các cấp dưới đúng khoảng. Cờ vua đạt: Stockfish `UCI_Elo` 28
 | Cờ vua | 1877 (g16) | chuẩn | không cần | đạt (Stockfish 2800: 58,3%) |
 | Cờ tướng | 1878 (g26, xiangqi-t2) | +1 | không cần (có engine chuẩn) | điểm ngang sức: Pikafish 1k nút 51,2%, 2k nút 51,2%, 3k nút 32,5%, 5k 30%, 20k 20% (g26-g28). Siêu việt ≈ Pikafish 2000 nút; Pikafish không có mốc Elo tuyệt đối nên chưa quy được ra 2800 |
 | Cờ caro (và caro mù) | 1770 (g11, g12) | −107 | 32,4% (g27) | **đạt** |
-| Quoridor | 2031 (g22, g24) | +154 (sát ngưỡng) | 35,2% (g27) | gần đạt: tổng vượt 4 Elo, trong sai số đo |
-| Wall Go | 2184 (g12-g15); g30: 1542 / 1584; g32 phương án C: 2v1 +166, 3v2 +464, 4v3 +291, 5v4 +237, 6v5 +232 (Dễ p0.95 quá yếu, TB-Dễ 99%) -> chốt C với Dễ p0.9, ước ~1880 | chờ kiểm | 27,8% (g27), 29,4% (g28, 2 s), 23,9% (g32, 2 s, 420 ván), **33,3% ở 4 s** (g30) | chưa: g34 kiểm thang mới và ×8 ở 4 s |
+| Quoridor | 2031 (g22, g24, đánh giá thủ công); g34 bật mạng qnn-1 mọi cấp: 120, 113, 208, 279, 279, 439 -> **1438** (hẹp) | — | 35,2% (g27), 35,2% (g34, có mạng) | chưa: từ g35 chỉ Thách đấu, Siêu việt dùng mạng; đo lại thang |
+| Wall Go | **1946** (g34, thang mới: +464, +237, +395, +331, +227, +292) | đạt | 23,9% ở 2 s (g32); **32,1% ở 4 s** (g34, 360 ván; g30 33,3% / 240 ván) -> gộp ~32,6% | **đạt** (×8 tính ở 4 s, gần thời gian app 7 s) |
 | Cờ vây | g32: Dễ b10 8 lượt -> TB-Dễ 90,3% (+387); cùng g28/g30: 2v1 +389, 3v2 +417, 4v3 +135, 5v4 +232, 6v5 +204 -> tổng **~1764** | đạt | không cần (KataGo) | **đạt** |
 | Cờ cối xay | ~1931 (g30 phương án A + 5v4, 6v5 của g28) | +54 | 33,3% (g27) | **đạt** (đã chốt vào `BotLevels.morris`) |
 | Công thức cao thấp | 1532 (g28, Dễ ngẫu nhiên: mức tối đa của game) | chuẩn may rủi | 49,1% (g27) | **đạt** chuẩn game may rủi: 6 cặp kề đều > 50% có ý nghĩa (thấp nhất 66,7% [57,7; 75,6]) |

@@ -287,6 +287,7 @@ class QuoridorGame(val players: Int = 2) : BoardGame, LeveledEngine {
     // Bật mạng qnn-1 mặc định cho ván 2 người: g33 A/B cùng 2 s +120 Elo (66,7%, 216 ván, có ý nghĩa).
     // -Dpm.quoridor.nn=0 để tắt (đo so đánh giá thủ công).
     init { if (players == 2 && System.getProperty("pm.quoridor.nn") != "0") net = SmallNet.bundled("quoridor", NN_IN) }
+    private val nnMinLevel = System.getProperty("pm.quoridor.nnmin")?.toIntOrNull() ?: 5   // 5 = Thách đấu
 
     /**
      * Đặc trưng nhị phân theo góc nhìn [me] (bàn xoay 180° khi me = 1 để đích luôn là hàng 0):
@@ -685,6 +686,9 @@ class QuoridorGame(val players: Int = 2) : BoardGame, LeveledEngine {
         val cfg = BotLevels.config(id, level, timeMs)
         return synchronized(lock) {
             val work = copyGame()
+            // Mạng chỉ cho các cấp từ NN_MIN_LEVEL (g34: bật cho mọi cấp làm thang hẹp còn ~1438 vì các cấp nhiễu được
+            // chỉnh theo thang điểm thủ công); cấp thấp hơn giữ đánh giá thủ công như lúc nghiệm thu g22/g24.
+            if (level.ordinal < nnMinLevel) work.net = null
             val me = work.cur
             val pawnOnly = cfg.extra > 0 && rnd.nextInt(100) < cfg.extra
             Bot.pick(work, cfg, rnd,
