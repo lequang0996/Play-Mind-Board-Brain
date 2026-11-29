@@ -1,0 +1,10 @@
+# date: 2026-11-29
+# note: g34: Quoridor bật mạng mọi cấp -> thang hẹp (tổng ~1438); Wall Go thang mới đạt (tổng ~1946, ×8 ở 4 s 32,1%). Nay Quoridor chỉ dùng mạng từ Thách đấu (cấp dưới giữ đánh giá thủ công như g22/g24): đo lại 6 cặp kề; ước tổng ~2150 nên thử Dễ mạnh hơn (p0.9, p0.8).
+quoridor A=1 B=0 ms=2000 n=108  W/D/L=104/0/4  S=0.963 [0.927,0.999]  elo=-  first=0.96 second=0.96  plies~68  {'NONE': 108}  ci
+quoridor A=2 B=1 ms=2000 n=108  W/D/L=98/0/10  S=0.907 [0.852,0.962]  elo=-  first=0.85 second=0.96  plies~45  {'NONE': 108}  ci
+quoridor A=3 B=2 ms=2000 n=108  W/D/L=94/0/14  S=0.870 [0.807,0.934]  elo=-  first=0.85 second=0.89  plies~37  {'NONE': 108}  ci
+quoridor A=4 B=3 ms=2000 n=108  W/D/L=78/0/30  S=0.722 [0.637,0.807]  elo=166  first=0.72 second=0.72  plies~55  {'NONE': 108}  ci
+quoridor A=5 B=4 ms=2000 n=108  W/D/L=93/0/15  S=0.861 [0.796,0.927]  elo=-  first=0.87 second=0.85  plies~59  {'NONE': 108}  ci
+quoridor A=6 B=5 ms=2000 n=108  W/D/L=100/0/8  S=0.926 [0.876,0.976]  elo=-  first=0.94 second=0.91  plies~60  {'NONE': 108}  ci
+exp ladder quoridor 1v0 ms=2000 props=pm.level.quoridor.0=d1,p0.9,x100,e100 n=108  W/D/L=92/0/16  S=0.852 [0.785,0.919]  elo=+304  plies~66  {'NONE': 108}
+exp ladder quoridor 1v0 ms=2000 props=pm.level.quoridor.0=d1,p0.8,x100,e100 n=108  W/D/L=69/0/39  S=0.639 [0.548,0.730]  elo=+99  plies~60  {'NONE': 108}

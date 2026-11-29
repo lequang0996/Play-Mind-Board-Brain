@@ -6,8 +6,8 @@ Sinh tự động bởi `tools/bot-bench/make_reports.py` từ `tools/bot-bench/
 
 | Mục | Giá trị |
 |---|---|
-| Số đợt đo | 8 |
-| Tổng số ván đã đấu | 10188 |
+| Số đợt đo | 9 |
+| Tổng số ván đã đấu | 10836 |
 | Cặp kề đạt (kết quả mới nhất) | 2/6 |
 | Nghiệm thu | Chưa đạt (cần đủ 6 cặp kề với đủ số ván, 5 cặp cách hai cấp và đo trên điện thoại thật) |
 
@@ -112,6 +112,19 @@ Sau g32, g33: Quoridor bật mạng qnn-1 mặc định (A/B cùng 2 s +120) -> 
 | Cao thủ vs Giỏi | 2000 ms | 108 | 90/0/18 | 83,3% | 0.81 / 0.85 | Đạt, sơ bộ |
 | Thách đấu vs Cao thủ | 2000 ms | 108 | 90/0/18 | 83,3% | 0.80 / 0.87 | Đạt, sơ bộ |
 | Siêu việt vs Thách đấu | 2000 ms | 108 | 100/0/8 | 92,6% | 0.93 / 0.93 | Đạt, sơ bộ |
+
+### Đợt g35-quoridor (2026-11-29)
+
+g34: Quoridor bật mạng mọi cấp -> thang hẹp (tổng ~1438); Wall Go thang mới đạt (tổng ~1946, ×8 ở 4 s 32,1%). Nay Quoridor chỉ dùng mạng từ Thách đấu (cấp dưới giữ đánh giá thủ công như g22/g24): đo lại 6 cặp kề; ước tổng ~2150 nên thử Dễ mạnh hơn (p0.9, p0.8).
+
+| Cặp | Thời gian Siêu việt (PC) | Số ván | Thắng/Hòa/Thua | Tỉ lệ điểm | Đi trước / đi sau | Kết luận |
+|---|---|---|---|---|---|---|
+| Trung bình vs Dễ | 2000 ms | 108 | 104/0/4 | 96,3% | 0.96 / 0.96 | Đạt, sơ bộ |
+| Khá vs Trung bình | 2000 ms | 108 | 98/0/10 | 90,7% | 0.85 / 0.96 | Đạt, sơ bộ |
+| Giỏi vs Khá | 2000 ms | 108 | 94/0/14 | 87,0% | 0.85 / 0.89 | Đạt, sơ bộ |
+| Cao thủ vs Giỏi | 2000 ms | 108 | 78/0/30 | 72,2% | 0.72 / 0.72 | Đạt, sơ bộ |
+| Thách đấu vs Cao thủ | 2000 ms | 108 | 93/0/15 | 86,1% | 0.87 / 0.85 | Đạt, sơ bộ |
+| Siêu việt vs Thách đấu | 2000 ms | 108 | 100/0/8 | 92,6% | 0.94 / 0.91 | Đạt, sơ bộ |
 
 ### Đợt r1 (2026-11-27)
 
