@@ -9,15 +9,19 @@ Cập nhật lần cuối: 29/11/2026. Chi tiết số đo xem `docs/BOT_GUIDE.m
   - Wall Go: 2 phương án dồn thang; Siêu việt ×8 ở 4 s.
   - Cờ vây: thử Trung bình 24 lượt, Khá 55 lượt.
   - Lãnh địa đồng cỏ: đo lại 300 ván, thử thang nhiễu mới.
+- Cờ tướng, mục tiêu mới (29/11): Siêu việt ngang **Pikafish 50.000 nút**.
+  - g31 (xếp hàng sau g30): đo Siêu việt hiện tại trước Pikafish 50k nút với 1 luồng và 3 luồng ở 2 s, 3 luồng ở 4 s và 8 s.
+  - Tinh chỉnh Texel đợt 3 `xiangqi-t3` (workflow `tune.yml`): 20 máy × 4000 ván tự đấu ở 12.000 nút/nước.
 
 ## Đang chờ
 
 - Kết quả g30 ở `tools/bot-bench/results/g30-morris-wallgo-meadow.txt`.
+- Kết quả g31 và trọng số `tools/tune/results/xiangqi-t3.txt`.
 
 ## Sắp làm
 
 1. Đọc kết quả g30, chọn phương án đạt, ghi vào `BotLevels` / `KataLevels`, cập nhật BOT_GUIDE và file này.
-2. Cờ tướng: Siêu việt ≈ Pikafish 2000 nút. Tìm cách quy mức nút ra Elo (2800), rồi làm Siêu việt mạnh hơn nếu cần.
+2. Cờ tướng (mục tiêu Pikafish 50k nút): A/B trọng số `xiangqi-t3` với `xiangqi-t2`; nếu hơn thì dùng. Sau đó thêm đặc trưng đánh giá an toàn tướng (pháo, mã, xe nhắm cung), tinh chỉnh lại (t4), dò tham số tìm kiếm; đo lại với Pikafish 50k sau mỗi bước.
 3. Wall Go: nếu Siêu việt ×8 ở 4 s đạt ≥ 30% thì tăng thời gian Siêu việt của Wall Go trong app.
 4. Quoridor: đo lại cho chắc (tổng vượt chuẩn 4 Elo).
 5. Build trên CI, push.
@@ -43,7 +47,7 @@ Cập nhật lần cuối: 29/11/2026. Chi tiết số đo xem `docs/BOT_GUIDE.m
 | Lục giác trí nhớ | **Đạt** (g28): tổng 1894, đấu bot tham chiếu 36,3% | — |
 | Công thức cao thấp | **Đạt** chuẩn game may rủi (g28): 6 cặp kề đều > 50% có ý nghĩa | — |
 | Quoridor | Gần đạt: tổng 2031 (vượt chuẩn 4 Elo), gấp 8 thời gian 35,2% | Có thể đo lại cho chắc |
-| Cờ tướng | Thang 7 cấp đạt (1878). Siêu việt ≈ Pikafish 2000 nút (51%) | Quy mức nút ra Elo |
+| Cờ tướng | Thang 7 cấp đạt (1878). Siêu việt ≈ Pikafish 2000 nút (51%, 1 luồng, 2 s); 40k nút chỉ 22,5% | Mục tiêu mới: ngang Pikafish 50k nút. Chờ g31 và Texel t3 |
 | Cờ vây | Bảng đã chốt (g28): 5/6 cặp kề đạt, tổng 2253 (rộng) | Chờ g30 (TB, Khá) |
 | Wall Go | Thang mới vẫn rộng; gấp 8 thời gian 29,4% (cần ≥ 30%) | Chờ g30 |
 | Cờ cối xay | Cấu hình mới: tổng 2281 (rộng; chuẩn 1877 ± 150) | Chờ g30 |
