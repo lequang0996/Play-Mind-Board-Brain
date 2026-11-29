@@ -47,7 +47,11 @@ private fun stripW(spec: String) = spec.split('+').filter { !it.startsWith("w:")
 private class GameP(val make: () -> BoardGame) : AbPlayer {
     override fun move(hist: List<Int>, ms: Long, nodes: Long): Int {
         val g = make(); for (m in hist) check(g.play(m))
-        return g.bestMove(ms)
+        if (nodes > 0) when (g) {   // giới hạn nút (Quoridor, Wall Go 2 người): so đánh giá ở cùng số nút
+            is QuoridorGame -> if (g.players == 2) g.nnSearch(SearchLimit(nodes = nodes)).best.let { if (it >= 0) return it }
+            is WallGoGame -> if (g.players == 2 && !g.inSetup) g.nnSearch(SearchLimit(nodes = nodes)).best.let { if (it >= 0) return it }
+        }
+        return g.bestMove(if (ms > 0) ms else 500)
     }
     override fun newGame() {}
 }
