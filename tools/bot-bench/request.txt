@@ -5,8 +5,8 @@
 #   ab     <game> <A> <B> games=<số ván> ms=<ms/nước> shards=<số máy> [nodes=<giới hạn nút>]   (A, B: new | smpN | ref | old; thêm @spec, ví dụ new@corr64)
 #   Mọi dòng thêm được props=k1=v1;k2=v2 (thuộc tính hệ thống, ví dụ pm.level.chess.5=n15000 để thử cấu hình cấp).
 # Cấp: 0 Dễ, 1 Trung bình, 2 Khá, 3 Giỏi, 4 Cao thủ, 5 Thách đấu, 6 Siêu việt.
-tag=g28-retune-after-g27
-note=Đo lại sau g26/g27: Cờ cối xay cấu hình mới (11 cặp); cờ vây bảng chỉnh theo g27 (Dễ b6 v20, Khá v40, Cao thủ v220, Thách đấu v400, Siêu việt v600); cờ tướng dò Pikafish ở 1k/2k/3k nút tìm điểm ngang sức; Lục giác hai cấp trên thu hẹp; Wall Go Siêu việt ×8 đo lại (g27 27,8%).
+tag=g28-retune-all
+note=Đo lại sau g26/g27 (gộp g28 và g29, mọi phép đo chạy trên CI): Cờ cối xay cấu hình mới; cờ vây bảng chỉnh theo g27; cờ tướng dò Pikafish 1k/2k/3k nút; Wall Go Siêu việt ×8 (200 ván) và thang độ sâu kèm nhiễu giảm dần; Lục giác thang nhanh hơn 20% và Siêu việt đấu tham chiếu người chơi giỏi; Công thức cao thấp, Lãnh địa thang nhiễu rộng (chuẩn game may rủi).
 ladder morris 1 0 pairs=102 ms=1000 shards=2
 ladder morris 2 1 pairs=102 ms=1000 shards=2
 ladder morris 3 2 pairs=102 ms=1000 shards=2
@@ -33,8 +33,46 @@ ladder go 3 1 pairs=12 ms=60000 shards=2 props=pm.kata.0=b6,v20,t0;pm.kata.1=b10
 ladder go 4 2 pairs=12 ms=60000 shards=3 props=pm.kata.0=b6,v20,t0;pm.kata.1=b10,v14,t0;pm.kata.2=b10,v40,t0;pm.kata.3=b10,v130,t0;pm.kata.4=b10,v220,t0;pm.kata.5=b10,v400,t0;pm.kata.6=b10,v600,t0
 ladder go 5 3 pairs=12 ms=60000 shards=4 props=pm.kata.0=b6,v20,t0;pm.kata.1=b10,v14,t0;pm.kata.2=b10,v40,t0;pm.kata.3=b10,v130,t0;pm.kata.4=b10,v220,t0;pm.kata.5=b10,v400,t0;pm.kata.6=b10,v600,t0
 ladder go 6 4 pairs=12 ms=60000 shards=6 props=pm.kata.0=b6,v20,t0;pm.kata.1=b10,v14,t0;pm.kata.2=b10,v40,t0;pm.kata.3=b10,v130,t0;pm.kata.4=b10,v220,t0;pm.kata.5=b10,v400,t0;pm.kata.6=b10,v600,t0
-ladder hexagon 4 3 pairs=201 ms=0 shards=2 
-ladder hexagon 5 4 pairs=201 ms=0 shards=2 
-ladder hexagon 6 5 pairs=201 ms=0 shards=2 
-ladder hexagon 5 3 pairs=201 ms=0 shards=2 
-ladder hexagon 6 4 pairs=201 ms=0 shards=2 
+ladder hexagon 1 0 pairs=201 ms=0 shards=2
+ladder hexagon 2 1 pairs=201 ms=0 shards=2
+ladder hexagon 3 2 pairs=201 ms=0 shards=2
+ladder hexagon 4 3 pairs=201 ms=0 shards=2
+ladder hexagon 5 4 pairs=201 ms=0 shards=2
+ladder hexagon 6 5 pairs=201 ms=0 shards=2
+ladder hexagon 2 0 pairs=201 ms=0 shards=2
+ladder hexagon 3 1 pairs=201 ms=0 shards=2
+ladder hexagon 4 2 pairs=201 ms=0 shards=2
+ladder hexagon 5 3 pairs=201 ms=0 shards=2
+ladder hexagon 6 4 pairs=201 ms=0 shards=2
+ladder hexagon 6 5 pairs=201 ms=0 shards=2 props=pm.hex.5=0.95,9000,0.97
+ladder hilo 1 0 pairs=54 ms=1000 shards=3 players=8
+ladder hilo 2 1 pairs=54 ms=1000 shards=3 players=8
+ladder hilo 3 2 pairs=54 ms=1000 shards=3 players=8
+ladder hilo 4 3 pairs=54 ms=1000 shards=3 players=8
+ladder hilo 5 4 pairs=54 ms=1000 shards=3 players=8
+ladder hilo 6 5 pairs=54 ms=1000 shards=3 players=8
+ladder hilo 2 0 pairs=54 ms=1000 shards=3 players=8
+ladder hilo 3 1 pairs=54 ms=1000 shards=3 players=8
+ladder hilo 4 2 pairs=54 ms=1000 shards=3 players=8
+ladder hilo 5 3 pairs=54 ms=1000 shards=3 players=8
+ladder hilo 6 4 pairs=54 ms=1000 shards=3 players=8
+ladder meadow 1 0 pairs=54 ms=2000 shards=3 players=8
+ladder meadow 2 1 pairs=54 ms=2000 shards=3 players=8
+ladder meadow 3 2 pairs=54 ms=2000 shards=3 players=8
+ladder meadow 4 3 pairs=54 ms=2000 shards=3 players=8
+ladder meadow 5 4 pairs=54 ms=2000 shards=3 players=8
+ladder meadow 6 5 pairs=54 ms=2000 shards=3 players=8
+ladder meadow 2 0 pairs=54 ms=2000 shards=3 players=8
+ladder meadow 3 1 pairs=54 ms=2000 shards=3 players=8
+ladder meadow 4 2 pairs=54 ms=2000 shards=3 players=8
+ladder meadow 5 3 pairs=54 ms=2000 shards=3 players=8
+ladder meadow 6 4 pairs=54 ms=2000 shards=3 players=8
+ladder wallgo 2 1 pairs=50 ms=2000 shards=3 props=pm.level.wallgo.2=d1,p0.6,x250;pm.level.wallgo.3=d2,p0.35,x150;pm.level.wallgo.4=d3,p0.25,x120;pm.level.wallgo.5=d4,p0.12,x100
+ladder wallgo 3 2 pairs=50 ms=2000 shards=3 props=pm.level.wallgo.2=d1,p0.6,x250;pm.level.wallgo.3=d2,p0.35,x150;pm.level.wallgo.4=d3,p0.25,x120;pm.level.wallgo.5=d4,p0.12,x100
+ladder wallgo 4 3 pairs=50 ms=2000 shards=3 props=pm.level.wallgo.2=d1,p0.6,x250;pm.level.wallgo.3=d2,p0.35,x150;pm.level.wallgo.4=d3,p0.25,x120;pm.level.wallgo.5=d4,p0.12,x100
+ladder wallgo 5 4 pairs=50 ms=2000 shards=5 props=pm.level.wallgo.2=d1,p0.6,x250;pm.level.wallgo.3=d2,p0.35,x150;pm.level.wallgo.4=d3,p0.25,x120;pm.level.wallgo.5=d4,p0.12,x100
+ladder wallgo 6 5 pairs=50 ms=2000 shards=5 props=pm.level.wallgo.2=d1,p0.6,x250;pm.level.wallgo.3=d2,p0.35,x150;pm.level.wallgo.4=d3,p0.25,x120;pm.level.wallgo.5=d4,p0.12,x100
+ladder wallgo 3 1 pairs=50 ms=2000 shards=3 props=pm.level.wallgo.2=d1,p0.6,x250;pm.level.wallgo.3=d2,p0.35,x150;pm.level.wallgo.4=d3,p0.25,x120;pm.level.wallgo.5=d4,p0.12,x100
+ladder wallgo 4 2 pairs=50 ms=2000 shards=3 props=pm.level.wallgo.2=d1,p0.6,x250;pm.level.wallgo.3=d2,p0.35,x150;pm.level.wallgo.4=d3,p0.25,x120;pm.level.wallgo.5=d4,p0.12,x100
+ladder wallgo 5 3 pairs=50 ms=2000 shards=5 props=pm.level.wallgo.2=d1,p0.6,x250;pm.level.wallgo.3=d2,p0.35,x150;pm.level.wallgo.4=d3,p0.25,x120;pm.level.wallgo.5=d4,p0.12,x100
+ladder wallgo 6 4 pairs=50 ms=2000 shards=5 props=pm.level.wallgo.2=d1,p0.6,x250;pm.level.wallgo.3=d2,p0.35,x150;pm.level.wallgo.4=d3,p0.25,x120;pm.level.wallgo.5=d4,p0.12,x100
