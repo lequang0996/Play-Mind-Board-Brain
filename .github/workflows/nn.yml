@@ -1,0 +1,93 @@
+name: NN train
+
+# Huấn luyện mạng đánh giá nhỏ (tự làm) cho engine: sinh dữ liệu tự đấu trên nhiều máy, huấn luyện bằng PyTorch (CPU),
+# commit mạng vào core/src/main/resources/nn/<game>.bin và tools/nn/results/<tag>.*.
+# Kích hoạt: sửa tools/nn/request.txt rồi push lên main (hoặc chạy tay). Mạng chỉ được bật trong engine sau khi
+# A/B trên bot-bench ("ab xiangqi new@nn new") cho thấy mạnh hơn.
+
+on:
+  push:
+    branches: [main]
+    paths: ["tools/nn/request.txt"]
+  workflow_dispatch:
+
+concurrency: { group: nn-train, cancel-in-progress: false }
+
+env:
+  GRADLE_VERSION: "8.14.3"
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.p.outputs.shards }}
+      cfg: ${{ steps.p.outputs.cfg }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: p
+        run: |
+          get() { sed -n "s/^$1=//p" tools/nn/request.txt | head -1; }
+          n=$(get shards); echo "shards=$(python3 -c "import json;print(json.dumps(list(range($n))))")" >> "$GITHUB_OUTPUT"
+          echo "cfg=$(get tag) $(get game) $(get games) $(get nodes) $(get epochs) $(get hidden) $(get selfnet) $(get lam)" >> "$GITHUB_OUTPUT"
+
+  datagen:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: { shard: "${{ fromJSON(needs.plan.outputs.shards) }}" }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "${{ env.GRADLE_VERSION }}" }
+      - name: Sinh dữ liệu
+        run: |
+          read tag game games nodes epochs hidden selfnet lam <<< "${{ needs.plan.outputs.cfg }}"
+          CP=$(gradle :core:benchClasspath --no-daemon -q | sed -n 's/^CP=//p')
+          mkdir -p data
+          for k in 0 1 2 3; do
+            java -Xss16m -Dpm.nndata.net="$selfnet" -cp "$CP" com.fws.playmind.core.bench.BenchMainKt nndata "$game" $(( ${{ matrix.shard }} * 10 + k + 7001 )) "$games" "$nodes" "data/d-${{ matrix.shard }}-$k.txt" &
+          done
+          wait
+          wc -l data/*.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: "nndata-${{ matrix.shard }}", path: data/, retention-days: 3 }
+
+  train:
+    needs: [plan, datagen]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Cài PyTorch (CPU)
+        run: pip install --quiet numpy torch --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
+      - uses: actions/download-artifact@v4
+        with: { path: data }
+      - name: Huấn luyện
+        run: |
+          read tag game games nodes epochs hidden selfnet lam <<< "${{ needs.plan.outputs.cfg }}"
+          mkdir -p tools/nn/results core/src/main/resources/nn
+          python tools/nn/train_${game}.py data "tools/nn/results/$tag.bin" --epochs "$epochs" --hidden "$hidden" --lam "$lam" | tee train.log
+          cp "tools/nn/results/$tag.bin" "core/src/main/resources/nn/$game.bin"
+          { echo "# $tag: game=$game games/proc=$games nodes=$nodes epochs=$epochs hidden=$hidden selfnet=$selfnet lam=$lam shards=$(ls data | wc -l) date=$(date -u +%F)"; cat train.log; } > "tools/nn/results/$tag.log"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"; cat "tools/nn/results/$tag.log" >> "$GITHUB_STEP_SUMMARY"; echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit vào main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/nn/results core/src/main/resources/nn
+          git diff --cached --quiet && exit 0
+          git commit -m "Mạng đánh giá: $(sed -n 's/^tag=//p' tools/nn/request.txt)"
+          for n in 1 2 3 4 5; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            sleep $((n * 10))
+          done
+          exit 1

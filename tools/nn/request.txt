@@ -1,0 +1,12 @@
+# Yêu cầu huấn luyện mạng đánh giá (xem .github/workflows/nn.yml). Sửa rồi push lên main để chạy.
+# <shards> máy × 4 tiến trình × <games> ván tự đấu, <nodes> nút/nước; selfnet=1 tự đấu bằng mạng đang đi kèm (vòng sau).
+# Huấn luyện <epochs> vòng, lớp ẩn <hidden>, mục tiêu = lam × điểm tìm kiếm + (1 − lam) × kết quả ván.
+tag=xqnn-1
+game=xiangqi
+games=1000
+nodes=8000
+shards=20
+epochs=30
+hidden=128
+selfnet=0
+lam=0.7

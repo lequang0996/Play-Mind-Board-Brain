@@ -190,6 +190,27 @@ class XiangqiEngine(private val tt: ChessTT) {
     private var skey = 0L
     private val kingSq = IntArray(2)
 
+    // ───── mạng đánh giá (XiangqiNet), null = đánh giá tuyến tính ─────
+    private var accU = Array(2) { IntArray(0) }
+    /** Gán mạng thì bộ tích lũy được tính lại từ thế hiện tại. */
+    var net: XiangqiNet? = null
+        set(v) {
+            field = v
+            accU = Array(2) { IntArray(v?.h ?: 0) }
+            if (v != null) { for (c in 0..1) v.ftBias.forEachIndexed { i, b -> accU[c][i] = b.toInt() }
+                for (s in 0 until 90) if (pc[s] != 0) accAdd(pc[s], s, 1) }
+            evKey.fill(0)
+        }
+
+    private fun accAdd(p: Int, s: Int, sign: Int) {
+        val n = net ?: return
+        val h = n.h; val ft = n.ft
+        for (persp in 0..1) {
+            val a = accU[persp]; val o = XiangqiNet.feature(persp, p, s) * h
+            if (sign > 0) for (i in 0 until h) a[i] += ft[o + i] else for (i in 0 until h) a[i] -= ft[o + i]
+        }
+    }
+
     private val STACK = 4096 + MAXPLY + 8
     private val uMove = IntArray(STACK); private val uCap = IntArray(STACK); private val uHalf = IntArray(STACK); private val uHash = LongArray(STACK)
     private var sp = 0
@@ -236,6 +257,7 @@ class XiangqiEngine(private val tt: ChessTT) {
     private fun put(s: Int, p: Int) {
         val c = p shr 3
         pc[s] = p; pix[s] = pcount[c]; plist[c][pcount[c]++] = s; cnt[p]++
+        if (net != null) accAdd(p, s, 1)
         hash = hash xor ZP[p][s]
         if (XQ.STRUCT[p and 7]) skey = skey xor ZP[p][s]
         if ((p and 7) == K) kingSq[c] = s
@@ -246,6 +268,7 @@ class XiangqiEngine(private val tt: ChessTT) {
         val i = pix[s]; val last = plist[c][--pcount[c]]
         plist[c][i] = last; pix[last] = i
         pc[s] = 0; cnt[p]--
+        if (net != null) accAdd(p, s, -1)
         hash = hash xor ZP[p][s]
         if (XQ.STRUCT[p and 7]) skey = skey xor ZP[p][s]
     }
@@ -254,12 +277,16 @@ class XiangqiEngine(private val tt: ChessTT) {
         val p = pc[from]; val c = p shr 3
         val i = pix[from]; plist[c][i] = to; pix[to] = i
         pc[to] = p; pc[from] = 0
+        if (net != null) { accAdd(p, from, -1); accAdd(p, to, 1) }
         hash = hash xor ZP[p][from] xor ZP[p][to]
         if (XQ.STRUCT[p and 7]) skey = skey xor ZP[p][from] xor ZP[p][to]
         if ((p and 7) == K) kingSq[c] = to
     }
 
-    private fun clearBoard() { pc.fill(0); pcount.fill(0); cnt.fill(0); hash = 0; skey = 0; sp = 0; hp = 0; half = 0 }
+    private fun clearBoard() {
+        pc.fill(0); pcount.fill(0); cnt.fill(0); hash = 0; skey = 0; sp = 0; hp = 0; half = 0
+        net?.let { n -> for (c in 0..1) for (i in 0 until n.h) accU[c][i] = n.ftBias[i].toInt() }
+    }
 
     /** FEN cờ tướng: hàng 9 (Đen) trước; chữ hoa = Đỏ; K A B N R C P. */
     fun setFen(fen: String) {
@@ -523,9 +550,20 @@ class XiangqiEngine(private val tt: ChessTT) {
         if (tracing) return evaluateFull()
         val i = (hash and 0xFFFF).toInt()
         if (evKey[i] == hash) return evVal[i]
-        val v = evaluateFull()
+        val v = if (net != null) evaluateNet() else evaluateFull()
         evKey[i] = hash; evVal[i] = v
         return v
+    }
+
+    /** Điểm của mạng theo góc nhìn bên đi; giữ luật co điểm khi bên mạnh không còn quân tấn công. */
+    private fun evaluateNet(): Int {
+        val n = net!!
+        var score = n.forward(accU[stm], accU[stm xor 1])
+        val strongC = if (score > 0) stm else stm xor 1
+        val so = strongC shl 3
+        if (attackers(strongC) == 0 && cnt[P or so] == 0) score = 0
+        else if (attackers(strongC) == 0 && cnt[P or so] == 1) score /= 2
+        return score
     }
 
     fun evaluateFull(): Int {
@@ -1067,7 +1105,7 @@ class XiangqiEngine(private val tt: ChessTT) {
         load(board, redToMove, moves)
         if (threads <= 1 || lim.nodes > 0 || lim.depth > 0 || lim.timeMs <= 0) return search(lim, allowed, delta)
         while (helpers.size < threads - 1) helpers.add(XiangqiEngine(tt).also { it.helperId = helpers.size + 1 })
-        for (h in helpers) { h.wMg = wMg; h.wEg = wEg; h.corrMax = corrMax; h.xp = xp }
+        for (h in helpers) { h.wMg = wMg; h.wEg = wEg; h.corrMax = corrMax; h.xp = xp; if (h.net !== net) h.net = net }
         tt.stop = false
         val ths = (0 until threads - 1).map { k ->
             val h = helpers[k]

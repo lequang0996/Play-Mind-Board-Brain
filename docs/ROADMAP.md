@@ -10,6 +10,7 @@ Cập nhật lần cuối: 29/11/2026. Chi tiết số đo xem `docs/BOT_GUIDE.m
   - Cờ vây: thử Trung bình 24 lượt, Khá 55 lượt.
   - Lãnh địa đồng cỏ: đo lại 300 ván, thử thang nhiễu mới.
 - Cờ tướng, mục tiêu mới (29/11): Siêu việt ngang **Pikafish 50.000 nút**.
+  - **Mạng nơ-ron nhỏ tự làm** (người dùng đồng ý 29/11, cho cờ tướng, Quoridor, Wall Go): kiểu NNUE 1260 → 128 → 32 → 1, cập nhật tăng dần trong `XiangqiEngine`, mạng ở `core/src/main/resources/nn/xiangqi.bin`. Workflow `nn.yml` (yêu cầu `tools/nn/request.txt`): 20 máy × 4000 ván tự đấu ở 8000 nút/nước, huấn luyện PyTorch 30 vòng. Đợt đầu `xqnn-1` đang chạy; sau đó A/B `new@nn` với engine hiện tại.
   - g31 (xếp hàng sau g30): đo Siêu việt hiện tại trước Pikafish 50k nút với 1 luồng và 3 luồng ở 2 s, 3 luồng ở 4 s và 8 s.
   - Tinh chỉnh Texel đợt 3 `xiangqi-t3` (workflow `tune.yml`): 20 máy × 4000 ván tự đấu ở 12.000 nút/nước.
 
@@ -19,6 +20,8 @@ Cập nhật lần cuối: 29/11/2026. Chi tiết số đo xem `docs/BOT_GUIDE.m
 - Kết quả g31 và trọng số `tools/tune/results/xiangqi-t3.txt`.
 
 ## Sắp làm
+
+0. Mạng nơ-ron: A/B `xqnn-1` trên CI; nếu mạnh hơn thì bật mặc định, tự đấu bằng mạng (selfnet=1) để huấn luyện vòng 2; làm tương tự cho Quoridor và Wall Go.
 
 1. Đọc kết quả g30, chọn phương án đạt, ghi vào `BotLevels` / `KataLevels`, cập nhật BOT_GUIDE và file này.
 2. Cờ tướng (mục tiêu Pikafish 50k nút): A/B trọng số `xiangqi-t3` với `xiangqi-t2`; nếu hơn thì dùng. Sau đó thêm đặc trưng đánh giá an toàn tướng (pháo, mã, xe nhắm cung), tinh chỉnh lại (t4), dò tham số tìm kiếm; đo lại với Pikafish 50k sau mỗi bước.
