@@ -284,6 +284,10 @@ class QuoridorGame(val players: Int = 2) : BoardGame, LeveledEngine {
     internal var net: SmallNet? = null
     private val nnIdx = IntArray(48)
 
+    // Bật mạng qnn-1 mặc định cho ván 2 người: g33 A/B cùng 2 s +120 Elo (66,7%, 216 ván, có ý nghĩa).
+    // -Dpm.quoridor.nn=0 để tắt (đo so đánh giá thủ công).
+    init { if (players == 2 && System.getProperty("pm.quoridor.nn") != "0") net = SmallNet.bundled("quoridor", NN_IN) }
+
     /**
      * Đặc trưng nhị phân theo góc nhìn [me] (bàn xoay 180° khi me = 1 để đích luôn là hàng 0):
      * quân mình 0..80, quân đối phương 81..161, tường ngang 162..225, tường dọc 226..289, tường còn lại của mình

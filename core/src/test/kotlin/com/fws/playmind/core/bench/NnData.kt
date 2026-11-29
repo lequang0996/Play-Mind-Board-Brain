@@ -69,7 +69,7 @@ private fun sparseData(game: String, seed: Int, games: Int, nodes: Long, out: Fi
             val winner: Int
             if (game == "quoridor") {
                 val g = QuoridorGame(2)
-                if (useNet) g.net = SmallNet.bundled("quoridor", QuoridorGame.NN_IN)
+                g.net = if (useNet) SmallNet.bundled("quoridor", QuoridorGame.NN_IN) else null
                 repeat(rnd.nextInt(7)) { if (g.result == Outcome.ONGOING) { val l = g.legalMoves(); g.play(l[rnd.nextInt(l.size)]) } }
                 while (g.result == Outcome.ONGOING && g.plies < QuoridorGame.MAX_PLIES) {
                     val me = g.turn

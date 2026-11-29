@@ -97,10 +97,10 @@ fun abMain(args: List<String>) {
                 GameP { GomokuGame().also { it.engineOverride = eng } }
             }
             "quoridor" -> if (s == "old") GameP { QuoridorGameOld(2) } else {
-                // spec: tham số QP ("ww90+tempo20"), "nn" = mạng đánh giá đi kèm
-                val toks = spec.split('+').filter { it.isNotEmpty() }; val useNn = "nn" in toks
-                val prm = QP.parse(toks.filter { it != "nn" }.joinToString("+"))
-                GameP { QuoridorGame(2).also { it.prm = prm; if (useNn) it.net = requireNotNull(SmallNet.bundled("quoridor", QuoridorGame.NN_IN)) { "chưa có nn/quoridor.bin" } } }
+                // spec: tham số QP ("ww90+tempo20"), "nn" = mạng đánh giá đi kèm (mặc định đã bật), "hand" = đánh giá thủ công
+                val toks = spec.split('+').filter { it.isNotEmpty() }; val useNn = "nn" in toks; val hand = "hand" in toks
+                val prm = QP.parse(toks.filter { it != "nn" && it != "hand" }.joinToString("+"))
+                GameP { QuoridorGame(2).also { it.prm = prm; if (hand) it.net = null else if (useNn) it.net = requireNotNull(SmallNet.bundled("quoridor", QuoridorGame.NN_IN)) { "chưa có nn/quoridor.bin" } } }
             }
             "wallgo" -> GameP {
                 if (s == "old") WallGoGameOld(2)

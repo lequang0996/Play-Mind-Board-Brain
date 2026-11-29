@@ -5,10 +5,19 @@
 #   ab     <game> <A> <B> games=<số ván> ms=<ms/nước> shards=<số máy> [nodes=<giới hạn nút>]   (A, B: new | smpN | ref | old; thêm @spec, ví dụ new@corr64)
 #   Mọi dòng thêm được props=k1=v1;k2=v2 (thuộc tính hệ thống, ví dụ pm.level.chess.5=n15000 để thử cấu hình cấp).
 # Cấp: 0 Dễ, 1 Trung bình, 2 Khá, 3 Giỏi, 4 Cao thủ, 5 Thách đấu, 6 Siêu việt.
-tag=g33-nn
-note=Đo lại bản mạng cờ tướng xqnn-1 so Pikafish 50000 nút (3 luồng, 2 s; g31 lỗi khởi tạo, bản thủ công 15%). A/B mạng qnn-1 (Quoridor) và wgnn-1 (Wall Go) so đánh giá thủ công: cùng thời gian (Siêu việt bench 2 s) và cùng số nút.
-gauge xiangqi nodes=50000 games=80 ms=2000 sfms=2000 shards=4 threads=3 props=pm.xq.nn=1
-ab quoridor new@nn new games=200 ms=2000 shards=4
-ab quoridor new@nn new games=200 ms=2000 shards=4 nodes=20000
-ab wallgo new@nn new games=200 ms=2000 shards=4
-ab wallgo new@nn new games=200 ms=2000 shards=4 nodes=2000
+tag=g34-quoridor-wallgo
+note=Sau g32, g33: Quoridor bật mạng qnn-1 mặc định (A/B cùng 2 s +120) -> đo lại 6 cặp kề (tổng cũ 2031) và ×8. Wall Go thang mới mặc định (phương án C, Dễ p0.9 x550, ước ~1880) -> 6 cặp kề và ×8 ở 4 s thêm 300 ván (g30 33,3% / 240 ván; 2 s 23,9%).
+ladder quoridor 1 0 pairs=54 ms=2000 shards=3
+ladder quoridor 2 1 pairs=54 ms=2000 shards=3
+ladder quoridor 3 2 pairs=54 ms=2000 shards=3
+ladder quoridor 4 3 pairs=54 ms=2000 shards=3
+ladder quoridor 5 4 pairs=54 ms=2000 shards=3
+ladder quoridor 6 5 pairs=54 ms=2000 shards=3
+ladder quoridor 6 6 pairs=100 ms=2000 shards=5 props=pm.ladder.msB=16000
+ladder wallgo 1 0 pairs=54 ms=2000 shards=3
+ladder wallgo 2 1 pairs=54 ms=2000 shards=3
+ladder wallgo 3 2 pairs=54 ms=2000 shards=3
+ladder wallgo 4 3 pairs=54 ms=2000 shards=3
+ladder wallgo 5 4 pairs=54 ms=2000 shards=3
+ladder wallgo 6 5 pairs=54 ms=2000 shards=3
+ladder wallgo 6 6 pairs=150 ms=4000 shards=20 props=pm.ladder.msB=32000
