@@ -113,7 +113,9 @@ object BotLevels {
     // Cờ cối xay (Nine Men's Morris): alpha-beta + TT + tìm tiếp nước ăn quân. Điểm: 120 mỗi quân. Khởi điểm, chờ đo trên CI.
     // Chỉnh trên máy 11/2026: Khá vs TB 97% -> Khá thêm nhiễu; Giỏi d4, Cao thủ d6 (3v2 85%, 4v3 86%); Thách đấu n60000 chỉ 62% trước Cao thủ -> n250000.
     // g26 (cấu hình trên): 1v0 99,5%, 2v1 71%, 3v2 99,5%, 6v5 71% trượt -> chỉnh trên máy: Dễ p0.85, Khá d2 p0.45 x120, Giỏi d3, Cao thủ d5, Thách đấu n80000.
-    val morris = listOf(d(1, 0.85, 300), d(1, 0.5, 150), d(2, 0.45, 120), d(3), d(5), n(80000), top())
+    // g30 phương án A (Dễ p0.75, TB p0.4, Giỏi d3 p0.1 x60): 1v0 95,1%, 2v1 84,8%, 3v2 94,9%, 4v3 79,7%; cùng 5v4, 6v5 của g28
+    // (71,5%, 77,5%): tổng ~1931 (+54 so với cờ vua), ×8 33,3% (g27) -> đạt.
+    val morris = listOf(d(1, 0.75, 300), d(1, 0.4, 150), d(2, 0.45, 120), d(3, 0.1, 60), d(5), n(80000), top())
 
     fun of(gameId: String): List<LevelConfig> = when (gameId) {
         "chess" -> chess; "xiangqi" -> xiangqi; "caro" -> caro

@@ -1003,11 +1003,11 @@ hơn các cấp dưới đúng khoảng. Cờ vua đạt: Stockfish `UCI_Elo` 28
 | Cờ tướng | 1878 (g26, xiangqi-t2) | +1 | không cần (có engine chuẩn) | điểm ngang sức: Pikafish 1k nút 51,2%, 2k nút 51,2%, 3k nút 32,5%, 5k 30%, 20k 20% (g26-g28). Siêu việt ≈ Pikafish 2000 nút; Pikafish không có mốc Elo tuyệt đối nên chưa quy được ra 2800 |
 | Cờ caro (và caro mù) | 1770 (g11, g12) | −107 | 32,4% (g27) | **đạt** |
 | Quoridor | 2031 (g22, g24) | +154 (sát ngưỡng) | 35,2% (g27) | gần đạt: tổng vượt 4 Elo, trong sai số đo |
-| Wall Go | 2184 (g12-g15) | +307 ✗ | 27,8% (g27), 29,4% ✗ (g28, 240 ván, sát 30%); g30 thử ở 4 s | chưa: thang mới g28 vẫn rộng (Giỏi-Khá 96,3%), g30 thử 2 phương án dồn thang |
-| Cờ vây | 2253 (g28, bảng đã chốt vào `KataLevels.base`) | +376 ✗ | không cần (KataGo) | 5/6 cặp kề và cả 5 cặp cách hai cấp đạt; Khá-TB 95,8% làm thang rộng, g30 thử TB 24 lượt, Khá 55 lượt |
-| Cờ cối xay | 2281 (g28, cấu hình mới) | +404 ✗ | 33,3% (g27) | chưa: TB-Dễ 98% và Giỏi-Khá 97,1% làm thang rộng; g30 thử 2 phương án |
+| Wall Go | 2184 (g12-g15); g30: 1542 / 1584 (2 phương án, hẹp quá) | +307 ✗ / −335 ✗ | 27,8% (g27), 29,4% (g28, 2 s), **33,3% ở 4 s** (g30) | chưa: g32 thử 2 phương án giữa (Dễ p0.95) và đo lại ×8 ở 2 s với 400 ván |
+| Cờ vây | 2253 (g28); g30 chốt TB 24 lượt, Khá 55 lượt (2v1 90,3%, 3v2 91,7%) nhưng TB-Dễ thành 100% | +376 ✗ | không cần (KataGo) | chưa: g32 thử Dễ mạnh hơn (b6 40 lượt, b10 8 lượt); tổng dự kiến ~1800 nếu TB-Dễ ~93% |
+| Cờ cối xay | ~1931 (g30 phương án A + 5v4, 6v5 của g28) | +54 | 33,3% (g27) | **đạt** (đã chốt vào `BotLevels.morris`) |
 | Công thức cao thấp | 1532 (g28, Dễ ngẫu nhiên: mức tối đa của game) | chuẩn may rủi | 49,1% (g27) | **đạt** chuẩn game may rủi: 6 cặp kề đều > 50% có ý nghĩa (thấp nhất 66,7% [57,7; 75,6]) |
-| Lãnh địa đồng cỏ | 975 (g28) | chuẩn may rủi | 50,5% (g27) | chưa: 3 cặp kề (Giỏi-Khá, Thách đấu-Cao thủ, Siêu việt-Thách đấu) > 50% nhưng chưa có ý nghĩa; g30 đo 300 ván và thử thang nhiễu mới |
+| Lãnh địa đồng cỏ | ~1060 (g28 + g30, Dễ ngẫu nhiên: mức tối đa của game) | chuẩn may rủi | 50,5% (g27) | **đạt** chuẩn game may rủi: g30 đo lại 300 ván, Giỏi-Khá 66,2% [60,9; 71,5], Thách đấu-Cao thủ 61,0% [55,5; 66,5], Siêu việt-Thách đấu 56,5% [50,9; 62,1]; thang nhiễu mới bị loại (2 cặp không có ý nghĩa) |
 | Lục giác trí nhớ | 1894 (g28, thang mới) | +17 | thay bằng: đấu bot tham chiếu "người chơi giỏi" ≥ 30%: 36,3% (g28, 408 ván) | **đạt** |
 
 **Chuẩn riêng cho game may rủi (người dùng đồng ý 29/11/2026): Công thức cao thấp, Lãnh địa đồng cỏ.** Ở hai game này bài
@@ -1038,6 +1038,8 @@ mỗi cặp:
 | 6v5 | 79% |
 | Tổng Elo | 1759 |
 | Siêu việt vs tham chiếu | 35% |
+
+Kết quả g30 (tools/bot-bench/results/g30-morris-wallgo-meadow.txt) đã điền vào bảng trên; đợt g32 (`g32-wallgo-go`): Wall Go 2 phương án mới + ×8 ở 2 s 400 ván, cờ vây Dễ mạnh hơn.
 
 Kết quả g28 + g29 (tools/bot-bench/results/g28-retune-all.txt) đã điền vào các bảng trên. Đợt g30 (tag `g30-morris-wallgo-meadow`): Cờ cối xay 2 phương án, Wall Go 2 phương án và Siêu việt ×8 ở 4 s, cờ vây thử TB 24 lượt / Khá 55 lượt, Lãnh địa đo lại 300 ván và thang nhiễu mới.
 

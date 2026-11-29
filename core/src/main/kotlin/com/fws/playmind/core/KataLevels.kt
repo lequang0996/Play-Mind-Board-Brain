@@ -21,8 +21,8 @@ object KataLevels {
     // 5v4 79,2%, 6v5 76,4%; cách hai cấp 100 / 100 / 97,2 / 87,5 / 88,9%.
     val base = listOf(
         Lv("b6", 20, 0.0, false),
-        Lv("b10", 14, 0.0, false),
-        Lv("b10", 40, 0.0, false),
+        Lv("b10", 24, 0.0, false),   // g30: TB 24 lượt, Khá 55 lượt -> 2v1 90,3%, 3v2 91,7% (trước 95,8%, 93,8%)
+        Lv("b10", 55, 0.0, false),
         Lv("b10", 130, 0.0, false),
         Lv("b10", 220, 0.0, false),
         Lv("b10", 400, 0.0, false),
