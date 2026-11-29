@@ -1,0 +1,6 @@
+# date: 2026-11-29
+# note: g36: xqnn-2 so xqnn-1 +226, so thủ công +182 (cùng 1 s, 432 ván), so Pikafish 50k 25,9% (xqnn-1 21,9%, thủ công 15%). Bật mạng mặc định cho Thách đấu, Siêu việt (cấp dưới giữ thủ công): đo lại 5v4, 6v5 (g26: 74,8%, 77,6%, tổng 1878); thử Dễ mạnh hơn (p0.8) phòng khi tổng vượt 2027.
+xiangqi A=5 B=4 ms=2000 n=120  W/D/L=110/3/7  S=0.929 [0.885,0.973]  elo=-  first=0.89 second=0.97  plies~112  {'CHECKMATE': 82, 'FIFTY': 3, 'NOMOVES': 5, 'REPETITION': 30}  ci
+xiangqi A=6 B=5 ms=2000 n=120  W/D/L=74/34/12  S=0.758 [0.698,0.819]  elo=199  first=0.79 second=0.72  plies~207  {'CHECKMATE': 53, 'FIFTY': 34, 'NOMOVES': 15, 'REPETITION': 18}  ci
+exp ladder xiangqi 1v0 ms=2000 props=pm.level.xiangqi.0=d1,p0.8,x450 n=108  W/D/L=101/0/7  S=0.935 [0.889,0.982]  elo=+464  plies~103  {'CHECKMATE': 93, 'NOMOVES': 9, 'REPETITION': 6}
+exp ladder xiangqi 1v0 ms=2000 props=pm.level.xiangqi.0=d1,p0.7,x400 n=108  W/D/L=96/1/11  S=0.894 [0.836,0.951]  elo=+370  plies~113  {'CHECKMATE': 96, 'FIFTY': 1, 'NOMOVES': 8, 'REPETITION': 3}
