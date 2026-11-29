@@ -51,6 +51,8 @@ class QuoridorGame(val players: Int = 2) : BoardGame, LeveledEngine {
         fun wallC(m: Int) = ((m - 128) and 63) % 8
         @JvmStatic var lastDepthReached = 0
         fun wallsPerPlayer(players: Int) = if (players == 2) 10 else 5
+        /** Số đặc trưng của mạng đánh giá (2 người), xem [nnFeatures]. */
+        const val NN_IN = 374
 
         private val lock = Any()
         private const val TT_BITS = 17
@@ -271,12 +273,37 @@ class QuoridorGame(val players: Int = 2) : BoardGame, LeveledEngine {
         System.arraycopy(hWalls, 0, g.hWalls, 0, 64); System.arraycopy(vWalls, 0, g.vWalls, 0, 64)
         System.arraycopy(pos, 0, g.pos, 0, players); System.arraycopy(wallsLeft, 0, g.wallsLeft, 0, players)
         g.hist.addAll(hist); g.keys.clear(); g.keys.addAll(keys); g.cur = cur; g.result = result; g.reason = reason; g.winner = winner
-        g.prm = prm
+        g.prm = prm; g.net = net?.copy()
         return g
     }
 
     // ═════════════════════════ AI ═════════════════════════
     private val INF = 1_000_000
+
+    /** Mạng đánh giá nhỏ tự huấn luyện (chỉ ván 2 người); null = đánh giá thủ công. */
+    internal var net: SmallNet? = null
+    private val nnIdx = IntArray(48)
+
+    /**
+     * Đặc trưng nhị phân theo góc nhìn [me] (bàn xoay 180° khi me = 1 để đích luôn là hàng 0):
+     * quân mình 0..80, quân đối phương 81..161, tường ngang 162..225, tường dọc 226..289, tường còn lại của mình
+     * 290..300 và đối phương 301..311, đường về đích của mình 312..342 và đối phương 343..373 (chặn ở 30).
+     */
+    internal fun nnFeatures(me: Int, dists: IntArray, out: IntArray): Int {
+        val opp = 1 - me
+        fun cell(c: Int) = if (me == 0) c else 80 - c
+        fun wi(i: Int) = if (me == 0) i else 63 - i
+        var n = 0
+        out[n++] = cell(pos[me]); out[n++] = 81 + cell(pos[opp])
+        for (i in 0 until 64) { if (hWalls[i]) out[n++] = 162 + wi(i); if (vWalls[i]) out[n++] = 226 + wi(i) }
+        out[n++] = 290 + minOf(wallsLeft[me], 10); out[n++] = 301 + minOf(wallsLeft[opp], 10)
+        out[n++] = 312 + minOf(dists[me], 30); out[n++] = 343 + minOf(dists[opp], 30)
+        return n
+    }
+
+    /** Cho bộ sinh dữ liệu: tìm từ thế hiện tại (bên đang đi), điểm theo bên đi. */
+    internal fun nnSearch(lim: SearchLimit): RootResult = synchronized(lock) { searchRoot(cur, lim, null, 0) }
+    internal fun nnDists(): IntArray = allDists()
 
     /** Điểm cho bên [me] (càng cao càng tốt): chênh lệch đường đi tới đích + tường còn lại. */
     private fun evaluate(me: Int, dists: IntArray): Int {
@@ -285,6 +312,13 @@ class QuoridorGame(val players: Int = 2) : BoardGame, LeveledEngine {
         for (p in 0 until players) if (p != me && dists[p] == 0) return -INF + 1
         if (players == 2) {
             val opp = dists[1 - me]
+            val nn = net
+            if (nn != null) {
+                var v = nn.forward(nnIdx, nnFeatures(me, dists, nnIdx))
+                if (wallsLeft[1 - me] == 0 && my <= opp) v += prm[QP.RACE]
+                else if (wallsLeft[me] == 0 && opp < my) v -= prm[QP.RACE]
+                return v
+            }
             var v = (opp - my) * 100 + (wallsLeft[me] - wallsLeft[1 - me]) * prm[QP.WW] + prm[QP.TEMPO]
             if (prm[QP.WZ] != 0) {
                 if (wallsLeft[1 - me] == 0) v += wallsLeft[me] * prm[QP.WZ]

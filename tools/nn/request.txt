@@ -1,12 +1,7 @@
-# Yêu cầu huấn luyện mạng đánh giá (xem .github/workflows/nn.yml). Sửa rồi push lên main để chạy.
-# <shards> máy × 4 tiến trình × <games> ván tự đấu, <nodes> nút/nước; selfnet=1 tự đấu bằng mạng đang đi kèm (vòng sau).
-# Huấn luyện <epochs> vòng, lớp ẩn <hidden>, mục tiêu = lam × điểm tìm kiếm + (1 − lam) × kết quả ván.
-tag=xqnn-1
-game=xiangqi
-games=1000
-nodes=8000
-shards=20
-epochs=30
-hidden=128
-selfnet=0
-lam=0.7
+# Yêu cầu huấn luyện mạng đánh giá (xem .github/workflows/nn.yml). Sửa rồi push lên main để chạy. Mỗi dòng "train" là một mạng:
+#   train tag=<tên> game=xiangqi|quoridor|wallgo games=<ván mỗi tiến trình> nodes=<nút/nước> shards=<số máy> hidden=<lớp ẩn>
+#         [epochs=30] [selfnet=0|1 (1 = tự đấu bằng mạng đang đi kèm, cho vòng sau)] [lam=0.7 (tỉ trọng điểm tìm kiếm so với kết quả ván)]
+# Mỗi máy chạy 4 tiến trình.
+# xqnn-1 (cờ tướng, 20 máy × 4 × 1000 ván, 8000 nút, lớp ẩn 128) đã chạy theo định dạng cũ.
+train tag=qnn-1 game=quoridor games=500 nodes=2000 shards=8 hidden=64 epochs=40
+train tag=wgnn-1 game=wallgo games=500 nodes=1500 shards=8 hidden=64 epochs=40

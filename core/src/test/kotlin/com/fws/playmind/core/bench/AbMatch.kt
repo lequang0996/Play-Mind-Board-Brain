@@ -93,9 +93,15 @@ fun abMain(args: List<String>) {
                 GameP { GomokuGame().also { it.engineOverride = eng } }
             }
             "quoridor" -> if (s == "old") GameP { QuoridorGameOld(2) } else {
-                val prm = QP.parse(spec); GameP { QuoridorGame(2).also { it.prm = prm } }
+                // spec: tham số QP ("ww90+tempo20"), "nn" = mạng đánh giá đi kèm
+                val toks = spec.split('+').filter { it.isNotEmpty() }; val useNn = "nn" in toks
+                val prm = QP.parse(toks.filter { it != "nn" }.joinToString("+"))
+                GameP { QuoridorGame(2).also { it.prm = prm; if (useNn) it.net = requireNotNull(SmallNet.bundled("quoridor", QuoridorGame.NN_IN)) { "chưa có nn/quoridor.bin" } } }
             }
-            "wallgo" -> GameP { if (s == "old") WallGoGameOld(2) else WallGoGame(2) }
+            "wallgo" -> GameP {
+                if (s == "old") WallGoGameOld(2)
+                else WallGoGame(2).also { if (spec == "nn") it.net = requireNotNull(SmallNet.bundled("wallgo", WallGoGame.NN_IN)) { "chưa có nn/wallgo.bin" } }
+            }
             else -> error("ab: game $game chưa hỗ trợ")
         }
     }

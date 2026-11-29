@@ -8,13 +8,15 @@ import kotlin.random.Random
 /**
  * Sinh dữ liệu huấn luyện mạng đánh giá (tools/nn, workflow nn.yml), từ tự đấu của chính engine:
  *   nndata xiangqi <seed> <games> <nodes> <outFile>
- * Mỗi dòng: "fen|điểm tìm kiếm theo Đỏ|kết quả theo Đỏ (1 / 0,5 / 0)". Chỉ ghi thế không bị chiếu, nước tốt nhất
- * không ăn quân và điểm chưa phải điểm chiếu bí.
+ * Cờ tướng, mỗi dòng: "fen|điểm tìm kiếm theo Đỏ|kết quả theo Đỏ (1 / 0,5 / 0)". Chỉ ghi thế không bị chiếu, nước tốt
+ * nhất không ăn quân và điểm chưa phải điểm chiếu bí.
+ * Quoridor, Wall Go (2 người), mỗi dòng: "chỉ số đặc trưng cách nhau dấu cách|điểm theo bên đi|kết quả theo bên đi".
  */
 fun nnDataMain(args: List<String>) {
     when (args[0]) {
         "xiangqi" -> xiangqiData(args[1].toInt(), args[2].toInt(), args[3].toLong(), File(args[4]))
-        else -> error("nndata xiangqi <seed> <games> <nodes> <out>")
+        "quoridor", "wallgo" -> sparseData(args[0], args[1].toInt(), args[2].toInt(), args[3].toLong(), File(args[4]))
+        else -> error("nndata xiangqi|quoridor|wallgo <seed> <games> <nodes> <out>")
     }
 }
 
@@ -51,6 +53,53 @@ private fun xiangqiData(seed: Int, games: Int, nodes: Long, out: File) {
                 else -> 0.5
             }
             for (row in rows) w.write("$row|$result\n")
+            if (gi % 20 == 0) w.flush()
+        }
+    }
+}
+
+private fun sparseData(game: String, seed: Int, games: Int, nodes: Long, out: File) {
+    val rnd = Random(seed)
+    out.parentFile?.mkdirs()
+    val useNet = System.getProperty("pm.nndata.net") == "1"
+    val idx = IntArray(160)
+    out.bufferedWriter().use { w ->
+        for (gi in 0 until games) {
+            val rows = ArrayList<Pair<String, Int>>()   // (dòng không có kết quả, bên đi)
+            val winner: Int
+            if (game == "quoridor") {
+                val g = QuoridorGame(2)
+                if (useNet) g.net = SmallNet.bundled("quoridor", QuoridorGame.NN_IN)
+                repeat(rnd.nextInt(7)) { if (g.result == Outcome.ONGOING) { val l = g.legalMoves(); g.play(l[rnd.nextInt(l.size)]) } }
+                while (g.result == Outcome.ONGOING && g.plies < QuoridorGame.MAX_PLIES) {
+                    val me = g.turn
+                    val r = g.nnSearch(SearchLimit(nodes = nodes))
+                    if (r.best < 0) break
+                    if (abs(r.score) < 20_000) {
+                        val n = g.nnFeatures(me, g.nnDists(), idx)
+                        rows.add((0 until n).joinToString(" ") { idx[it].toString() } + "|${r.score}" to me)
+                    }
+                    if (!g.play(r.best)) break
+                }
+                winner = if (g.result == Outcome.WIN_FIRST) 0 else if (g.result == Outcome.WIN_SECOND) 1 else -1
+            } else {
+                val g = WallGoGame(2)
+                if (useNet) g.net = SmallNet.bundled("wallgo", WallGoGame.NN_IN)
+                while (g.result == Outcome.ONGOING && g.inSetup) { val l = g.legalMoves(); g.play(l[rnd.nextInt(l.size)]) }
+                repeat(rnd.nextInt(3)) { if (g.result == Outcome.ONGOING) { val l = g.legalMoves(); if (l.isNotEmpty()) g.play(l[rnd.nextInt(l.size)]) } }
+                while (g.result == Outcome.ONGOING && g.plies < 300) {
+                    val me = g.turn
+                    val r = g.nnSearch(SearchLimit(nodes = nodes))
+                    if (r.best < 0) break
+                    if (abs(r.score) < 1_000_000) {
+                        val n = g.nnFeatures(g.board, me, idx)
+                        rows.add((0 until n).joinToString(" ") { idx[it].toString() } + "|${r.score}" to me)
+                    }
+                    if (!g.play(r.best)) break
+                }
+                winner = g.winner
+            }
+            for ((row, me) in rows) w.write("$row|${if (winner < 0) 0.5 else if (winner == me) 1.0 else 0.0}\n")
             if (gi % 20 == 0) w.flush()
         }
     }

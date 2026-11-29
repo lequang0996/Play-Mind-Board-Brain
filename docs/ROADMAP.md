@@ -11,6 +11,7 @@ Cập nhật lần cuối: 29/11/2026. Chi tiết số đo xem `docs/BOT_GUIDE.m
   - Lãnh địa đồng cỏ: đo lại 300 ván, thử thang nhiễu mới.
 - Cờ tướng, mục tiêu mới (29/11): Siêu việt ngang **Pikafish 50.000 nút**.
   - **Mạng nơ-ron nhỏ tự làm** (người dùng đồng ý 29/11, cho cờ tướng, Quoridor, Wall Go): kiểu NNUE 1260 → 128 → 32 → 1, cập nhật tăng dần trong `XiangqiEngine`, mạng ở `core/src/main/resources/nn/xiangqi.bin`. Workflow `nn.yml` (yêu cầu `tools/nn/request.txt`): 20 máy × 4000 ván tự đấu ở 8000 nút/nước, huấn luyện PyTorch 30 vòng. Đợt đầu `xqnn-1` đang chạy; sau đó A/B `new@nn` với engine hiện tại.
+  - Quoridor và Wall Go: mạng chung `SmallNet` (đặc trưng nhị phân → 64 → 32 → 1; Quoridor 374 đặc trưng gồm vị trí quân, tường, số tường còn, đường về đích; Wall Go 247 đặc trưng gồm quân, tường, chênh lệch lãnh thổ ước tính). Đợt `qnn-1` và `wgnn-1` (8 máy mỗi game) xếp sau `xqnn-1`.
   - g31 (xếp hàng sau g30): đo Siêu việt hiện tại trước Pikafish 50k nút với 1 luồng và 3 luồng ở 2 s, 3 luồng ở 4 s và 8 s.
   - Tinh chỉnh Texel đợt 3 `xiangqi-t3` (workflow `tune.yml`): 20 máy × 4000 ván tự đấu ở 12.000 nút/nước.
 

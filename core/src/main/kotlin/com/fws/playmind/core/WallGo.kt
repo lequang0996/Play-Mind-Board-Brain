@@ -251,6 +251,8 @@ class WallGoGame(val players: Int = 2) : BoardGame, LeveledEngine {
         private const val INF = 100_000_000
 
         fun stonesPerPlayer(players: Int) = when (players) { 2 -> 4; 3 -> 3; else -> 2 }
+        /** Số đặc trưng của mạng đánh giá (2 người), xem [nnFeatures]. */
+        const val NN_IN = 247
 
         fun setupOrder(players: Int): IntArray {
             if (players == 2) return intArrayOf(0, 1, 1, 0, 0, 1, 1, 0)
@@ -401,6 +403,7 @@ class WallGoGame(val players: Int = 2) : BoardGame, LeveledEngine {
         System.arraycopy(wallOwner, 0, g.wallOwner, 0, wallOwner.size)
         g.hist.addAll(hist); g.placed = placed; g.cur = cur; g.over = over; g.result = result; g.reason = reason
         g.winner = winner; g.finalScores = finalScores.copyOf(); g.finalLargest = finalLargest.copyOf()
+        g.net = net?.copy()
         return g
     }
 
@@ -434,6 +437,37 @@ class WallGoGame(val players: Int = 2) : BoardGame, LeveledEngine {
 
     private fun evalBoard(b: WgBoard, me: Int): Int = (heur(b.scoreVector(), me) * 100).toInt()
 
+    /** Mạng đánh giá nhỏ tự huấn luyện (chỉ ván 2 người); null = đánh giá thủ công. */
+    internal var net: SmallNet? = null
+    private val nnIdx = IntArray(128)
+
+    /**
+     * Đặc trưng nhị phân theo góc nhìn [me]: quân mình 0..48, quân đối phương 49..97, tường cạnh phải 98..146,
+     * tường cạnh dưới 147..195, chênh lệch lãnh thổ ước tính (điểm thủ công, làm tròn, −25..25) 196..246.
+     */
+    internal fun nnFeatures(b: WgBoard, me: Int, out: IntArray): Int {
+        var n = 0
+        for (c in 0 until CELLS) {
+            val o = b.owner[c]
+            if (o == me) out[n++] = c else if (o >= 0) out[n++] = 49 + c
+            val w = b.walls[c]
+            if (c % 7 < 6 && (w and 2) != 0) out[n++] = 98 + c
+            if (c / 7 < 6 && (w and 4) != 0) out[n++] = 147 + c
+        }
+        val d = b.score2() * (if (me == 0) 1 else -1)
+        out[n++] = 196 + (Math.round(d).toInt() + 25).coerceIn(0, 50)
+        return n
+    }
+
+    /** Điểm ở nút lá: mạng nếu có (2 người), không thì đánh giá thủ công. */
+    private fun evalLeaf(b: WgBoard, me: Int): Int {
+        val nn = net
+        return if (nn != null && players == 2) nn.forward(nnIdx, nnFeatures(b, me, nnIdx)) else evalBoard(b, me)
+    }
+
+    /** Cho bộ sinh dữ liệu: tìm từ thế hiện tại (giai đoạn đi quân), điểm theo bên đi. */
+    internal fun nnSearch(lim: SearchLimit): RootResult = searchRoot(lim, null, 0)
+
     /** Người đi sau [seat] (bỏ qua người không còn nước); -1 nếu không ai đi được. */
     private fun nextSeat(b: WgBoard, seat: Int): Int {
         for (k in 1..players) { val p = (seat + k) % players; if (b.hasMove(p)) return p }
@@ -465,10 +499,10 @@ class WallGoGame(val players: Int = 2) : BoardGame, LeveledEngine {
         checkStop(); if (aborted) return 0
         val a = b.analyze()
         if (b.finished(a)) return terminal(b, a, me, ply)
-        if (depth <= 0) return evalBoard(b, me)
+        if (depth <= 0) return evalLeaf(b, me)
         var alpha = alphaIn; var beta = betaIn
         val moves = ordered(b, seat, me, if (seat == me) 12 else 10)
-        if (moves.isEmpty()) return evalBoard(b, me)
+        if (moves.isEmpty()) return evalLeaf(b, me)
         var best = if (seat == me) -INF else INF
         for (m in moves) {
             val nb = applyTo(b, m)
