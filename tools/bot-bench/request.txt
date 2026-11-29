@@ -5,21 +5,6 @@
 #   ab     <game> <A> <B> games=<số ván> ms=<ms/nước> shards=<số máy> [nodes=<giới hạn nút>]   (A, B: new | smpN | ref | old; thêm @spec, ví dụ new@corr64)
 #   Mọi dòng thêm được props=k1=v1;k2=v2 (thuộc tính hệ thống, ví dụ pm.level.chess.5=n15000 để thử cấu hình cấp).
 # Cấp: 0 Dễ, 1 Trung bình, 2 Khá, 3 Giỏi, 4 Cao thủ, 5 Thách đấu, 6 Siêu việt.
-tag=g32-wallgo-go-xqnn
-note=Sau g30: Cờ cối xay chốt phương án A (tổng ~1931, đạt), Lãnh địa đạt (6 cặp có ý nghĩa với thang mặc định), cờ vây chốt TB 24 / Khá 55 lượt nhưng TB-Dễ 100% -> thử Dễ mạnh hơn (b6 40 lượt, b10 8 lượt); Wall Go 2 phương án g30 lại hẹp (1542, 1584) -> Dễ yếu hơn (p0.95), C thêm Cao thủ nhiễu nhẹ; Siêu việt ×8 ở 2 s đo lại 400 ván (g28 29,4%, 4 s 33,3%). Cờ tướng: đo lại bản mạng xqnn-1 so Pikafish 50k (g31 lỗi khởi tạo; bản thủ công 15%).
-ladder wallgo 1 0 pairs=54 ms=2000 shards=3 props=pm.level.wallgo.0=d1,p0.95,x600;pm.level.wallgo.1=d1,p0.6,x300;pm.level.wallgo.2=d1,p0.35,x200;pm.level.wallgo.3=d2,p0.1,x100;pm.level.wallgo.4=d3,p0.08,x80;pm.level.wallgo.5=d4
-ladder wallgo 2 1 pairs=54 ms=2000 shards=3 props=pm.level.wallgo.0=d1,p0.95,x600;pm.level.wallgo.1=d1,p0.6,x300;pm.level.wallgo.2=d1,p0.35,x200;pm.level.wallgo.3=d2,p0.1,x100;pm.level.wallgo.4=d3,p0.08,x80;pm.level.wallgo.5=d4
-ladder wallgo 3 2 pairs=54 ms=2000 shards=3 props=pm.level.wallgo.0=d1,p0.95,x600;pm.level.wallgo.1=d1,p0.6,x300;pm.level.wallgo.2=d1,p0.35,x200;pm.level.wallgo.3=d2,p0.1,x100;pm.level.wallgo.4=d3,p0.08,x80;pm.level.wallgo.5=d4
-ladder wallgo 4 3 pairs=54 ms=2000 shards=3 props=pm.level.wallgo.0=d1,p0.95,x600;pm.level.wallgo.1=d1,p0.6,x300;pm.level.wallgo.2=d1,p0.35,x200;pm.level.wallgo.3=d2,p0.1,x100;pm.level.wallgo.4=d3,p0.08,x80;pm.level.wallgo.5=d4
-ladder wallgo 5 4 pairs=54 ms=2000 shards=3 props=pm.level.wallgo.0=d1,p0.95,x600;pm.level.wallgo.1=d1,p0.6,x300;pm.level.wallgo.2=d1,p0.35,x200;pm.level.wallgo.3=d2,p0.1,x100;pm.level.wallgo.4=d3,p0.08,x80;pm.level.wallgo.5=d4
-ladder wallgo 6 5 pairs=54 ms=2000 shards=3 props=pm.level.wallgo.0=d1,p0.95,x600;pm.level.wallgo.1=d1,p0.6,x300;pm.level.wallgo.2=d1,p0.35,x200;pm.level.wallgo.3=d2,p0.1,x100;pm.level.wallgo.4=d3,p0.08,x80;pm.level.wallgo.5=d4
-ladder wallgo 1 0 pairs=54 ms=2000 shards=3 props=pm.level.wallgo.0=d1,p0.95,x600;pm.level.wallgo.1=d1,p0.6,x300;pm.level.wallgo.2=d1,p0.35,x200;pm.level.wallgo.3=d2,p0.2,x120;pm.level.wallgo.4=d3,p0.12,x100;pm.level.wallgo.5=d4,p0.05,x60
-ladder wallgo 2 1 pairs=54 ms=2000 shards=3 props=pm.level.wallgo.0=d1,p0.95,x600;pm.level.wallgo.1=d1,p0.6,x300;pm.level.wallgo.2=d1,p0.35,x200;pm.level.wallgo.3=d2,p0.2,x120;pm.level.wallgo.4=d3,p0.12,x100;pm.level.wallgo.5=d4,p0.05,x60
-ladder wallgo 3 2 pairs=54 ms=2000 shards=3 props=pm.level.wallgo.0=d1,p0.95,x600;pm.level.wallgo.1=d1,p0.6,x300;pm.level.wallgo.2=d1,p0.35,x200;pm.level.wallgo.3=d2,p0.2,x120;pm.level.wallgo.4=d3,p0.12,x100;pm.level.wallgo.5=d4,p0.05,x60
-ladder wallgo 4 3 pairs=54 ms=2000 shards=3 props=pm.level.wallgo.0=d1,p0.95,x600;pm.level.wallgo.1=d1,p0.6,x300;pm.level.wallgo.2=d1,p0.35,x200;pm.level.wallgo.3=d2,p0.2,x120;pm.level.wallgo.4=d3,p0.12,x100;pm.level.wallgo.5=d4,p0.05,x60
-ladder wallgo 5 4 pairs=54 ms=2000 shards=3 props=pm.level.wallgo.0=d1,p0.95,x600;pm.level.wallgo.1=d1,p0.6,x300;pm.level.wallgo.2=d1,p0.35,x200;pm.level.wallgo.3=d2,p0.2,x120;pm.level.wallgo.4=d3,p0.12,x100;pm.level.wallgo.5=d4,p0.05,x60
-ladder wallgo 6 5 pairs=54 ms=2000 shards=3 props=pm.level.wallgo.0=d1,p0.95,x600;pm.level.wallgo.1=d1,p0.6,x300;pm.level.wallgo.2=d1,p0.35,x200;pm.level.wallgo.3=d2,p0.2,x120;pm.level.wallgo.4=d3,p0.12,x100;pm.level.wallgo.5=d4,p0.05,x60
-ladder wallgo 6 6 pairs=200 ms=2000 shards=10 props=pm.ladder.msB=16000
-ladder go 1 0 pairs=36 ms=60000 shards=3 props=pm.kata.0=b6,v40,t0
-ladder go 1 0 pairs=36 ms=60000 shards=3 props=pm.kata.0=b10,v8,t0
+tag=g33-xiangqi-nn
+note=Đo lại bản mạng cờ tướng xqnn-1 so Pikafish 50000 nút (3 luồng, 2 s; g31 lỗi khởi tạo, bản thủ công 15%).
 gauge xiangqi nodes=50000 games=80 ms=2000 sfms=2000 shards=4 threads=3 props=pm.xq.nn=1
