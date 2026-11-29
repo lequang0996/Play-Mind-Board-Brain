@@ -4,6 +4,7 @@ Cập nhật lần cuối: 30/11/2026. Chi tiết số đo xem `docs/BOT_GUIDE.m
 
 ## Đang làm
 
+- g35 xong (30/11): **Quoridor đạt** với mạng ở Thách đấu, Siêu việt và Dễ p0.9 (tổng 1952; ×8 35,2%).
 - g34 xong (30/11): **Wall Go đạt** (tổng 1946; ×8 ở 4 s 32,1% / 360 ván). Quoridor bật mạng mọi cấp làm thang hẹp còn 1438 (các cấp nhiễu chỉnh theo thang điểm thủ công) -> nay chỉ Thách đấu và Siêu việt dùng mạng (`pm.quoridor.nnmin`, mặc định 5); ×8 có mạng 35,2%.
 - g32 xong (29/11):
   - Cờ vây: Dễ b10 8 lượt -> TB-Dễ 90,3% (+387); tổng ~1764, **đạt** (1727-2027). Đã chốt vào `KataLevels`. (b6 40 lượt: 98,6%, quá xa.)
@@ -18,16 +19,14 @@ Cập nhật lần cuối: 30/11/2026. Chi tiết số đo xem `docs/BOT_GUIDE.m
 
 ## Đang chờ
 
-- g35 (`g35-quoridor`): Quoridor chỉ dùng mạng từ Thách đấu, 6 cặp kề + thử Dễ p0.9, p0.8.
 - Mạng `xqnn-2` (nn.yml, đang chạy).
 
 ## Sắp làm
 
-0. Khi g35 xong: chọn cấp Dễ Quoridor sao cho tổng 1727-2027 (ước ~2150 nếu giữ Dễ p0.97).
-1. Wall Go: mạng wgnn-1 không hơn (g33: +6 cùng 2 s, +16 cùng nút) -> vòng 2 cần nhiều dữ liệu hơn hoặc đặc trưng tốt hơn; chưa bật.
-2. Cờ tướng (mục tiêu Pikafish 50k nút): mạng mạnh hơn khi cùng số nút nhưng chậm ~2 lần -> tăng tốc thêm (cập nhật bộ tích lũy lười, chỉ tính khi cần đánh giá), mạng vòng 2; bật mặc định khi A/B cùng thời gian có ý nghĩa. Hướng thủ công dự phòng: thêm đặc trưng đánh giá an toàn tướng (pháo, mã, xe nhắm cung), tinh chỉnh lại (t4), dò tham số tìm kiếm; đo lại với Pikafish 50k sau mỗi bước.
-4. Quoridor: đo lại cho chắc (tổng vượt chuẩn 4 Elo).
-5. Build trên CI, push.
+1. Khi `xqnn-2` xong: A/B so xqnn-1 (cùng thời gian, cùng nút) và đo so Pikafish 50k.
+2. Wall Go (đã đạt): mạng wgnn-1 không hơn (g33: +6 cùng 2 s, +16 cùng nút) -> vòng 2 cần nhiều dữ liệu hơn hoặc đặc trưng tốt hơn; chưa bật.
+2b. Cờ tướng (mục tiêu Pikafish 50k nút): mạng mạnh hơn khi cùng số nút nhưng chậm ~2 lần -> tăng tốc thêm (cập nhật bộ tích lũy lười, chỉ tính khi cần đánh giá), mạng vòng 2; bật mặc định khi A/B cùng thời gian có ý nghĩa. Hướng thủ công dự phòng: thêm đặc trưng đánh giá an toàn tướng (pháo, mã, xe nhắm cung), tinh chỉnh lại (t4), dò tham số tìm kiếm; đo lại với Pikafish 50k sau mỗi bước.
+3. Build trên CI, push.
 
 ## Không gấp
 
@@ -50,7 +49,7 @@ Cập nhật lần cuối: 30/11/2026. Chi tiết số đo xem `docs/BOT_GUIDE.m
 | Cờ caro (và caro mù) | Đạt: tổng 1770, gấp 8 thời gian 32,4% | — |
 | Lục giác trí nhớ | **Đạt** (g28): tổng 1894, đấu bot tham chiếu 36,3% | — |
 | Công thức cao thấp | **Đạt** chuẩn game may rủi (g28): 6 cặp kề đều > 50% có ý nghĩa | — |
-| Quoridor | Mạng qnn-1 (+120 cùng 2 s) chỉ ở Thách đấu, Siêu việt; ×8 35,2% | Chờ g35 (thang, cấp Dễ) |
+| Quoridor | Tổng 1952 (g35), ×8 35,2% (g34); mạng qnn-1 ở Thách đấu, Siêu việt | **Đạt** |
 | Cờ tướng | Thang 7 cấp đạt (1878). Siêu việt ≈ Pikafish 2000 nút (51%, 1 luồng, 2 s); 40k nút chỉ 22,5% | Mục tiêu mới: ngang Pikafish 50k nút. Thủ công 15%, mạng xqnn-1 21,9% trước Pikafish 50k (g31, g33). Chờ xqnn-2 |
 | Cờ vây | Dễ b10 8 lượt (g32): TB-Dễ 90,3%; tổng ~1764 | **Đạt** |
 | Wall Go | Tổng 1946, ×8 ở 4 s 32,1% (g34) | **Đạt** |

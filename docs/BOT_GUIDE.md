@@ -855,7 +855,7 @@ Cú pháp: `d<độ sâu>` / `n<số nút>`, `p` xác suất nhiễu, `x` delta 
 | Cờ tướng | d1 p0.9 x450 | d1 p0.6 x250 | d2 p0.5 x180 | n300 p0.05 x25 | n3000 | n16000 | toàn lực, 3 luồng |
 | Cờ caro | d1, nhiễu rộng p0.5 | d1, nhiễu rộng p0.15 | d1 p0.2 x800 e3 | n250 p0.03 x200 e12 | n1000 e24 | n4000 e24 | toàn lực e24 |
 | Cờ vây 19×19 (KataGo, g28-g32) | b10 8 lượt | b10 24 lượt | b10 55 lượt | b10 130 lượt | b10 220 lượt | b10 400 lượt | b10 theo thời gian (đo ở 600 lượt) |
-| Quoridor | d1 p0.97 x100 e100 | d1 p0.75 x100 e100 | d1 p0.5 x100 e100 | d1 e80 | d1 p0.1 x150 e25 (g24) | n300 | toàn lực |
+| Quoridor | d1 p0.9 x100 e100 (g35) | d1 p0.75 x100 e100 | d1 p0.5 x100 e100 | d1 e80 | d1 p0.1 x150 e25 (g24) | n300 | toàn lực |
 | Cờ cối xay (g28; g30 thử Dễ/TB mạnh hơn, Giỏi có nhiễu) | d1 p0.85 x300 | d1 p0.5 x150 | d2 p0.45 x120 | d3 | d5 | n80000 | toàn lực |
 | Lục giác trí nhớ (nhớ đúng / tìm / nhớ bộ đã gọi) | 45% / 27,2 s / 35% | 60% / 24 s / 60% | 72% / 17,6 s / 70% | 82% / 12,8 s / 80% | 86% / 10,8 s / 85% | 89% / 9,6 s / 88% | 92% / 8,64 s / 93% |
 | Wall Go | d1 p0.9 x550 | d1 p0.6 x300 | d1 p0.35 x200 | d2 p0.1 x100 | d3 p0.08 x80 | d4 | toàn lực |
@@ -872,7 +872,7 @@ Tỉ lệ điểm đo được (khoảng 200 ván; 400 ván cho Trung bình vs D
 | Cờ tướng (trọng số xiangqi-t2) | 98,0% (g26) | 84,8% (g26) | 88,5% (g26) | 69,6% (g26) | 74,8% (g26) | 77,6% (g26) |
 | Cờ caro | 94,1% (g11) | 84,3% (g12) | 89,2% (g12) | 81,4% (g11) | 72,1% (g11) | 76,9% (g11) |
 | Cờ vây 19×19 (KataGo) | 97,9% (g28) | 95,8% ✗ sát (g28) | 93,8% (g28) | 68,5% (g28) | 79,2% (g28) | 76,4% (g28) |
-| Quoridor (engine v3) | 94,1% (g22) | 88,2% (g22) | 88,7% (g22) | 78,2% (g22) | 82,4% (g24, Cao thủ mới) | 88,4% (g22) |
+| Quoridor (engine v3, mạng ở TĐ/SV) | 85,2% (g35) | 90,7% (g35) | 87,0% (g35) | 72,2% (g35) | 86,1% (g35) | 92,6% (g35) |
 | Wall Go | 93,5% (g34) | 79,6% (g34) | 90,7% (g34) | 87,0% (g34) | 78,7% (g34) | 84,3% (g34) |
 | Cờ cối xay (cấu hình mới) | 98,0% (g28) | 91,2% (g28) | 97,1% ✗ sát (g28) | 77,8% (g28) | 71,5% (g28) | 76,9% (g28) |
 | Lục giác trí nhớ (thang nhanh hơn 20%) | 96,1% (g28) | 80,9% sát (g28) | 89,2% (g28) | 81,1% (g28) | 76,5% (g28) | 81,9% (g28) |
@@ -1002,7 +1002,7 @@ hơn các cấp dưới đúng khoảng. Cờ vua đạt: Stockfish `UCI_Elo` 28
 | Cờ vua | 1877 (g16) | chuẩn | không cần | đạt (Stockfish 2800: 58,3%) |
 | Cờ tướng | 1878 (g26, xiangqi-t2) | +1 | không cần (có engine chuẩn) | điểm ngang sức: Pikafish 1k nút 51,2%, 2k nút 51,2%, 3k nút 32,5%, 5k 30%, 20k 20% (g26-g28). Siêu việt ≈ Pikafish 2000 nút; Pikafish không có mốc Elo tuyệt đối nên chưa quy được ra 2800 |
 | Cờ caro (và caro mù) | 1770 (g11, g12) | −107 | 32,4% (g27) | **đạt** |
-| Quoridor | 2031 (g22, g24, đánh giá thủ công); g34 bật mạng qnn-1 mọi cấp: 120, 113, 208, 279, 279, 439 -> **1438** (hẹp) | — | 35,2% (g27), 35,2% (g34, có mạng) | chưa: từ g35 chỉ Thách đấu, Siêu việt dùng mạng; đo lại thang |
+| Quoridor | 2031 (g22, g24, thủ công); g34 mạng mọi cấp 1438; g35 mạng ở Thách đấu, Siêu việt + Dễ p0.9: +304, +395, +331, +166, +317, +439 -> **1952** | đạt | 35,2% (g34, có mạng) | **đạt** |
 | Wall Go | **1946** (g34, thang mới: +464, +237, +395, +331, +227, +292) | đạt | 23,9% ở 2 s (g32); **32,1% ở 4 s** (g34, 360 ván; g30 33,3% / 240 ván) -> gộp ~32,6% | **đạt** (×8 tính ở 4 s, gần thời gian app 7 s) |
 | Cờ vây | g32: Dễ b10 8 lượt -> TB-Dễ 90,3% (+387); cùng g28/g30: 2v1 +389, 3v2 +417, 4v3 +135, 5v4 +232, 6v5 +204 -> tổng **~1764** | đạt | không cần (KataGo) | **đạt** |
 | Cờ cối xay | ~1931 (g30 phương án A + 5v4, 6v5 của g28) | +54 | 33,3% (g27) | **đạt** (đã chốt vào `BotLevels.morris`) |

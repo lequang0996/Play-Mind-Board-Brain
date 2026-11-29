@@ -82,8 +82,10 @@ object BotLevels {
     // đi quân (lớp an toàn vẫn chặn khi đối phương còn một bước). Thang sức của Quoridor rất nén ở trên (tìm sâu thêm cho
     // ít Elo) và nhiễu delta >= 200 làm bot đi lòng vòng rồi thua vì lặp thế. Nhiễu trên tường còn hại hơn không đặt tường,
     // nên các cấp dưới kết hợp "quên tường" với nhiễu nhỏ (delta 100) trên nước đi quân. Đo 11/2026, mục 13.
+    // g35 (mạng qnn-1 chỉ ở Thách đấu, Siêu việt): 2v1 +395, 3v2 +331, 4v3 +166, 5v4 +317, 6v5 +439; Dễ p0.9 -> 1v0 +304,
+    // tổng 1952 (Dễ p0.97 cũ: 2216, quá rộng).
     val quoridor = listOf(
-        d(1, 0.97, 100, 100), d(1, 0.75, 100, 100), d(1, 0.50, 100, 100),
+        d(1, 0.9, 100, 100), d(1, 0.75, 100, 100), d(1, 0.50, 100, 100),
         d(1, extra = 80), d(1, 0.10, 150, 25), n(300), top(),   // Cao thủ: g24 biến thể A (5v4 82%, 4v3 82%, 6v4 90%)
     )
 
