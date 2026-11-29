@@ -261,11 +261,7 @@ class XiangqiEngine(private val tt: ChessTT) {
     var lastDepth = 0; private set
     var lastNodes = 0L; private set
 
-    init {
-        setFen(START_FEN)
-        // -Dpm.xq.nn=1: bật mạng đi kèm (để đo trên bot-bench trước khi bật mặc định)
-        if (System.getProperty("pm.xq.nn") == "1") net = XiangqiNet.bundled
-    }
+    init { setFen(START_FEN) }
 
     // ───────────────────────── bàn cờ ─────────────────────────
     private fun put(s: Int, p: Int) {
@@ -1147,4 +1143,8 @@ class XiangqiEngine(private val tt: ChessTT) {
 
     fun quiescence(): Int { abort = false; nodeLimit = Long.MAX_VALUE; deadline = Long.MAX_VALUE; return qsearch(-INF, INF, 0) }
     fun makeMove(m: Int) = make(m)
+
+    // Đặt cuối lớp: các mảng (evKey...) phải khởi tạo xong trước khi gán mạng.
+    // -Dpm.xq.nn=1: bật mạng đi kèm (để đo trên bot-bench trước khi bật mặc định).
+    init { if (System.getProperty("pm.xq.nn") == "1") net = XiangqiNet.bundled }
 }
