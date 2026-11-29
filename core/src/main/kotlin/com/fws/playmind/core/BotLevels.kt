@@ -66,8 +66,10 @@ object BotLevels {
 
     // Cờ tướng (mục 6.3). Cùng khung với cờ vua, điểm theo thang quân cờ tướng.
     // Nghiệm thu 11/2026 trên CI (g12, g13): SV-TĐ 84%, TĐ-CT 74%, CT-Giỏi 68%, Giỏi-Khá 91%, Khá-TB 87%, TB-Dễ 97%.
+    // g37 (mạng xqnn-2 ở Thách đấu, Siêu việt): 5v4 92,9% (+448), 6v5 75,8% (+199); cặp 2v1..4v3 giữ g26 (+298, +356, +144).
+    // Dễ p0.8 x450 -> 1v0 93,5% (+464), tổng 1909 (Dễ p0.9 cũ: 98% -> 2121, quá rộng).
     val xiangqi = listOf(
-        d(1, 0.90, 450), d(1, 0.60, 250), d(2, 0.50, 180),
+        d(1, 0.80, 450), d(1, 0.60, 250), d(2, 0.50, 180),
         n(300, 0.05, 25), n(3_000), n(16_000), top(),
     )
 

@@ -852,7 +852,7 @@ Cú pháp: `d<độ sâu>` / `n<số nút>`, `p` xác suất nhiễu, `x` delta 
 | Game | Dễ | Trung bình | Khá | Giỏi | Cao thủ | Thách đấu | Siêu việt |
 |---|---|---|---|---|---|---|---|
 | Cờ vua | d1 p1.0 x500 | d1 p0.6 x200 | d2 p0.5 x150 | n700 p0.05 x20 | n4000 | n15000 | toàn lực, 3 luồng |
-| Cờ tướng | d1 p0.9 x450 | d1 p0.6 x250 | d2 p0.5 x180 | n300 p0.05 x25 | n3000 | n16000 | toàn lực, 3 luồng |
+| Cờ tướng | d1 p0.8 x450 (g37) | d1 p0.6 x250 | d2 p0.5 x180 | n300 p0.05 x25 | n3000 | n16000 + mạng | toàn lực + mạng xqnn-2, 3 luồng |
 | Cờ caro | d1, nhiễu rộng p0.5 | d1, nhiễu rộng p0.15 | d1 p0.2 x800 e3 | n250 p0.03 x200 e12 | n1000 e24 | n4000 e24 | toàn lực e24 |
 | Cờ vây 19×19 (KataGo, g28-g32) | b10 8 lượt | b10 24 lượt | b10 55 lượt | b10 130 lượt | b10 220 lượt | b10 400 lượt | b10 theo thời gian (đo ở 600 lượt) |
 | Quoridor | d1 p0.9 x100 e100 (g35) | d1 p0.75 x100 e100 | d1 p0.5 x100 e100 | d1 e80 | d1 p0.1 x150 e25 (g24) | n300 | toàn lực |
@@ -869,7 +869,7 @@ Tỉ lệ điểm đo được (khoảng 200 ván; 400 ván cho Trung bình vs D
 | Game | Trung bình vs Dễ (93–98%) | Khá vs Trung bình (81–95%) | Giỏi vs Khá (85–96%) | Cao thủ vs Giỏi (64–88%) | Thách đấu vs Cao thủ (64–88%) | Siêu việt vs Thách đấu (76–93%) |
 |---|---|---|---|---|---|---|
 | Cờ vua | 97,3% (g16) | 83,8% (g16) | 92,2% (g16) | 72,3% (g16) | 67,4% (g16) | 80,6% (g16) |
-| Cờ tướng (trọng số xiangqi-t2) | 98,0% (g26) | 84,8% (g26) | 88,5% (g26) | 69,6% (g26) | 74,8% (g26) | 77,6% (g26) |
+| Cờ tướng (xiangqi-t2; mạng xqnn-2 ở TĐ/SV) | 93,5% (g37, Dễ p0.8) | 84,8% (g26) | 88,5% (g26) | 69,6% (g26) | 92,9% (g37) | 75,8% (g37) |
 | Cờ caro | 94,1% (g11) | 84,3% (g12) | 89,2% (g12) | 81,4% (g11) | 72,1% (g11) | 76,9% (g11) |
 | Cờ vây 19×19 (KataGo) | 97,9% (g28) | 95,8% ✗ sát (g28) | 93,8% (g28) | 68,5% (g28) | 79,2% (g28) | 76,4% (g28) |
 | Quoridor (engine v3, mạng ở TĐ/SV) | 85,2% (g35) | 90,7% (g35) | 87,0% (g35) | 72,2% (g35) | 86,1% (g35) | 92,6% (g35) |
@@ -1000,7 +1000,7 @@ hơn các cấp dưới đúng khoảng. Cờ vua đạt: Stockfish `UCI_Elo` 28
 | Game | Tổng Elo Dễ → Siêu việt | Lệch so với cờ vua | Siêu việt vs tham chiếu ×8 thời gian | Siêu việt so với chuẩn cờ vua |
 |---|---|---|---|---|
 | Cờ vua | 1877 (g16) | chuẩn | không cần | đạt (Stockfish 2800: 58,3%) |
-| Cờ tướng | 1878 (g26, xiangqi-t2) | +1 | không cần (có engine chuẩn) | điểm ngang sức: Pikafish 1k nút 51,2%, 2k nút 51,2%, 3k nút 32,5%, 5k 30%, 20k 20% (g26-g28). Siêu việt ≈ Pikafish 2000 nút; Pikafish không có mốc Elo tuyệt đối nên chưa quy được ra 2800 |
+| Cờ tướng | 1878 (g26, thủ công); g37 mạng xqnn-2 ở Thách đấu, Siêu việt + Dễ p0.8: +464, +298, +356, +144, +448, +199 -> **1909** | — | không cần (có engine chuẩn) | thang đạt; Siêu việt (mạng xqnn-2) trước Pikafish 50k: 25,9% (g36); mục tiêu ngang sức Pikafish 50k chưa đạt |
 | Cờ caro (và caro mù) | 1770 (g11, g12) | −107 | 32,4% (g27) | **đạt** |
 | Quoridor | 2031 (g22, g24, thủ công); g34 mạng mọi cấp 1438; g35 mạng ở Thách đấu, Siêu việt + Dễ p0.9: +304, +395, +331, +166, +317, +439 -> **1952** | đạt | 35,2% (g34, có mạng) | **đạt** |
 | Wall Go | **1946** (g34, thang mới: +464, +237, +395, +331, +227, +292) | đạt | 23,9% ở 2 s (g32); **32,1% ở 4 s** (g34, 360 ván; g30 33,3% / 240 ván) -> gộp ~32,6% | **đạt** (×8 tính ở 4 s, gần thời gian app 7 s) |
