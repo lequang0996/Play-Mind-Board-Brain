@@ -4,7 +4,7 @@ Cập nhật lần cuối: 29/11/2026. Chi tiết số đo xem `docs/BOT_GUIDE.m
 
 ## Đang làm
 
-- Đợt đo gộp g28 + g29 trên GitHub Actions (run 46213572085, tag `g28-retune-all`): Cờ cối xay, cờ vây, cờ tướng đấu Pikafish 1k-3k nút, Wall Go, Lục giác, Công thức cao thấp, Lãnh địa đồng cỏ.
+- Đợt đo gộp g28 + g29 trên GitHub Actions (run 46213572085, tag `g28-retune-all`): Cờ cối xay, cờ vây, cờ tướng đấu Pikafish 1k-3k nút, Wall Go, Lục giác, Công thức cao thấp, Lãnh địa đồng cỏ. Tiến độ lúc kiểm tra gần nhất: 96/100 job xong, 4 job cờ vây cấp cao đang chạy.
 
 ## Đang chờ
 
