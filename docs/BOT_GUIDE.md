@@ -853,9 +853,9 @@ Cú pháp: `d<độ sâu>` / `n<số nút>`, `p` xác suất nhiễu, `x` delta 
 | Cờ vua | d1 p1.0 x500 | d1 p0.6 x200 | d2 p0.5 x150 | n700 p0.05 x20 | n4000 | n15000 | toàn lực, 3 luồng |
 | Cờ tướng | d1 p0.9 x450 | d1 p0.6 x250 | d2 p0.5 x180 | n300 p0.05 x25 | n3000 | n16000 | toàn lực, 3 luồng |
 | Cờ caro | d1, nhiễu rộng p0.5 | d1, nhiễu rộng p0.15 | d1 p0.2 x800 e3 | n250 p0.03 x200 e12 | n1000 e24 | n4000 e24 | toàn lực e24 |
-| Cờ vây 19×19 | chưa chốt | chưa chốt | chưa chốt | chưa chốt | chưa chốt | chưa chốt | chưa chốt |
+| Cờ vây 19×19 (KataGo, g28) | b6 20 lượt | b10 14 lượt | b10 40 lượt | b10 130 lượt | b10 220 lượt | b10 400 lượt | b10 theo thời gian (đo ở 600 lượt) |
 | Quoridor | d1 p0.97 x100 e100 | d1 p0.75 x100 e100 | d1 p0.5 x100 e100 | d1 e80 | d1 p0.1 x150 e25 (g24) | n300 | toàn lực |
-| Cờ cối xay (chỉnh sau g26, chờ CI) | d1 p0.85 x300 | d1 p0.5 x150 | d2 p0.45 x120 | d3 | d5 | n80000 | toàn lực |
+| Cờ cối xay (g28; g30 thử Dễ/TB mạnh hơn, Giỏi có nhiễu) | d1 p0.85 x300 | d1 p0.5 x150 | d2 p0.45 x120 | d3 | d5 | n80000 | toàn lực |
 | Lục giác trí nhớ (nhớ đúng / tìm / nhớ bộ đã gọi) | 45% / 27,2 s / 35% | 60% / 24 s / 60% | 72% / 17,6 s / 70% | 82% / 12,8 s / 80% | 86% / 10,8 s / 85% | 89% / 9,6 s / 88% | 92% / 8,64 s / 93% |
 | Wall Go | d1 p1.0 x700 | d1 p0.9 x400 | d1 p0.8 x250 | d1 | d2 | d3 | toàn lực |
 | Công thức cao thấp (chuẩn game may rủi) | MC 4 mẫu p1.0 | MC 8 p0.75 | MC 16 p0.5 | MC 40 p0.32 | MC 100 p0.2 | MC 200 p0.1 | MC 400 |
@@ -870,13 +870,13 @@ Tỉ lệ điểm đo được (khoảng 200 ván; 400 ván cho Trung bình vs D
 | Cờ vua | 97,3% (g16) | 83,8% (g16) | 92,2% (g16) | 72,3% (g16) | 67,4% (g16) | 80,6% (g16) |
 | Cờ tướng (trọng số xiangqi-t2) | 98,0% (g26) | 84,8% (g26) | 88,5% (g26) | 69,6% (g26) | 74,8% (g26) | 77,6% (g26) |
 | Cờ caro | 94,1% (g11) | 84,3% (g12) | 89,2% (g12) | 81,4% (g11) | 72,1% (g11) | 76,9% (g11) |
-| Cờ vây 19×19 | chưa đo | chưa đo | chưa đo | chưa đo | chưa đo | chưa đo |
+| Cờ vây 19×19 (KataGo) | 97,9% (g28) | 95,8% ✗ sát (g28) | 93,8% (g28) | 68,5% (g28) | 79,2% (g28) | 76,4% (g28) |
 | Quoridor (engine v3) | 94,1% (g22) | 88,2% (g22) | 88,7% (g22) | 78,2% (g22) | 82,4% (g24, Cao thủ mới) | 88,4% (g22) |
 | Wall Go | 93,3% (g12) | 91,7% (g15) | 88,0% (g15, 408 ván) | 81,9% (g12) | 86,5% (g12) | 89,8% (g12) |
-| Cờ cối xay (cấu hình cũ) | 99,5% ✗ (g26) | 71,1% ✗ (g26) | 99,5% ✗ (g26) | 85,3% (g26) | 75,2% (g26) | 71,2% ✗ (g26) |
-| Lục giác trí nhớ | 97,0% (g26) | 84,1% (g26) | 90,0% (g26) | 76,4% (g26) | 84,6% (g26) | 84,1% (g26) |
-| Công thức cao thấp (8 người, bot cũ) | 95,4% (g26) | 87,0% (g26) | 82,4% ✗ (g26) | 63,0% ✗ (g26) | 56,5% ✗ (g26) | 46,3% ✗ (g26) |
-| Lãnh địa đồng cỏ (8 người, bot cũ) | 71,3% ✗ (g26) | 94,0% (g26) | 58,3% ✗ (g26) | 61,1% ✗ (g26) | 59,7% ✗ (g26) | 56,9% ✗ (g26) |
+| Cờ cối xay (cấu hình mới) | 98,0% (g28) | 91,2% (g28) | 97,1% ✗ sát (g28) | 77,8% (g28) | 71,5% (g28) | 76,9% (g28) |
+| Lục giác trí nhớ (thang nhanh hơn 20%) | 96,1% (g28) | 80,9% sát (g28) | 89,2% (g28) | 81,1% (g28) | 76,5% (g28) | 81,9% (g28) |
+| Công thức cao thấp (8 người, chuẩn may rủi: > 50% có ý nghĩa) | 92,6% (g28) | 88,9% (g28) | 86,1% (g28) | 73,1% (g28) | 66,7% (g28) | 66,7% (g28) |
+| Lãnh địa đồng cỏ (8 người, chuẩn may rủi) | 86,6% (g28) | 88,0% (g28) | 57,9% ✗ chưa có ý nghĩa (g28) | 70,4% (g28) | 56,0% ✗ chưa có ý nghĩa (g28) | 58,3% ✗ chưa có ý nghĩa (g28) |
 
 Cờ cối xay sau g26 chỉnh trên máy (80 ván mỗi cặp): Dễ p0.85 → 1v0 95,6%; Khá d2 p0.5 x120 → 2v1 89,4%; Giỏi d3, Cao thủ d5,
 Thách đấu n100000 → 3v2 96,9%, 4v3 76,3%, 5v4 70,6%, 6v5 73,1%, 4v2 98,8%, 5v3 80,6%, 6v4 91,9%. Đã chốt Khá p0.45 (3v2 dịu
@@ -891,10 +891,11 @@ Cặp cách hai cấp, mức tối thiểu ghi dưới tên cặp:
 | Cờ caro | 100% (g11) | 98,0% (g12) | 96,1% (g12) | 87,3% (g11) | 97,2% (g11) |
 | Quoridor (engine v3) | 99,0% (g22) | 100% (g22) | 98,0% (g22) | 94,4% (g22) | 92,6% (g22) |
 | Wall Go | 100% (g12) | 99,0% (g13) | 99,0% (g13) | 98,0% (g12) | 96,3% (g12) |
-| Cờ cối xay (cấu hình cũ) | 100% (g26) | 100% (g26) | 100% (g26) | 89,8% (g26) | 82,5% (g26) |
-| Lục giác trí nhớ | 98,8% (g26) | 97,5% (g26) | 98,3% (g26) | 97,5% (g26) | 98,3% (g26) |
-| Công thức cao thấp (8 người, bot cũ) | 99,1% (g26) | 99,1% (g26) | 85,2% ✗ (g26) | 75,0% (g26) | 54,6% ✗ (g26) |
-| Lãnh địa đồng cỏ (8 người, bot cũ) | 97,2% (g26) | 94,0% (g26) | 68,1% ✗ (g26) | 67,6% ✗ (g26) | 61,6% ✗ (g26) |
+| Cờ vây 19×19 (KataGo) | 100% (g28) | 100% (g28) | 97,2% (g28) | 87,5% (g28) | 88,9% (g28) |
+| Cờ cối xay (cấu hình mới) | 100% (g28) | 100% (g28) | 100% (g28) | 86,1% (g28) | 90,7% (g28) |
+| Lục giác trí nhớ | 99,5% (g28) | 99,0% (g28) | 97,5% (g28) | 92,2% (g28) | 96,1% (g28) |
+| Công thức cao thấp (8 người) | 100% (g28) | 100% (g28) | 94,4% (g28) | 86,1% (g28) | 81,5% (g28) |
+| Lãnh địa đồng cỏ (8 người) | 96,8% (g28) | 96,3% (g28) | 76,4% (g28) | 76,4% (g28) | 71,3% (g28) |
 
 ### 13.3. Các hạng mục còn lại
 
@@ -903,13 +904,13 @@ Cặp cách hai cấp, mức tối thiểu ghi dưới tên cặp:
 | Cờ vua | đạt (`SelfCheck`) | đạt (`SelfCheck`) | đạt (lớp an toàn) | đạt (g16, g18) | chưa | chưa | chưa | tự làm; Stockfish `UCI_Elo` 2800: 58,3% (chess-t4) | còn phần đo trên điện thoại |
 | Cờ tướng | đạt | đạt | đạt | đạt (g26, trọng số xiangqi-t2) | chưa | chưa | chưa | tự làm; trọng số xiangqi-t2 +38 Elo (g22 + g24, 816 ván); Pikafish 20k nút: 20,0% (g26, xiangqi-t2) | còn phần đo trên điện thoại |
 | Cờ caro | đạt | đạt (VCF, phòng VCF) | đạt | đạt (g11, g12) | chưa | chưa | chưa | tự làm; +232 Elo so với engine cũ | còn phần đo trên điện thoại |
-| Cờ vây 19×19 | đạt | chưa | chưa | chưa | chưa | chưa | chưa | KataGo (mục 8.3a) | chưa xong |
+| Cờ vây 19×19 | đạt | chưa | chưa | g28: 5/6 cặp kề đạt, bảng đã chốt | chưa | chưa | chưa | KataGo (mục 8.3a) | chưa xong |
 | Quoridor | đạt | đạt | đạt | đạt (engine v3, g22) | chưa | chưa | chưa | tự làm; engine v3 +340 Elo so với engine cũ (mục 9.4) | còn phần đo trên điện thoại |
 | Wall Go | đạt | đạt | đạt | đạt (g12, g13, g15) | chưa | chưa | chưa | tự làm; +124 Elo so với engine cũ | còn phần đo trên điện thoại |
-| Công thức cao thấp | đạt (`SelfCheck`) | chưa | chưa | chưa | chưa | chưa | chưa | tự làm, Monte Carlo trên thẻ chưa thấy | chưa xong: Cao thủ trở lên gần như ngang nhau (mục 13.5) |
+| Công thức cao thấp | đạt (`SelfCheck`) | chưa | chưa | chưa | chưa | chưa | chưa | tự làm, Monte Carlo trên thẻ chưa thấy | đạt chuẩn game may rủi (g28, mục 13.6); còn phần đo trên điện thoại |
 | Lãnh địa đồng cỏ | đạt (`SelfCheck`) | chưa | chưa | chưa | chưa | chưa | chưa | tự làm, đánh giá một lớp | chưa xong: cấp Khá trở lên gần như ngang nhau, cần bot có tìm kiếm (mục 13.5) |
 | Cờ cối xay | đạt (`SelfCheck`) | chưa | chưa | g26 trượt 4 cặp kề; cấu hình mới chờ CI | chưa | chưa | chưa | tự làm, alpha-beta + TT + tìm tiếp nước ăn quân | chờ đo lại |
-| Lục giác trí nhớ | đạt (`SelfCheck`) | không áp dụng | không áp dụng | đạt (g26, 402 ván mỗi cặp) | chưa | không áp dụng | không áp dụng | tự làm, mô phỏng trí nhớ và tốc độ | còn chuẩn Siêu việt riêng (mục 13.6) |
+| Lục giác trí nhớ | đạt (`SelfCheck`) | không áp dụng | không áp dụng | đạt (g26, 402 ván mỗi cặp) | chưa | không áp dụng | không áp dụng | tự làm, mô phỏng trí nhớ và tốc độ | đạt (g28: tổng 1894, Siêu việt 36,3% trước tham chiếu) |
 | *(game mới)* | | | | | | | | | |
 
 ### 13.4. Chuẩn chung: cờ vua
@@ -998,15 +999,15 @@ hơn các cấp dưới đúng khoảng. Cờ vua đạt: Stockfish `UCI_Elo` 28
 | Game | Tổng Elo Dễ → Siêu việt | Lệch so với cờ vua | Siêu việt vs tham chiếu ×8 thời gian | Siêu việt so với chuẩn cờ vua |
 |---|---|---|---|---|
 | Cờ vua | 1877 (g16) | chuẩn | không cần | đạt (Stockfish 2800: 58,3%) |
-| Cờ tướng | 1878 (g26, xiangqi-t2) | +1 | không cần (có engine chuẩn) | chưa: Pikafish 5k nút 30% (−147), 10k 22,5%, 20k 20%, 40k 22,5% (g26, g27); g28 dò 1k/2k/3k tìm điểm ngang sức |
+| Cờ tướng | 1878 (g26, xiangqi-t2) | +1 | không cần (có engine chuẩn) | điểm ngang sức: Pikafish 1k nút 51,2%, 2k nút 51,2%, 3k nút 32,5%, 5k 30%, 20k 20% (g26-g28). Siêu việt ≈ Pikafish 2000 nút; Pikafish không có mốc Elo tuyệt đối nên chưa quy được ra 2800 |
 | Cờ caro (và caro mù) | 1770 (g11, g12) | −107 | 32,4% (g27) | **đạt** |
 | Quoridor | 2031 (g22, g24) | +154 (sát ngưỡng) | 35,2% (g27) | gần đạt: tổng vượt 4 Elo, trong sai số đo |
-| Wall Go | 2184 (g12-g15) | +307 ✗ | 27,8% ✗ (g27, sát 30%; g28 đo lại 200 ván) | chưa: dải cấp rộng hơn cờ vua |
-| Cờ vây | g27: 1v0 100%, 2v1 87,5%, 3v2 97,9%, 4v3 63%, 5v4 60,4%, 6v5 94,4% (cách hai cấp đạt cả 5) | | không cần (KataGo) | chưa: g28 đo bảng chỉnh (Dễ b6 v20, Khá v40, Cao thủ v220, Thách đấu v400, Siêu việt v600) |
-| Cờ cối xay | 2651 (g26, cấu hình cũ) | +774 ✗ | 33,3% (g27) | chưa: đã chỉnh dải cấp, g28 đo lại |
-| Công thức cao thấp | 1237 (g26, bot cũ) | −640 ✗ | 49,1% (g27) | theo chuẩn game may rủi: điều kiện 3 đạt; thang nhiễu rộng mới chờ CI (g29) |
-| Lãnh địa đồng cỏ | 889 (g26, bot cũ) | −988 ✗ | 50,5% (g27) | theo chuẩn game may rủi: điều kiện 3 đạt; thang nhiễu rộng mới chờ CI (g29) |
-| Lục giác trí nhớ | 2064 (g26); thang mới trên máy 1759 | −118 (chờ CI g29) | thay bằng: đấu bot tham chiếu "người chơi giỏi" (nhớ 95%, tìm 9 s, nhớ bộ 97%) ≥ 30%: 35% trên máy | đạt trên máy, chờ CI |
+| Wall Go | 2184 (g12-g15) | +307 ✗ | 27,8% (g27), 29,4% ✗ (g28, 240 ván, sát 30%); g30 thử ở 4 s | chưa: thang mới g28 vẫn rộng (Giỏi-Khá 96,3%), g30 thử 2 phương án dồn thang |
+| Cờ vây | 2253 (g28, bảng đã chốt vào `KataLevels.base`) | +376 ✗ | không cần (KataGo) | 5/6 cặp kề và cả 5 cặp cách hai cấp đạt; Khá-TB 95,8% làm thang rộng, g30 thử TB 24 lượt, Khá 55 lượt |
+| Cờ cối xay | 2281 (g28, cấu hình mới) | +404 ✗ | 33,3% (g27) | chưa: TB-Dễ 98% và Giỏi-Khá 97,1% làm thang rộng; g30 thử 2 phương án |
+| Công thức cao thấp | 1532 (g28, Dễ ngẫu nhiên: mức tối đa của game) | chuẩn may rủi | 49,1% (g27) | **đạt** chuẩn game may rủi: 6 cặp kề đều > 50% có ý nghĩa (thấp nhất 66,7% [57,7; 75,6]) |
+| Lãnh địa đồng cỏ | 975 (g28) | chuẩn may rủi | 50,5% (g27) | chưa: 3 cặp kề (Giỏi-Khá, Thách đấu-Cao thủ, Siêu việt-Thách đấu) > 50% nhưng chưa có ý nghĩa; g30 đo 300 ván và thử thang nhiễu mới |
+| Lục giác trí nhớ | 1894 (g28, thang mới) | +17 | thay bằng: đấu bot tham chiếu "người chơi giỏi" ≥ 30%: 36,3% (g28, 408 ván) | **đạt** |
 
 **Chuẩn riêng cho game may rủi (người dùng đồng ý 29/11/2026): Công thức cao thấp, Lãnh địa đồng cỏ.** Ở hai game này bài
 chia và thứ tự mảnh quyết định phần lớn kết quả. Đo trên máy (Công thức cao thấp, 2 người, Dễ đi hoàn toàn ngẫu nhiên, thang
@@ -1036,6 +1037,8 @@ mỗi cặp:
 | 6v5 | 79% |
 | Tổng Elo | 1759 |
 | Siêu việt vs tham chiếu | 35% |
+
+Kết quả g28 + g29 (tools/bot-bench/results/g28-retune-all.txt) đã điền vào các bảng trên. Đợt g30 (tag `g30-morris-wallgo-meadow`): Cờ cối xay 2 phương án, Wall Go 2 phương án và Siêu việt ×8 ở 4 s, cờ vây thử TB 24 lượt / Khá 55 lượt, Lãnh địa đo lại 300 ván và thang nhiễu mới.
 
 Kết quả g27 đã điền vào bảng trên (tools/bot-bench/results/g27-supreme-vs-chess.txt). Ghi chú cờ tướng: Pikafish
 không có `UCI_Elo` nên không có mốc 2800 tuyệt đối; điểm ngang sức theo số nút là thước đo thay thế, ghi rõ khi báo cáo.

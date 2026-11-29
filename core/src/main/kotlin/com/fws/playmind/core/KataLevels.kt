@@ -17,13 +17,15 @@ import kotlin.random.Random
 object KataLevels {
     data class Lv(val model: String, val visits: Int, val temperature: Double, val raw: Boolean)
 
+    // Chốt theo g28 trên CI (48-72 ván mỗi cặp, Siêu việt đo ở 600 lượt): 1v0 97,9%, 2v1 95,8%, 3v2 93,8%, 4v3 68,5%,
+    // 5v4 79,2%, 6v5 76,4%; cách hai cấp 100 / 100 / 97,2 / 87,5 / 88,9%.
     val base = listOf(
-        Lv("b6", 1, 1.6, true),
-        Lv("b6", 1, 0.8, true),
-        Lv("b6", 12, 0.5, false),
-        Lv("b10", 40, 0.2, false),
-        Lv("b10", 160, 0.0, false),
-        Lv("b10", 480, 0.0, false),
+        Lv("b6", 20, 0.0, false),
+        Lv("b10", 14, 0.0, false),
+        Lv("b10", 40, 0.0, false),
+        Lv("b10", 130, 0.0, false),
+        Lv("b10", 220, 0.0, false),
+        Lv("b10", 400, 0.0, false),
         Lv("b10", 0, 0.0, false),
     )
 
