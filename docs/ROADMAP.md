@@ -14,16 +14,16 @@ Cập nhật lần cuối: 30/11/2026. Chi tiết số đo xem `docs/BOT_GUIDE.m
   - Quoridor và Wall Go: mạng chung `SmallNet` (đặc trưng nhị phân → 64 → 32 → 1; Quoridor 374 đặc trưng gồm vị trí quân, tường, số tường còn, đường về đích; Wall Go 247 đặc trưng gồm quân, tường, chênh lệch lãnh thổ ước tính). Đợt `qnn-1` (636 nghìn thế, sai số kiểm định 0,0179) và `wgnn-1` (611 nghìn thế, 0,0303) **xong**; A/B so thủ công trong g33 (cùng 2 s và cùng số nút).
   - g33 xong (29/11): bản mạng xqnn-1 trước Pikafish 50k **21,9%** (80 ván; thủ công 15%). Quoridor mạng qnn-1 so thủ công: cùng 2 s **+120** (66,7%, 216 ván, có ý nghĩa), cùng 20k nút +3 -> **đã bật mặc định** (2 người; `-Dpm.quoridor.nn=0` để tắt). Wall Go wgnn-1: +6 (2 s), +16 (2000 nút), không có ý nghĩa -> chưa bật.
   - g31 xong: bản thủ công trước Pikafish 50k nút chỉ **15%** (−301 Elo). A/B mạng xqnn-1 so thủ công: cùng 1 s **+19** (52,8%, chưa có ý nghĩa), cùng 50k nút **+148** (70,1%). Dòng gauge bản mạng lỗi khởi tạo (gán mạng trước khi mảng `evKey` được tạo) -> đã sửa, đo lại trong g33 (`g33-nn`, kèm A/B mạng Quoridor, Wall Go).
-  - Vòng 2 `xqnn-2` (nn.yml): tự đấu bằng mạng xqnn-1, 2,5 lần dữ liệu (20 máy × 4 × 2500 ván), 20 vòng huấn luyện. Sau đó A/B xqnn-2 so xqnn-1.
+  - Vòng 2 `xqnn-2` **xong** (30/11): 17 triệu thế tự đấu bằng xqnn-1, sai số kiểm định 0,0123 (xqnn-1: 0,0128); nay là mạng đi kèm. g36 (`g36-xqnn2`): A/B so xqnn-1 (spec `nn:xqnn-1`) và so thủ công, đo so Pikafish 50k.
   - Tinh chỉnh Texel `xiangqi-t3`: đã hủy giữa chừng (29/11) vì Siêu việt chuyển sang mạng nơ-ron; nhường máy cho huấn luyện mạng.
 
 ## Đang chờ
 
-- Mạng `xqnn-2` (nn.yml, đang chạy).
+- g36 (`g36-xqnn2`): mạng xqnn-2 so xqnn-1, so thủ công, so Pikafish 50k.
 
 ## Sắp làm
 
-1. Khi `xqnn-2` xong: A/B so xqnn-1 (cùng thời gian, cùng nút) và đo so Pikafish 50k.
+1. Khi g36 xong: nếu xqnn-2 kém xqnn-1 thì chép lại tools/nn/results/xqnn-1.bin; bật mạng cờ tướng mặc định nếu A/B so thủ công cùng thời gian có ý nghĩa.
 2. Wall Go (đã đạt): mạng wgnn-1 không hơn (g33: +6 cùng 2 s, +16 cùng nút) -> vòng 2 cần nhiều dữ liệu hơn hoặc đặc trưng tốt hơn; chưa bật.
 2b. Cờ tướng (mục tiêu Pikafish 50k nút): mạng mạnh hơn khi cùng số nút nhưng chậm ~2 lần -> tăng tốc thêm (cập nhật bộ tích lũy lười, chỉ tính khi cần đánh giá), mạng vòng 2; bật mặc định khi A/B cùng thời gian có ý nghĩa. Hướng thủ công dự phòng: thêm đặc trưng đánh giá an toàn tướng (pháo, mã, xe nhắm cung), tinh chỉnh lại (t4), dò tham số tìm kiếm; đo lại với Pikafish 50k sau mỗi bước.
 3. Build trên CI, push.
@@ -50,7 +50,7 @@ Cập nhật lần cuối: 30/11/2026. Chi tiết số đo xem `docs/BOT_GUIDE.m
 | Lục giác trí nhớ | **Đạt** (g28): tổng 1894, đấu bot tham chiếu 36,3% | — |
 | Công thức cao thấp | **Đạt** chuẩn game may rủi (g28): 6 cặp kề đều > 50% có ý nghĩa | — |
 | Quoridor | Tổng 1952 (g35), ×8 35,2% (g34); mạng qnn-1 ở Thách đấu, Siêu việt | **Đạt** |
-| Cờ tướng | Thang 7 cấp đạt (1878). Siêu việt ≈ Pikafish 2000 nút (51%, 1 luồng, 2 s); 40k nút chỉ 22,5% | Mục tiêu mới: ngang Pikafish 50k nút. Thủ công 15%, mạng xqnn-1 21,9% trước Pikafish 50k (g31, g33). Chờ xqnn-2 |
+| Cờ tướng | Thang 7 cấp đạt (1878). Siêu việt ≈ Pikafish 2000 nút (51%, 1 luồng, 2 s); 40k nút chỉ 22,5% | Mục tiêu mới: ngang Pikafish 50k nút. Thủ công 15%, mạng xqnn-1 21,9% trước Pikafish 50k (g31, g33). Chờ g36 (xqnn-2) |
 | Cờ vây | Dễ b10 8 lượt (g32): TB-Dễ 90,3%; tổng ~1764 | **Đạt** |
 | Wall Go | Tổng 1946, ×8 ở 4 s 32,1% (g34) | **Đạt** |
 | Cờ cối xay | **Đạt** (g30): tổng ~1931, ×8 33,3% | — |

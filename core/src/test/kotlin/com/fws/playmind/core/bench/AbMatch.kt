@@ -65,11 +65,12 @@ private class XqP(val threads: Int, ref: Boolean, spec: String = "") : AbPlayer 
             e.wMg = XW.MG.copyOf(); e.wEg = XW.EG.copyOf(); mg.copyInto(XW.MG); eg.copyInto(XW.EG)
         }
         weightsFile(spec, XW.MG.size)?.let { e.wMg = it.first; e.wEg = it.second }
-        // spec: "corr64" (biên correction history), "nn" (mạng đánh giá XiangqiNet), tham số tìm kiếm XSP ("rfpm80+futb120"), "w:<tag>"; để trống = mặc định
+        // spec: "corr64" (biên correction history), "nn" (mạng đánh giá XiangqiNet), "nn:<tag>" (mạng tools/nn/results/<tag>.bin), tham số tìm kiếm XSP ("rfpm80+futb120"), "w:<tag>"; để trống = mặc định
         val rest = ArrayList<String>()
         for (it in stripW(spec).split('+').filter { it.isNotEmpty() }) {
             if (it.startsWith("corr")) e.corrMax = it.removePrefix("corr").toInt()
             else if (it == "nn") e.net = requireNotNull(XiangqiNet.bundled) { "chưa có core/src/main/resources/nn/xiangqi.bin" }
+            else if (it.startsWith("nn:")) e.net = java.io.File("tools/nn/results/${it.removePrefix("nn:")}.bin").inputStream().use { XiangqiNet.read(it) }   // mạng cũ, ví dụ nn:xqnn-1
             else rest.add(it)
         }
         if (rest.isNotEmpty()) e.xp = XSP.parse(rest.joinToString("+"))

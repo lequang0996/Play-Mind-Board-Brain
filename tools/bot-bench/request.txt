@@ -5,13 +5,9 @@
 #   ab     <game> <A> <B> games=<số ván> ms=<ms/nước> shards=<số máy> [nodes=<giới hạn nút>]   (A, B: new | smpN | ref | old; thêm @spec, ví dụ new@corr64)
 #   Mọi dòng thêm được props=k1=v1;k2=v2 (thuộc tính hệ thống, ví dụ pm.level.chess.5=n15000 để thử cấu hình cấp).
 # Cấp: 0 Dễ, 1 Trung bình, 2 Khá, 3 Giỏi, 4 Cao thủ, 5 Thách đấu, 6 Siêu việt.
-tag=g35-quoridor
-note=g34: Quoridor bật mạng mọi cấp -> thang hẹp (tổng ~1438); Wall Go thang mới đạt (tổng ~1946, ×8 ở 4 s 32,1%). Nay Quoridor chỉ dùng mạng từ Thách đấu (cấp dưới giữ đánh giá thủ công như g22/g24): đo lại 6 cặp kề; ước tổng ~2150 nên thử Dễ mạnh hơn (p0.9, p0.8).
-ladder quoridor 1 0 pairs=54 ms=2000 shards=3
-ladder quoridor 2 1 pairs=54 ms=2000 shards=3
-ladder quoridor 3 2 pairs=54 ms=2000 shards=3
-ladder quoridor 4 3 pairs=54 ms=2000 shards=3
-ladder quoridor 5 4 pairs=54 ms=2000 shards=3
-ladder quoridor 6 5 pairs=54 ms=2000 shards=3
-ladder quoridor 1 0 pairs=54 ms=2000 shards=3 props=pm.level.quoridor.0=d1,p0.9,x100,e100
-ladder quoridor 1 0 pairs=54 ms=2000 shards=3 props=pm.level.quoridor.0=d1,p0.8,x100,e100
+tag=g36-xqnn2
+note=Mạng cờ tướng vòng 2 xqnn-2 (17 triệu thế tự đấu bằng xqnn-1, sai số kiểm định 0,0123; xqnn-1 0,0128), nay là mạng đi kèm. A/B so xqnn-1 và so đánh giá thủ công (cùng 1 s, cùng 50k nút); đo bản mạng so Pikafish 50k (xqnn-1: 21,9%, thủ công 15%).
+ab xiangqi new@nn new@nn:xqnn-1 games=400 ms=1000 shards=8
+ab xiangqi new@nn new@nn:xqnn-1 games=200 ms=1000 shards=4 nodes=50000
+ab xiangqi new@nn new games=400 ms=1000 shards=8
+gauge xiangqi nodes=50000 games=160 ms=2000 sfms=2000 shards=8 threads=3 props=pm.xq.nn=1
