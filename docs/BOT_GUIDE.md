@@ -858,8 +858,8 @@ Cú pháp: `d<độ sâu>` / `n<số nút>`, `p` xác suất nhiễu, `x` delta 
 | Cờ cối xay (chỉnh sau g26, chờ CI) | d1 p0.85 x300 | d1 p0.5 x150 | d2 p0.45 x120 | d3 | d5 | n80000 | toàn lực |
 | Lục giác trí nhớ (nhớ đúng / tìm / nhớ bộ đã gọi) | 45% / 34 s / 35% | 60% / 30 s / 60% | 72% / 22 s / 70% | 82% / 16 s / 80% | 86% / 13,5 s / 85% | 89% / 12 s / 88% (sau g26) | 92% / 10,8 s / 93% (sau g26) |
 | Wall Go | d1 p1.0 x700 | d1 p0.9 x400 | d1 p0.8 x250 | d1 | d2 | d3 | toàn lực |
-| Công thức cao thấp (tạm) | MC 4 mẫu p0.7 | MC 8 p0.4 | MC 16 p0.2 | MC 40 p0.08 | MC 100 p0.03 | MC 200 | MC 400 |
-| Lãnh địa đồng cỏ (tạm) | d1 p0.75 | d1 p0.45 | d1 p0.25 | d1 p0.15 | d1 p0.08 | d1 p0.03 | toàn lực (một lớp) |
+| Công thức cao thấp (chuẩn game may rủi) | MC 4 mẫu p1.0 | MC 8 p0.75 | MC 16 p0.5 | MC 40 p0.32 | MC 100 p0.2 | MC 200 p0.1 | MC 400 |
+| Lãnh địa đồng cỏ (chuẩn game may rủi) | d1 p1.0 | d1 p0.6 | d1 p0.4 | d1 p0.27 | d1 p0.17 + nhìn 1 mảnh | d1 p0.08 + nhìn 1 mảnh | toàn lực, nhìn 2 mảnh |
 
 ### 13.2. Tỉ lệ điểm của cấp cao trong 6 cặp kề nhau
 
@@ -1004,9 +1004,19 @@ hơn các cấp dưới đúng khoảng. Cờ vua đạt: Stockfish `UCI_Elo` 28
 | Wall Go | 2184 (g12-g15) | +307 ✗ | 27,8% ✗ (g27, sát 30%; g28 đo lại 200 ván) | chưa: dải cấp rộng hơn cờ vua |
 | Cờ vây | g27: 1v0 100%, 2v1 87,5%, 3v2 97,9%, 4v3 63%, 5v4 60,4%, 6v5 94,4% (cách hai cấp đạt cả 5) | | không cần (KataGo) | chưa: g28 đo bảng chỉnh (Dễ b6 v20, Khá v40, Cao thủ v220, Thách đấu v400, Siêu việt v600) |
 | Cờ cối xay | 2651 (g26, cấu hình cũ) | +774 ✗ | 33,3% (g27) | chưa: đã chỉnh dải cấp, g28 đo lại |
-| Công thức cao thấp | 1237 (g26, bot cũ) | −640 ✗ | 49,1% (g27; may rủi lớn nên phép thử này dễ đạt) | chưa: cấp trên gần như ngang nhau (mục 13.5) |
-| Lãnh địa đồng cỏ | 889 (g26, bot cũ) | −988 ✗ | 50,5% (g27; như trên) | chưa: cấp trên gần như ngang nhau (mục 13.5) |
+| Công thức cao thấp | 1237 (g26, bot cũ) | −640 ✗ | 49,1% (g27) | theo chuẩn game may rủi: điều kiện 3 đạt; thang nhiễu rộng mới chờ CI (g29) |
+| Lãnh địa đồng cỏ | 889 (g26, bot cũ) | −988 ✗ | 50,5% (g27) | theo chuẩn game may rủi: điều kiện 3 đạt; thang nhiễu rộng mới chờ CI (g29) |
 | Lục giác trí nhớ | 2064 (g26); ước tính 1928 sau khi thu hẹp hai cấp trên | +187 → +51 (chờ g28) | không áp dụng (không có ngân sách thời gian) | chưa: cần thu hẹp nhẹ hai cấp trên và chuẩn Siêu việt riêng (đấu bot nhớ đúng 100%, tìm ngay) |
+
+**Chuẩn riêng cho game may rủi (người dùng đồng ý 29/11/2026): Công thức cao thấp, Lãnh địa đồng cỏ.** Ở hai game này bài
+chia và thứ tự mảnh quyết định phần lớn kết quả. Đo trên máy (Công thức cao thấp, 2 người, Dễ đi hoàn toàn ngẫu nhiên, thang
+nhiễu 1 / .75 / .5 / .32 / .2 / .1 / 0, 80 ván mỗi cặp): 1v0 67,5%, 2v1 80%, 3v2 72,5%, 4v3 57,5%, 5v4 64%, 6v5 59%, tổng
+chỉ khoảng 750 Elo. Nghĩa là từ người chơi ngẫu nhiên tới bot tốt nhất cũng chưa bằng nửa 1877 Elo của cờ vua, nên không bot
+nào đạt được chuẩn tổng Elo. Chuẩn áp dụng cho hai game này:
+
+1. 6 cặp kề đều > 50% có ý nghĩa thống kê (cận dưới khoảng tin cậy 95% trên 50%);
+2. tổng Elo Dễ → Siêu việt là mức tối đa game cho phép (Dễ gần như ngẫu nhiên);
+3. Siêu việt đấu bản gấp 8 thời gian ≥ 30% (đã đạt ở g27: 49,1% và 50,5%).
 
 Kết quả g27 đã điền vào bảng trên (tools/bot-bench/results/g27-supreme-vs-chess.txt). Ghi chú cờ tướng: Pikafish
 không có `UCI_Elo` nên không có mốc 2800 tuyệt đối; điểm ngang sức theo số nút là thước đo thay thế, ghi rõ khi báo cáo.

@@ -104,10 +104,11 @@ object BotLevels {
 
     // Lãnh địa đồng cỏ (2-8 người): bot đánh giá một lớp (MeadowBot). noiseP = xác suất đặt ngẫu nhiên (giảm dần theo cấp);
     // tính năng theo cấp: Khá tính ô đặc biệt, Cao thủ dùng phiếu đổi gạch, Thách đấu cản người dẫn đầu, Siêu việt nhìn mảnh kế tiếp.
-    val meadow = listOf(d(1, 0.75), d(1, 0.45), d(1, 0.25), d(1, 0.15), d(1, 0.08), d(1, 0.03), top())
+    // Game may rủi: chuẩn riêng (BOT_GUIDE 13.6) — 6 cặp kề đều > 50% có ý nghĩa, Dễ gần ngẫu nhiên để trải hết dải của game.
+    val meadow = listOf(d(1, 1.0), d(1, 0.60), d(1, 0.40), d(1, 0.27), d(1, 0.17), d(1, 0.08), top())
 
     // Công thức cao thấp (2-8 người): HiLoBot, số mẫu Monte Carlo tăng theo cấp (4 ... 400); noiseP = xác suất đi ngẫu nhiên.
-    val hilo = listOf(d(1, 0.70), d(1, 0.40), d(1, 0.20), d(1, 0.08), d(1, 0.03), d(1), top())
+    val hilo = listOf(d(1, 1.0), d(1, 0.75), d(1, 0.50), d(1, 0.32), d(1, 0.20), d(1, 0.10), top())
 
     // Cờ cối xay (Nine Men's Morris): alpha-beta + TT + tìm tiếp nước ăn quân. Điểm: 120 mỗi quân. Khởi điểm, chờ đo trên CI.
     // Chỉnh trên máy 11/2026: Khá vs TB 97% -> Khá thêm nhiễu; Giỏi d4, Cao thủ d6 (3v2 85%, 4v3 86%); Thách đấu n60000 chỉ 62% trước Cao thủ -> n250000.
