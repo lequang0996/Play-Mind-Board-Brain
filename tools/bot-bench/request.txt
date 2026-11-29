@@ -5,25 +5,36 @@
 #   ab     <game> <A> <B> games=<số ván> ms=<ms/nước> shards=<số máy> [nodes=<giới hạn nút>]   (A, B: new | smpN | ref | old; thêm @spec, ví dụ new@corr64)
 #   Mọi dòng thêm được props=k1=v1;k2=v2 (thuộc tính hệ thống, ví dụ pm.level.chess.5=n15000 để thử cấu hình cấp).
 # Cấp: 0 Dễ, 1 Trung bình, 2 Khá, 3 Giỏi, 4 Cao thủ, 5 Thách đấu, 6 Siêu việt.
-tag=g27-supreme-vs-chess
-note=Siêu việt so với chuẩn cờ vua (BOT_GUIDE 13.6): Siêu việt đấu chính nó với gấp 8 thời gian (bot tham chiếu) ở các game không có engine chuẩn; cờ tướng dò số nút Pikafish tương đương 2800; cờ vây: bảng 7 cấp ghép từ đường cong g25 theo đúng khoảng cách Elo từng cặp của cờ vua (tổng ~1877).
-ladder caro 6 6 pairs=50 ms=2000 shards=6 props=pm.ladder.msB=16000
-ladder quoridor 6 6 pairs=50 ms=2000 shards=6 props=pm.ladder.msB=16000
-ladder wallgo 6 6 pairs=50 ms=2000 shards=6 props=pm.ladder.msB=16000
-ladder morris 6 6 pairs=50 ms=1000 shards=6 props=pm.ladder.msB=8000
-ladder hilo 6 6 pairs=50 ms=1000 shards=6 players=8 props=pm.ladder.msB=8000
-ladder meadow 6 6 pairs=50 ms=2000 shards=6 players=8 props=pm.ladder.msB=16000
-gauge xiangqi nodes=5000 games=40 ms=2000 sfms=2000 shards=2
-gauge xiangqi nodes=10000 games=40 ms=2000 sfms=2000 shards=2
-gauge xiangqi nodes=40000 games=40 ms=2000 sfms=2000 shards=2
-ladder go 1 0 pairs=24 ms=60000 shards=2 props=pm.kata.0=b6,v12,t0.1;pm.kata.1=b10,v14,t0;pm.kata.2=b10,v30,t0;pm.kata.3=b10,v130,t0;pm.kata.4=b10,v200,t0;pm.kata.5=b10,v300,t0;pm.kata.6=b10,v800,t0
-ladder go 2 1 pairs=24 ms=60000 shards=2 props=pm.kata.0=b6,v12,t0.1;pm.kata.1=b10,v14,t0;pm.kata.2=b10,v30,t0;pm.kata.3=b10,v130,t0;pm.kata.4=b10,v200,t0;pm.kata.5=b10,v300,t0;pm.kata.6=b10,v800,t0
-ladder go 3 2 pairs=24 ms=60000 shards=2 props=pm.kata.0=b6,v12,t0.1;pm.kata.1=b10,v14,t0;pm.kata.2=b10,v30,t0;pm.kata.3=b10,v130,t0;pm.kata.4=b10,v200,t0;pm.kata.5=b10,v300,t0;pm.kata.6=b10,v800,t0
-ladder go 4 3 pairs=24 ms=60000 shards=3 props=pm.kata.0=b6,v12,t0.1;pm.kata.1=b10,v14,t0;pm.kata.2=b10,v30,t0;pm.kata.3=b10,v130,t0;pm.kata.4=b10,v200,t0;pm.kata.5=b10,v300,t0;pm.kata.6=b10,v800,t0
-ladder go 5 4 pairs=24 ms=60000 shards=4 props=pm.kata.0=b6,v12,t0.1;pm.kata.1=b10,v14,t0;pm.kata.2=b10,v30,t0;pm.kata.3=b10,v130,t0;pm.kata.4=b10,v200,t0;pm.kata.5=b10,v300,t0;pm.kata.6=b10,v800,t0
-ladder go 6 5 pairs=24 ms=60000 shards=6 props=pm.kata.0=b6,v12,t0.1;pm.kata.1=b10,v14,t0;pm.kata.2=b10,v30,t0;pm.kata.3=b10,v130,t0;pm.kata.4=b10,v200,t0;pm.kata.5=b10,v300,t0;pm.kata.6=b10,v800,t0
-ladder go 2 0 pairs=12 ms=60000 shards=2 props=pm.kata.0=b6,v12,t0.1;pm.kata.1=b10,v14,t0;pm.kata.2=b10,v30,t0;pm.kata.3=b10,v130,t0;pm.kata.4=b10,v200,t0;pm.kata.5=b10,v300,t0;pm.kata.6=b10,v800,t0
-ladder go 3 1 pairs=12 ms=60000 shards=2 props=pm.kata.0=b6,v12,t0.1;pm.kata.1=b10,v14,t0;pm.kata.2=b10,v30,t0;pm.kata.3=b10,v130,t0;pm.kata.4=b10,v200,t0;pm.kata.5=b10,v300,t0;pm.kata.6=b10,v800,t0
-ladder go 4 2 pairs=12 ms=60000 shards=3 props=pm.kata.0=b6,v12,t0.1;pm.kata.1=b10,v14,t0;pm.kata.2=b10,v30,t0;pm.kata.3=b10,v130,t0;pm.kata.4=b10,v200,t0;pm.kata.5=b10,v300,t0;pm.kata.6=b10,v800,t0
-ladder go 5 3 pairs=12 ms=60000 shards=4 props=pm.kata.0=b6,v12,t0.1;pm.kata.1=b10,v14,t0;pm.kata.2=b10,v30,t0;pm.kata.3=b10,v130,t0;pm.kata.4=b10,v200,t0;pm.kata.5=b10,v300,t0;pm.kata.6=b10,v800,t0
-ladder go 6 4 pairs=12 ms=60000 shards=6 props=pm.kata.0=b6,v12,t0.1;pm.kata.1=b10,v14,t0;pm.kata.2=b10,v30,t0;pm.kata.3=b10,v130,t0;pm.kata.4=b10,v200,t0;pm.kata.5=b10,v300,t0;pm.kata.6=b10,v800,t0
+tag=g28-retune-after-g27
+note=Đo lại sau g26/g27: Cờ cối xay cấu hình mới (11 cặp); cờ vây bảng chỉnh theo g27 (Dễ b6 v20, Khá v40, Cao thủ v220, Thách đấu v400, Siêu việt v600); cờ tướng dò Pikafish ở 1k/2k/3k nút tìm điểm ngang sức; Lục giác hai cấp trên thu hẹp; Wall Go Siêu việt ×8 đo lại (g27 27,8%).
+ladder morris 1 0 pairs=102 ms=1000 shards=2
+ladder morris 2 1 pairs=102 ms=1000 shards=2
+ladder morris 3 2 pairs=102 ms=1000 shards=2
+ladder morris 4 3 pairs=102 ms=1000 shards=4
+ladder morris 5 4 pairs=102 ms=1000 shards=4
+ladder morris 6 5 pairs=102 ms=1000 shards=4
+ladder morris 2 0 pairs=54 ms=1000 shards=2
+ladder morris 3 1 pairs=54 ms=1000 shards=2
+ladder morris 4 2 pairs=54 ms=1000 shards=2
+ladder morris 5 3 pairs=54 ms=1000 shards=3
+ladder morris 6 4 pairs=54 ms=1000 shards=3
+gauge xiangqi nodes=1000 games=40 ms=2000 sfms=2000 shards=2
+gauge xiangqi nodes=2000 games=40 ms=2000 sfms=2000 shards=2
+gauge xiangqi nodes=3000 games=40 ms=2000 sfms=2000 shards=2
+ladder wallgo 6 6 pairs=100 ms=2000 shards=8 props=pm.ladder.msB=16000
+ladder go 1 0 pairs=24 ms=60000 shards=2 props=pm.kata.0=b6,v20,t0;pm.kata.1=b10,v14,t0;pm.kata.2=b10,v40,t0;pm.kata.3=b10,v130,t0;pm.kata.4=b10,v220,t0;pm.kata.5=b10,v400,t0;pm.kata.6=b10,v600,t0
+ladder go 2 1 pairs=24 ms=60000 shards=2 props=pm.kata.0=b6,v20,t0;pm.kata.1=b10,v14,t0;pm.kata.2=b10,v40,t0;pm.kata.3=b10,v130,t0;pm.kata.4=b10,v220,t0;pm.kata.5=b10,v400,t0;pm.kata.6=b10,v600,t0
+ladder go 3 2 pairs=24 ms=60000 shards=2 props=pm.kata.0=b6,v20,t0;pm.kata.1=b10,v14,t0;pm.kata.2=b10,v40,t0;pm.kata.3=b10,v130,t0;pm.kata.4=b10,v220,t0;pm.kata.5=b10,v400,t0;pm.kata.6=b10,v600,t0
+ladder go 4 3 pairs=24 ms=60000 shards=3 props=pm.kata.0=b6,v20,t0;pm.kata.1=b10,v14,t0;pm.kata.2=b10,v40,t0;pm.kata.3=b10,v130,t0;pm.kata.4=b10,v220,t0;pm.kata.5=b10,v400,t0;pm.kata.6=b10,v600,t0
+ladder go 5 4 pairs=24 ms=60000 shards=4 props=pm.kata.0=b6,v20,t0;pm.kata.1=b10,v14,t0;pm.kata.2=b10,v40,t0;pm.kata.3=b10,v130,t0;pm.kata.4=b10,v220,t0;pm.kata.5=b10,v400,t0;pm.kata.6=b10,v600,t0
+ladder go 6 5 pairs=24 ms=60000 shards=6 props=pm.kata.0=b6,v20,t0;pm.kata.1=b10,v14,t0;pm.kata.2=b10,v40,t0;pm.kata.3=b10,v130,t0;pm.kata.4=b10,v220,t0;pm.kata.5=b10,v400,t0;pm.kata.6=b10,v600,t0
+ladder go 2 0 pairs=12 ms=60000 shards=2 props=pm.kata.0=b6,v20,t0;pm.kata.1=b10,v14,t0;pm.kata.2=b10,v40,t0;pm.kata.3=b10,v130,t0;pm.kata.4=b10,v220,t0;pm.kata.5=b10,v400,t0;pm.kata.6=b10,v600,t0
+ladder go 3 1 pairs=12 ms=60000 shards=2 props=pm.kata.0=b6,v20,t0;pm.kata.1=b10,v14,t0;pm.kata.2=b10,v40,t0;pm.kata.3=b10,v130,t0;pm.kata.4=b10,v220,t0;pm.kata.5=b10,v400,t0;pm.kata.6=b10,v600,t0
+ladder go 4 2 pairs=12 ms=60000 shards=3 props=pm.kata.0=b6,v20,t0;pm.kata.1=b10,v14,t0;pm.kata.2=b10,v40,t0;pm.kata.3=b10,v130,t0;pm.kata.4=b10,v220,t0;pm.kata.5=b10,v400,t0;pm.kata.6=b10,v600,t0
+ladder go 5 3 pairs=12 ms=60000 shards=4 props=pm.kata.0=b6,v20,t0;pm.kata.1=b10,v14,t0;pm.kata.2=b10,v40,t0;pm.kata.3=b10,v130,t0;pm.kata.4=b10,v220,t0;pm.kata.5=b10,v400,t0;pm.kata.6=b10,v600,t0
+ladder go 6 4 pairs=12 ms=60000 shards=6 props=pm.kata.0=b6,v20,t0;pm.kata.1=b10,v14,t0;pm.kata.2=b10,v40,t0;pm.kata.3=b10,v130,t0;pm.kata.4=b10,v220,t0;pm.kata.5=b10,v400,t0;pm.kata.6=b10,v600,t0
+ladder hexagon 4 3 pairs=201 ms=0 shards=2 
+ladder hexagon 5 4 pairs=201 ms=0 shards=2 
+ladder hexagon 6 5 pairs=201 ms=0 shards=2 
+ladder hexagon 5 3 pairs=201 ms=0 shards=2 
+ladder hexagon 6 4 pairs=201 ms=0 shards=2 

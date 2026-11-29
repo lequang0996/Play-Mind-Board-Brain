@@ -65,10 +65,10 @@ enum class HexPhase { MEMO, FIND, CALL, REVEAL, OVER }
  */
 class HexBot(val level: Int, private val rnd: Random) {
     companion object {
-        // chỉnh trên máy (11/2026, 150 cặp mỗi cặp cấp): 6 cặp kề và 5 cặp cách hai cấp đều nằm trong khoảng đạt của cờ vua
-        val ACC = doubleArrayOf(0.45, 0.60, 0.72, 0.82, 0.86, 0.90, 0.93)
-        val FIND_MS = longArrayOf(34_000, 30_000, 22_000, 16_000, 13_500, 11_500, 10_000)
-        val RECALL = doubleArrayOf(0.35, 0.60, 0.70, 0.80, 0.85, 0.90, 0.95)
+        // chỉnh trên máy (11/2026, 150 cặp): 11 cặp đạt ở g26; sau g26 thu hẹp Thách đấu, Siêu việt (5v4 74,5%, 6v5 82% trên máy) để tổng Elo về gần cờ vua
+        val ACC = doubleArrayOf(0.45, 0.60, 0.72, 0.82, 0.86, 0.89, 0.92)
+        val FIND_MS = longArrayOf(34_000, 30_000, 22_000, 16_000, 13_500, 12_000, 10_800)
+        val RECALL = doubleArrayOf(0.35, 0.60, 0.70, 0.80, 0.85, 0.88, 0.93)
         /** Cho phép bộ đo thử tham số: -Dpm.hex.<cấp>=acc,findMs,recall */
         private fun param(lv: Int): Triple<Double, Long, Double> {
             val p = System.getProperty("pm.hex.$lv")?.split(',')
