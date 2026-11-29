@@ -1,0 +1,6 @@
+# date: 2026-11-29
+# note: Mạng cờ tướng vòng 2 xqnn-2 (17 triệu thế tự đấu bằng xqnn-1, sai số kiểm định 0,0123; xqnn-1 0,0128), nay là mạng đi kèm. A/B so xqnn-1 và so đánh giá thủ công (cùng 1 s, cùng 50k nút); đo bản mạng so Pikafish 50k (xqnn-1: 21,9%, thủ công 15%).
+exp ab xiangqi new@nn-vs-new@nn:xqnn-1 ms=1000 props=- n=432  W/D/L=320/39/73  S=0.786 [0.750,0.822]  elo=+226  plies~143  {'CHECKMATE': 286, 'FIFTY': 33, 'NOMOVES': 20, 'NONE': 6, 'REPETITION': 87}
+exp ab xiangqi new@nn-vs-new@nn:xqnn-1 ms=1000 nodes=50000 props=- n=216  W/D/L=154/10/52  S=0.736 [0.679,0.793]  elo=+178  plies~127  {'CHECKMATE': 140, 'FIFTY': 7, 'NOMOVES': 7, 'NONE': 3, 'REPETITION': 59}
+exp ab xiangqi new@nn-vs-new ms=1000 props=- n=432  W/D/L=306/28/98  S=0.741 [0.701,0.780]  elo=+182  plies~137  {'CHECKMATE': 275, 'FIFTY': 22, 'NOMOVES': 28, 'NONE': 6, 'REPETITION': 101}
+exp gauge xiangqi nodes=50000 ms=2000 threads=3 props=pm.xq.nn=1 n=160  W/D/L=0/83/77  S=0.259 [0.221,0.298]  elo=-182  plies~74  {'CHECKMATE': 72, 'NOMOVES': 5, 'REPETITION': 83}  (engine Pikafish 2026-09-06 nodes=50000)
