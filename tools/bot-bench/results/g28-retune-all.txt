@@ -1,0 +1,71 @@
+# date: 2026-11-29
+# note: Đo lại sau g26/g27 (gộp g28 và g29, mọi phép đo chạy trên CI): Cờ cối xay cấu hình mới; cờ vây bảng chỉnh theo g27; cờ tướng dò Pikafish 1k/2k/3k nút; Wall Go Siêu việt ×8 (200 ván) và thang độ sâu kèm nhiễu giảm dần; Lục giác thang nhanh hơn 20% và Siêu việt đấu tham chiếu người chơi giỏi; Công thức cao thấp, Lãnh địa thang nhiễu rộng (chuẩn game may rủi).
+morris A=1 B=0 ms=1000 n=204  W/D/L=199/2/3  S=0.980 [0.963,0.998]  elo=-  first=0.99 second=0.97  plies~53  {'MATERIAL': 115, 'NOMOVES': 3, 'STALL': 86}  ci
+morris A=2 B=1 ms=1000 n=204  W/D/L=185/2/17  S=0.912 [0.873,0.950]  elo=-  first=0.94 second=0.89  plies~52  {'MATERIAL': 164, 'NOMOVES': 11, 'STALL': 29}  ci
+morris A=3 B=2 ms=1000 n=204  W/D/L=198/0/6  S=0.971 [0.947,0.994]  elo=-  first=1.00 second=0.94  plies~42  {'MATERIAL': 167, 'NOMOVES': 25, 'STALL': 12}  ci
+morris A=4 B=3 ms=1000 n=216  W/D/L=157/22/37  S=0.778 [0.726,0.829]  elo=218  first=0.77 second=0.78  plies~65  {'MATERIAL': 128, 'MOVE_LIMIT': 18, 'NOMOVES': 49, 'STALL': 21}  ci
+morris A=5 B=4 ms=1000 n=216  W/D/L=142/25/49  S=0.715 [0.659,0.771]  elo=160  first=0.70 second=0.73  plies~61  {'MATERIAL': 110, 'MOVE_LIMIT': 20, 'NOMOVES': 74, 'STALL': 12}  ci
+morris A=6 B=5 ms=1000 n=216  W/D/L=155/22/39  S=0.769 [0.716,0.821]  elo=208  first=0.76 second=0.77  plies~58  {'MATERIAL': 104, 'MOVE_LIMIT': 21, 'NOMOVES': 87, 'STALL': 4}  ci
+morris A=2 B=0 ms=1000 n=108  W/D/L=108/0/0  S=1.000 [1.000,1.000]  elo=-  first=1.00 second=1.00  plies~38  {'MATERIAL': 96, 'NOMOVES': 4, 'STALL': 8}  ci
+morris A=3 B=1 ms=1000 n=108  W/D/L=108/0/0  S=1.000 [1.000,1.000]  elo=-  first=1.00 second=1.00  plies~40  {'MATERIAL': 95, 'NOMOVES': 7, 'STALL': 6}  ci
+morris A=4 B=2 ms=1000 n=108  W/D/L=108/0/0  S=1.000 [1.000,1.000]  elo=-  first=1.00 second=1.00  plies~37  {'MATERIAL': 82, 'NOMOVES': 22, 'STALL': 4}  ci
+morris A=5 B=3 ms=1000 n=108  W/D/L=91/4/13  S=0.861 [0.798,0.924]  elo=-  first=0.80 second=0.93  plies~50  {'MATERIAL': 62, 'MOVE_LIMIT': 3, 'NOMOVES': 38, 'STALL': 5}  ci
+morris A=6 B=4 ms=1000 n=108  W/D/L=94/8/6  S=0.907 [0.859,0.956]  elo=-  first=0.85 second=0.96  plies~48  {'MATERIAL': 39, 'MOVE_LIMIT': 7, 'NOMOVES': 60, 'STALL': 2}  ci
+exp gauge xiangqi nodes=1000 ms=2000 threads=1 n=40  W/D/L=6/29/5  S=0.512 [0.430,0.595]  elo=+9  plies~84  {'CHECKMATE': 10, 'NOMOVES': 1, 'REPETITION': 29}  (engine Pikafish 2026-09-06 nodes=1000)
+exp gauge xiangqi nodes=2000 ms=2000 threads=1 n=40  W/D/L=7/27/6  S=0.512 [0.423,0.602]  elo=+9  plies~74  {'CHECKMATE': 13, 'REPETITION': 27}  (engine Pikafish 2026-09-06 nodes=2000)
+exp gauge xiangqi nodes=3000 ms=2000 threads=1 n=40  W/D/L=1/24/15  S=0.325 [0.242,0.408]  elo=-127  plies~86  {'CHECKMATE': 15, 'NOMOVES': 1, 'REPETITION': 24}  (engine Pikafish 2026-09-06 nodes=3000)
+exp ladder wallgo 6v6 ms=2000 props=pm.ladder.msB=16000 n=240  W/D/L=70/1/169  S=0.294 [0.236,0.351]  elo=-152  plies~48  {'TERRITORY': 240}
+exp ladder go 1v0 ms=60000 props=pm.kata.0=b6,v20,t0;pm.kata.1=b10,v14,t0;pm.kata.2=b10,v40,t0;pm.kata.3=b10,v130,t0;pm.kata.4=b10,v220,t0;pm.kata.5=b10,v400,t0;pm.kata.6=b10,v600,t0 n=48  W/D/L=47/0/1  S=0.979 [0.938,1.020]  elo=-  plies~352  {'TERRITORY': 48}
+exp ladder go 2v1 ms=60000 props=pm.kata.0=b6,v20,t0;pm.kata.1=b10,v14,t0;pm.kata.2=b10,v40,t0;pm.kata.3=b10,v130,t0;pm.kata.4=b10,v220,t0;pm.kata.5=b10,v400,t0;pm.kata.6=b10,v600,t0 n=48  W/D/L=46/0/2  S=0.958 [0.901,1.015]  elo=+545  plies~318  {'TERRITORY': 48}
+exp ladder go 3v2 ms=60000 props=pm.kata.0=b6,v20,t0;pm.kata.1=b10,v14,t0;pm.kata.2=b10,v40,t0;pm.kata.3=b10,v130,t0;pm.kata.4=b10,v220,t0;pm.kata.5=b10,v400,t0;pm.kata.6=b10,v600,t0 n=48  W/D/L=45/0/3  S=0.938 [0.868,1.007]  elo=+470  plies~310  {'TERRITORY': 48}
+exp ladder go 4v3 ms=60000 props=pm.kata.0=b6,v20,t0;pm.kata.1=b10,v14,t0;pm.kata.2=b10,v40,t0;pm.kata.3=b10,v130,t0;pm.kata.4=b10,v220,t0;pm.kata.5=b10,v400,t0;pm.kata.6=b10,v600,t0 n=54  W/D/L=37/0/17  S=0.685 [0.560,0.810]  elo=+135  plies~320  {'TERRITORY': 54}
+exp ladder go 5v4 ms=60000 props=pm.kata.0=b6,v20,t0;pm.kata.1=b10,v14,t0;pm.kata.2=b10,v40,t0;pm.kata.3=b10,v130,t0;pm.kata.4=b10,v220,t0;pm.kata.5=b10,v400,t0;pm.kata.6=b10,v600,t0 n=48  W/D/L=38/0/10  S=0.792 [0.676,0.908]  elo=+232  plies~318  {'TERRITORY': 48}
+exp ladder go 6v5 ms=60000 props=pm.kata.0=b6,v20,t0;pm.kata.1=b10,v14,t0;pm.kata.2=b10,v40,t0;pm.kata.3=b10,v130,t0;pm.kata.4=b10,v220,t0;pm.kata.5=b10,v400,t0;pm.kata.6=b10,v600,t0 n=72  W/D/L=55/0/17  S=0.764 [0.665,0.863]  elo=+204  plies~316  {'TERRITORY': 72}
+exp ladder go 2v0 ms=60000 props=pm.kata.0=b6,v20,t0;pm.kata.1=b10,v14,t0;pm.kata.2=b10,v40,t0;pm.kata.3=b10,v130,t0;pm.kata.4=b10,v220,t0;pm.kata.5=b10,v400,t0;pm.kata.6=b10,v600,t0 n=24  W/D/L=24/0/0  S=1.000 [1.000,1.000]  elo=-  plies~391  {'TERRITORY': 24}
+exp ladder go 3v1 ms=60000 props=pm.kata.0=b6,v20,t0;pm.kata.1=b10,v14,t0;pm.kata.2=b10,v40,t0;pm.kata.3=b10,v130,t0;pm.kata.4=b10,v220,t0;pm.kata.5=b10,v400,t0;pm.kata.6=b10,v600,t0 n=24  W/D/L=24/0/0  S=1.000 [1.000,1.000]  elo=-  plies~319  {'TERRITORY': 24}
+exp ladder go 4v2 ms=60000 props=pm.kata.0=b6,v20,t0;pm.kata.1=b10,v14,t0;pm.kata.2=b10,v40,t0;pm.kata.3=b10,v130,t0;pm.kata.4=b10,v220,t0;pm.kata.5=b10,v400,t0;pm.kata.6=b10,v600,t0 n=36  W/D/L=35/0/1  S=0.972 [0.918,1.027]  elo=-  plies~314  {'TERRITORY': 36}
+exp ladder go 5v3 ms=60000 props=pm.kata.0=b6,v20,t0;pm.kata.1=b10,v14,t0;pm.kata.2=b10,v40,t0;pm.kata.3=b10,v130,t0;pm.kata.4=b10,v220,t0;pm.kata.5=b10,v400,t0;pm.kata.6=b10,v600,t0 n=24  W/D/L=21/0/3  S=0.875 [0.740,1.010]  elo=+338  plies~301  {'TERRITORY': 24}
+exp ladder go 6v4 ms=60000 props=pm.kata.0=b6,v20,t0;pm.kata.1=b10,v14,t0;pm.kata.2=b10,v40,t0;pm.kata.3=b10,v130,t0;pm.kata.4=b10,v220,t0;pm.kata.5=b10,v400,t0;pm.kata.6=b10,v600,t0 n=36  W/D/L=32/0/4  S=0.889 [0.785,0.993]  elo=+361  plies~313  {'TERRITORY': 36}
+hexagon A=1 B=0 ms=0 n=408  W/D/L=392/0/16  S=0.961 [0.942,0.980]  elo=-  first=0.95 second=0.97  plies~10  {'SCORE': 408}  ci
+hexagon A=2 B=1 ms=0 n=408  W/D/L=330/0/78  S=0.809 [0.771,0.847]  elo=-  first=0.82 second=0.79  plies~10  {'SCORE': 408}  ci
+hexagon A=3 B=2 ms=0 n=408  W/D/L=364/0/44  S=0.892 [0.862,0.922]  elo=-  first=0.86 second=0.92  plies~10  {'SCORE': 408}  ci
+hexagon A=4 B=3 ms=0 n=408  W/D/L=331/0/77  S=0.811 [0.773,0.849]  elo=-  first=0.83 second=0.79  plies~10  {'SCORE': 408}  ci
+hexagon A=5 B=4 ms=0 n=408  W/D/L=312/0/96  S=0.765 [0.723,0.806]  elo=205  first=0.77 second=0.76  plies~10  {'SCORE': 408}  ci
+hexagon A=6 B=5 ms=0 n=408  W/D/L=334/0/74  S=0.819 [0.781,0.856]  elo=-  first=0.81 second=0.82  plies~10  {'SCORE': 408}  ci
+hexagon A=2 B=0 ms=0 n=408  W/D/L=406/0/2  S=0.995 [0.988,1.002]  elo=-  first=1.00 second=1.00  plies~10  {'SCORE': 408}  ci
+hexagon A=3 B=1 ms=0 n=408  W/D/L=404/0/4  S=0.990 [0.981,1.000]  elo=-  first=0.99 second=0.99  plies~10  {'SCORE': 408}  ci
+hexagon A=4 B=2 ms=0 n=408  W/D/L=398/0/10  S=0.975 [0.960,0.991]  elo=-  first=0.99 second=0.97  plies~10  {'SCORE': 408}  ci
+hexagon A=5 B=3 ms=0 n=408  W/D/L=376/0/32  S=0.922 [0.895,0.948]  elo=-  first=0.92 second=0.93  plies~10  {'SCORE': 408}  ci
+hexagon A=6 B=4 ms=0 n=408  W/D/L=392/0/16  S=0.961 [0.942,0.980]  elo=-  first=0.97 second=0.96  plies~10  {'SCORE': 408}  ci
+exp ladder hexagon 6v5 ms=0 props=pm.hex.5=0.95,9000,0.97 n=408  W/D/L=148/0/260  S=0.363 [0.316,0.409]  elo=-98  plies~10  {'SCORE': 408}
+hilo A=1 B=0 ms=1000 n=108  W/D/L=100/0/8  S=0.926 [0.876,0.976]  elo=-  first=0.93 second=0.93  plies~802  {'CHIPS': 108}  ci
+hilo A=2 B=1 ms=1000 n=108  W/D/L=96/0/12  S=0.889 [0.829,0.948]  elo=-  first=0.81 second=0.96  plies~740  {'CHIPS': 108}  ci
+hilo A=3 B=2 ms=1000 n=108  W/D/L=93/0/15  S=0.861 [0.796,0.927]  elo=-  first=0.85 second=0.87  plies~563  {'CHIPS': 108}  ci
+hilo A=4 B=3 ms=1000 n=108  W/D/L=79/0/29  S=0.731 [0.648,0.815]  elo=174  first=0.80 second=0.67  plies~452  {'CHIPS': 108}  ci
+hilo A=5 B=4 ms=1000 n=108  W/D/L=72/0/36  S=0.667 [0.577,0.756]  elo=120  first=0.65 second=0.69  plies~452  {'CHIPS': 108}  ci
+hilo A=6 B=5 ms=1000 n=108  W/D/L=72/0/36  S=0.667 [0.577,0.756]  elo=120  first=0.59 second=0.74  plies~426  {'CHIPS': 108}  ci
+hilo A=2 B=0 ms=1000 n=108  W/D/L=108/0/0  S=1.000 [1.000,1.000]  elo=-  first=1.00 second=1.00  plies~736  {'CHIPS': 108}  ci
+hilo A=3 B=1 ms=1000 n=108  W/D/L=108/0/0  S=1.000 [1.000,1.000]  elo=-  first=1.00 second=1.00  plies~509  {'CHIPS': 108}  ci
+hilo A=4 B=2 ms=1000 n=108  W/D/L=102/0/6  S=0.944 [0.901,0.988]  elo=-  first=0.94 second=0.94  plies~503  {'CHIPS': 108}  ci
+hilo A=5 B=3 ms=1000 n=108  W/D/L=93/0/15  S=0.861 [0.796,0.927]  elo=-  first=0.85 second=0.87  plies~431  {'CHIPS': 108}  ci
+hilo A=6 B=4 ms=1000 n=108  W/D/L=88/0/20  S=0.815 [0.741,0.888]  elo=-  first=0.72 second=0.91  plies~422  {'CHIPS': 108}  ci
+meadow A=1 B=0 ms=2000 n=108  W/D/L=93/1/14  S=0.866 [0.802,0.930]  elo=-  first=0.81 second=0.93  plies~80  {'TERRITORY': 108}  ci
+meadow A=2 B=1 ms=2000 n=108  W/D/L=95/0/13  S=0.880 [0.818,0.941]  elo=-  first=0.80 second=0.96  plies~82  {'TERRITORY': 108}  ci
+meadow A=3 B=2 ms=2000 n=108  W/D/L=62/1/45  S=0.579 [0.486,0.672]  elo=55  first=0.51 second=0.65  plies~84  {'TERRITORY': 108}  ci
+meadow A=4 B=3 ms=2000 n=108  W/D/L=73/6/29  S=0.704 [0.620,0.787]  elo=150  first=0.65 second=0.76  plies~89  {'TERRITORY': 108}  ci
+meadow A=5 B=4 ms=2000 n=108  W/D/L=60/1/47  S=0.560 [0.467,0.654]  elo=42  first=0.57 second=0.55  plies~95  {'TERRITORY': 108}  ci
+meadow A=6 B=5 ms=2000 n=108  W/D/L=61/4/43  S=0.583 [0.492,0.675]  elo=58  first=0.66 second=0.51  plies~95  {'TERRITORY': 108}  ci
+meadow A=2 B=0 ms=2000 n=108  W/D/L=104/1/3  S=0.968 [0.935,1.000]  elo=-  first=0.96 second=0.97  plies~81  {'TERRITORY': 108}  ci
+meadow A=3 B=1 ms=2000 n=108  W/D/L=104/0/4  S=0.963 [0.927,0.999]  elo=-  first=0.93 second=1.00  plies~82  {'TERRITORY': 108}  ci
+meadow A=4 B=2 ms=2000 n=108  W/D/L=81/3/24  S=0.764 [0.685,0.843]  elo=204  first=0.72 second=0.81  plies~88  {'TERRITORY': 108}  ci
+meadow A=5 B=3 ms=2000 n=108  W/D/L=81/3/24  S=0.764 [0.685,0.843]  elo=204  first=0.71 second=0.81  plies~90  {'TERRITORY': 108}  ci
+meadow A=6 B=4 ms=2000 n=108  W/D/L=76/2/30  S=0.713 [0.628,0.798]  elo=158  first=0.69 second=0.73  plies~95  {'TERRITORY': 108}  ci
+exp ladder wallgo 2v1 ms=2000 props=pm.level.wallgo.2=d1,p0.6,x250;pm.level.wallgo.3=d2,p0.35,x150;pm.level.wallgo.4=d3,p0.25,x120;pm.level.wallgo.5=d4,p0.12,x100 n=108  W/D/L=97/0/11  S=0.898 [0.841,0.955]  elo=+378  plies~54  {'TERRITORY': 108}
+exp ladder wallgo 3v2 ms=2000 props=pm.level.wallgo.2=d1,p0.6,x250;pm.level.wallgo.3=d2,p0.35,x150;pm.level.wallgo.4=d3,p0.25,x120;pm.level.wallgo.5=d4,p0.12,x100 n=108  W/D/L=104/0/4  S=0.963 [0.927,0.999]  elo=+566  plies~54  {'TERRITORY': 108}
+exp ladder wallgo 4v3 ms=2000 props=pm.level.wallgo.2=d1,p0.6,x250;pm.level.wallgo.3=d2,p0.35,x150;pm.level.wallgo.4=d3,p0.25,x120;pm.level.wallgo.5=d4,p0.12,x100 n=108  W/D/L=93/0/15  S=0.861 [0.796,0.927]  elo=+317  plies~52  {'TERRITORY': 108}
+exp ladder wallgo 5v4 ms=2000 props=pm.level.wallgo.2=d1,p0.6,x250;pm.level.wallgo.3=d2,p0.35,x150;pm.level.wallgo.4=d3,p0.25,x120;pm.level.wallgo.5=d4,p0.12,x100 n=120  W/D/L=99/0/21  S=0.825 [0.757,0.893]  elo=+269  plies~50  {'TERRITORY': 120}
+exp ladder wallgo 6v5 ms=2000 props=pm.level.wallgo.2=d1,p0.6,x250;pm.level.wallgo.3=d2,p0.35,x150;pm.level.wallgo.4=d3,p0.25,x120;pm.level.wallgo.5=d4,p0.12,x100 n=120  W/D/L=105/0/15  S=0.875 [0.816,0.934]  elo=+338  plies~50  {'TERRITORY': 120}
+exp ladder wallgo 3v1 ms=2000 props=pm.level.wallgo.2=d1,p0.6,x250;pm.level.wallgo.3=d2,p0.35,x150;pm.level.wallgo.4=d3,p0.25,x120;pm.level.wallgo.5=d4,p0.12,x100 n=108  W/D/L=108/0/0  S=1.000 [1.000,1.000]  elo=-  plies~50  {'TERRITORY': 108}
+exp ladder wallgo 4v2 ms=2000 props=pm.level.wallgo.2=d1,p0.6,x250;pm.level.wallgo.3=d2,p0.35,x150;pm.level.wallgo.4=d3,p0.25,x120;pm.level.wallgo.5=d4,p0.12,x100 n=108  W/D/L=107/0/1  S=0.991 [0.973,1.009]  elo=-  plies~48  {'TERRITORY': 108}
+exp ladder wallgo 5v3 ms=2000 props=pm.level.wallgo.2=d1,p0.6,x250;pm.level.wallgo.3=d2,p0.35,x150;pm.level.wallgo.4=d3,p0.25,x120;pm.level.wallgo.5=d4,p0.12,x100 n=120  W/D/L=112/1/7  S=0.938 [0.895,0.980]  elo=+470  plies~53  {'TERRITORY': 120}
+exp ladder wallgo 6v4 ms=2000 props=pm.level.wallgo.2=d1,p0.6,x250;pm.level.wallgo.3=d2,p0.35,x150;pm.level.wallgo.4=d3,p0.25,x120;pm.level.wallgo.5=d4,p0.12,x100 n=120  W/D/L=117/0/3  S=0.975 [0.947,1.003]  elo=-  plies~48  {'TERRITORY': 120}
