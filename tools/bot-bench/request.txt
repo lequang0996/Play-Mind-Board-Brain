@@ -6,8 +6,5 @@
 #   Mọi dòng thêm được props=k1=v1;k2=v2 (thuộc tính hệ thống, ví dụ pm.level.chess.5=n15000 để thử cấu hình cấp).
 # Cấp: 0 Dễ, 1 Trung bình, 2 Khá, 3 Giỏi, 4 Cao thủ, 5 Thách đấu, 6 Siêu việt.
 tag=g31-xiangqi-vs-pikafish50k
-note=Mục tiêu mới của người dùng: Siêu việt cờ tướng ngang Pikafish 50000 nút. Đo mức hiện tại: 1 luồng và 3 luồng (như app) ở 2 s, 3 luồng ở 4 s và 8 s, 80 ván mỗi dòng.
-gauge xiangqi nodes=50000 games=80 ms=2000 sfms=2000 shards=4
+note=Mục tiêu mới của người dùng: Siêu việt cờ tướng ngang Pikafish 50000 nút. Mốc của engine hiện tại (đánh giá thủ công) trước khi bật mạng nơ-ron: 3 luồng như app, 2 s, 80 ván. Đo thêm thời gian để sau, với mạng.
 gauge xiangqi nodes=50000 games=80 ms=2000 sfms=2000 shards=4 threads=3
-gauge xiangqi nodes=50000 games=80 ms=4000 sfms=2000 shards=4 threads=3
-gauge xiangqi nodes=50000 games=80 ms=8000 sfms=2000 shards=8 threads=3
