@@ -67,8 +67,8 @@ def main():
             md.append(f"| {pos[1]}: cấp {pos[2]} vs cấp {pos[3]} | {n} | {w}/{d}/{l} | {s:.3f} | |")
         elif "nodes" in kv:
             eng = a["eng"] or "engine"
-            out.append(f"exp gauge {pos[1]} nodes={kv['nodes']} ms={kv['ms']} threads={kv.get('threads', '1')} n={n}  W/D/L={w}/{d}/{l}  S={s:.3f} [{lo:.3f},{hi:.3f}]  elo={elo_ab}  plies~{plies}  {reasons}  ({eng})")
-            md.append(f"| {pos[1]} vs {eng} | {n} | {w}/{d}/{l} | {s:.3f} | Elo tương đối {elo_ab} |")
+            out.append(f"exp gauge {pos[1]} nodes={kv['nodes']} ms={kv['ms']} threads={kv.get('threads', '1')} props={props or '-'} n={n}  W/D/L={w}/{d}/{l}  S={s:.3f} [{lo:.3f},{hi:.3f}]  elo={elo_ab}  plies~{plies}  {reasons}  ({eng})")
+            md.append(f"| {pos[1]} {props} vs {eng} | {n} | {w}/{d}/{l} | {s:.3f} | Elo tương đối {elo_ab} |")
         else:
             elo = int(kv["elo"])
             est = f"{elo + 400 * math.log10(s / (1 - s)):.0f}" if 0.03 < s < 0.97 else (">" if s >= 0.97 else "<") + str(elo)

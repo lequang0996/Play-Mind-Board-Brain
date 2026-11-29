@@ -18,7 +18,7 @@ import java.nio.ByteOrder
  */
 class XiangqiNet(
     val h: Int,
-    internal val ft: ShortArray,
+    internal val ft: IntArray,
     internal val ftBias: ShortArray,
     private val w1: FloatArray,
     private val b1: FloatArray,
@@ -26,29 +26,36 @@ class XiangqiNet(
     private val b2: Float,
     private val outScale: Float,
 ) {
-    private val x = FloatArray(2 * h)
-    private val hid = FloatArray(L1)
+    /** w1 chuyển vị: [đầu vào][32], để lớp 1 cộng dồn theo đầu vào khác 0 (thưa, vòng trong 32 phần tử liền nhau). */
+    private val w1T = FloatArray(2 * h * L1).also { t -> for (j in 0 until L1) for (i in 0 until 2 * h) t[i * L1 + j] = w1[j * 2 * h + i] }
 
-    /** Điểm theo góc nhìn bên đi (đơn vị điểm của engine). [us], [them]: bộ tích lũy hai góc nhìn. */
-    fun forward(us: IntArray, them: IntArray): Int {
-        for (i in 0 until h) {
-            x[i] = clamp01(us[i].toFloat() / QA)
-            x[h + i] = clamp01(them[i].toFloat() / QA)
-        }
-        val n = 2 * h
+    /** Điểm theo góc nhìn bên đi (đơn vị điểm của engine). [us], [them]: bộ tích lũy hai góc nhìn; [hid]: bộ nhớ tạm
+     *  [L1] phần tử của luồng gọi (mạng dùng chung giữa các luồng nên không giữ bộ nhớ tạm). */
+    fun forward(us: IntArray, them: IntArray, hid: FloatArray): Int {
+        b1.copyInto(hid)
+        addSide(us, 0, hid); addSide(them, h, hid)
         var out = b2
-        for (j in 0 until L1) {
-            var s = b1[j]; val o = j * n
-            for (i in 0 until n) s += w1[o + i] * x[i]
-            out += w2[j] * clamp01(s)
-        }
+        for (j in 0 until L1) out += w2[j] * clamp01(hid[j])
         return (out * outScale).toInt()
+    }
+
+    private fun addSide(acc: IntArray, off: Int, hid: FloatArray) {
+        val t = w1T
+        for (i in 0 until h) {
+            val a = acc[i]
+            if (a <= 0) continue
+            val xv = if (a >= QAI) 1f else a * INV_QA
+            val o = (off + i) * L1
+            for (j in 0 until L1) hid[j] += xv * t[o + j]
+        }
     }
 
     companion object {
         const val IN = 1260
         const val L1 = 32
         const val QA = 64f
+        private const val QAI = 64
+        private const val INV_QA = 1f / 64f
 
         private fun clamp01(v: Float) = if (v < 0f) 0f else if (v > 1f) 1f else v
 
@@ -65,7 +72,7 @@ class XiangqiNet(
             require(String(magic) == "XQN1") { "sai định dạng mạng cờ tướng" }
             val h = b.int; val inN = b.int
             require(inN == IN) { "số đặc trưng lạ: $inN" }
-            val ft = ShortArray(IN * h) { b.short }
+            val ft = IntArray(IN * h) { b.short.toInt() }
             val ftBias = ShortArray(h) { b.short }
             val w1 = FloatArray(L1 * 2 * h) { b.float }
             val b1 = FloatArray(L1) { b.float }

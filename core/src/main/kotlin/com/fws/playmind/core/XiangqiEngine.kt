@@ -192,6 +192,7 @@ class XiangqiEngine(private val tt: ChessTT) {
 
     // ───── mạng đánh giá (XiangqiNet), null = đánh giá tuyến tính ─────
     private var accU = Array(2) { IntArray(0) }
+    private val netHid = FloatArray(XiangqiNet.L1)
     /** Gán mạng thì bộ tích lũy được tính lại từ thế hiện tại. */
     var net: XiangqiNet? = null
         set(v) {
@@ -208,6 +209,15 @@ class XiangqiEngine(private val tt: ChessTT) {
         for (persp in 0..1) {
             val a = accU[persp]; val o = XiangqiNet.feature(persp, p, s) * h
             if (sign > 0) for (i in 0 until h) a[i] += ft[o + i] else for (i in 0 until h) a[i] -= ft[o + i]
+        }
+    }
+
+    private fun accMove(p: Int, from: Int, to: Int) {
+        val n = net ?: return
+        val h = n.h; val ft = n.ft
+        for (persp in 0..1) {
+            val a = accU[persp]; val of = XiangqiNet.feature(persp, p, from) * h; val ot = XiangqiNet.feature(persp, p, to) * h
+            for (i in 0 until h) a[i] += ft[ot + i] - ft[of + i]
         }
     }
 
@@ -251,7 +261,11 @@ class XiangqiEngine(private val tt: ChessTT) {
     var lastDepth = 0; private set
     var lastNodes = 0L; private set
 
-    init { setFen(START_FEN) }
+    init {
+        setFen(START_FEN)
+        // -Dpm.xq.nn=1: bật mạng đi kèm (để đo trên bot-bench trước khi bật mặc định)
+        if (System.getProperty("pm.xq.nn") == "1") net = XiangqiNet.bundled
+    }
 
     // ───────────────────────── bàn cờ ─────────────────────────
     private fun put(s: Int, p: Int) {
@@ -277,7 +291,7 @@ class XiangqiEngine(private val tt: ChessTT) {
         val p = pc[from]; val c = p shr 3
         val i = pix[from]; plist[c][i] = to; pix[to] = i
         pc[to] = p; pc[from] = 0
-        if (net != null) { accAdd(p, from, -1); accAdd(p, to, 1) }
+        if (net != null) accMove(p, from, to)
         hash = hash xor ZP[p][from] xor ZP[p][to]
         if (XQ.STRUCT[p and 7]) skey = skey xor ZP[p][from] xor ZP[p][to]
         if ((p and 7) == K) kingSq[c] = to
@@ -558,7 +572,7 @@ class XiangqiEngine(private val tt: ChessTT) {
     /** Điểm của mạng theo góc nhìn bên đi; giữ luật co điểm khi bên mạnh không còn quân tấn công. */
     private fun evaluateNet(): Int {
         val n = net!!
-        var score = n.forward(accU[stm], accU[stm xor 1])
+        var score = n.forward(accU[stm], accU[stm xor 1], netHid)
         val strongC = if (score > 0) stm else stm xor 1
         val so = strongC shl 3
         if (attackers(strongC) == 0 && cnt[P or so] == 0) score = 0

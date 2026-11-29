@@ -5,6 +5,9 @@
 #   ab     <game> <A> <B> games=<số ván> ms=<ms/nước> shards=<số máy> [nodes=<giới hạn nút>]   (A, B: new | smpN | ref | old; thêm @spec, ví dụ new@corr64)
 #   Mọi dòng thêm được props=k1=v1;k2=v2 (thuộc tính hệ thống, ví dụ pm.level.chess.5=n15000 để thử cấu hình cấp).
 # Cấp: 0 Dễ, 1 Trung bình, 2 Khá, 3 Giỏi, 4 Cao thủ, 5 Thách đấu, 6 Siêu việt.
-tag=g31-xiangqi-vs-pikafish50k
-note=Mục tiêu mới của người dùng: Siêu việt cờ tướng ngang Pikafish 50000 nút. Mốc của engine hiện tại (đánh giá thủ công) trước khi bật mạng nơ-ron: 3 luồng như app, 2 s, 80 ván. Đo thêm thời gian để sau, với mạng.
+tag=g31-xiangqi-nn
+note=Mốc Siêu việt cờ tướng so Pikafish 50000 nút (3 luồng, 2 s): bản đánh giá thủ công và bản mạng nơ-ron xqnn-1 (pm.xq.nn=1). A/B mạng so thủ công: cùng thời gian 1 s và cùng 50000 nút.
 gauge xiangqi nodes=50000 games=80 ms=2000 sfms=2000 shards=4 threads=3
+gauge xiangqi nodes=50000 games=80 ms=2000 sfms=2000 shards=4 threads=3 props=pm.xq.nn=1
+ab xiangqi new@nn new games=200 ms=1000 shards=4
+ab xiangqi new@nn new games=200 ms=1000 shards=4 nodes=50000
