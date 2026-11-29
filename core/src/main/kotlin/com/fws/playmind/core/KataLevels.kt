@@ -20,7 +20,7 @@ object KataLevels {
     // Chốt theo g28 trên CI (48-72 ván mỗi cặp, Siêu việt đo ở 600 lượt): 1v0 97,9%, 2v1 95,8%, 3v2 93,8%, 4v3 68,5%,
     // 5v4 79,2%, 6v5 76,4%; cách hai cấp 100 / 100 / 97,2 / 87,5 / 88,9%.
     val base = listOf(
-        Lv("b6", 20, 0.0, false),
+        Lv("b10", 8, 0.0, false),    // g32: Dễ b10 8 lượt -> 1v0 90,3% (+387); b6 40 lượt 98,6%; b6 20 lượt (g30) 100%
         Lv("b10", 24, 0.0, false),   // g30: TB 24 lượt, Khá 55 lượt -> 2v1 90,3%, 3v2 91,7% (trước 95,8%, 93,8%)
         Lv("b10", 55, 0.0, false),
         Lv("b10", 130, 0.0, false),

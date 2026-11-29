@@ -90,9 +90,12 @@ object BotLevels {
     // Wall Go (mục 10.3), alpha-beta. Điểm: 100 = một ô lãnh thổ. Một nút rất nặng (đánh giá mọi nước con), Siêu việt
     // chỉ duyệt vài nghìn nút mỗi nước, nên các cấp dùng độ sâu (không đổi theo máy). Nghiệm thu 11/2026 trên CI (g12, g13):
     // SV-TĐ 90%, TĐ-CT 87%, CT-Giỏi 82%, Giỏi-Khá 84% (đo lại g15), Khá-TB 86%, TB-Dễ 93%.
+    // g32 (108 ván mỗi cặp, 2 s): phương án C với Dễ p0.95 -> 1v0 99% (quá xa), 2v1 +166, 3v2 +464, 4v3 +291, 5v4 +237,
+    // 6v5 +232 (tổng năm cặp trên 1390). Dễ p0.85 (g30) cho 1v0 ~86-89%, nên chọn Dễ p0.9 x550 để 1v0 ~94% (+~490),
+    // tổng ước ~1880. Kiểm lại trên CI (đợt sau g33).
     val wallgo = listOf(
-        d(1, 1.0, 700), d(1, 0.9, 400), d(1, 0.8, 250),
-        d(1), d(2), d(3), top(),
+        d(1, 0.9, 550), d(1, 0.6, 300), d(1, 0.35, 200),
+        d(2, 0.1, 100), d(3, 0.08, 80), d(4), top(),
     )
 
     // Cờ vây (mục 8.3 / 8.3a). extra = số lượt mô phỏng. Dùng cho MCTS dự phòng khi không chạy được KataGo;
