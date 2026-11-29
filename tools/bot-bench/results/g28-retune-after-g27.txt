@@ -1,0 +1,18 @@
+# date: 2026-11-29
+# note: Đo lại sau g26/g27: Cờ cối xay cấu hình mới (11 cặp); cờ vây bảng chỉnh theo g27 (Dễ b6 v20, Khá v40, Cao thủ v220, Thách đấu v400, Siêu việt v600); cờ tướng dò Pikafish ở 1k/2k/3k nút tìm điểm ngang sức; Lục giác hai cấp trên thu hẹp; Wall Go Siêu việt ×8 đo lại (g27 27,8%).
+morris A=1 B=0 ms=1000 n=204  W/D/L=199/2/3  S=0.980 [0.963,0.998]  elo=-  first=0.99 second=0.97  plies~53  {'MATERIAL': 115, 'NOMOVES': 3, 'STALL': 86}  ci
+morris A=2 B=1 ms=1000 n=204  W/D/L=185/2/17  S=0.912 [0.873,0.950]  elo=-  first=0.94 second=0.89  plies~52  {'MATERIAL': 164, 'NOMOVES': 11, 'STALL': 29}  ci
+morris A=3 B=2 ms=1000 n=204  W/D/L=198/0/6  S=0.971 [0.947,0.994]  elo=-  first=1.00 second=0.94  plies~42  {'MATERIAL': 167, 'NOMOVES': 25, 'STALL': 12}  ci
+morris A=4 B=3 ms=1000 n=216  W/D/L=157/22/37  S=0.778 [0.726,0.829]  elo=218  first=0.77 second=0.78  plies~65  {'MATERIAL': 128, 'MOVE_LIMIT': 18, 'NOMOVES': 49, 'STALL': 21}  ci
+morris A=5 B=4 ms=1000 n=216  W/D/L=142/25/49  S=0.715 [0.659,0.771]  elo=160  first=0.70 second=0.73  plies~61  {'MATERIAL': 110, 'MOVE_LIMIT': 20, 'NOMOVES': 74, 'STALL': 12}  ci
+morris A=6 B=5 ms=1000 n=216  W/D/L=157/23/36  S=0.780 [0.729,0.831]  elo=220  first=0.75 second=0.81  plies~57  {'MATERIAL': 104, 'MOVE_LIMIT': 22, 'NOMOVES': 86, 'STALL': 4}  ci
+morris A=2 B=0 ms=1000 n=108  W/D/L=108/0/0  S=1.000 [1.000,1.000]  elo=-  first=1.00 second=1.00  plies~38  {'MATERIAL': 96, 'NOMOVES': 4, 'STALL': 8}  ci
+morris A=3 B=1 ms=1000 n=108  W/D/L=108/0/0  S=1.000 [1.000,1.000]  elo=-  first=1.00 second=1.00  plies~40  {'MATERIAL': 95, 'NOMOVES': 7, 'STALL': 6}  ci
+morris A=4 B=2 ms=1000 n=108  W/D/L=108/0/0  S=1.000 [1.000,1.000]  elo=-  first=1.00 second=1.00  plies~37  {'MATERIAL': 82, 'NOMOVES': 22, 'STALL': 4}  ci
+morris A=5 B=3 ms=1000 n=108  W/D/L=91/4/13  S=0.861 [0.798,0.924]  elo=-  first=0.80 second=0.93  plies~50  {'MATERIAL': 62, 'MOVE_LIMIT': 3, 'NOMOVES': 38, 'STALL': 5}  ci
+morris A=6 B=4 ms=1000 n=108  W/D/L=93/7/8  S=0.894 [0.840,0.947]  elo=-  first=0.84 second=0.94  plies~47  {'MATERIAL': 40, 'MOVE_LIMIT': 7, 'NOMOVES': 60, 'STALL': 1}  ci
+exp gauge xiangqi nodes=1000 ms=2000 threads=1 n=40  W/D/L=12/26/2  S=0.625 [0.541,0.709]  elo=+89  plies~80  {'CHECKMATE': 12, 'NOMOVES': 2, 'REPETITION': 26}  (engine Pikafish 2026-09-06 nodes=1000)
+exp gauge xiangqi nodes=2000 ms=2000 threads=1 n=40  W/D/L=4/27/9  S=0.438 [0.350,0.525]  elo=-44  plies~89  {'CHECKMATE': 12, 'NOMOVES': 1, 'REPETITION': 27}  (engine Pikafish 2026-09-06 nodes=2000)
+exp gauge xiangqi nodes=3000 ms=2000 threads=1 n=40  W/D/L=0/24/16  S=0.300 [0.223,0.377]  elo=-147  plies~89  {'CHECKMATE': 15, 'NOMOVES': 1, 'REPETITION': 24}  (engine Pikafish 2026-09-06 nodes=3000)
+exp ladder go 1v0 ms=60000 props=pm.kata.0=b6,v20,t0;pm.kata.1=b10,v14,t0;pm.kata.2=b10,v40,t0;pm.kata.3=b10,v130,t0;pm.kata.4=b10,v220,t0;pm.kata.5=b10,v400,t0;pm.kata.6=b10,v600,t0 n=48  W/D/L=44/0/4  S=0.917 [0.838,0.996]  elo=+417  plies~346  {'TERRITORY': 48}
+exp ladder go 2v1 ms=60000 props=pm.kata.0=b6,v20,t0;pm.kata.1=b10,v14,t0;pm.kata.2=b10,v40,t0;pm.kata.3=b10,v130,t0;pm.kata.4=b10,v220,t0;pm.kata.5=b10,v400,t0;pm.kata.6=b10,v600,t0 n=48  W/D/L=45/0/3  S=0.938 [0.868,1.007]  elo=+470  plies~310  {'TERRITORY': 48}
