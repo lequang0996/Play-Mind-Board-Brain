@@ -1,0 +1,16 @@
+# date: 2026-11-29
+# note: Sau g32, g33: Quoridor bật mạng qnn-1 mặc định (A/B cùng 2 s +120) -> đo lại 6 cặp kề (tổng cũ 2031) và ×8. Wall Go thang mới mặc định (phương án C, Dễ p0.9 x550, ước ~1880) -> 6 cặp kề và ×8 ở 4 s thêm 300 ván (g30 33,3% / 240 ván; 2 s 23,9%).
+quoridor A=1 B=0 ms=2000 n=108  W/D/L=72/0/36  S=0.667 [0.577,0.756]  elo=120  first=0.65 second=0.69  plies~59  {'NONE': 108}  ci
+quoridor A=2 B=1 ms=2000 n=108  W/D/L=71/0/37  S=0.657 [0.567,0.747]  elo=113  first=0.74 second=0.57  plies~49  {'NONE': 108}  ci
+quoridor A=3 B=2 ms=2000 n=108  W/D/L=83/0/25  S=0.769 [0.689,0.848]  elo=208  first=0.76 second=0.78  plies~44  {'NONE': 108}  ci
+quoridor A=4 B=3 ms=2000 n=108  W/D/L=90/0/18  S=0.833 [0.763,0.904]  elo=-  first=0.81 second=0.85  plies~60  {'NONE': 108}  ci
+quoridor A=5 B=4 ms=2000 n=108  W/D/L=90/0/18  S=0.833 [0.763,0.904]  elo=-  first=0.80 second=0.87  plies~67  {'NONE': 106, 'REPETITION': 2}  ci
+quoridor A=6 B=5 ms=2000 n=108  W/D/L=100/0/8  S=0.926 [0.876,0.976]  elo=-  first=0.93 second=0.93  plies~58  {'NONE': 108}  ci
+exp ladder quoridor 6v6 ms=2000 props=pm.ladder.msB=16000 n=210  W/D/L=74/0/136  S=0.352 [0.288,0.417]  elo=-106  plies~74  {'NONE': 210}
+wallgo A=1 B=0 ms=2000 n=108  W/D/L=101/0/7  S=0.935 [0.889,0.982]  elo=-  first=0.96 second=0.91  plies~53  {'TERRITORY': 108}  ci
+wallgo A=2 B=1 ms=2000 n=108  W/D/L=85/2/21  S=0.796 [0.721,0.872]  elo=237  first=0.83 second=0.76  plies~54  {'TERRITORY': 108}  ci
+wallgo A=3 B=2 ms=2000 n=108  W/D/L=98/0/10  S=0.907 [0.852,0.962]  elo=-  first=0.87 second=0.94  plies~53  {'TERRITORY': 108}  ci
+wallgo A=4 B=3 ms=2000 n=108  W/D/L=94/0/14  S=0.870 [0.807,0.934]  elo=-  first=0.89 second=0.85  plies~52  {'TERRITORY': 108}  ci
+wallgo A=5 B=4 ms=2000 n=108  W/D/L=85/0/23  S=0.787 [0.709,0.865]  elo=227  first=0.69 second=0.89  plies~51  {'TERRITORY': 108}  ci
+wallgo A=6 B=5 ms=2000 n=108  W/D/L=91/0/17  S=0.843 [0.774,0.912]  elo=-  first=0.85 second=0.83  plies~50  {'TERRITORY': 108}  ci
+exp ladder wallgo 6v6 ms=4000 props=pm.ladder.msB=32000 n=360  W/D/L=115/1/244  S=0.321 [0.273,0.369]  elo=-130  plies~48  {'TERRITORY': 360}

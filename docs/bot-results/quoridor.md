@@ -6,8 +6,8 @@ Sinh tự động bởi `tools/bot-bench/make_reports.py` từ `tools/bot-bench/
 
 | Mục | Giá trị |
 |---|---|
-| Số đợt đo | 7 |
-| Tổng số ván đã đấu | 9540 |
+| Số đợt đo | 8 |
+| Tổng số ván đã đấu | 10188 |
 | Cặp kề đạt (kết quả mới nhất) | 2/6 |
 | Nghiệm thu | Chưa đạt (cần đủ 6 cặp kề với đủ số ván, 5 cặp cách hai cấp và đo trên điện thoại thật) |
 
@@ -99,6 +99,19 @@ Quoridor engine mới (ww110, wz150, prog20: +340 Elo ở 1 s/nước so với e
 | Cao thủ vs Giỏi | 2000 ms | 216 | 169/0/47 | 78,2% | 0.80 / 0.77 | Đạt |
 | Thách đấu vs Cao thủ | 2000 ms | 216 | 199/0/17 | 92,1% | 0.93 / 0.92 | Không đạt (hai cấp quá xa) |
 | Siêu việt vs Thách đấu | 2000 ms | 216 | 191/0/25 | 88,4% | 0.88 / 0.89 | Đạt |
+
+### Đợt g34-quoridor-wallgo (2026-11-29)
+
+Sau g32, g33: Quoridor bật mạng qnn-1 mặc định (A/B cùng 2 s +120) -> đo lại 6 cặp kề (tổng cũ 2031) và ×8. Wall Go thang mới mặc định (phương án C, Dễ p0.9 x550, ước ~1880) -> 6 cặp kề và ×8 ở 4 s thêm 300 ván (g30 33,3% / 240 ván; 2 s 23,9%).
+
+| Cặp | Thời gian Siêu việt (PC) | Số ván | Thắng/Hòa/Thua | Tỉ lệ điểm | Đi trước / đi sau | Kết luận |
+|---|---|---|---|---|---|---|
+| Trung bình vs Dễ | 2000 ms | 108 | 72/0/36 | 66,7% | 0.65 / 0.69 | Không đạt (hai cấp quá sát), sơ bộ |
+| Khá vs Trung bình | 2000 ms | 108 | 71/0/37 | 65,7% | 0.74 / 0.57 | Không đạt (hai cấp quá sát), sơ bộ |
+| Giỏi vs Khá | 2000 ms | 108 | 83/0/25 | 76,9% | 0.76 / 0.78 | Không đạt (hai cấp quá sát), sơ bộ |
+| Cao thủ vs Giỏi | 2000 ms | 108 | 90/0/18 | 83,3% | 0.81 / 0.85 | Đạt, sơ bộ |
+| Thách đấu vs Cao thủ | 2000 ms | 108 | 90/0/18 | 83,3% | 0.80 / 0.87 | Đạt, sơ bộ |
+| Siêu việt vs Thách đấu | 2000 ms | 108 | 100/0/8 | 92,6% | 0.93 / 0.93 | Đạt, sơ bộ |
 
 ### Đợt r1 (2026-11-27)
 
