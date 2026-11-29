@@ -1,0 +1,23 @@
+# xqnn-2: game=xiangqi games/proc=2500 nodes=8000 epochs=20 hidden=128 selfnet=1 lam=0.7 shards=20 date=2026-11-29
+đọc 17036962 thế (khác nhau) từ 80 tệp
+epoch 1/20 train 0.01742 val 0.01379 (588 s)
+epoch 2/20 train 0.01349 val 0.01325 (874 s)
+epoch 3/20 train 0.01311 val 0.01305 (1162 s)
+epoch 4/20 train 0.01291 val 0.01291 (1449 s)
+epoch 5/20 train 0.01278 val 0.01279 (1738 s)
+epoch 6/20 train 0.01268 val 0.01272 (2025 s)
+epoch 7/20 train 0.01259 val 0.01272 (2313 s)
+epoch 8/20 train 0.01252 val 0.01267 (2602 s)
+epoch 9/20 train 0.01246 val 0.01264 (2891 s)
+epoch 10/20 train 0.01240 val 0.01256 (3181 s)
+epoch 11/20 train 0.01235 val 0.01253 (3471 s)
+epoch 12/20 train 0.01230 val 0.01246 (3761 s)
+epoch 13/20 train 0.01225 val 0.01244 (4052 s)
+epoch 14/20 train 0.01220 val 0.01243 (4341 s)
+epoch 15/20 train 0.01216 val 0.01239 (4632 s)
+epoch 16/20 train 0.01212 val 0.01238 (4924 s)
+epoch 17/20 train 0.01209 val 0.01235 (5216 s)
+epoch 18/20 train 0.01206 val 0.01234 (5508 s)
+epoch 19/20 train 0.01204 val 0.01233 (5799 s)
+epoch 20/20 train 0.01203 val 0.01232 (6092 s)
+ghi tools/nn/results/xqnn-2.bin: 355860 byte
