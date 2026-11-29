@@ -1,0 +1,7 @@
+# date: 2026-11-29
+# note: Đo lại bản mạng cờ tướng xqnn-1 so Pikafish 50000 nút (3 luồng, 2 s; g31 lỗi khởi tạo, bản thủ công 15%). A/B mạng qnn-1 (Quoridor) và wgnn-1 (Wall Go) so đánh giá thủ công: cùng thời gian (Siêu việt bench 2 s) và cùng số nút.
+exp gauge xiangqi nodes=50000 ms=2000 threads=3 props=pm.xq.nn=1 n=80  W/D/L=0/35/45  S=0.219 [0.164,0.273]  elo=-221  plies~69  {'CHECKMATE': 45, 'REPETITION': 35}  (engine Pikafish 2026-09-06 nodes=50000)
+exp ab quoridor new@nn-vs-new ms=2000 props=- n=216  W/D/L=144/0/72  S=0.667 [0.604,0.730]  elo=+120  plies~79  {'NONE': 216}
+exp ab quoridor new@nn-vs-new ms=2000 nodes=20000 props=- n=216  W/D/L=109/0/107  S=0.505 [0.438,0.571]  elo=+3  plies~76  {'NONE': 216}
+exp ab wallgo new@nn-vs-new ms=2000 props=- n=216  W/D/L=110/0/106  S=0.509 [0.442,0.576]  elo=+6  plies~49  {'TERRITORY': 216}
+exp ab wallgo new@nn-vs-new ms=2000 nodes=2000 props=- n=216  W/D/L=113/0/103  S=0.523 [0.456,0.590]  elo=+16  plies~50  {'TERRITORY': 216}
