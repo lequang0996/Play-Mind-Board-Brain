@@ -25,7 +25,7 @@ private fun xiangqiData(seed: Int, games: Int, nodes: Long, out: File) {
     out.parentFile?.mkdirs()
     val eng = XiangqiEngine(18)
     // -Dpm.nndata.net=1: tự đấu bằng mạng đi kèm (vòng huấn luyện sau)
-    if (System.getProperty("pm.nndata.net") == "1") eng.net = XiangqiNet.bundled
+    eng.net = if (System.getProperty("pm.nndata.net") == "1") XiangqiNet.bundled else null
     val start = IntArray(90).also { val g = XiangqiGame(); for (i in 0 until 90) it[i] = g.pieceAt(i) }
     out.bufferedWriter().use { w ->
         for (gi in 0 until games) {

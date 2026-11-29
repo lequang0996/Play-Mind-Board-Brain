@@ -70,6 +70,7 @@ private class XqP(val threads: Int, ref: Boolean, spec: String = "") : AbPlayer 
         for (it in stripW(spec).split('+').filter { it.isNotEmpty() }) {
             if (it.startsWith("corr")) e.corrMax = it.removePrefix("corr").toInt()
             else if (it == "nn") e.net = requireNotNull(XiangqiNet.bundled) { "chưa có core/src/main/resources/nn/xiangqi.bin" }
+            else if (it == "hand") e.net = null   // đánh giá thủ công (mạng đã bật mặc định)
             else if (it.startsWith("nn:")) e.net = java.io.File("tools/nn/results/${it.removePrefix("nn:")}.bin").inputStream().use { XiangqiNet.read(it) }   // mạng cũ, ví dụ nn:xqnn-1
             else rest.add(it)
         }

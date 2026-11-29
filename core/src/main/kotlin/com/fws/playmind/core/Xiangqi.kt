@@ -33,6 +33,7 @@ class XiangqiGame : BoardGame, LeveledEngine {
         @Volatile var lastDepth = 0; private set
         @Volatile var lastNodes = 0L; private set
         private val engine by lazy { XiangqiEngine(20) }
+        private val nnMinLevel = System.getProperty("pm.xiangqi.nnmin")?.toIntOrNull() ?: 5
         /** Số luồng của Siêu việt (Lazy SMP). Mặc định theo số nhân CPU; khi đo đặt bằng thuộc tính pm.xiangqi.threads. */
         @Volatile var threads: Int = System.getProperty("pm.xiangqi.threads")?.toIntOrNull()
             ?: minOf(4, maxOf(1, Runtime.getRuntime().availableProcessors() - 2))
@@ -370,11 +371,14 @@ class XiangqiGame : BoardGame, LeveledEngine {
     override fun bestMove(timeMs: Long): Int {
         val book = bookMove()
         if (book >= 0) return book
-        return synchronized(lock) { think(SearchLimit(timeMs = timeMs), null, 0).best }
+        return synchronized(lock) { think(SearchLimit(timeMs = timeMs), null, 0, true).best }
     }
 
     /** Tìm kiếm bằng [XiangqiEngine] từ thế đầu + lịch sử (giữ luật lặp thế). Gọi trong synchronized(lock). */
-    private fun think(lim: SearchLimit, allowed: IntArray?, delta: Int): RootResult {
+    private fun think(lim: SearchLimit, allowed: IntArray?, delta: Int, useNet: Boolean): RootResult {
+        // Mạng chỉ cho Thách đấu, Siêu việt (pm.xiangqi.nnmin, mặc định 5); cấp dưới giữ đánh giá thủ công đã nghiệm thu.
+        val want = if (useNet && System.getProperty("pm.xq.nn") != "0") XiangqiNet.bundled else null
+        if (engine.net !== want) engine.net = want
         val r = engine.searchSmp(startBoard, startRed, hist, lim, allowed, delta, threads)
         lastDepth = r.depth; lastNodes = r.nodes
         return r
@@ -432,7 +436,7 @@ class XiangqiGame : BoardGame, LeveledEngine {
         val cfg = BotLevels.config(id, level, timeMs)
         return synchronized(lock) {
             val work = copyGame()
-            Bot.pick(work, cfg, rnd, { work.fastWin() }, { work.fastLosesNext(it) }) { l, allowed, delta -> think(l, allowed, delta) }
+            Bot.pick(work, cfg, rnd, { work.fastWin() }, { work.fastLosesNext(it) }) { l, allowed, delta -> think(l, allowed, delta, level.ordinal >= nnMinLevel) }
         }
     }
 }

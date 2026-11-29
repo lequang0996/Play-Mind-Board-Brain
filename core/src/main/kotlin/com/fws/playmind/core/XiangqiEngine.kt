@@ -1145,6 +1145,6 @@ class XiangqiEngine(private val tt: ChessTT) {
     fun makeMove(m: Int) = make(m)
 
     // Đặt cuối lớp: các mảng (evKey...) phải khởi tạo xong trước khi gán mạng.
-    // -Dpm.xq.nn=1: bật mạng đi kèm (để đo trên bot-bench trước khi bật mặc định).
-    init { if (System.getProperty("pm.xq.nn") == "1") net = XiangqiNet.bundled }
+    // Mạng đi kèm bật mặc định từ 30/11 (g36: xqnn-2 so thủ công cùng 1 s +182 Elo, 432 ván). -Dpm.xq.nn=0 để tắt.
+    init { if (System.getProperty("pm.xq.nn") != "0") net = XiangqiNet.bundled }
 }
