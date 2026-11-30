@@ -5,9 +5,10 @@
 #   ab     <game> <A> <B> games=<số ván> ms=<ms/nước> shards=<số máy> [nodes=<giới hạn nút>]   (A, B: new | smpN | ref | old; thêm @spec, ví dụ new@corr64)
 #   Mọi dòng thêm được props=k1=v1;k2=v2 (thuộc tính hệ thống, ví dụ pm.level.chess.5=n15000 để thử cấu hình cấp).
 # Cấp: 0 Dễ, 1 Trung bình, 2 Khá, 3 Giỏi, 4 Cao thủ, 5 Thách đấu, 6 Siêu việt.
-tag=g37-xiangqi-nn
-note=g36: xqnn-2 so xqnn-1 +226, so thủ công +182 (cùng 1 s, 432 ván), so Pikafish 50k 25,9% (xqnn-1 21,9%, thủ công 15%). Bật mạng mặc định cho Thách đấu, Siêu việt (cấp dưới giữ thủ công): đo lại 5v4, 6v5 (g26: 74,8%, 77,6%, tổng 1878); thử Dễ mạnh hơn (p0.8) phòng khi tổng vượt 2027.
+tag=g38-xqnn3
+note=Mạng cờ tướng vòng 3 xqnn-3 (17,5 triệu thế tự đấu bằng xqnn-2, sai số kiểm định 0,0118; xqnn-2 0,0123), nay là mạng đi kèm. A/B so xqnn-2 (cùng 1 s, cùng 50k nút); đo so Pikafish 50k (xqnn-2: 25,9%); kiểm lại 5v4, 6v5 của thang (g37: 92,9%, 75,8%, tổng 1909).
+ab xiangqi new@nn new@nn:xqnn-2 games=400 ms=1000 shards=8
+ab xiangqi new@nn new@nn:xqnn-2 games=200 ms=1000 shards=4 nodes=50000
+gauge xiangqi nodes=50000 games=160 ms=2000 sfms=2000 shards=8 threads=3
 ladder xiangqi 5 4 pairs=60 ms=2000 shards=4
 ladder xiangqi 6 5 pairs=60 ms=2000 shards=4
-ladder xiangqi 1 0 pairs=54 ms=2000 shards=3 props=pm.level.xiangqi.0=d1,p0.8,x450
-ladder xiangqi 1 0 pairs=54 ms=2000 shards=3 props=pm.level.xiangqi.0=d1,p0.7,x400
