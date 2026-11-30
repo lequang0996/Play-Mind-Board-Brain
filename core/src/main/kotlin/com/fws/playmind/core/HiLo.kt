@@ -26,8 +26,8 @@ class HiLoShowdown(
  * Bộ bài: thẻ số 0..10 ở 4 chất (vàng > bạc > đồng > đen, dùng xét hòa) = 44 thẻ, cùng 4 thẻ × và 4 thẻ √.
  * Một ván (theo Devil's Plan mùa 1): góp ante; mỗi người 1 thẻ số úp và 1 thẻ ngửa; vòng cược 1; thêm 2 thẻ ngửa; vòng cược 2; chọn cửa kín
  * (High / Low / Swing); lập biểu thức (Swing: hai biểu thức, phải thắng cả hai cửa); lật bài, chia pot (mỗi cửa một nửa).
- * Rút trúng thẻ đặc biệt (cả lúc chia thẻ úp lẫn thẻ ngửa): giữ thẻ đó (để ngửa) và rút tiếp tới khi được thẻ số; trong lượt
- * rút bù đó, thẻ đặc biệt thứ hai trở đi bị bỏ. Thẻ ×: bắt buộc bỏ + hoặc − (không bỏ ÷); không còn + − để bỏ thì thẻ × bị bỏ.
+ * Thẻ úp luôn là thẻ số (thẻ đặc biệt tự bị bỏ qua, để lại trong bộ bài). Rút trúng thẻ đặc biệt khi chia thẻ ngửa: giữ thẻ
+ * đó và rút tiếp tới khi được thẻ số; trong lượt rút bù đó, thẻ đặc biệt thứ hai trở đi bị bỏ. Thẻ ×: bắt buộc bỏ + hoặc − (không bỏ ÷); không còn + − để bỏ thì thẻ × bị bỏ.
  * Mức cược: tổng cược mỗi vòng của một người không vượt số chip của người ít chip nhất còn trong ván.
  * Trận đấu: [MAX_HANDS] ván bài, hết thì ai nhiều chip nhất thắng (hết chip giữa chừng thì ra khỏi bàn).
  * Tính theo thứ tự thông thường (× ÷ trước + −), không có ngoặc; chia cho 0 là biểu thức không hợp lệ.
@@ -331,17 +331,18 @@ class HiLoGame(val players: Int = 8) : BoardGame, LeveledEngine, AutoOnTimeout {
         for (p in 0 until players) if (inHand[p]) { val x = minOf(a, chips[p]); chips[p] -= x; contrib[p] += x }
         deck = ArrayList((0 until CARDS).toList()); deck.shuffle(Random(seed))
         val order = (1..players).map { (dealer + it) % players }.filter { inHand[it] }
-        for (p in order) deal(p, hidden = true)   // thẻ úp (thẻ đặc biệt rút trúng lúc này cũng giữ, để ngửa)
+        for (p in order) deal(p, hidden = true)   // thẻ úp: tự bỏ qua thẻ đặc biệt (người dùng xác nhận 30/11)
         for (p in order) deal(p, hidden = false)  // như Devil's Plan: 1 thẻ úp + 1 thẻ ngửa rồi cược vòng 1
         betRound = 1
         afterDeal()
     }
 
     /**
-     * Chia một thẻ số cho [p] (úp nếu [hidden]). Rút trúng thẻ đặc biệt: thẻ đầu tiên được giữ (× thì phải bỏ + hoặc −,
+     * Chia một thẻ số cho [p]. Thẻ úp ([hidden]): lấy thẻ số đầu tiên, thẻ đặc biệt để lại trong bộ bài. Thẻ ngửa: thẻ đặc biệt đầu tiên được giữ (× thì phải bỏ + hoặc −,
      * không còn + − thì thẻ × bị bỏ), các thẻ đặc biệt sau đó trong cùng lượt rút bù bị bỏ; rút tiếp tới khi được thẻ số.
      */
     private fun deal(p: Int, hidden: Boolean) {
+        if (hidden) { val i = deck.indexOfFirst { isNumber(it) }; if (i >= 0) nums[p].add(0, deck.removeAt(i)); return }
         var specialTaken = false
         while (deck.isNotEmpty()) {
             val c = deck.removeAt(0)
