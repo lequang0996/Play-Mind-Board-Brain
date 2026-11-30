@@ -5,19 +5,10 @@
 #   ab     <game> <A> <B> games=<số ván> ms=<ms/nước> shards=<số máy> [nodes=<giới hạn nút>]   (A, B: new | smpN | ref | old; thêm @spec, ví dụ new@corr64)
 #   Mọi dòng thêm được props=k1=v1;k2=v2 (thuộc tính hệ thống, ví dụ pm.level.chess.5=n15000 để thử cấu hình cấp).
 # Cấp: 0 Dễ, 1 Trung bình, 2 Khá, 3 Giỏi, 4 Cao thủ, 5 Thách đấu, 6 Siêu việt.
-tag=g39-hilo-hexagon
-note=Luật mới người dùng chốt 30/11. Công thức cao thấp: trận 5 ván bài (nhiều chip nhất thắng); vòng 1: 1 thẻ úp + 1 thẻ số ngửa, cược; vòng 2, 3: mỗi vòng 1 thẻ ngửa rồi cược (√: giữ √ + 1 thẻ số; ×: giữ ×, 1 thẻ số, bỏ + hoặc −; cả hai: bỏ ×); bắt buộc dùng hết √, mỗi √ một số; mức cược giới hạn bởi người ít chip nhất. Lục giác trí nhớ: 3 vòng, hòa là hòa. Đo lại 6 cặp kề (chuẩn may rủi cho Cao thấp; Lục giác: Siêu việt ≥ 30% trước bot tham chiếu).
-ladder hilo 1 0 pairs=200 ms=1000 shards=3
-ladder hilo 2 1 pairs=200 ms=1000 shards=3
-ladder hilo 3 2 pairs=200 ms=1000 shards=3
-ladder hilo 4 3 pairs=200 ms=1000 shards=3
-ladder hilo 5 4 pairs=200 ms=1000 shards=3
-ladder hilo 6 5 pairs=200 ms=1000 shards=3
-ladder hilo 6 6 pairs=150 ms=1000 shards=3 props=pm.ladder.msB=8000
-ladder hexagon 1 0 pairs=201 ms=0 shards=2
-ladder hexagon 2 1 pairs=201 ms=0 shards=2
-ladder hexagon 3 2 pairs=201 ms=0 shards=2
-ladder hexagon 4 3 pairs=201 ms=0 shards=2
-ladder hexagon 5 4 pairs=201 ms=0 shards=2
-ladder hexagon 6 5 pairs=201 ms=0 shards=2
-ladder hexagon 6 5 pairs=401 ms=0 shards=2 props=pm.hex.5=0.95,9000,0.97
+tag=g40-xqnn4
+note=Mạng cờ tướng vòng 4 xqnn-4 (nhãn 16000 nút, 7,26 triệu thế từ 9/20 máy kịp xong; sai số kiểm định 0,0102), nay là mạng đi kèm. A/B so xqnn-3 (cùng 1 s, cùng 50k nút); Pikafish 50k (xqnn-3: 26,6%); kiểm 5v4, 6v5 (g38: 92,1%, 74,6%).
+ab xiangqi new@nn new@nn:xqnn-3 games=400 ms=1000 shards=8
+ab xiangqi new@nn new@nn:xqnn-3 games=200 ms=1000 shards=4 nodes=50000
+gauge xiangqi nodes=50000 games=160 ms=2000 sfms=2000 shards=8 threads=3
+ladder xiangqi 5 4 pairs=60 ms=2000 shards=4
+ladder xiangqi 6 5 pairs=60 ms=2000 shards=4

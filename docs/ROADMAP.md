@@ -7,7 +7,7 @@ Cập nhật lần cuối: 30/11/2026. Chi tiết số đo xem `docs/BOT_GUIDE.m
 - Yêu cầu 30/11 (ảnh luật): **Công thức cao thấp** đổi luật (người dùng chốt 30/11): trận 5 ván bài, nhiều chip nhất thắng; vòng 1: + − ÷, 1 thẻ úp + 1 thẻ số ngửa, cược; vòng 2, 3: mỗi vòng 1 thẻ ngửa rồi cược (√: giữ √, nhận 1 thẻ số; ×: giữ ×, nhận 1 thẻ số, bỏ + hoặc −, không bỏ ÷; cả √ và ×: bỏ ×); sau vòng 3 chọn cửa và lập biểu thức (4 số, đúng 3 dấu, bắt buộc dùng hết √, mỗi √ một số); vòng 4 lật bài; mức cược không vượt người ít chip nhất. Bàn làm lại (lưới ghế đều nhau, 3 cỡ chữ thống nhất). **Lục giác trí nhớ**: 3 vòng, hòa là hòa, đối thủ máy có tên ngẫu nhiên. Hướng dẫn 8 ngôn ngữ đã sửa. Build #141 qua. **g39 xong: cả hai đạt** — Cao thấp 6 cặp kề 57,0–64,0%, đều có ý nghĩa, ×8 48,4%; Lục giác 6 cặp 65,7–82,8%, Siêu việt 43,8% trước bot tham chiếu. Không cần chỉnh cấp.
 - Sudoku **mỗi ngày một đề** (người dùng chọn 30/11): đề cố định theo ngày (`SudokuGame.daily`), lưu tiến độ, thoát ra không tính thua, xong thì chờ 0 giờ hôm sau; bỏ nút "Chơi lại". Mốc ngày mới của mọi game và điểm danh là 0 giờ theo giờ máy (`WalletRepo.today()`), đã đúng sẵn.
 - g38 xong (30/11): **xqnn-3** so xqnn-2 cùng 1 s **+64** (59,1%, 432 ván, có ý nghĩa), cùng 50k nút −16 -> giữ xqnn-3. Pikafish 50k: 26,6% (0 thắng, 85 hòa) — gần như không đổi so với xqnn-2. Thang: 5v4 92,1%, 6v5 74,6%, tổng **1876**, đạt.
-- Vòng 4 `xqnn-4`: nhãn chất lượng hơn (16000 nút/nước thay vì 8000, 20 máy × 4 × 2000 ván), tự đấu bằng xqnn-3.
+- Vòng 4 `xqnn-4` **xong** (30/11): nhãn 16000 nút; chỉ 9/20 máy sinh dữ liệu kịp trong 340 phút (11 máy hết giờ) -> 7,26 triệu thế (xqnn-3: 17,5 triệu), sai số kiểm định 0,0102. Đã thành mạng đi kèm; g40 A/B so xqnn-3, Pikafish 50k, 5v4/6v5. Nếu kém hơn: chép `tools/nn/results/xqnn-3.bin` về `core/src/main/resources/nn/xiangqi.bin`. Vòng sau nếu dùng 16000 nút: games=1000 mỗi tiến trình để kịp giờ.
 - Lỗi giao diện (báo cáo test 30/11, cờ vây trên máy hẹp/chữ to): thanh người chơi bị chữ xếp dọc, ép bàn cờ nhỏ. Đã sửa `PlayerBar` (thông tin phụ và trạng thái chuyển vào cột tên, mỗi dòng 1 dòng); chờ build CI và tester xác nhận.
 - g37 xong (30/11): thang cờ tướng với mạng ở TĐ/SV: 5v4 92,9%, 6v5 75,8%; Dễ đổi p0.8 -> tổng **1909**, đạt.
 - g36 xong (30/11): mạng **xqnn-2** so xqnn-1 cùng 1 s **+226** (78,6%, 432 ván), cùng 50k nút +178; so đánh giá thủ công cùng 1 s **+182** (74,1%). Trước Pikafish 50k: **25,9%** (160 ván, 0 thắng 83 hòa; xqnn-1 21,9%, thủ công 15%). -> **Bật mạng mặc định** cho Thách đấu và Siêu việt (`pm.xiangqi.nnmin`, mặc định 5; `pm.xq.nn=0` để tắt; spec bench `hand` = thủ công).
@@ -26,7 +26,7 @@ Cập nhật lần cuối: 30/11/2026. Chi tiết số đo xem `docs/BOT_GUIDE.m
 
 ## Đang chờ
 
-- Mạng `xqnn-4` (nn.yml).
+- g40 (`g40-xqnn4`): A/B xqnn-4 so xqnn-3, Pikafish 50k, thang 5v4/6v5.
 
 ## Sắp làm
 
