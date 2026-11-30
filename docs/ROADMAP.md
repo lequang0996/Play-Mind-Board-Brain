@@ -4,7 +4,7 @@ Cập nhật lần cuối: 30/11/2026. Chi tiết số đo xem `docs/BOT_GUIDE.m
 
 ## Đang làm
 
-- Yêu cầu 30/11 (ảnh luật): **Công thức cao thấp** đổi luật (người dùng chốt 30/11): trận 5 ván bài, nhiều chip nhất thắng; vòng 1: + − ÷, 1 thẻ úp + 1 thẻ số ngửa, cược; vòng 2, 3: mỗi vòng 1 thẻ ngửa rồi cược (√: giữ √, nhận 1 thẻ số; ×: giữ ×, nhận 1 thẻ số, bỏ + hoặc −, không bỏ ÷; cả √ và ×: bỏ ×); sau vòng 3 chọn cửa và lập biểu thức (4 số, đúng 3 dấu, bắt buộc dùng hết √, mỗi √ một số); vòng 4 lật bài; mức cược không vượt người ít chip nhất. Bàn làm lại (lưới ghế đều nhau, 3 cỡ chữ thống nhất). **Lục giác trí nhớ**: 3 vòng, hòa là hòa, đối thủ máy có tên ngẫu nhiên. Hướng dẫn 8 ngôn ngữ đã sửa. g39 đo lại bot hai game.
+- Yêu cầu 30/11 (ảnh luật): **Công thức cao thấp** đổi luật (người dùng chốt 30/11): trận 5 ván bài, nhiều chip nhất thắng; vòng 1: + − ÷, 1 thẻ úp + 1 thẻ số ngửa, cược; vòng 2, 3: mỗi vòng 1 thẻ ngửa rồi cược (√: giữ √, nhận 1 thẻ số; ×: giữ ×, nhận 1 thẻ số, bỏ + hoặc −, không bỏ ÷; cả √ và ×: bỏ ×); sau vòng 3 chọn cửa và lập biểu thức (4 số, đúng 3 dấu, bắt buộc dùng hết √, mỗi √ một số); vòng 4 lật bài; mức cược không vượt người ít chip nhất. Bàn làm lại (lưới ghế đều nhau, 3 cỡ chữ thống nhất). **Lục giác trí nhớ**: 3 vòng, hòa là hòa, đối thủ máy có tên ngẫu nhiên. Hướng dẫn 8 ngôn ngữ đã sửa. Build #141 qua. **g39 xong: cả hai đạt** — Cao thấp 6 cặp kề 57,0–64,0%, đều có ý nghĩa, ×8 48,4%; Lục giác 6 cặp 65,7–82,8%, Siêu việt 43,8% trước bot tham chiếu. Không cần chỉnh cấp.
 - Sudoku **mỗi ngày một đề** (người dùng chọn 30/11): đề cố định theo ngày (`SudokuGame.daily`), lưu tiến độ, thoát ra không tính thua, xong thì chờ 0 giờ hôm sau; bỏ nút "Chơi lại". Mốc ngày mới của mọi game và điểm danh là 0 giờ theo giờ máy (`WalletRepo.today()`), đã đúng sẵn.
 - g38 xong (30/11): **xqnn-3** so xqnn-2 cùng 1 s **+64** (59,1%, 432 ván, có ý nghĩa), cùng 50k nút −16 -> giữ xqnn-3. Pikafish 50k: 26,6% (0 thắng, 85 hòa) — gần như không đổi so với xqnn-2. Thang: 5v4 92,1%, 6v5 74,6%, tổng **1876**, đạt.
 - Vòng 4 `xqnn-4`: nhãn chất lượng hơn (16000 nút/nước thay vì 8000, 20 máy × 4 × 2000 ván), tự đấu bằng xqnn-3.
@@ -26,7 +26,6 @@ Cập nhật lần cuối: 30/11/2026. Chi tiết số đo xem `docs/BOT_GUIDE.m
 
 ## Đang chờ
 
-- g39 (`g39-hilo-hexagon`): bot Cao thấp và Lục giác với luật mới.
 - Mạng `xqnn-4` (nn.yml).
 
 ## Sắp làm
@@ -55,8 +54,8 @@ Cập nhật lần cuối: 30/11/2026. Chi tiết số đo xem `docs/BOT_GUIDE.m
 |---|---|---|
 | Cờ vua | Đạt | — |
 | Cờ caro (và caro mù) | Đạt: tổng 1770, gấp 8 thời gian 32,4% | — |
-| Lục giác trí nhớ | **Đạt** (g28): tổng 1894, đấu bot tham chiếu 36,3% | — |
-| Công thức cao thấp | **Đạt** chuẩn game may rủi (g28): 6 cặp kề đều > 50% có ý nghĩa | — |
+| Lục giác trí nhớ | **Đạt** (g39, luật 3 vòng): đấu bot tham chiếu 43,8% | — |
+| Công thức cao thấp | **Đạt** chuẩn game may rủi (g39, luật 4 vòng): 6 cặp kề đều > 50% có ý nghĩa, ×8 48,4% | — |
 | Quoridor | Tổng 1952 (g35), ×8 35,2% (g34); mạng qnn-1 ở Thách đấu, Siêu việt | **Đạt** |
 | Cờ tướng | Thang 7 cấp đạt (1878). Siêu việt ≈ Pikafish 2000 nút (51%, 1 luồng, 2 s); 40k nút chỉ 22,5% | Mục tiêu mới: ngang Pikafish 50k nút. Trước Pikafish 50k: thủ công 15%, xqnn-1 21,9%, xqnn-2 25,9% (g36); Thang 1876 (g38, mạng xqnn-3 ở TĐ/SV). Pikafish 50k: 26,6%. Chờ xqnn-4 |
 | Cờ vây | Dễ b10 8 lượt (g32): TB-Dễ 90,3%; tổng ~1764 | **Đạt** |

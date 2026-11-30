@@ -875,8 +875,8 @@ Tỉ lệ điểm đo được (khoảng 200 ván; 400 ván cho Trung bình vs D
 | Quoridor (engine v3, mạng ở TĐ/SV) | 85,2% (g35) | 90,7% (g35) | 87,0% (g35) | 72,2% (g35) | 86,1% (g35) | 92,6% (g35) |
 | Wall Go | 93,5% (g34) | 79,6% (g34) | 90,7% (g34) | 87,0% (g34) | 78,7% (g34) | 84,3% (g34) |
 | Cờ cối xay (cấu hình mới) | 98,0% (g28) | 91,2% (g28) | 97,1% ✗ sát (g28) | 77,8% (g28) | 71,5% (g28) | 76,9% (g28) |
-| Lục giác trí nhớ (thang nhanh hơn 20%) | 96,1% (g28) | 80,9% sát (g28) | 89,2% (g28) | 81,1% (g28) | 76,5% (g28) | 81,9% (g28) |
-| Công thức cao thấp (8 người, chuẩn may rủi: > 50% có ý nghĩa) | 92,6% (g28) | 88,9% (g28) | 86,1% (g28) | 73,1% (g28) | 66,7% (g28) | 66,7% (g28) |
+| Lục giác trí nhớ (luật 3 vòng, g39, 408 ván) | 82,8% | 67,5% | 75,0% | 66,9% | 65,7% | 68,3% |
+| Công thức cao thấp (luật 4 vòng, trận 5 ván bài, g39, 414 trận; chuẩn may rủi: > 50% có ý nghĩa) | 59,9% [55,2; 64,6] | 57,5% [52,7; 62,3] | 64,0% [59,4; 68,6] | 58,5% [53,7; 63,2] | 57,0% [52,2; 61,8] | 61,1% [56,4; 65,8] |
 | Lãnh địa đồng cỏ (8 người, chuẩn may rủi) | 86,6% (g28) | 88,0% (g28) | 57,9% ✗ chưa có ý nghĩa (g28) | 70,4% (g28) | 56,0% ✗ chưa có ý nghĩa (g28) | 58,3% ✗ chưa có ý nghĩa (g28) |
 
 Cờ cối xay sau g26 chỉnh trên máy (80 ván mỗi cặp): Dễ p0.85 → 1v0 95,6%; Khá d2 p0.5 x120 → 2v1 89,4%; Giỏi d3, Cao thủ d5,
@@ -911,7 +911,7 @@ Cặp cách hai cấp, mức tối thiểu ghi dưới tên cặp:
 | Công thức cao thấp | đạt (`SelfCheck`) | chưa | chưa | chưa | chưa | chưa | chưa | tự làm, Monte Carlo trên thẻ chưa thấy | đạt chuẩn game may rủi (g28, mục 13.6); còn phần đo trên điện thoại |
 | Lãnh địa đồng cỏ | đạt (`SelfCheck`) | chưa | chưa | chưa | chưa | chưa | chưa | tự làm, đánh giá một lớp | chưa xong: cấp Khá trở lên gần như ngang nhau, cần bot có tìm kiếm (mục 13.5) |
 | Cờ cối xay | đạt (`SelfCheck`) | chưa | chưa | g26 trượt 4 cặp kề; cấu hình mới chờ CI | chưa | chưa | chưa | tự làm, alpha-beta + TT + tìm tiếp nước ăn quân | chờ đo lại |
-| Lục giác trí nhớ | đạt (`SelfCheck`) | không áp dụng | không áp dụng | đạt (g26, 402 ván mỗi cặp) | chưa | không áp dụng | không áp dụng | tự làm, mô phỏng trí nhớ và tốc độ | đạt (g28: tổng 1894, Siêu việt 36,3% trước tham chiếu) |
+| Lục giác trí nhớ | đạt (`SelfCheck`) | không áp dụng | không áp dụng | đạt (g26, 402 ván mỗi cặp) | chưa | không áp dụng | không áp dụng | tự làm, mô phỏng trí nhớ và tốc độ | đạt (g39 luật 3 vòng: 6 cặp có ý nghĩa, Siêu việt 43,8% trước tham chiếu) |
 | *(game mới)* | | | | | | | | | |
 
 ### 13.4. Chuẩn chung: cờ vua
@@ -1006,9 +1006,9 @@ hơn các cấp dưới đúng khoảng. Cờ vua đạt: Stockfish `UCI_Elo` 28
 | Wall Go | **1946** (g34, thang mới: +464, +237, +395, +331, +227, +292) | đạt | 23,9% ở 2 s (g32); **32,1% ở 4 s** (g34, 360 ván; g30 33,3% / 240 ván) -> gộp ~32,6% | **đạt** (×8 tính ở 4 s, gần thời gian app 7 s) |
 | Cờ vây | g32: Dễ b10 8 lượt -> TB-Dễ 90,3% (+387); cùng g28/g30: 2v1 +389, 3v2 +417, 4v3 +135, 5v4 +232, 6v5 +204 -> tổng **~1764** | đạt | không cần (KataGo) | **đạt** |
 | Cờ cối xay | ~1931 (g30 phương án A + 5v4, 6v5 của g28) | +54 | 33,3% (g27) | **đạt** (đã chốt vào `BotLevels.morris`) |
-| Công thức cao thấp | 1532 (g28, Dễ ngẫu nhiên: mức tối đa của game) | chuẩn may rủi | 49,1% (g27) | **đạt** chuẩn game may rủi: 6 cặp kề đều > 50% có ý nghĩa (thấp nhất 66,7% [57,7; 75,6]) |
+| Công thức cao thấp | luật mới (g39): +70, +52, +100, +59, +49, +79 -> 409 (trận 5 ván bài, may rủi lớn; Dễ gần ngẫu nhiên) | chuẩn may rủi | 48,4% (g39, 306 trận) | **đạt** chuẩn game may rủi: 6 cặp kề đều > 50% có ý nghĩa (thấp nhất 57,0% [52,2; 61,8]) |
 | Lãnh địa đồng cỏ | ~1060 (g28 + g30, Dễ ngẫu nhiên: mức tối đa của game) | chuẩn may rủi | 50,5% (g27) | **đạt** chuẩn game may rủi: g30 đo lại 300 ván, Giỏi-Khá 66,2% [60,9; 71,5], Thách đấu-Cao thủ 61,0% [55,5; 66,5], Siêu việt-Thách đấu 56,5% [50,9; 62,1]; thang nhiễu mới bị loại (2 cặp không có ý nghĩa) |
-| Lục giác trí nhớ | 1894 (g28, thang mới) | +17 | thay bằng: đấu bot tham chiếu "người chơi giỏi" ≥ 30%: 36,3% (g28, 408 ván) | **đạt** |
+| Lục giác trí nhớ | luật 3 vòng (g39): ~960 (3 vòng nên ít tách hơn 1894 của g28) | chuẩn riêng | thay bằng: đấu bot tham chiếu "người chơi giỏi" ≥ 30%: **43,8%** (g39, 804 ván) | **đạt** |
 
 **Chuẩn riêng cho game may rủi (người dùng đồng ý 29/11/2026): Công thức cao thấp, Lãnh địa đồng cỏ.** Ở hai game này bài
 chia và thứ tự mảnh quyết định phần lớn kết quả. Đo trên máy (Công thức cao thấp, 2 người, Dễ đi hoàn toàn ngẫu nhiên, thang
