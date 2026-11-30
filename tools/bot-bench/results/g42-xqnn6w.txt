@@ -1,0 +1,8 @@
+# date: 2026-11-30
+# note: Mạng cờ tướng xqnn-6w (lớp ẩn 256, dữ liệu gộp 24,6 triệu thế, val 0,0112; xqnn-5 0,0116), nay là mạng đi kèm. Mạng to gấp đôi nên chậm hơn: A/B so xqnn-5 (cùng 1 s, cùng 2 s, cùng 50k nút); Pikafish 50k (xqnn-5: 28,4%); kiểm 5v4, 6v5.
+exp ab xiangqi new@nn-vs-new@nn:xqnn-5 ms=1000 props=- n=432  W/D/L=123/66/243  S=0.361 [0.320,0.403]  elo=-99  plies~165  {'CHECKMATE': 243, 'FIFTY': 52, 'NOMOVES': 37, 'NONE': 14, 'REPETITION': 86}
+exp ab xiangqi new@nn-vs-new@nn:xqnn-5 ms=2000 props=- n=240  W/D/L=51/56/133  S=0.329 [0.278,0.380]  elo=-124  plies~189  {'CHECKMATE': 114, 'FIFTY': 44, 'NOMOVES': 25, 'NONE': 12, 'REPETITION': 45}
+exp ab xiangqi new@nn-vs-new@nn:xqnn-5 ms=1000 nodes=50000 props=- n=216  W/D/L=99/26/91  S=0.519 [0.456,0.581]  elo=+13  plies~152  {'CHECKMATE': 121, 'FIFTY': 20, 'NOMOVES': 21, 'NONE': 6, 'REPETITION': 48}
+exp gauge xiangqi nodes=50000 ms=2000 threads=3 props=- n=160  W/D/L=0/84/76  S=0.263 [0.224,0.301]  elo=-179  plies~69  {'CHECKMATE': 74, 'NOMOVES': 2, 'REPETITION': 84}  (engine Pikafish 2026-09-06 nodes=50000)
+xiangqi A=5 B=4 ms=2000 n=120  W/D/L=113/1/6  S=0.946 [0.906,0.986]  elo=-  first=0.97 second=0.92  plies~123  {'CHECKMATE': 72, 'FIFTY': 1, 'NOMOVES': 18, 'REPETITION': 29}  ci
+xiangqi A=6 B=5 ms=2000 n=120  W/D/L=78/27/15  S=0.762 [0.699,0.826]  elo=203  first=0.79 second=0.73  plies~185  {'CHECKMATE': 54, 'FIFTY': 27, 'NOMOVES': 17, 'REPETITION': 22}  ci
