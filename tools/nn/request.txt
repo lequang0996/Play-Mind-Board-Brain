@@ -5,4 +5,6 @@
 # xqnn-1 (cờ tướng, 20 máy × 4 × 1000 ván, 8000 nút, lớp ẩn 128) đã chạy theo định dạng cũ.
 # qnn-1, wgnn-1: đợt trước (29/11). xqnn-1: A/B g31 cùng 1 s +19 Elo, cùng 50k nút +148 Elo.
 # xqnn-2 (30/11): 17 triệu thế, val 0,0123; g36 so xqnn-1 +226, so thủ công +182 (cùng 1 s), Pikafish 50k 25,9%.
-train tag=xqnn-3 game=xiangqi games=2500 nodes=8000 shards=20 hidden=128 epochs=20 selfnet=1
+# xqnn-3 (30/11): 17,5 triệu thế, val 0,0118; g38 so xqnn-2 +64 (cùng 1 s), Pikafish 50k 26,6%.
+# xqnn-4: nhãn sâu hơn (16000 nút), datagen xqnn-3 mất ~2,6 giờ cho 2500 ván ở 8000 nút.
+train tag=xqnn-4 game=xiangqi games=2000 nodes=16000 shards=20 hidden=128 epochs=20 selfnet=1
