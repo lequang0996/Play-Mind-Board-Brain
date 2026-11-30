@@ -10,4 +10,9 @@
 # xqnn-4: nhãn sâu hơn (16000 nút), datagen xqnn-3 mất ~2,6 giờ cho 2500 ván ở 8000 nút.
 # xqnn-4 (30/11): 9/20 máy kịp (7,26 triệu thế, val 0,0102); g40 so xqnn-3 −76 (cùng 1 s), −115 (cùng 50k nút) -> bỏ, giữ xqnn-3. Ít dữ liệu là nguyên nhân chính.
 # xqnn-5: gộp dữ liệu xqnn-3 (17,5 triệu, 8000 nút) và xqnn-4 (7,26 triệu, 16000 nút), không sinh mới.
-train tag=xqnn-5 game=xiangqi games=0 nodes=0 shards=0 hidden=128 epochs=20 reuse=46301208035:xqnn-3,46341736120:xqnn-4
+# xqnn-5 (30/11): 24,6 triệu thế, val 0,0116 (vẫn còn giảm ở vòng 20); g41 so xqnn-3 +33 (cùng 1 s, có ý nghĩa), −2 (cùng 50k nút); Pikafish 50k 28,4%. Giữ.
+# Vòng 6, hai hướng (cả hai đều ghi vào xiangqi.bin; bench chọn bằng nn:<tag>):
+#   xqnn-6w: lớp ẩn 256 trên cùng dữ liệu (đánh giá tốt hơn nhưng chậm hơn);
+#   xqnn-6d: lớp ẩn 128, thêm ~7 triệu thế mới tự đấu bằng xqnn-5 (1000 ván mỗi tiến trình để kịp giờ).
+train tag=xqnn-6w game=xiangqi games=0 nodes=0 shards=0 hidden=256 epochs=10 reuse=46301208035:xqnn-3,46341736120:xqnn-4
+train tag=xqnn-6d game=xiangqi games=1000 nodes=8000 shards=20 hidden=128 epochs=20 selfnet=1 reuse=46301208035:xqnn-3,46341736120:xqnn-4
