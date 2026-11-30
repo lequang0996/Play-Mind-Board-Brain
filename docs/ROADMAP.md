@@ -31,7 +31,7 @@ Cập nhật lần cuối: 1/12/2026. Chi tiết số đo xem `docs/BOT_GUIDE.md
 
 ## Đang chờ
 
-- Mạng `xqnn-6d` (nn.yml, chạy lại). Khi xong: A/B so xqnn-5 (`nn:xqnn-5`). Commit của nó sẽ ghi đè xiangqi.bin; nếu không hơn thì chép lại xqnn-5.
+- g43 (`g43-xqnn6d`): xqnn-6d **xong** (31,6 triệu thế, val 0,0120 trên tập kiểm định có dữ liệu mới), đang là mạng đi kèm; A/B so xqnn-5, Pikafish 50k. Nếu không hơn: chép `tools/nn/results/xqnn-5.bin` về `core/src/main/resources/nn/xiangqi.bin`.
 
 ## Sắp làm
 

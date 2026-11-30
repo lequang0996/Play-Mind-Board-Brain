@@ -5,10 +5,9 @@
 #   ab     <game> <A> <B> games=<số ván> ms=<ms/nước> shards=<số máy> [nodes=<giới hạn nút>]   (A, B: new | smpN | ref | old; thêm @spec, ví dụ new@corr64)
 #   Mọi dòng thêm được props=k1=v1;k2=v2 (thuộc tính hệ thống, ví dụ pm.level.chess.5=n15000 để thử cấu hình cấp).
 # Cấp: 0 Dễ, 1 Trung bình, 2 Khá, 3 Giỏi, 4 Cao thủ, 5 Thách đấu, 6 Siêu việt.
-tag=g42-xqnn6w
-note=Mạng cờ tướng xqnn-6w (lớp ẩn 256, dữ liệu gộp 24,6 triệu thế, val 0,0112; xqnn-5 0,0116), nay là mạng đi kèm. Mạng to gấp đôi nên chậm hơn: A/B so xqnn-5 (cùng 1 s, cùng 2 s, cùng 50k nút); Pikafish 50k (xqnn-5: 28,4%); kiểm 5v4, 6v5.
+tag=g43-xqnn6d
+note=Mạng cờ tướng xqnn-6d (lớp ẩn 128, 31,6 triệu thế: dữ liệu xqnn-3 + xqnn-4 + 7 triệu thế mới tự đấu bằng xqnn-5), nay là mạng đi kèm. A/B so xqnn-5 (cùng 1 s, cùng 50k nút); Pikafish 50k (xqnn-5: 28,4%); kiểm 5v4, 6v5.
 ab xiangqi new@nn new@nn:xqnn-5 games=400 ms=1000 shards=8
-ab xiangqi new@nn new@nn:xqnn-5 games=200 ms=2000 shards=8
 ab xiangqi new@nn new@nn:xqnn-5 games=200 ms=1000 shards=4 nodes=50000
 gauge xiangqi nodes=50000 games=160 ms=2000 sfms=2000 shards=8 threads=3
 ladder xiangqi 5 4 pairs=60 ms=2000 shards=4
