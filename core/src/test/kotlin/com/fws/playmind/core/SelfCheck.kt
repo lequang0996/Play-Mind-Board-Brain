@@ -285,7 +285,7 @@ fun main() {
         val d = HiLoGame.best(intArrayOf(10, 6, 4, 9), intArrayOf(M, D, S), 1)
         expect("hilo: tim bieu thuc tot nhat (Low = 1 dung)", d[1] < 1e-9)
         // bot tự đấu: tổng chip luôn bằng 50 × số người, ván kết thúc
-        var okChips = true; var ended = 0
+        var okChips = true; var ended = 0; var okOps = true; var okCap = true; var okHands = true
         for (seed in 1..6) {
             val g = HiLoGame(4 + seed % 5); val r = kotlin.random.Random(seed)
             var guard = 0
@@ -293,11 +293,19 @@ fun main() {
                 val mv = g.levelMove(BotLevel.of(seed % 7), 0, r)
                 check(g.play(mv)) { "hilo: nuoc bot khong hop le $mv o pha ${g.phase}" }
                 if (g.phase == HiLoPhase.DEAL || g.phase == HiLoPhase.OVER) if (g.chips.sum() != HiLoGame.START_CHIPS * g.players) okChips = false
+                if (g.phase == HiLoPhase.BET) for (p in 0 until g.players) if (g.active(p)) {
+                    // luật 30/11: luôn đúng 3 phép, không bao giờ bỏ ÷, đủ 2 hoặc 4 thẻ số
+                    if (g.ops[p].size != 3 || HiLoGame.OP_DIV !in g.ops[p] || g.pendingDiscard[p] != 0 || g.nums[p].size !in intArrayOf(2, 4)) okOps = false
+                }
+                if (g.phase == HiLoPhase.BET) { val cap = (0 until g.players).filter { g.active(it) }.minOf { g.chips[it] + g.roundBet[it] }; if (g.currentBet > cap) okCap = false }
+                if (g.hand > HiLoGame.MAX_HANDS) okHands = false
             }
             if (g.result != Outcome.ONGOING && g.winner >= 0) ended++
         }
         expect("hilo: bao toan chip giua cac van bai", okChips)
-        expect("hilo: bot tu dau den khi con 1 nguoi (6/6)", ended == 6)
+        expect("hilo: tran ket thuc sau toi da 5 van bai, co nguoi thang (6/6)", ended == 6 && okHands)
+        expect("hilo: luon 3 phep, x chi bo + hoac -, khong bo chia", okOps)
+        expect("hilo: muc cuoc khong vuot nguoi it chip nhat", okCap)
     }
 
     // ── Lãnh địa đồng cỏ ──

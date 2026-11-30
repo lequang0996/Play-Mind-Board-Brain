@@ -210,9 +210,10 @@ private val Rail = Color(0xFF5A3B22)
 private val RailHi = Color(0xFF8A5E3A)
 
 /**
- * Bàn bài hình bầu dục như bàn poker. Đối thủ ngồi quanh mép bàn (trái, trên, phải); bài của mình nằm ở khung lớn bên dưới.
- * Mỗi ghế: huy hiệu màu có chữ cái đầu, tên, chip, rồi các thẻ to dễ đọc (thẻ úp mặt sau + thẻ ngửa), phép toán ghi gọn
- * dạng chữ đỏ. Chip đã cược ở vòng này đặt trước ghế; pot ở giữa bàn.
+ * Bàn bài (làm lại 30/11 theo góp ý "bàn quá xấu, chữ to chữ nhỏ"): một mặt nỉ xanh có dải thông tin ở trên (pot, ván x/5,
+ * vòng cược, đồng hồ) và lưới ghế đối thủ đều nhau (1 cột khi ≤ 3 đối thủ, 2 cột khi nhiều hơn; cuộn được nếu không đủ chỗ).
+ * Mọi chữ trên ghế dùng chung 3 cỡ ([SeatName], [SeatValue], [SeatSmall]) để không lẫn lộn chữ to chữ nhỏ.
+ * Bài của mình nằm ở khung lớn bên dưới.
  * Mọi composable con đều nhận và đọc [SessionViewModel.tick] để vẽ lại sau mỗi nước (đối tượng game không đổi tham chiếu).
  */
 @Composable
@@ -238,59 +239,49 @@ fun HiLoBoardView(vm: SessionViewModel, info: GameInfo) {
     if (sd != null && sd.hand != seenHand && sd.hand > 0) ShowdownDialog(vm, info, g, sd) { seenHand = sd.hand }
 }
 
+private val SeatName = androidx.compose.ui.text.TextStyle(color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+private val SeatValue = androidx.compose.ui.text.TextStyle(color = Color(0xFFFFE08A), fontSize = 13.sp, fontWeight = FontWeight.Bold)
+private val SeatSmall = androidx.compose.ui.text.TextStyle(color = Color.White.copy(alpha = .85f), fontSize = 11.sp, fontWeight = FontWeight.Medium)
+
 @Composable
 private fun Table(vm: SessionViewModel, info: GameInfo, g: HiLoGame, me: Int, tick: Int, modifier: Modifier) {
     @Suppress("UNUSED_EXPRESSION") tick
-    BoxWithConstraints(modifier) {
-        val w = maxWidth; val h = maxHeight
-        Canvas(Modifier.fillMaxSize()) {
-            val r = size.minDimension * .5f
-            drawRoundRect(Brush.verticalGradient(listOf(RailHi, Rail)), Offset.Zero, size, CornerRadius(r, r))
-            val inset = size.minDimension * .04f
-            drawRoundRect(
-                Brush.radialGradient(listOf(FeltA, FeltB), center = Offset(size.width / 2, size.height / 2), radius = size.maxDimension * .62f),
-                Offset(inset, inset), Size(size.width - 2 * inset, size.height - 2 * inset), CornerRadius(r - inset, r - inset),
-            )
-            val i2 = inset * 2.6f
-            drawRoundRect(Color.White.copy(alpha = .10f), Offset(i2, i2), Size(size.width - 2 * i2, size.height - 2 * i2), CornerRadius(r - i2, r - i2), style = Stroke(size.minDimension * .005f))
-        }
-        // giữa bàn: pot, ván bài, vòng cược, đồng hồ
-        Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(5.dp)) {
-            Row(
-                Modifier.clip(RoundedCornerShape(50)).background(Color.Black.copy(alpha = .35f)).border(1.dp, Color.White.copy(alpha = .2f), RoundedCornerShape(50))
-                    .padding(horizontal = 16.dp, vertical = 7.dp),
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                ChipDot(22.dp)
-                Text("${g.pot}", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
-            }
-            Text(stringResource(R.string.hl_hand, g.hand.coerceAtLeast(1), HiLoGame.ante(g.hand.coerceAtLeast(1))), color = Color.White.copy(alpha = .9f), style = MaterialTheme.typography.labelMedium)
-            if (g.phase == HiLoPhase.BET) Text(stringResource(R.string.hl_bet_round, g.betRound), color = Color(0xFFFFE08A), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
-            if (g.phase != HiLoPhase.OVER && vm.moveSeconds > 0) TurnClock(vm.turnSecondsLeft)
-        }
-        // đối thủ quanh bàn: trải từ dưới-trái, lên trên, xuống dưới-phải
+    val shape = RoundedCornerShape(24.dp)
+    Column(
+        modifier.lift(shape, 6.dp).clip(shape)
+            .background(Brush.radialGradient(listOf(FeltA, FeltB), radius = 900f))
+            .border(4.dp, Brush.verticalGradient(listOf(RailHi, Rail)), shape)
+            .padding(horizontal = 10.dp, vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        CenterBar(vm, g)
         val others = (1 until g.players).map { (me + it) % g.players }
-        val n = others.size
-        val seatW = 112.dp; val seatH = 104.dp
-        val rx = (w - seatW) / 2; val ry = (h - seatH) / 2
-        for ((k, p) in others.withIndex()) {
-            val deg = if (n == 1) 270.0 else 155.0 + k * (230.0 / (n - 1))
-            val rad = Math.toRadians(deg)
-            val cs = kotlin.math.cos(rad).toFloat(); val sn = kotlin.math.sin(rad).toFloat()
-            val cx = w / 2 + rx * cs; val cy = h / 2 + ry * sn
-            Seat(vm, info, g, p, tick, Modifier.offset(cx - seatW / 2, cy - seatH / 2).width(seatW))
-            val bet = if (g.phase == HiLoPhase.BET) g.roundBet[p] else 0
-            if (bet > 0) {
-                val bx = w / 2 + rx * .48f * cs; val by = h / 2 + ry * .42f * sn
-                Row(
-                    Modifier.offset(bx - 22.dp, by - 12.dp).clip(RoundedCornerShape(50)).background(Color.Black.copy(alpha = .35f)).padding(horizontal = 7.dp, vertical = 3.dp),
-                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    ChipDot(14.dp)
-                    Text("$bet", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
-                }
+        val cols = if (others.size <= 3) 1 else 2
+        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            for (row in others.chunked(cols)) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                for (p in row) Seat(vm, info, g, p, tick, cols == 1, Modifier.weight(1f))
+                repeat(cols - row.size) { Spacer(Modifier.weight(1f)) }
             }
         }
+    }
+}
+
+/** Dải giữa bàn: pot, ván bài x/5 và ante, vòng cược, đồng hồ lượt. */
+@Composable
+private fun CenterBar(vm: SessionViewModel, g: HiLoGame) {
+    val sh = RoundedCornerShape(16.dp)
+    Row(
+        Modifier.fillMaxWidth().clip(sh).background(Color.Black.copy(alpha = .28f)).border(1.dp, Color.White.copy(alpha = .14f), sh).padding(horizontal = 10.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        ChipDot(20.dp)
+        Text("${g.pot}", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+        Column(Modifier.weight(1f)) {
+            val hand = g.hand.coerceIn(1, HiLoGame.MAX_HANDS)
+            Text(stringResource(R.string.hl_hand, hand, HiLoGame.MAX_HANDS, HiLoGame.ante(hand)), style = SeatSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (g.phase == HiLoPhase.BET) Text(stringResource(R.string.hl_bet_round, g.betRound), style = SeatValue, maxLines = 1)
+        }
+        if (g.phase != HiLoPhase.OVER && vm.moveSeconds > 0) TurnClock(vm.turnSecondsLeft)
     }
 }
 
@@ -310,7 +301,7 @@ private fun OpsRow(g: HiLoGame, p: Int, size: Dp) {
         for ((sym, col) in items) Box(
             Modifier.size(size).clip(RoundedCornerShape(5.dp)).background(col).border(1.dp, Color.White.copy(alpha = .6f), RoundedCornerShape(5.dp)),
             contentAlignment = Alignment.Center,
-        ) { Text(sym, color = Color.White, fontSize = (size.value * .72f).sp, fontWeight = FontWeight.Black) }
+        ) { Text(sym, color = Color.White, fontSize = (size.value * .7f).sp, fontWeight = FontWeight.Black, maxLines = 1) }
     }
 }
 
@@ -331,35 +322,40 @@ private fun Avatar(name: String, p: Int, dealer: Boolean, size: androidx.compose
 }
 
 @Composable
-private fun Seat(vm: SessionViewModel, info: GameInfo, g: HiLoGame, p: Int, tick: Int, modifier: Modifier) {
+private fun Seat(vm: SessionViewModel, info: GameInfo, g: HiLoGame, p: Int, tick: Int, wide: Boolean, modifier: Modifier) {
     @Suppress("UNUSED_EXPRESSION") tick
     val turn = g.turn == p && g.phase != HiLoPhase.OVER
     val shape = RoundedCornerShape(14.dp)
     val faded = g.out[p] || (g.inHand[p] && g.folded[p])
     val name = seatName(vm, info, p)
+    val cw = if (wide) 28.dp else 22.dp
     Column(
-        modifier.alpha(if (faded) .45f else 1f).clip(shape).background(Color(0xE6141220))
-            .border(if (turn) 2.5.dp else 1.dp, if (turn) Color(0xFFFFD54F) else Color.White.copy(alpha = .15f), shape).padding(6.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        modifier.alpha(if (faded) .5f else 1f).clip(shape).background(Color(0xEE141220))
+            .border(if (turn) 2.dp else 1.dp, if (turn) Color(0xFFFFD54F) else Color.White.copy(alpha = .16f), shape)
+            .padding(horizontal = 8.dp, vertical = 6.dp),
+        verticalArrangement = Arrangement.spacedBy(5.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            Avatar(name, p, g.dealer == p, 28.dp)
-            Column(Modifier.weight(1f)) {
-                Text(name, color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                    ChipDot(11.dp)
-                    Text("${g.chips[p]}", color = Color(0xFFFFE08A), fontSize = 13.sp, fontWeight = FontWeight.Bold)
-                }
-            }
+            Avatar(name, p, g.dealer == p, 24.dp)
+            Text(name, Modifier.weight(1f), style = SeatName, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            ChipDot(12.dp)
+            Text("${g.chips[p]}", style = SeatValue, maxLines = 1)
         }
-        val st = statusText(g, p)
-        if (st != null) Text(st, color = Color(0xFFFFB4A8), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
-        if (g.inHand[p] && g.nums[p].isNotEmpty()) {
-            Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                HlCard(0, 25.dp, faceDown = true)
-                for (c in g.openCards[p]) if (HiLoGame.isNumber(c)) HlCard(c, 25.dp)
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+            if (g.inHand[p] && g.nums[p].isNotEmpty()) {
+                HlCard(0, cw, faceDown = true)
+                for (c in g.openCards[p]) if (HiLoGame.isNumber(c)) HlCard(c, cw)
             }
-            OpsRow(g, p, 19.dp)
+            Spacer(Modifier.weight(1f))
+            val bet = if (g.phase == HiLoPhase.BET) g.roundBet[p] else 0
+            if (bet > 0) Row(
+                Modifier.clip(RoundedCornerShape(50)).background(Color.Black.copy(alpha = .4f)).padding(horizontal = 6.dp, vertical = 2.dp),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp),
+            ) { ChipDot(11.dp); Text("$bet", style = SeatValue, maxLines = 1) }
+        }
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            if (g.inHand[p] && g.nums[p].isNotEmpty()) OpsRow(g, p, if (wide) 20.dp else 16.dp)
+            Text(statusText(g, p) ?: "", Modifier.weight(1f), style = SeatSmall.copy(color = Color(0xFFFFB4A8)), textAlign = TextAlign.End, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -378,11 +374,11 @@ private fun MyHand(vm: SessionViewModel, info: GameInfo, g: HiLoGame, me: Int, t
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Avatar(name, me, g.dealer == me, 30.dp)
-            Text(name, Modifier.weight(1f), color = Color.White, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (g.phase == HiLoPhase.BET && g.roundBet[me] > 0) Text(stringResource(R.string.hl_in_pot, g.roundBet[me]), color = Color(0xFFCDB8FF), style = MaterialTheme.typography.labelMedium)
-            statusText(g, me)?.let { Text(it, color = Color(0xFFFFB4A8), style = MaterialTheme.typography.labelMedium) }
+            Text(name, Modifier.weight(1f), style = SeatName.copy(fontSize = 15.sp), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (g.phase == HiLoPhase.BET && g.roundBet[me] > 0) Text(stringResource(R.string.hl_in_pot, g.roundBet[me]), style = SeatSmall.copy(color = Color(0xFFCDB8FF), fontSize = 13.sp), maxLines = 1)
+            statusText(g, me)?.let { Text(it, style = SeatSmall.copy(color = Color(0xFFFFB4A8), fontSize = 13.sp), maxLines = 1) }
             ChipDot(18.dp)
-            Text("${g.chips[me]}", color = Color(0xFFFFE08A), fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Text("${g.chips[me]}", style = SeatValue.copy(fontSize = 16.sp), maxLines = 1)
         }
         if (g.inHand[me] && g.nums[me].isNotEmpty() && g.phase != HiLoPhase.BUILD) Row(
             Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
@@ -390,7 +386,7 @@ private fun MyHand(vm: SessionViewModel, info: GameInfo, g: HiLoGame, me: Int, t
         ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 HlCard(g.nums[me][0], 40.dp, Modifier.border(2.dp, Color(0xFFCDB8FF), RoundedCornerShape(6.dp)))
-                Text(stringResource(R.string.hl_hidden), color = Color(0xFFCDB8FF), fontSize = 10.sp)
+                Text(stringResource(R.string.hl_hidden), style = SeatSmall.copy(color = Color(0xFFCDB8FF)), maxLines = 1)
             }
             for (c in g.openCards[me]) if (HiLoGame.isNumber(c)) HlCard(c, 40.dp)
             Spacer(Modifier.width(6.dp))
@@ -430,7 +426,7 @@ private fun ActionContent(vm: SessionViewModel, info: GameInfo, g: HiLoGame, me:
             Prompt(stringResource(R.string.hl_discard_title))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Spacer(Modifier.weight(1f))
-                for (o in g.ops[me].filter { it != HiLoGame.OP_MUL }.distinct()) HlCard(0, 40.dp, op = o, onClick = { vm.playMove(HiLoGame.DISCARD + o) })
+                for (o in g.ops[me].filter { HiLoGame.discardable(it) }.distinct()) HlCard(0, 40.dp, op = o, onClick = { vm.playMove(HiLoGame.DISCARD + o) })
                 Spacer(Modifier.weight(1f))
             }
         }
@@ -471,7 +467,7 @@ private fun Prompt(text: String) {
 private fun BetPanel(vm: SessionViewModel, g: HiLoGame, me: Int, tick: Int) {
     @Suppress("UNUSED_EXPRESSION") tick
     val call = g.toCall(me)
-    val room = g.chips[me] - call
+    val room = g.raiseRoom(me)   // giới hạn bởi người ít chip nhất còn trong ván
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlineButton(stringResource(R.string.hl_fold), { vm.playMove(HiLoGame.FOLD) }, Modifier.weight(1f))
@@ -485,7 +481,7 @@ private fun BetPanel(vm: SessionViewModel, g: HiLoGame, me: Int, tick: Int) {
             for (r in opts.distinct()) {
                 val sh = RoundedCornerShape(50)
                 Text(
-                    if (r == room) stringResource(R.string.hl_allin) else stringResource(R.string.hl_raise, r),
+                    if (r == room && room == g.chips[me] - call) stringResource(R.string.hl_allin) else stringResource(R.string.hl_raise, r),
                     Modifier.weight(1f).clip(sh).background(Color(0xFF6A3FD0)).border(1.dp, Color.White.copy(alpha = .35f), sh)
                         .clickable { vm.playMove(HiLoGame.RAISE + r) }.padding(vertical = 8.dp),
                     color = Color.White, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center, maxLines = 1,

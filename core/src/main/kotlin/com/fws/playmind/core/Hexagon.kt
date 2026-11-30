@@ -8,12 +8,12 @@ import kotlin.random.Random
  * hoặc hai đường chéo, 27 đường) có tổng bằng mục tiêu. Bấm chuông trước thì có 10 giây chọn đúng 3 ô (theo chữ).
  * Đúng +1, sai -1 (bộ đã gọi rồi, chọn sai, hoặc quá 10 giây). Bộ đã gọi không được đánh dấu: phải tự nhớ.
  * Vòng kết thúc khi tìm hết đáp án hoặc 90 giây không ai bấm chuông (đếm lại sau mỗi lần trả lời). Số đáp án không công bố.
- * 10 vòng, hòa thì đấu thêm vòng phụ (tối đa [MAX_EXTRA], hết vẫn hòa thì hòa).
+ * 3 vòng (yêu cầu 30/11), ai nhiều điểm hơn thắng; bằng điểm thì hòa (không có vòng phụ).
  */
 object Hexagon {
     const val CELLS = 19
-    const val ROUNDS = 10
-    const val MAX_EXTRA = 5
+    const val ROUNDS = 3
+    const val MAX_EXTRA = 0
     const val MEMO_MS = 30_000L
     const val CALL_MS = 10_000L
     const val IDLE_MS = 90_000L

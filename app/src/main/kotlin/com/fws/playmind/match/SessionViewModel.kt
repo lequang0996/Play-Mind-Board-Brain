@@ -120,6 +120,8 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
     private var tgJob: Job? = null
     /** Lục giác trí nhớ: trận đang chơi (ghế 0 = người, ghế 1 = máy), đếm vẽ lại và vòng lặp thời gian. */
     var hex by mutableStateOf<HexagonMatch?>(null); private set
+    /** Tên đối thủ máy ở Lục giác trí nhớ: tên ngẫu nhiên như người thật (yêu cầu 30/11). */
+    var hexBotName by mutableStateOf(""); private set
     var hexTick by mutableIntStateOf(0); private set
     private var hexJob: Job? = null
     private var tgClock: Job? = null
@@ -454,7 +456,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     // ───────────────────────── Lục giác trí nhớ ─────────────────────────
-    /** Trận 10 vòng với máy ở cấp đang chọn; thắng thì mở cấp kế tiếp. Thời gian chạy theo nhịp 100 ms. */
+    /** Trận 3 vòng với máy ở cấp đang chọn; thắng thì mở cấp kế tiếp. Thời gian chạy theo nhịp 100 ms. */
     fun startHexagon(): Boolean {
         val inf = info ?: return false
         if (!wallet.canStart(inf.id)) { notice = Notice.NOT_ENOUGH; return false }
@@ -462,6 +464,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
         if (wallet.startMatch(inf.id) == StartCost.INSUFFICIENT) { notice = Notice.NOT_ENOUGH; return false }
         mode = Mode.SOLO; reward = null; finalized = false; unlockedNow = -1
         val m = HexagonMatch(intArrayOf(-1, botLevel), System.nanoTime())
+        hexBotName = BotNames.pick(lang())
         hex = m; phase = Phase.PLAYING; tick++; hexTick++
         val my = ++epoch
         hexJob = viewModelScope.launch {

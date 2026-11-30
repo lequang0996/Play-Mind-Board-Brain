@@ -20,16 +20,19 @@ class HiLoShowdown(
 )
 
 /**
- * Công thức cao thấp: 2-8 người, mỗi người 50 chip. Mỗi ván bài, ghép 4 thẻ số và 3 thẻ phép toán (+ − ÷, có thể đổi một thẻ
+ * Công thức cao thấp: 2-8 người, mỗi người 50 chip, trận 5 ván bài. Mỗi ván bài, ghép 4 thẻ số và 3 thẻ phép toán (+ − ÷, có thể đổi + hoặc −
  * lấy ×) thành một biểu thức, cộng thêm √ cho từng số nếu có thẻ √; cửa High thắng khi kết quả gần 20 nhất, cửa Low gần 1 nhất.
  *
  * Bộ bài: thẻ số 0..10 ở 4 chất (vàng > bạc > đồng > đen, dùng xét hòa) = 44 thẻ, cùng 4 thẻ × và 4 thẻ √.
  * Một ván (theo Devil's Plan mùa 1): góp ante; mỗi người 1 thẻ số úp và 1 thẻ ngửa; vòng cược 1; thêm 2 thẻ ngửa; vòng cược 2; chọn cửa kín
  * (High / Low / Swing); lập biểu thức (Swing: hai biểu thức, phải thắng cả hai cửa); lật bài, chia pot (mỗi cửa một nửa).
- * Rút trúng thẻ đặc biệt khi chia thẻ ngửa: giữ thẻ đó và rút tiếp tới khi được thẻ số. Thẻ ×: bắt buộc bỏ một trong + − ÷.
+ * Rút trúng thẻ đặc biệt (cả lúc chia thẻ úp lẫn thẻ ngửa): giữ thẻ đó (để ngửa) và rút tiếp tới khi được thẻ số; trong lượt
+ * rút bù đó, thẻ đặc biệt thứ hai trở đi bị bỏ. Thẻ ×: bắt buộc bỏ + hoặc − (không bỏ ÷); không còn + − để bỏ thì thẻ × bị bỏ.
+ * Mức cược: tổng cược mỗi vòng của một người không vượt số chip của người ít chip nhất còn trong ván.
+ * Trận đấu: [MAX_HANDS] ván bài, hết thì ai nhiều chip nhất thắng (hết chip giữa chừng thì ra khỏi bàn).
  * Tính theo thứ tự thông thường (× ÷ trước + −), không có ngoặc; chia cho 0 là biểu thức không hợp lệ.
  * Hòa khoảng cách: High xét thẻ số lớn nhất, Low xét thẻ số nhỏ nhất (cùng số thì xét chất).
- * Hết tiền thì ra khỏi bàn; còn một người thì người đó thắng. Ante tăng dần theo số ván để ván đấu luôn kết thúc.
+ * Hết tiền thì ra khỏi bàn; còn một người thì người đó thắng.
  *
  * Mã nước đi: biểu thức = ((hoán vị 4 số) × 6 + (hoán vị 3 phép)) × 16 + mặt nạ √ (< 2304); Swing = cao × 2304 + thấp;
  * [FOLD], [CALL] (theo / xem), [RAISE]+n (tố thêm n), [DISCARD]+phép, [DECLARE]+cửa, [EXPR_FAIL], [DEAL]+hạt giống chia bài.
@@ -55,13 +58,16 @@ class HiLoGame(val players: Int = 8) : BoardGame, LeveledEngine, AutoOnTimeout {
         const val EXPR_FAIL = 6_003_000
         const val DEAL = 7_000_000       // + hạt giống 0..999999
         const val MAX_RAISES = 3
-        const val MAX_HANDS = 300
+        /** Một trận gồm 5 ván bài; hết 5 ván, ai nhiều chip nhất thắng (yêu cầu 30/11). */
+        const val MAX_HANDS = 5
 
         fun value(card: Int) = card % 11
         fun suit(card: Int) = card / 11
         fun isNumber(card: Int) = card < NUMS
-        /** Ante gấp đôi sau mỗi 4 ván bài (1, 2, 4, ... tối đa 64) để trận đấu kết thúc trong khoảng 15-25 ván bài. */
-        fun ante(hand: Int) = 1 shl ((hand - 1) / 4).coerceAtMost(6)
+        /** Ante cố định 1 chip (trận chỉ 5 ván bài). */
+        @Suppress("UNUSED_PARAMETER") fun ante(hand: Int) = 1
+        /** Phép được phép bỏ khi nhận ×: chỉ + và −. */
+        fun discardable(op: Int) = op == OP_ADD || op == OP_SUB
 
         val PERM4: Array<IntArray> = perms(4)
         val PERM3: Array<IntArray> = perms(3)
@@ -186,7 +192,13 @@ class HiLoGame(val players: Int = 8) : BoardGame, LeveledEngine, AutoOnTimeout {
     fun active(p: Int) = inHand[p] && !folded[p]
     fun canBet(p: Int) = active(p) && chips[p] > 0
     fun toCall(p: Int) = (currentBet - roundBet[p]).coerceAtLeast(0)
-    fun canRaise(p: Int) = raises < MAX_RAISES && chips[p] > toCall(p)
+    /** Số chip tối đa được tố thêm: không quá chip của mình, và tổng cược vòng này không vượt người ít chip nhất trong ván. */
+    fun raiseRoom(p: Int): Int {
+        var cap = Int.MAX_VALUE
+        for (q in 0 until players) if (active(q)) cap = minOf(cap, chips[q] + roundBet[q])
+        return minOf(chips[p] - toCall(p), cap - currentBet).coerceAtLeast(0)
+    }
+    fun canRaise(p: Int) = raises < MAX_RAISES && raiseRoom(p) > 0
     fun cardsOf(p: Int): IntArray = nums[p].toIntArray()
     fun opsOf(p: Int): IntArray = ops[p].toIntArray()
 
@@ -231,10 +243,10 @@ class HiLoGame(val players: Int = 8) : BoardGame, LeveledEngine, AutoOnTimeout {
         val p = cur
         return when (phase) {
             HiLoPhase.DEAL -> intArrayOf(DEAL)
-            HiLoPhase.DISCARD -> ops[p].filter { it != OP_MUL }.distinct().map { DISCARD + it }.toIntArray()
+            HiLoPhase.DISCARD -> ops[p].filter { discardable(it) }.distinct().map { DISCARD + it }.toIntArray()
             HiLoPhase.BET -> buildList {
                 add(FOLD); add(CALL)
-                if (canRaise(p)) { val room = chips[p] - toCall(p); for (r in listOf(1, 2, 5, 10, room).distinct()) if (r in 1..room) add(RAISE + r) }
+                if (canRaise(p)) { val room = raiseRoom(p); for (r in listOf(1, 2, 5, 10, room).distinct()) if (r in 1..room) add(RAISE + r) }
             }.toIntArray()
             HiLoPhase.DECLARE -> intArrayOf(DECLARE + SIDE_HIGH, DECLARE + SIDE_LOW, DECLARE + SIDE_SWING)
             HiLoPhase.BUILD -> {
@@ -259,7 +271,7 @@ class HiLoGame(val players: Int = 8) : BoardGame, LeveledEngine, AutoOnTimeout {
             }
             HiLoPhase.DISCARD -> {
                 val op = move - DISCARD
-                if (op !in 0..2 || op !in ops[p] || pendingDiscard[p] <= 0) return false
+                if (!discardable(op) || op !in ops[p] || pendingDiscard[p] <= 0) return false
                 hist.add(move); ops[p].remove(op); pendingDiscard[p]--
                 afterDeal(); return true
             }
@@ -269,7 +281,7 @@ class HiLoGame(val players: Int = 8) : BoardGame, LeveledEngine, AutoOnTimeout {
                     move == CALL -> pay(p, toCall(p))
                     move in RAISE + 1 until RAISE + 900 -> {
                         val r = move - RAISE
-                        if (!canRaise(p) || r > chips[p] - toCall(p)) return false
+                        if (!canRaise(p) || r > raiseRoom(p)) return false
                         pay(p, toCall(p) + r)
                         currentBet = roundBet[p]; raises++
                         for (q in 0 until players) if (q != p) acted[q] = false
@@ -319,26 +331,28 @@ class HiLoGame(val players: Int = 8) : BoardGame, LeveledEngine, AutoOnTimeout {
         for (p in 0 until players) if (inHand[p]) { val x = minOf(a, chips[p]); chips[p] -= x; contrib[p] += x }
         deck = ArrayList((0 until CARDS).toList()); deck.shuffle(Random(seed))
         val order = (1..players).map { (dealer + it) % players }.filter { inHand[it] }
-        for (p in order) { val c = drawNumber(); nums[p].add(c) }
-        for (p in order) dealOpen(p)          // như Devil's Plan: 1 thẻ úp + 1 thẻ ngửa rồi cược vòng 1
+        for (p in order) deal(p, hidden = true)   // thẻ úp (thẻ đặc biệt rút trúng lúc này cũng giữ, để ngửa)
+        for (p in order) deal(p, hidden = false)  // như Devil's Plan: 1 thẻ úp + 1 thẻ ngửa rồi cược vòng 1
         betRound = 1
         afterDeal()
     }
 
-    private fun drawNumber(): Int {
-        val i = deck.indexOfFirst { isNumber(it) }
-        return deck.removeAt(i)
-    }
-
-    private fun dealOpen(p: Int) {
+    /**
+     * Chia một thẻ số cho [p] (úp nếu [hidden]). Rút trúng thẻ đặc biệt: thẻ đầu tiên được giữ (× thì phải bỏ + hoặc −,
+     * không còn + − thì thẻ × bị bỏ), các thẻ đặc biệt sau đó trong cùng lượt rút bù bị bỏ; rút tiếp tới khi được thẻ số.
+     */
+    private fun deal(p: Int, hidden: Boolean) {
+        var specialTaken = false
         while (deck.isNotEmpty()) {
             val c = deck.removeAt(0)
-            if (isNumber(c)) { nums[p].add(c); openCards[p].add(c); return }
-            if (c >= SQRT_CARD) {
-                if (sqrtN[p] < 4) { sqrtN[p]++; openCards[p].add(c) }
-            } else if (ops[p].any { it != OP_MUL } && ops[p].count { it != OP_MUL } > pendingDiscard[p]) {
-                ops[p].add(OP_MUL); pendingDiscard[p]++; openCards[p].add(c)
+            if (isNumber(c)) {
+                if (hidden) nums[p].add(0, c) else { nums[p].add(c); openCards[p].add(c) }
+                return
             }
+            if (specialTaken) continue
+            specialTaken = true
+            if (c >= SQRT_CARD) { sqrtN[p]++; openCards[p].add(c) }
+            else if (ops[p].count { discardable(it) } > pendingDiscard[p]) { ops[p].add(OP_MUL); pendingDiscard[p]++; openCards[p].add(c) }
         }
     }
 
@@ -371,7 +385,7 @@ class HiLoGame(val players: Int = 8) : BoardGame, LeveledEngine, AutoOnTimeout {
         if (betRound == 1) {
             betRound = 2
             // thêm 2 thẻ ngửa rồi cược vòng 2 (đủ 4 thẻ số)
-            repeat(2) { for (p in (1..players).map { (dealer + it) % players }) if (active(p)) dealOpen(p) }
+            repeat(2) { for (p in (1..players).map { (dealer + it) % players }) if (active(p)) deal(p, hidden = false) }
             afterDeal()
         } else {
             phase = HiLoPhase.DECLARE
@@ -485,7 +499,7 @@ class HiLoGame(val players: Int = 8) : BoardGame, LeveledEngine, AutoOnTimeout {
 
     override fun timeoutMove(): Int = when (phase) {
         HiLoPhase.DEAL -> DEAL + Random.nextInt(1_000_000)
-        HiLoPhase.DISCARD -> DISCARD + ops[cur].first { it != OP_MUL }
+        HiLoPhase.DISCARD -> DISCARD + ops[cur].first { discardable(it) }
         HiLoPhase.BET -> if (toCall(cur) == 0) CALL else FOLD
         HiLoPhase.DECLARE -> DECLARE + SIDE_HIGH
         HiLoPhase.BUILD -> EXPR_FAIL            // luật: hết 90 giây chưa nộp biểu thức thì thua ván bài này
@@ -567,7 +581,7 @@ internal class HiLoBot(private val g: HiLoGame, private val lv: Int, private val
 
     private fun opponentOps(p: Int): IntArray {
         val o = ArrayList(g.ops[p])
-        repeat(g.pendingDiscard[p]) { o.remove(HiLoGame.OP_DIV) || o.remove(HiLoGame.OP_SUB) || o.remove(HiLoGame.OP_ADD) }
+        repeat(g.pendingDiscard[p]) { o.remove(HiLoGame.OP_SUB) || o.remove(HiLoGame.OP_ADD) }
         return o.take(3).toIntArray()
     }
 
@@ -575,13 +589,13 @@ internal class HiLoBot(private val g: HiLoGame, private val lv: Int, private val
     private fun share(o: DoubleArray) = if (lv >= 3) maxOf(o[0], o[1], o[2]) else maxOf(o[0], o[1])
 
     private fun discard(): Int {
-        val opts = g.ops[me].filter { it != HiLoGame.OP_MUL }.distinct()
+        val opts = g.ops[me].filter { HiLoGame.discardable(it) }.distinct()
         if (noisy() || lv == 0) return HiLoGame.DISCARD + opts[rnd.nextInt(opts.size)]
         var best = opts[0]; var bv = -1.0
         for (d in opts) {
             val o = ArrayList(g.ops[me]); o.remove(d)
             val rest = ArrayList(o)
-            repeat(g.pendingDiscard[me] - 1) { rest.remove(HiLoGame.OP_DIV) || rest.remove(HiLoGame.OP_SUB) || rest.remove(HiLoGame.OP_ADD) }
+            repeat(g.pendingDiscard[me] - 1) { rest.remove(HiLoGame.OP_SUB) || rest.remove(HiLoGame.OP_ADD) }
             val v = share(odds(rest.take(3).toIntArray(), maxOf(4, samples / 2)))
             if (v > bv) { bv = v; best = d }
         }
@@ -594,7 +608,7 @@ internal class HiLoBot(private val g: HiLoGame, private val lv: Int, private val
             val r = rnd.nextDouble()
             return when {
                 r < 0.12 && call > 0 -> HiLoGame.FOLD
-                r < 0.30 && g.canRaise(me) -> HiLoGame.RAISE + minOf(2, g.chips[me] - call).coerceAtLeast(1)
+                r < 0.30 && g.canRaise(me) -> HiLoGame.RAISE + minOf(2, g.raiseRoom(me)).coerceAtLeast(1)
                 else -> HiLoGame.CALL
             }
         }
@@ -603,7 +617,7 @@ internal class HiLoBot(private val g: HiLoGame, private val lv: Int, private val
         val nAct = (0 until g.players).count { g.active(it) }
         val fair = 1.0 / nAct
         val pot = g.pot
-        val room = g.chips[me] - call
+        val room = g.raiseRoom(me)
         fun raise(f: Double): Int {
             val r = (pot * f).toInt().coerceIn(1, room)
             return HiLoGame.RAISE + r

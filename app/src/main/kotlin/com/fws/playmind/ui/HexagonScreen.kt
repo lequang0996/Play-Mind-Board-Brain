@@ -90,7 +90,7 @@ fun HexagonScreen(app: PlayMindApp, vm: SessionViewModel, info: GameInfo, onExit
     val over = vm.phase == Phase.OVER
     BackHandler { if (over) onExit() else confirmLeave = true }
     val tm = rememberTextMeasurer()
-    val botName = stringResource(R.string.computer)
+    val botName = vm.hexBotName.ifEmpty { stringResource(R.string.computer) }
     val you = stringResource(R.string.hx_you)
 
     Column(Modifier.fillMaxSize()) {
@@ -100,7 +100,7 @@ fun HexagonScreen(app: PlayMindApp, vm: SessionViewModel, info: GameInfo, onExit
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 ScorePill(you, m.scores[0], m.caller == 0, Modifier.weight(1f))
                 Text(
-                    if (m.round > Hexagon.ROUNDS) stringResource(R.string.hx_extra) else stringResource(R.string.hx_round, m.round, Hexagon.ROUNDS),
+                    stringResource(R.string.hx_round, m.round, Hexagon.ROUNDS),
                     Modifier.clip(RoundedCornerShape(50)).background(HexPurple).padding(horizontal = 10.dp, vertical = 5.dp),
                     style = MaterialTheme.typography.labelMedium, color = Color.White, maxLines = 1,
                 )
@@ -220,7 +220,7 @@ private fun ScorePill(name: String, score: Int, calling: Boolean, modifier: Modi
             .padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(name, Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, color = pm.ink, maxLines = 1)
+        Text(name, Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, color = pm.ink, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
         Text("$score", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = if (score < 0) pm.danger else pm.ink)
     }
 }
