@@ -31,7 +31,8 @@ Cập nhật lần cuối: 1/12/2026. Chi tiết số đo xem `docs/BOT_GUIDE.md
 
 ## Đang chờ
 
-- g43 (`g43-xqnn6d`): xqnn-6d **xong** (31,6 triệu thế, val 0,0120 trên tập kiểm định có dữ liệu mới), đang là mạng đi kèm; A/B so xqnn-5, Pikafish 50k. Nếu không hơn: chép `tools/nn/results/xqnn-5.bin` về `core/src/main/resources/nn/xiangqi.bin`.
+- **g43** (1/12): xqnn-6d so xqnn-5 cùng 1 s **+22** (53,1%, 432 ván), cùng 50k nút +23 (53,2%); gộp 648 ván ~53% -> giữ xqnn-6d làm mạng đi kèm. Pikafish 50k 26,3% (0 thắng 84 hòa). Thang 5v4 92,9%, 6v5 77,9% (+219), đạt.
+- **Kết luận sau 6 vòng mạng:** Pikafish 50k đứng ở 26-28% (xqnn-2 → xqnn-6d), mỗi vòng chỉ +20-60 Elo trong nội bộ, không chuyển thành điểm trước Pikafish (luôn 0 thắng, chỉ hòa lặp). Thêm dữ liệu hay mạng to hơn không đủ; cần tăng sức tìm kiếm (tốc độ nút/giây, cắt tỉa, mở rộng) mới thu hẹp được ~170 Elo còn thiếu.
 
 ## Sắp làm
 
