@@ -109,6 +109,8 @@ jobs:
           cp "tools/nn/results/$tag.bin" "core/src/main/resources/nn/$game.bin"
           { echo "# $tag: game=$game games/proc=${{ matrix.games }} nodes=${{ matrix.nodes }} epochs=${{ matrix.epochs }} hidden=${{ matrix.hidden }} selfnet=${{ matrix.selfnet }} lam=${{ matrix.lam }} shards=$(ls data | wc -l) reuse=${{ matrix.reuse }} date=$(date -u +%F)"; cat train.log; } > "tools/nn/results/$tag.log"
           echo '```' >> "$GITHUB_STEP_SUMMARY"; cat "tools/nn/results/$tag.log" >> "$GITHUB_STEP_SUMMARY"; echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with: { name: "nnresult-${{ matrix.tag }}", path: "tools/nn/results/${{ matrix.tag }}.*", retention-days: 14 }
       - name: Commit vào main
         run: |
           git config user.name "github-actions[bot]"
@@ -117,7 +119,9 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Mạng đánh giá: ${{ matrix.tag }} (${{ matrix.game }})"
           for n in 1 2 3 4 5 6 7 8; do
-            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            # Nhiều dòng train cùng ghi <game>.bin: khi xung đột, giữ bản của job này (bench chọn mạng bằng nn:<tag>).
+            git pull --rebase -X theirs -q origin main && git push -q origin HEAD:main && exit 0
+            git rebase --abort 2>/dev/null || true
             sleep $((n * 15))
           done
           exit 1

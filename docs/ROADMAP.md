@@ -1,6 +1,6 @@
 # Lộ trình: đang làm, đang chờ, sắp làm
 
-Cập nhật lần cuối: 30/11/2026. Chi tiết số đo xem `docs/BOT_GUIDE.md` mục 13.
+Cập nhật lần cuối: 1/12/2026. Chi tiết số đo xem `docs/BOT_GUIDE.md` mục 13.
 
 ## Đang làm
 
@@ -11,7 +11,7 @@ Cập nhật lần cuối: 30/11/2026. Chi tiết số đo xem `docs/BOT_GUIDE.m
 - Vòng 5 `xqnn-5`: gộp dữ liệu xqnn-3 + xqnn-4 (~25 triệu thế), không sinh mới (nn.yml thêm `reuse=`, `shards=0`). Dữ liệu cũ hết hạn 3/12. **Xong** (30/11): 24,6 triệu thế, val 0,0116; đã thành mạng đi kèm; g41 A/B so xqnn-3, Pikafish 50k.
 - **g41** (30/11): xqnn-5 so xqnn-3 **+33** (54,7%, 432 ván, có ý nghĩa), cùng 50k nút −2 -> giữ xqnn-5. Pikafish 50k **28,4%** (1 thắng, 89 hòa). Thang 5v4 91,2%, 6v5 78,3% (+223) -> tổng ~1890, đạt.
 - Vòng 6 lần 1 (30/11) hỏng: cả hai job huấn luyện bị dừng vì hết bộ nhớ (script đổi toàn bộ dữ liệu sang int64, 12-16 GB) -> sửa `train_xiangqi.py` đổi theo lô; chạy lại, xqnn-6d dùng lại dữ liệu mới đã sinh (hết hạn 3/12).
-- Vòng 6 (đang huấn luyện): `xqnn-6w` lớp ẩn 256 trên dữ liệu gộp; `xqnn-6d` lớp ẩn 128 thêm dữ liệu mới tự đấu bằng xqnn-5. Khi xong: A/B cả hai so xqnn-5 (`nn:xqnn-5`), chọn bản tốt nhất làm mạng đi kèm, đo Pikafish 50k.
+- Vòng 6 lần 2 (30/11): **xqnn-6w xong** (lớp ẩn 256, val 0,0112 so 0,0116 của xqnn-5 cùng dữ liệu), nay là mạng đi kèm; g42 A/B so xqnn-5 (1 s, 2 s, 50k nút), Pikafish 50k. xqnn-6d huấn luyện xong nhưng commit xung đột ở xiangqi.bin nên mất -> nn.yml sửa (`-X theirs`, lưu artifact `nnresult-<tag>`), chạy lại xqnn-6d. Nếu xqnn-6w kém: chép `tools/nn/results/xqnn-5.bin` về `core/src/main/resources/nn/xiangqi.bin`.
 - Lỗi giao diện (báo cáo test 30/11, cờ vây trên máy hẹp/chữ to): thanh người chơi bị chữ xếp dọc, ép bàn cờ nhỏ. Đã sửa `PlayerBar` (thông tin phụ và trạng thái chuyển vào cột tên, mỗi dòng 1 dòng); chờ build CI và tester xác nhận.
 - g37 xong (30/11): thang cờ tướng với mạng ở TĐ/SV: 5v4 92,9%, 6v5 75,8%; Dễ đổi p0.8 -> tổng **1909**, đạt.
 - g36 xong (30/11): mạng **xqnn-2** so xqnn-1 cùng 1 s **+226** (78,6%, 432 ván), cùng 50k nút +178; so đánh giá thủ công cùng 1 s **+182** (74,1%). Trước Pikafish 50k: **25,9%** (160 ván, 0 thắng 83 hòa; xqnn-1 21,9%, thủ công 15%). -> **Bật mạng mặc định** cho Thách đấu và Siêu việt (`pm.xiangqi.nnmin`, mặc định 5; `pm.xq.nn=0` để tắt; spec bench `hand` = thủ công).
@@ -30,7 +30,8 @@ Cập nhật lần cuối: 30/11/2026. Chi tiết số đo xem `docs/BOT_GUIDE.m
 
 ## Đang chờ
 
-- Mạng vòng 6 `xqnn-6w`, `xqnn-6d` (nn.yml).
+- g42 (`g42-xqnn6w`): A/B xqnn-6w so xqnn-5, Pikafish 50k.
+- Mạng `xqnn-6d` (nn.yml, chạy lại). Khi xong: A/B so bản thắng của g42.
 
 ## Sắp làm
 
