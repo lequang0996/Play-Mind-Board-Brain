@@ -159,16 +159,16 @@ def main():
     perm = np.random.default_rng(1).permutation(n)
     nval = min(200_000, n // 20)
     val, tr = perm[:nval], perm[nval:]
-    us_t = torch.from_numpy(us.astype(np.int64))
-    them_t = torch.from_numpy(them.astype(np.int64))
-    tg_t = torch.from_numpy(target.astype(np.float32))
+    # Giữ chỉ số int16 trong bộ nhớ, đổi sang int64 theo từng lô (đổi cả mảng một lần tốn 16 GB với ~30 triệu thế).
+    tg = target.astype(np.float32)
+    del score, result, target
     net = Net(args.hidden)
     opt = torch.optim.Adam(net.parameters(), lr=args.lr)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=args.epochs)
 
     def loss_on(idx):
-        out = net(us_t[idx], them_t[idx])
-        return torch.mean((torch.sigmoid(out) - tg_t[idx]) ** 2)
+        out = net(torch.from_numpy(us[idx].astype(np.int64)), torch.from_numpy(them[idx].astype(np.int64)))
+        return torch.mean((torch.sigmoid(out) - torch.from_numpy(tg[idx])) ** 2)
 
     for ep in range(args.epochs):
         net.train()
@@ -176,7 +176,7 @@ def main():
         order = tr[rng.permutation(len(tr))]
         tot, cnt = 0.0, 0
         for s in range(0, len(order), args.batch):
-            idx = torch.from_numpy(order[s : s + args.batch])
+            idx = order[s : s + args.batch]
             loss = loss_on(idx)
             opt.zero_grad()
             loss.backward()
@@ -189,7 +189,7 @@ def main():
         sched.step()
         net.eval()
         with torch.no_grad():
-            vl = sum(loss_on(torch.from_numpy(val[s : s + 65536])).item() * len(val[s : s + 65536])
+            vl = sum(loss_on(val[s : s + 65536]).item() * len(val[s : s + 65536])
                      for s in range(0, nval, 65536)) / nval
         print(f"epoch {ep + 1}/{args.epochs} train {tot / cnt:.5f} val {vl:.5f} ({time.time() - t0:.0f} s)", flush=True)
     export(net, args.out)

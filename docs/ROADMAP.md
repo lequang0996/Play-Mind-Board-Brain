@@ -10,6 +10,7 @@ Cập nhật lần cuối: 30/11/2026. Chi tiết số đo xem `docs/BOT_GUIDE.m
 - Vòng 4 `xqnn-4` (30/11): nhãn 16000 nút nhưng chỉ 9/20 máy kịp (7,26 triệu thế). **g40: so xqnn-3 −76 (cùng 1 s, 432 ván), −115 (cùng 50k nút)** -> bỏ, trả lại xqnn-3. Pikafish 50k 28,1% (0 thắng, 90 hòa; nhiễu so 26,6%). Thang 5v4 97,1%, 6v5 81,7% (với xqnn-4).
 - Vòng 5 `xqnn-5`: gộp dữ liệu xqnn-3 + xqnn-4 (~25 triệu thế), không sinh mới (nn.yml thêm `reuse=`, `shards=0`). Dữ liệu cũ hết hạn 3/12. **Xong** (30/11): 24,6 triệu thế, val 0,0116; đã thành mạng đi kèm; g41 A/B so xqnn-3, Pikafish 50k.
 - **g41** (30/11): xqnn-5 so xqnn-3 **+33** (54,7%, 432 ván, có ý nghĩa), cùng 50k nút −2 -> giữ xqnn-5. Pikafish 50k **28,4%** (1 thắng, 89 hòa). Thang 5v4 91,2%, 6v5 78,3% (+223) -> tổng ~1890, đạt.
+- Vòng 6 lần 1 (30/11) hỏng: cả hai job huấn luyện bị dừng vì hết bộ nhớ (script đổi toàn bộ dữ liệu sang int64, 12-16 GB) -> sửa `train_xiangqi.py` đổi theo lô; chạy lại, xqnn-6d dùng lại dữ liệu mới đã sinh (hết hạn 3/12).
 - Vòng 6 (đang huấn luyện): `xqnn-6w` lớp ẩn 256 trên dữ liệu gộp; `xqnn-6d` lớp ẩn 128 thêm dữ liệu mới tự đấu bằng xqnn-5. Khi xong: A/B cả hai so xqnn-5 (`nn:xqnn-5`), chọn bản tốt nhất làm mạng đi kèm, đo Pikafish 50k.
 - Lỗi giao diện (báo cáo test 30/11, cờ vây trên máy hẹp/chữ to): thanh người chơi bị chữ xếp dọc, ép bàn cờ nhỏ. Đã sửa `PlayerBar` (thông tin phụ và trạng thái chuyển vào cột tên, mỗi dòng 1 dòng); chờ build CI và tester xác nhận.
 - g37 xong (30/11): thang cờ tướng với mạng ở TĐ/SV: 5v4 92,9%, 6v5 75,8%; Dễ đổi p0.8 -> tổng **1909**, đạt.
