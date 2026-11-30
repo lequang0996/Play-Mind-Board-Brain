@@ -3,8 +3,15 @@ name: Build
 on:
   push:
     branches: [main]
+    # đợt đo bot, huấn luyện mạng, tài liệu không đổi app: không cần build
+    paths-ignore: ["docs/**", "tools/bot-bench/**", "tools/nn/**", "**/*.md"]
   pull_request:
   workflow_dispatch:
+
+# Chỉ build bản mới nhất: push mới thì hủy bản cũ đang chờ / đang chạy (bản mới đã có đủ code).
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
 
 env:
   GRADLE_VERSION: "8.14.3"
