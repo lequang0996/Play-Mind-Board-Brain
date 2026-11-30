@@ -6,7 +6,7 @@
 #   Mọi dòng thêm được props=k1=v1;k2=v2 (thuộc tính hệ thống, ví dụ pm.level.chess.5=n15000 để thử cấu hình cấp).
 # Cấp: 0 Dễ, 1 Trung bình, 2 Khá, 3 Giỏi, 4 Cao thủ, 5 Thách đấu, 6 Siêu việt.
 tag=g39-hilo-hexagon
-note=Luật mới theo yêu cầu 30/11. Công thức cao thấp: trận 5 ván bài (nhiều chip nhất thắng), thẻ úp tự bỏ qua thẻ đặc biệt, × chỉ bỏ + hoặc −, thẻ đặc biệt thứ hai trong lượt rút bù bị bỏ, mức cược giới hạn bởi người ít chip nhất. Lục giác trí nhớ: 3 vòng, hòa là hòa. Đo lại 6 cặp kề (chuẩn may rủi cho Cao thấp; Lục giác: Siêu việt ≥ 30% trước bot tham chiếu).
+note=Luật mới người dùng chốt 30/11. Công thức cao thấp: trận 5 ván bài (nhiều chip nhất thắng); vòng 1: 1 thẻ úp + 1 thẻ số ngửa, cược; vòng 2, 3: mỗi vòng 1 thẻ ngửa rồi cược (√: giữ √ + 1 thẻ số; ×: giữ ×, 1 thẻ số, bỏ + hoặc −; cả hai: bỏ ×); √ dùng tùy chọn; mức cược giới hạn bởi người ít chip nhất. Lục giác trí nhớ: 3 vòng, hòa là hòa. Đo lại 6 cặp kề (chuẩn may rủi cho Cao thấp; Lục giác: Siêu việt ≥ 30% trước bot tham chiếu).
 ladder hilo 1 0 pairs=200 ms=1000 shards=3
 ladder hilo 2 1 pairs=200 ms=1000 shards=3
 ladder hilo 3 2 pairs=200 ms=1000 shards=3

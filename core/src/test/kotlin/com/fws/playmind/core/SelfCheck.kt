@@ -292,6 +292,7 @@ fun main() {
         expect("hilo: 8 × 3 ÷ 1 − 4 = 20", near(HiLoGame.evaluate(intArrayOf(8, 3, 1, 4), 0, intArrayOf(M, D, S)), 20.0))
         expect("hilo: 10 × 6 ÷ √4 − 9 = 21", near(HiLoGame.evaluate(intArrayOf(10, 6, 4, 9), 4, intArrayOf(M, D, S)), 21.0))
         expect("hilo: √9 ÷ 6 × 10 − 4 = 1", near(HiLoGame.evaluate(intArrayOf(9, 6, 10, 4), 1, intArrayOf(D, M, S)), 1.0))
+        expect("hilo: can tuy chon (2 the can, dung 0 can van hop le)", !HiLoGame.valueOf(HiLoGame.code(0, 0, 0), intArrayOf(1, 2, 3, 4), intArrayOf(A, S, D), 2).isNaN())
         expect("hilo: chia cho 0 khong hop le", HiLoGame.evaluate(intArrayOf(5, 0, 1, 1), 0, intArrayOf(D, A, A)).isNaN())
         // ví dụ trong ảnh: 4 thẻ 10, 6, 4, 9 với × ÷ − và một √ ghép được đúng 1 (√9 ÷ 6 × 10 − 4)
         val d = HiLoGame.best(intArrayOf(10, 6, 4, 9), intArrayOf(M, D, S), 1)
@@ -307,7 +308,7 @@ fun main() {
                 if (g.phase == HiLoPhase.DEAL || g.phase == HiLoPhase.OVER) if (g.chips.sum() != HiLoGame.START_CHIPS * g.players) okChips = false
                 if (g.phase == HiLoPhase.BET) for (p in 0 until g.players) if (g.active(p)) {
                     // luật 30/11: luôn đúng 3 phép, không bao giờ bỏ ÷, đủ 2 hoặc 4 thẻ số
-                    if (g.ops[p].size != 3 || HiLoGame.OP_DIV !in g.ops[p] || g.pendingDiscard[p] != 0 || g.nums[p].size !in intArrayOf(2, 4)) okOps = false
+                    if (g.ops[p].size != 3 || HiLoGame.OP_DIV !in g.ops[p] || g.pendingDiscard[p] != 0 || g.nums[p].size !in intArrayOf(2, 3, 4) || g.sqrtN[p] > g.betRound - 1 || g.ops[p].count { it == HiLoGame.OP_MUL } > g.betRound - 1) okOps = false
                 }
                 if (g.phase == HiLoPhase.BET) { val cap = (0 until g.players).filter { g.active(it) }.minOf { g.chips[it] + g.roundBet[it] }; if (g.currentBet > cap) okCap = false }
                 if (g.hand > HiLoGame.MAX_HANDS) okHands = false

@@ -24,10 +24,13 @@ class HiLoShowdown(
  * lấy ×) thành một biểu thức, cộng thêm √ cho từng số nếu có thẻ √; cửa High thắng khi kết quả gần 20 nhất, cửa Low gần 1 nhất.
  *
  * Bộ bài: thẻ số 0..10 ở 4 chất (vàng > bạc > đồng > đen, dùng xét hòa) = 44 thẻ, cùng 4 thẻ × và 4 thẻ √.
- * Một ván (theo Devil's Plan mùa 1): góp ante; mỗi người 1 thẻ số úp và 1 thẻ ngửa; vòng cược 1; thêm 2 thẻ ngửa; vòng cược 2; chọn cửa kín
- * (High / Low / Swing); lập biểu thức (Swing: hai biểu thức, phải thắng cả hai cửa); lật bài, chia pot (mỗi cửa một nửa).
- * Thẻ úp luôn là thẻ số (thẻ đặc biệt tự bị bỏ qua, để lại trong bộ bài). Rút trúng thẻ đặc biệt khi chia thẻ ngửa: giữ thẻ
- * đó và rút tiếp tới khi được thẻ số; trong lượt rút bù đó, thẻ đặc biệt thứ hai trở đi bị bỏ. Thẻ ×: bắt buộc bỏ + hoặc − (không bỏ ÷); không còn + − để bỏ thì thẻ × bị bỏ.
+ * Một ván (luật người dùng chốt 30/11):
+ *  - Vòng 1: góp ante 1 chip; ai cũng có + − ÷; mỗi người 1 thẻ số úp và 1 thẻ số ngửa (thẻ đặc biệt tự bỏ qua); cược vòng 1.
+ *  - Vòng 2 và 3: mỗi vòng thêm 1 thẻ ngửa, rồi cược. Rút trúng √: giữ √ và rút ngay 1 thẻ số. Rút trúng ×: giữ ×, rút ngay
+ *    1 thẻ số và bỏ + hoặc − (không bỏ ÷; không còn + − thì bỏ ×). Rút trúng cả √ và × trong cùng lượt: bỏ ×, giữ √, nhận
+ *    thẻ số. Thẻ đặc biệt cùng loại rút thêm trong lượt đó bị bỏ.
+ *  - Sau vòng 3: chọn cửa kín (High / Low / Swing) và lập biểu thức, thẻ úp vẫn úp; vòng 4 lật bài, chia pot (mỗi cửa một nửa).
+ * Biểu thức: đúng 4 số nối bằng đúng 3 dấu đang có; thẻ √ dùng tùy chọn (đặt trước số nào cũng được, hoặc không dùng).
  * Mức cược: tổng cược mỗi vòng của một người không vượt số chip của người ít chip nhất còn trong ván.
  * Trận đấu: [MAX_HANDS] ván bài, hết thì ai nhiều chip nhất thắng (hết chip giữa chừng thì ra khỏi bàn).
  * Tính theo thứ tự thông thường (× ÷ trước + −), không có ngoặc; chia cho 0 là biểu thức không hợp lệ.
@@ -104,15 +107,15 @@ class HiLoGame(val players: Int = 8) : BoardGame, LeveledEngine, AutoOnTimeout {
         fun valueOf(code: Int, cards: IntArray, ops: IntArray, sqrtN: Int): Double {
             if (code !in 0 until CODES || cards.size != 4 || ops.size != 3) return Double.NaN
             val mask = code % 16; val op = (code / 16) % 6; val pm = code / 96
-            if (Integer.bitCount(mask) != sqrtN) return Double.NaN
+            if (Integer.bitCount(mask) > sqrtN) return Double.NaN   // √ tùy chọn: dùng tối đa số thẻ √ đang có
             val p = PERM4[pm]; val q = PERM3[op]
             val v = IntArray(4) { value(cards[p[it]]) }
             val o = IntArray(3) { ops[q[it]] }
             return evaluate(v, mask, o)
         }
 
-        /** Mặt nạ √ hợp lệ cho [k] thẻ √. */
-        fun masks(k: Int): IntArray = (0 until 16).filter { Integer.bitCount(it) == k }.toIntArray()
+        /** Mặt nạ √ hợp lệ khi có [k] thẻ √ (√ tùy chọn: 0..k căn). */
+        fun masks(k: Int): IntArray = (0 until 16).filter { Integer.bitCount(it) <= k }.toIntArray()
 
         /** Khoảng cách nhỏ nhất tới 20 và tới 1 cùng mã biểu thức đạt được: [bestHiDist, bestLoDist] và [hiCode, loCode]. */
         fun best(cards: IntArray, ops: IntArray, sqrtN: Int, codesOut: IntArray? = null): DoubleArray {
@@ -332,28 +335,29 @@ class HiLoGame(val players: Int = 8) : BoardGame, LeveledEngine, AutoOnTimeout {
         deck = ArrayList((0 until CARDS).toList()); deck.shuffle(Random(seed))
         val order = (1..players).map { (dealer + it) % players }.filter { inHand[it] }
         for (p in order) deal(p, hidden = true)   // thẻ úp: tự bỏ qua thẻ đặc biệt (người dùng xác nhận 30/11)
-        for (p in order) deal(p, hidden = false)  // như Devil's Plan: 1 thẻ úp + 1 thẻ ngửa rồi cược vòng 1
+        for (p in order) { val i = deck.indexOfFirst { isNumber(it) }; val c = deck.removeAt(i); nums[p].add(c); openCards[p].add(c) }   // vòng 1: 1 thẻ số ngửa
         betRound = 1
         afterDeal()
     }
 
     /**
-     * Chia một thẻ số cho [p]. Thẻ úp ([hidden]): lấy thẻ số đầu tiên, thẻ đặc biệt để lại trong bộ bài. Thẻ ngửa: thẻ đặc biệt đầu tiên được giữ (× thì phải bỏ + hoặc −,
-     * không còn + − thì thẻ × bị bỏ), các thẻ đặc biệt sau đó trong cùng lượt rút bù bị bỏ; rút tiếp tới khi được thẻ số.
+     * Chia một thẻ số cho [p]. Thẻ úp ([hidden]): lấy thẻ số đầu tiên, thẻ đặc biệt để lại trong bộ bài. Thẻ ngửa (vòng 2, 3):
+     * rút tới khi được thẻ số; trong lượt đó có √ thì giữ một √ (bỏ ×), chỉ có × thì giữ × (phải bỏ + hoặc −; không còn thì bỏ ×),
+     * các thẻ đặc biệt thừa bị bỏ.
      */
     private fun deal(p: Int, hidden: Boolean) {
         if (hidden) { val i = deck.indexOfFirst { isNumber(it) }; if (i >= 0) nums[p].add(0, deck.removeAt(i)); return }
-        var specialTaken = false
+        var sq = -1; var mul = -1
         while (deck.isNotEmpty()) {
             val c = deck.removeAt(0)
             if (isNumber(c)) {
-                if (hidden) nums[p].add(0, c) else { nums[p].add(c); openCards[p].add(c) }
+                // có √ (dù có cả ×) thì giữ √ và bỏ ×; chỉ có × thì giữ × (phải bỏ + hoặc −)
+                if (sq >= 0) { sqrtN[p]++; openCards[p].add(sq) }
+                else if (mul >= 0 && ops[p].count { discardable(it) } > pendingDiscard[p]) { ops[p].add(OP_MUL); pendingDiscard[p]++; openCards[p].add(mul) }
+                nums[p].add(c); openCards[p].add(c)
                 return
             }
-            if (specialTaken) continue
-            specialTaken = true
-            if (c >= SQRT_CARD) { sqrtN[p]++; openCards[p].add(c) }
-            else if (ops[p].count { discardable(it) } > pendingDiscard[p]) { ops[p].add(OP_MUL); pendingDiscard[p]++; openCards[p].add(c) }
+            if (c >= SQRT_CARD) { if (sq < 0) sq = c } else if (mul < 0) mul = c
         }
     }
 
@@ -383,10 +387,10 @@ class HiLoGame(val players: Int = 8) : BoardGame, LeveledEngine, AutoOnTimeout {
     }
 
     private fun endBetting() {
-        if (betRound == 1) {
-            betRound = 2
-            // thêm 2 thẻ ngửa rồi cược vòng 2 (đủ 4 thẻ số)
-            repeat(2) { for (p in (1..players).map { (dealer + it) % players }) if (active(p)) deal(p, hidden = false) }
+        if (betRound < 3) {
+            betRound++
+            // vòng 2, 3: mỗi vòng thêm 1 thẻ ngửa rồi cược (sau vòng 3 đủ 4 thẻ số)
+            for (p in (1..players).map { (dealer + it) % players }) if (active(p)) deal(p, hidden = false)
             afterDeal()
         } else {
             phase = HiLoPhase.DECLARE
