@@ -8,7 +8,7 @@ Cập nhật lần cuối: 30/11/2026. Chi tiết số đo xem `docs/BOT_GUIDE.m
 - Sudoku **mỗi ngày một đề** (người dùng chọn 30/11): đề cố định theo ngày (`SudokuGame.daily`), lưu tiến độ, thoát ra không tính thua, xong thì chờ 0 giờ hôm sau; bỏ nút "Chơi lại". Mốc ngày mới của mọi game và điểm danh là 0 giờ theo giờ máy (`WalletRepo.today()`), đã đúng sẵn.
 - g38 xong (30/11): **xqnn-3** so xqnn-2 cùng 1 s **+64** (59,1%, 432 ván, có ý nghĩa), cùng 50k nút −16 -> giữ xqnn-3. Pikafish 50k: 26,6% (0 thắng, 85 hòa) — gần như không đổi so với xqnn-2. Thang: 5v4 92,1%, 6v5 74,6%, tổng **1876**, đạt.
 - Vòng 4 `xqnn-4` (30/11): nhãn 16000 nút nhưng chỉ 9/20 máy kịp (7,26 triệu thế). **g40: so xqnn-3 −76 (cùng 1 s, 432 ván), −115 (cùng 50k nút)** -> bỏ, trả lại xqnn-3. Pikafish 50k 28,1% (0 thắng, 90 hòa; nhiễu so 26,6%). Thang 5v4 97,1%, 6v5 81,7% (với xqnn-4).
-- Vòng 5 `xqnn-5`: gộp dữ liệu xqnn-3 + xqnn-4 (~25 triệu thế), không sinh mới (nn.yml thêm `reuse=`, `shards=0`). Dữ liệu cũ hết hạn 3/12.
+- Vòng 5 `xqnn-5`: gộp dữ liệu xqnn-3 + xqnn-4 (~25 triệu thế), không sinh mới (nn.yml thêm `reuse=`, `shards=0`). Dữ liệu cũ hết hạn 3/12. **Xong** (30/11): 24,6 triệu thế, val 0,0116; đã thành mạng đi kèm; g41 A/B so xqnn-3, Pikafish 50k.
 - Lỗi giao diện (báo cáo test 30/11, cờ vây trên máy hẹp/chữ to): thanh người chơi bị chữ xếp dọc, ép bàn cờ nhỏ. Đã sửa `PlayerBar` (thông tin phụ và trạng thái chuyển vào cột tên, mỗi dòng 1 dòng); chờ build CI và tester xác nhận.
 - g37 xong (30/11): thang cờ tướng với mạng ở TĐ/SV: 5v4 92,9%, 6v5 75,8%; Dễ đổi p0.8 -> tổng **1909**, đạt.
 - g36 xong (30/11): mạng **xqnn-2** so xqnn-1 cùng 1 s **+226** (78,6%, 432 ván), cùng 50k nút +178; so đánh giá thủ công cùng 1 s **+182** (74,1%). Trước Pikafish 50k: **25,9%** (160 ván, 0 thắng 83 hòa; xqnn-1 21,9%, thủ công 15%). -> **Bật mạng mặc định** cho Thách đấu và Siêu việt (`pm.xiangqi.nnmin`, mặc định 5; `pm.xq.nn=0` để tắt; spec bench `hand` = thủ công).
@@ -27,7 +27,7 @@ Cập nhật lần cuối: 30/11/2026. Chi tiết số đo xem `docs/BOT_GUIDE.m
 
 ## Đang chờ
 
-- Mạng `xqnn-5` (nn.yml). Khi xong: A/B so xqnn-3, Pikafish 50k.
+- g41 (`g41-xqnn5`): A/B xqnn-5 so xqnn-3, Pikafish 50k, thang 5v4/6v5. Nếu kém hơn: chép `tools/nn/results/xqnn-3.bin` về `core/src/main/resources/nn/xiangqi.bin`.
 
 ## Sắp làm
 
