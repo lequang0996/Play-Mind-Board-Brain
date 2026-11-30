@@ -1,0 +1,13 @@
+# xqnn-6w: game=xiangqi games/proc=0 nodes=0 epochs=10 hidden=256 selfnet=0 lam=0.7 shards=2 reuse=46301208035:xqnn-3,46341736120:xqnn-4 date=2026-11-30
+đọc 24574846 thế (khác nhau) từ 116 tệp
+epoch 1/10 train 0.01516 val 0.01248 (1245 s)
+epoch 2/10 train 0.01218 val 0.01199 (2062 s)
+epoch 3/10 train 0.01183 val 0.01180 (2886 s)
+epoch 4/10 train 0.01160 val 0.01163 (3715 s)
+epoch 5/10 train 0.01143 val 0.01153 (4546 s)
+epoch 6/10 train 0.01128 val 0.01148 (5380 s)
+epoch 7/10 train 0.01115 val 0.01137 (6199 s)
+epoch 8/10 train 0.01104 val 0.01131 (7033 s)
+epoch 9/10 train 0.01095 val 0.01123 (7867 s)
+epoch 10/10 train 0.01089 val 0.01120 (8702 s)
+ghi tools/nn/results/xqnn-6w.bin: 711444 byte
