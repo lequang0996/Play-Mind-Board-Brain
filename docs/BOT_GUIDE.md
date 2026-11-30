@@ -1000,7 +1000,7 @@ hơn các cấp dưới đúng khoảng. Cờ vua đạt: Stockfish `UCI_Elo` 28
 | Game | Tổng Elo Dễ → Siêu việt | Lệch so với cờ vua | Siêu việt vs tham chiếu ×8 thời gian | Siêu việt so với chuẩn cờ vua |
 |---|---|---|---|---|
 | Cờ vua | 1877 (g16) | chuẩn | không cần | đạt (Stockfish 2800: 58,3%) |
-| Cờ tướng | 1878 (g26, thủ công); g38 mạng xqnn-3 ở Thách đấu, Siêu việt + Dễ p0.8: +464, +298, +356, +144, +427, +187 -> **1876** | — | không cần (có engine chuẩn) | thang đạt; Siêu việt trước Pikafish 50k: 25,9% (xqnn-2, g36), 26,6% (xqnn-3, g38, 0 thắng 85 hòa); mục tiêu ngang sức chưa đạt |
+| Cờ tướng | 1878 (g26, thủ công); g38 mạng xqnn-3 ở Thách đấu, Siêu việt + Dễ p0.8: +464, +298, +356, +144, +427, +187 -> **1876** | — | không cần (có engine chuẩn) | thang đạt; Siêu việt trước Pikafish 50k: 25,9% (xqnn-2, g36), 26,6% (xqnn-3, g38, 0 thắng 85 hòa); xqnn-4 (g40) yếu hơn xqnn-3 −76 -> bỏ; mục tiêu ngang sức chưa đạt |
 | Cờ caro (và caro mù) | 1770 (g11, g12) | −107 | 32,4% (g27) | **đạt** |
 | Quoridor | 2031 (g22, g24, thủ công); g34 mạng mọi cấp 1438; g35 mạng ở Thách đấu, Siêu việt + Dễ p0.9: +304, +395, +331, +166, +317, +439 -> **1952** | đạt | 35,2% (g34, có mạng) | **đạt** |
 | Wall Go | **1946** (g34, thang mới: +464, +237, +395, +331, +227, +292) | đạt | 23,9% ở 2 s (g32); **32,1% ở 4 s** (g34, 360 ván; g30 33,3% / 240 ván) -> gộp ~32,6% | **đạt** (×8 tính ở 4 s, gần thời gian app 7 s) |

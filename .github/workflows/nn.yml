@@ -22,6 +22,7 @@ jobs:
     outputs:
       gen: ${{ steps.p.outputs.gen }}
       train: ${{ steps.p.outputs.train }}
+      hasgen: ${{ steps.p.outputs.hasgen }}
     steps:
       - uses: actions/checkout@v5
       - id: p
@@ -34,16 +35,18 @@ jobs:
               if not line.startswith("train "):
                   continue
               kv = dict(t.split("=", 1) for t in line.split()[1:])
-              kv.setdefault("selfnet", "0"); kv.setdefault("lam", "0.7"); kv.setdefault("epochs", "30")
+              kv.setdefault("selfnet", "0"); kv.setdefault("lam", "0.7"); kv.setdefault("epochs", "30"); kv.setdefault("reuse", "")
               jobs.append(kv)
           gen = [{"tag": j["tag"], "game": j["game"], "games": j["games"], "nodes": j["nodes"], "selfnet": j["selfnet"], "shard": s}
                  for j in jobs for s in range(int(j["shards"]))]
-          print("gen=" + json.dumps({"include": gen}))
+          print("hasgen=" + ("1" if gen else "0"))
+          print("gen=" + json.dumps({"include": gen or [{"tag": "-", "shard": 0}]}))
           print("train=" + json.dumps({"include": jobs}))
           EOF
 
   datagen:
     needs: plan
+    if: needs.plan.outputs.hasgen == '1'
     runs-on: ubuntu-latest
     timeout-minutes: 340
     strategy:
@@ -73,7 +76,7 @@ jobs:
     if: always() && needs.plan.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 340
-    permissions: { contents: write }
+    permissions: { contents: write, actions: read }
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.plan.outputs.train) }}
@@ -84,7 +87,16 @@ jobs:
       - name: Cài PyTorch (CPU)
         run: pip install --quiet numpy torch --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
       - uses: actions/download-artifact@v4
+        if: needs.plan.outputs.hasgen == '1'
         with: { path: data, pattern: "nndata-${{ matrix.tag }}-*" }
+      - name: Dùng lại dữ liệu cũ (reuse=<run id>:<tag>,...)
+        if: matrix.reuse != ''
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          for r in $(echo "${{ matrix.reuse }}" | tr ',' ' '); do
+            gh run download "${r%%:*}" -R "${{ github.repository }}" -p "nndata-${r#*:}-*" -D "data/reuse-${r#*:}"
+          done
+          find data -name '*.txt' | wc -l
       - name: Huấn luyện
         run: |
           tag="${{ matrix.tag }}"; game="${{ matrix.game }}"
@@ -95,7 +107,7 @@ jobs:
             python tools/nn/train_sparse.py "$game" data "tools/nn/results/$tag.bin" --epochs "${{ matrix.epochs }}" --hidden "${{ matrix.hidden }}" --lam "${{ matrix.lam }}" | tee train.log
           fi
           cp "tools/nn/results/$tag.bin" "core/src/main/resources/nn/$game.bin"
-          { echo "# $tag: game=$game games/proc=${{ matrix.games }} nodes=${{ matrix.nodes }} epochs=${{ matrix.epochs }} hidden=${{ matrix.hidden }} selfnet=${{ matrix.selfnet }} lam=${{ matrix.lam }} shards=$(ls data | wc -l) date=$(date -u +%F)"; cat train.log; } > "tools/nn/results/$tag.log"
+          { echo "# $tag: game=$game games/proc=${{ matrix.games }} nodes=${{ matrix.nodes }} epochs=${{ matrix.epochs }} hidden=${{ matrix.hidden }} selfnet=${{ matrix.selfnet }} lam=${{ matrix.lam }} shards=$(ls data | wc -l) reuse=${{ matrix.reuse }} date=$(date -u +%F)"; cat train.log; } > "tools/nn/results/$tag.log"
           echo '```' >> "$GITHUB_STEP_SUMMARY"; cat "tools/nn/results/$tag.log" >> "$GITHUB_STEP_SUMMARY"; echo '```' >> "$GITHUB_STEP_SUMMARY"
       - name: Commit vào main
         run: |
