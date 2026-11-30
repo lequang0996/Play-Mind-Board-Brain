@@ -249,6 +249,7 @@
     <string name="notice_opp_left">对手已离开房间。</string>
     <string name="notice_permission">需要权限才能查找附近的玩家，你可以在系统设置中允许。</string>
     <string name="notice_room_taken">已有其他人先加入该房间，或房间已关闭。</string>
+    <string name="notice_sudoku_done">你已完成今天的数独，新题将在午夜 0 点开放。</string>
     <string name="notice_title">提示</string>
     <string name="notice_unverified">未能与对手核对结果，因此不发放奖励。</string>
     <string name="ok">确定</string>
@@ -314,6 +315,7 @@
     <string name="sd_lost">挑战失败</string>
     <string name="sd_lost_text">超时：未在规定时间内操作。</string>
     <string name="sd_notes">笔记</string>
+    <string name="sd_progress">今天的题目进行中：%d/81 格。</string>
     <string name="sd_won">解开了！</string>
     <string name="sd_won_text">用时 %1$s · 失误 %2$d 次</string>
     <string name="search">搜索</string>

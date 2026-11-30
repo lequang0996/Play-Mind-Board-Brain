@@ -250,6 +250,7 @@
     <string name="notice_opp_left">Your opponent left the room.</string>
     <string name="notice_permission">Permission is needed to find players nearby. You can allow it in the app settings.</string>
     <string name="notice_room_taken">Someone else joined this room first, or it has closed.</string>
+    <string name="notice_sudoku_done">You have finished today\'s Sudoku. A new puzzle arrives at midnight.</string>
     <string name="notice_title">Notice</string>
     <string name="notice_unverified">The result couldn\'t be verified with your opponent, so no reward was given.</string>
     <string name="ok">OK</string>
@@ -315,6 +316,7 @@
     <string name="sd_lost">Game over</string>
     <string name="sd_lost_text">Time ran out: no move was made in time.</string>
     <string name="sd_notes">Notes</string>
+    <string name="sd_progress">Today\'s puzzle in progress: %d/81 cells.</string>
     <string name="sd_won">Solved!</string>
     <string name="sd_won_text">Time %1$s · %2$d mistakes</string>
     <string name="search">Search</string>

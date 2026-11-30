@@ -249,6 +249,7 @@
     <string name="notice_opp_left">相手がルームを退出しました。</string>
     <string name="notice_permission">近くのプレイヤーを探すには権限が必要です。アプリの設定で許可できます。</string>
     <string name="notice_room_taken">ほかの人が先にこのルームに参加したか、ルームが閉じられました。</string>
+    <string name="notice_sudoku_done">今日の数独は終了しました。新しい問題は午前 0 時に出ます。</string>
     <string name="notice_title">お知らせ</string>
     <string name="notice_unverified">相手と結果を照合できなかったため、報酬は付与されませんでした。</string>
     <string name="ok">OK</string>
@@ -314,6 +315,7 @@
     <string name="sd_lost">ゲームオーバー</string>
     <string name="sd_lost_text">時間切れ：制限時間内に操作がありませんでした。</string>
     <string name="sd_notes">メモ</string>
+    <string name="sd_progress">今日の問題を解いています：%d/81 マス。</string>
     <string name="sd_won">クリア！</string>
     <string name="sd_won_text">タイム %1$s ・ ミス %2$d 回</string>
     <string name="search">検索</string>

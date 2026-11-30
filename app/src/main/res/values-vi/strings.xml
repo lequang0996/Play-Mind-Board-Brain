@@ -249,6 +249,7 @@
     <string name="notice_opp_left">Đối thủ đã rời phòng.</string>
     <string name="notice_permission">Cần cấp quyền để tìm người chơi ở gần. Bạn có thể cho phép trong phần cài đặt ứng dụng.</string>
     <string name="notice_room_taken">Phòng đã có người vào trước hoặc đã đóng.</string>
+    <string name="notice_sudoku_done">Bạn đã chơi xong Sudoku hôm nay. Đề mới có lúc 0 giờ ngày mai.</string>
     <string name="notice_title">Thông báo</string>
     <string name="notice_unverified">Không thể đối chiếu kết quả với đối thủ nên không có thưởng.</string>
     <string name="ok">OK</string>
@@ -314,6 +315,7 @@
     <string name="sd_lost">Thua rồi</string>
     <string name="sd_lost_text">Hết thời gian: bạn không thao tác kịp trong thời gian cho phép.</string>
     <string name="sd_notes">Ghi chú</string>
+    <string name="sd_progress">Đề hôm nay đang giải dở: %d/81 ô.</string>
     <string name="sd_won">Giải xong!</string>
     <string name="sd_won_text">Thời gian %1$s · %2$d lỗi</string>
     <string name="search">Tìm kiếm</string>

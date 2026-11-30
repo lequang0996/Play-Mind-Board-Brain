@@ -127,8 +127,8 @@ fun SudokuScreen(app: PlayMindApp, vm: SessionViewModel, info: GameInfo, onExit:
         PmDialog(
             title = stringResource(if (won) R.string.sd_won else R.string.sd_lost),
             text = if (won) stringResource(R.string.sd_won_text, fmtTime(vm.sudokuSeconds), g.mistakes) else stringResource(R.string.sd_lost_text),
-            confirm = stringResource(R.string.play_again), onConfirm = { vm.rematch() },
-            dismiss = stringResource(R.string.back_to_lobby), onDismiss = exit,
+            // mỗi ngày một đề: không có "chơi lại", đề mới lúc 0 giờ
+            confirm = stringResource(R.string.back_to_lobby), onConfirm = exit,
             tone = if (won) DialogTone.GEM else DialogTone.WARN,
             icon = if (won) Ic.Trophy else Ic.Heart,
             body = {

@@ -64,7 +64,7 @@ import kotlin.random.Random
 enum class Mode { NONE, BOT, LOCAL, SOLO, HOST_NEARBY, HOST_NET, JOIN_NEARBY, JOIN_NET }
 enum class Phase { IDLE, ROOM, PLAYING, OVER }
 enum class Opp { NONE, HUMAN, COMPUTER, HIDDEN_BOT }
-enum class Notice { NONE, NOT_ENOUGH, PERMISSION, CONN_LOST, OPP_LEFT, KICKED, BAD_CODE, CONN_FAILED, UNVERIFIED, HOST_LEFT, ROOM_TAKEN, MAGIC_DONE, NO_HINTS, FAV_LOCKED }
+enum class Notice { NONE, NOT_ENOUGH, PERMISSION, CONN_LOST, OPP_LEFT, KICKED, BAD_CODE, CONN_FAILED, UNVERIFIED, HOST_LEFT, ROOM_TAKEN, MAGIC_DONE, NO_HINTS, FAV_LOCKED, SUDOKU_DONE }
 
 /**
  * Điều phối toàn bộ một phiên chơi: phòng chờ → ván đấu → kết quả. Dùng chung cho 3 chế độ:
@@ -262,8 +262,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
         if (phase == Phase.PLAYING && inf != null && (inf.id == Catalog.TANGRAM_ID || inf.id == Catalog.WORDS_ID || inf.id == Catalog.HEXAGON_ID)) {
             wallet.finishMatch(inf.id, MatchOutcome.LOSS, true)
         } else if (phase == Phase.PLAYING && sd != null && inf != null && sd.status == SudokuStatus.PLAYING) {
-            sd.giveUp()
-            wallet.finishMatch(inf.id, MatchOutcome.LOSS, true)
+            saveSudoku()   // mỗi ngày một đề: thoát ra giữ nguyên bài, không tính thua
         } else if (phase == Phase.PLAYING && g != null && inf != null && g.result == Outcome.ONGOING) {
             if (mode == Mode.LOCAL) { /* chơi chung một máy: không tính thắng/thua */ } else if (multi) {
                 if (isHost) broadcast(Proto.QUIT) else transport?.send(Proto.QUIT)
@@ -324,25 +323,51 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     // ───────────────────────── Sudoku (một người) ─────────────────────────
+    /** Đề Sudoku hôm nay đã kết thúc (thắng hoặc thua): phải chờ sang ngày mới (0 giờ giờ máy). */
+    fun sudokuDoneToday(): Boolean = prefs.sudokuDay == wallet.today() && prefs.sudokuDone
+    /** Đã mở (đã trả lượt) đề hôm nay: vào lại không tốn thêm. */
+    fun sudokuOpenedToday(): Boolean = prefs.sudokuDay == wallet.today() && prefs.sudokuPaid
+    /** Số ô đã điền của đề hôm nay đang giải dở. */
+    fun sudokuProgressToday(): Int =
+        if (prefs.sudokuDay == wallet.today()) prefs.sudokuData?.let { d -> d.take(81).count { it in '1'..'9' } } ?: 0 else 0
+    private var sudokuDay = -1L
+
+    /** Sudoku: mỗi ngày một đề (yêu cầu 30/11). Thoát giữa chừng không tính thua, vào lại trong ngày giải tiếp; xong thì chờ ngày mới. */
     fun startSudoku(levelIndex: Int): Boolean {
         val inf = info ?: return false
-        if (!wallet.canStart(inf.id)) { notice = Notice.NOT_ENOUGH; return false }
+        val day = wallet.today()
+        if (sudokuDoneToday()) { notice = Notice.SUDOKU_DONE; return false }
+        val sameDay = prefs.sudokuDay == day
+        val paid = sameDay && prefs.sudokuPaid
+        if (!paid && !wallet.canStart(inf.id)) { notice = Notice.NOT_ENOUGH; return false }
         teardown()
-        if (wallet.startMatch(inf.id) == StartCost.INSUFFICIENT) { notice = Notice.NOT_ENOUGH; return false }
+        if (!paid) {
+            if (wallet.startMatch(inf.id) == StartCost.INSUFFICIENT) { notice = Notice.NOT_ENOUGH; return false }
+            wallet.cancelMatch()   // đề giữ tới hết ngày: thoát giữa chừng không tính thua
+        }
         val level = SudokuLevel.values().getOrElse(levelIndex) { SudokuLevel.EASY }
         option = levelIndex
         mode = Mode.SOLO; reward = null; finalized = false
-        sudokuLoading = true; sudokuSeconds = 0
+        sudokuLoading = true; sudokuSeconds = if (sameDay) prefs.sudokuSeconds else 0
+        sudokuDay = day
         phase = Phase.PLAYING; tick++
+        val saved = if (sameDay) prefs.sudokuData else null
         val my = ++epoch
         sudokuJob = viewModelScope.launch {
-            val g = withContext(Dispatchers.Default) { SudokuGame.create(level) }
+            val g = withContext(Dispatchers.Default) { SudokuGame.daily(day, level).also { if (saved != null) it.restore(saved) } }
             if (my != epoch) return@launch
             sudoku = g; sudokuLoading = false; sudokuTick++
-            sudokuClock = launch { while (true) { delay(1000); if (sudoku?.status == SudokuStatus.PLAYING) sudokuSeconds++ } }
+            saveSudoku()
+            sudokuClock = launch { while (true) { delay(1000); if (sudoku?.status == SudokuStatus.PLAYING) { sudokuSeconds++; if (sudokuSeconds % 10 == 0) saveSudoku() } } }
             // game một người: không giới hạn thời gian
         }
         return true
+    }
+
+    private fun saveSudoku() {
+        val g = sudoku ?: return
+        if (sudokuDay < 0) return
+        prefs.sudokuSave(sudokuDay, g.encode(), sudokuSeconds, g.status != SudokuStatus.PLAYING, true)
     }
 
     /** Bắt đầu game một người đang chọn (Sudoku hoặc Ma phương 7x7). */
@@ -591,6 +616,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
         if (phase != Phase.PLAYING) return
         block(g)
         sudokuTick++
+        saveSudoku()
         if (g.status != SudokuStatus.PLAYING) {
             phase = Phase.OVER
             settle(if (g.status == SudokuStatus.WON) MatchOutcome.WIN else MatchOutcome.LOSS, true)
@@ -1065,7 +1091,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
         val sd = sudoku
         if (mode == Mode.SOLO) {
             if (sd == null || sd.status != SudokuStatus.PLAYING) return false
-            sd.giveUp(); sudokuTick++
+            sd.giveUp(); sudokuTick++; saveSudoku()
             phase = Phase.OVER
             settle(MatchOutcome.LOSS, true)
             return true

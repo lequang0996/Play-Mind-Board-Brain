@@ -249,6 +249,7 @@
     <string name="notice_opp_left">상대가 방을 나갔습니다.</string>
     <string name="notice_permission">근처 플레이어를 찾으려면 권한이 필요합니다. 앱 설정에서 허용할 수 있습니다.</string>
     <string name="notice_room_taken">다른 사람이 먼저 이 방에 들어왔거나 방이 닫혔습니다.</string>
+    <string name="notice_sudoku_done">오늘의 스도쿠를 이미 마쳤습니다. 새 문제는 자정에 나옵니다.</string>
     <string name="notice_title">알림</string>
     <string name="notice_unverified">상대와 결과를 확인하지 못해 보상이 지급되지 않았습니다.</string>
     <string name="ok">확인</string>
@@ -314,6 +315,7 @@
     <string name="sd_lost">게임 오버</string>
     <string name="sd_lost_text">시간 초과: 제한 시간 안에 두지 않았습니다.</string>
     <string name="sd_notes">메모</string>
+    <string name="sd_progress">오늘 문제 진행 중: %d/81칸.</string>
     <string name="sd_won">해결!</string>
     <string name="sd_won_text">시간 %1$s · 실수 %2$d회</string>
     <string name="search">검색</string>

@@ -249,6 +249,7 @@
     <string name="notice_opp_left">Seu adversário saiu da sala.</string>
     <string name="notice_permission">É necessária permissão para encontrar jogadores por perto. Você pode permitir nas configurações do app.</string>
     <string name="notice_room_taken">Outra pessoa entrou primeiro nesta sala ou ela já foi fechada.</string>
+    <string name="notice_sudoku_done">Você já terminou o Sudoku de hoje. Um novo chega à meia-noite.</string>
     <string name="notice_title">Aviso</string>
     <string name="notice_unverified">Não foi possível verificar o resultado com seu adversário, então nenhuma recompensa foi dada.</string>
     <string name="ok">OK</string>
@@ -314,6 +315,7 @@
     <string name="sd_lost">Fim de jogo</string>
     <string name="sd_lost_text">O tempo acabou: nenhuma jogada foi feita a tempo.</string>
     <string name="sd_notes">Notas</string>
+    <string name="sd_progress">Desafio de hoje em andamento: %d/81 casas.</string>
     <string name="sd_won">Resolvido!</string>
     <string name="sd_won_text">Tempo %1$s · %2$d erros</string>
     <string name="search">Buscar</string>

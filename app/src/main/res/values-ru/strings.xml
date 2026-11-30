@@ -249,6 +249,7 @@
     <string name="notice_opp_left">Соперник покинул комнату.</string>
     <string name="notice_permission">Для поиска игроков рядом нужно разрешение. Его можно дать в настройках приложения.</string>
     <string name="notice_room_taken">Кто-то другой уже вошёл в эту комнату первым, или она закрыта.</string>
+    <string name="notice_sudoku_done">Вы уже сыграли сегодняшнее судоку. Новое появится в полночь.</string>
     <string name="notice_title">Уведомление</string>
     <string name="notice_unverified">Не удалось подтвердить результат вместе с соперником, поэтому награда не выдана.</string>
     <string name="ok">ОК</string>
@@ -314,6 +315,7 @@
     <string name="sd_lost">Игра окончена</string>
     <string name="sd_lost_text">Время истекло: ход не был сделан вовремя.</string>
     <string name="sd_notes">Заметки</string>
+    <string name="sd_progress">Сегодняшняя задача в процессе: %d/81 клеток.</string>
     <string name="sd_won">Решено!</string>
     <string name="sd_won_text">Время %1$s · ошибок: %2$d</string>
     <string name="search">Поиск</string>

@@ -188,8 +188,9 @@ fun LobbyScreen(app: PlayMindApp, vm: SessionViewModel, info: GameInfo, onBack: 
     }
     val solo = info.kind == GameKind.SOLO
     val magic = info.id == Catalog.MAGIC_ID
-    val magicDone = magic && vm.magicSolvedToday()
-    val magicOpened = magic && vm.magicOpenedToday()
+    val sudokuDaily = solo && info.id !in setOf(Catalog.MAGIC_ID, Catalog.TANGRAM_ID, Catalog.WORDS_ID, Catalog.HEXAGON_ID)
+    val magicDone = (magic && vm.magicSolvedToday()) || (sudokuDaily && vm.sudokuDoneToday())
+    val magicOpened = (magic && vm.magicOpenedToday()) || (sudokuDaily && vm.sudokuOpenedToday())
     val hasOptions = info.options.isNotEmpty()
     val optIndex = info.options.indexOf(vm.option).coerceAtLeast(0)
     val onlineOk = !solo
@@ -264,6 +265,15 @@ fun LobbyScreen(app: PlayMindApp, vm: SessionViewModel, info: GameInfo, onBack: 
                     LevelPicker(vm.botLevel, app.prefs.unlockedLevel(info.id)) { vm.selectLevel(it) }
                     Text(stringResource(R.string.tg_pieces_n, com.fws.playmind.core.Tangram.kindsFor(vm.botLevel).size), style = MaterialTheme.typography.bodySmall, color = pm.gold)
                     if (!app.wallet.noDiamonds()) Text(stringResource(R.string.win_reward_n, vm.levelRewardPreview()), style = MaterialTheme.typography.bodySmall, color = pm.gold)
+                }
+                if (sudokuDaily) {
+                    // Sudoku: mỗi ngày một đề (yêu cầu 30/11)
+                    val text = when {
+                        magicDone -> stringResource(R.string.mg_done_today)
+                        magicOpened -> stringResource(R.string.sd_progress, vm.sudokuProgressToday())
+                        else -> stringResource(R.string.mg_daily_note)
+                    }
+                    Text(text, style = MaterialTheme.typography.bodySmall, color = if (magicDone) pm.good else pm.inkSoft)
                 }
                 if (magic) {
                     // mỗi ngày một đề: trạng thái hôm nay và số gợi ý theo gói

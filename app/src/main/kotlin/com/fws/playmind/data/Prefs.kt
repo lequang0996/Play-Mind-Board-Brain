@@ -76,6 +76,18 @@ class Prefs(ctx: Context) {
         get() = sp.getBoolean("wb_intro", false)
         set(v) = sp.edit().putBoolean("wb_intro", v).apply()
 
+    // ── Sudoku: mỗi ngày một đề (yêu cầu 30/11); lưu ván đang giải dở, giải xong thì chờ sang ngày mới ──
+    val sudokuDay: Long get() = sp.getLong("sd_day", -1L)
+    val sudokuData: String? get() = sp.getString("sd_data", null)
+    val sudokuSeconds: Int get() = sp.getInt("sd_sec", 0)
+    /** Đề của ngày [sudokuDay] đã kết thúc (thắng hoặc thua). */
+    val sudokuDone: Boolean get() = sp.getBoolean("sd_done", false)
+    val sudokuPaid: Boolean get() = sp.getBoolean("sd_paid", false)
+    fun sudokuSave(day: Long, data: String, seconds: Int, done: Boolean, paid: Boolean) {
+        sp.edit().putLong("sd_day", day).putString("sd_data", data).putInt("sd_sec", seconds)
+            .putBoolean("sd_done", done).putBoolean("sd_paid", paid).apply()
+    }
+
     fun magicSave(day: Long, data: String, seconds: Int, solved: Boolean, paid: Boolean) {
         sp.edit().putLong("mg_day", day).putString("mg_data", data).putInt("mg_sec", seconds)
             .putBoolean("mg_done", solved).putBoolean("mg_paid", paid).apply()

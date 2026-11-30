@@ -197,6 +197,8 @@ class SudokuGame(val level: SudokuLevel, puzzle: IntArray, val solution: IntArra
             val (p, s) = SudokuGenerator.generateOnePerBox(rnd)
             return SudokuGame(level, p, s)
         }
+        /** Đề của ngày [day] (WalletRepo.today(), theo 0 giờ giờ máy): cùng ngày luôn cùng một đề (mỗi ngày 1 đề, yêu cầu 30/11). */
+        fun daily(day: Long, level: SudokuLevel): SudokuGame = create(level, Random(day * 7_919L + 104_729L))
         /** Đề cổ điển có đúng một lời giải theo [level] (giữ lại cho kiểm thử / chế độ khác). */
         fun createClassic(level: SudokuLevel, rnd: Random = Random): SudokuGame {
             val (p, s) = SudokuGenerator.generate(level, rnd)
@@ -334,6 +336,32 @@ class SudokuGame(val level: SudokuLevel, puzzle: IntArray, val solution: IntArra
         checkWin()
         return target
     }
+
+    /** Lưu tiến độ (ô đã điền, ghi chú, ô ngõ cụt, số lỗi, gợi ý, trạng thái) để thoát ra vào lại trong ngày vẫn giữ nguyên. */
+    fun encode(): String = buildString {
+        for (v in cells) append(v)
+        append('|'); notes.forEachIndexed { k, n -> if (k > 0) append(','); append(n) }
+        append('|'); for (d in dead) append(if (d) '1' else '0')
+        append('|').append(mistakes).append('|').append(hintsUsed).append('|').append(status.ordinal)
+    }
+
+    /** Khôi phục từ [encode] trên cùng đề (ô cho sẵn phải khớp). Trả về false nếu dữ liệu hỏng / khác đề. */
+    fun restore(data: String): Boolean {
+        val f = data.split('|')
+        if (f.size != 6 || f[0].length != 81 || f[2].length != 81) return false
+        val c = IntArray(81) { f[0][it] - '0' }
+        if ((0 until 81).any { c[it] !in 0..9 || (isGiven(it) && c[it] != givens[it]) }) return false
+        val n = f[1].split(',').mapNotNull { it.toIntOrNull() }
+        if (n.size != 81) return false
+        val st = f[5].toIntOrNull()?.let { SudokuStatus.values().getOrNull(it) } ?: return false
+        c.copyInto(cells); for (i in 0 until 81) { notes[i] = n[i]; dead[i] = f[2][i] == '1' }
+        mistakes = f[3].toIntOrNull() ?: 0; hintsUsed = f[4].toIntOrNull() ?: 0; status = st
+        undoStack.clear()
+        return true
+    }
+
+    /** Số ô đã điền (kể cả ô cho sẵn). */
+    fun filledCount(): Int = cells.count { it != 0 }
 
     /** Đầu hàng / thoát giữa ván / hết thời gian. */
     fun giveUp() { if (status == SudokuStatus.PLAYING) status = SudokuStatus.LOST }

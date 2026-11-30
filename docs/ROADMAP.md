@@ -5,7 +5,7 @@ Cập nhật lần cuối: 30/11/2026. Chi tiết số đo xem `docs/BOT_GUIDE.m
 ## Đang làm
 
 - Yêu cầu 30/11 (ảnh luật): **Công thức cao thấp** đổi luật: trận 5 ván bài, nhiều chip nhất thắng; thẻ đặc biệt rút trúng cả lúc chia thẻ úp đều giữ; × chỉ bỏ + hoặc − (không bỏ ÷); thẻ đặc biệt thứ hai trong cùng lượt rút bù bị bỏ; mức cược không vượt người ít chip nhất. Bàn làm lại (lưới ghế đều nhau, 3 cỡ chữ thống nhất). **Lục giác trí nhớ**: 3 vòng, hòa là hòa, đối thủ máy có tên ngẫu nhiên. Hướng dẫn 8 ngôn ngữ đã sửa. g39 đo lại bot hai game.
-- Hỏi lại người dùng: Sudoku "giới hạn giải trong 1 ngày" nghĩa là gì. Mốc ngày mới (điểm danh, lượt miễn phí, Ma phương) đã là 0 giờ theo giờ máy (`WalletRepo.today()`).
+- Sudoku **mỗi ngày một đề** (người dùng chọn 30/11): đề cố định theo ngày (`SudokuGame.daily`), lưu tiến độ, thoát ra không tính thua, xong thì chờ 0 giờ hôm sau; bỏ nút "Chơi lại". Mốc ngày mới của mọi game và điểm danh là 0 giờ theo giờ máy (`WalletRepo.today()`), đã đúng sẵn.
 - g38 xong (30/11): **xqnn-3** so xqnn-2 cùng 1 s **+64** (59,1%, 432 ván, có ý nghĩa), cùng 50k nút −16 -> giữ xqnn-3. Pikafish 50k: 26,6% (0 thắng, 85 hòa) — gần như không đổi so với xqnn-2. Thang: 5v4 92,1%, 6v5 74,6%, tổng **1876**, đạt.
 - Vòng 4 `xqnn-4`: nhãn chất lượng hơn (16000 nút/nước thay vì 8000, 20 máy × 4 × 2000 ván), tự đấu bằng xqnn-3.
 - Lỗi giao diện (báo cáo test 30/11, cờ vây trên máy hẹp/chữ to): thanh người chơi bị chữ xếp dọc, ép bàn cờ nhỏ. Đã sửa `PlayerBar` (thông tin phụ và trạng thái chuyển vào cột tên, mỗi dòng 1 dòng); chờ build CI và tester xác nhận.

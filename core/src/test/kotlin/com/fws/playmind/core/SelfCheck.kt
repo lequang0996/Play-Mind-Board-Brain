@@ -256,6 +256,18 @@ fun main() {
         expect("morris: bot tu dau ket thuc (3/3)", ended == 3)
     }
 
+    // ── Sudoku mỗi ngày một đề: cùng ngày cùng đề, lưu / khôi phục giữ nguyên ──
+    run {
+        val a = SudokuGame.daily(20_000L, SudokuLevel.MEDIUM); val b = SudokuGame.daily(20_000L, SudokuLevel.MEDIUM)
+        val c = SudokuGame.daily(20_001L, SudokuLevel.MEDIUM)
+        expect("sudoku: cung ngay cung de, khac ngay khac de", a.givens.contentEquals(b.givens) && !a.givens.contentEquals(c.givens))
+        val empty = (0 until 81).first { !a.isGiven(it) }
+        a.place(empty, a.solution[empty]); a.toggleNote((0 until 81).first { a.cells[it] == 0 }, 5)
+        val r = SudokuGame.daily(20_000L, SudokuLevel.MEDIUM)
+        expect("sudoku: luu va khoi phuc tien do", r.restore(a.encode()) && r.cells.contentEquals(a.cells) && r.notes.contentEquals(a.notes) && r.filledCount() == a.filledCount())
+        expect("sudoku: tu choi du lieu cua de khac", !c.restore(a.encode()) || c.givens.contentEquals(a.givens))
+    }
+
     // ── Lục giác trí nhớ ──
     run {
         expect("hexagon: 19 o, 27 duong 3 o", Hexagon.AX.size == 19 && Hexagon.LINES.size == 27)

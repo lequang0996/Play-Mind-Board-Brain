@@ -150,6 +150,7 @@ fun AppRoot(app: PlayMindApp, vm: SessionViewModel, update: UpdateManager) {
             Notice.HOST_LEFT -> R.string.notice_host_left
             Notice.ROOM_TAKEN -> R.string.notice_room_taken
             Notice.MAGIC_DONE -> R.string.notice_magic_done
+            Notice.SUDOKU_DONE -> R.string.notice_sudoku_done
             Notice.NO_HINTS -> R.string.notice_no_hints
             Notice.FAV_LOCKED -> R.string.notice_fav_locked
             Notice.NONE -> R.string.empty
