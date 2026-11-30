@@ -112,7 +112,7 @@ internal fun TurnClock(seconds: Int, modifier: Modifier = Modifier) {
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp),
     ) {
         Icon(Ic.Hourglass, null, Modifier.size(13.dp), tint = if (urgent) pm.danger.copy(alpha = pulse) else pm.gold)
-        Text(fmtClock(seconds), style = MaterialTheme.typography.labelLarge, color = c)
+        Text(fmtClock(seconds), style = MaterialTheme.typography.labelLarge, color = c, maxLines = 1, softWrap = false)
     }
 }
 
@@ -142,16 +142,18 @@ private fun PlayerBar(info: GameInfo, seat: Int, name: String, label: String, ac
             SideBadge(info.id, seat)
         }
         Spacer(Modifier.width(12.dp))
+        // Thông tin phụ ("Bắt 0 quân") và trạng thái ("Đang suy nghĩ…") nằm trong cột tên, mỗi dòng tối đa 1 dòng. Trước đây chúng
+        // đứng bên phải, chiếm hết chiều ngang trên máy hẹp / chữ to, cột tên còn 1 ký tự nên chữ xếp dọc, thẻ cao vọt và ép bàn cờ
+        // (báo cáo test 30/11). Bên phải giờ chỉ còn đồng hồ hoặc nhãn chiếu, đều không xuống dòng.
         Column(Modifier.weight(1f)) {
             Text(name, style = MaterialTheme.typography.titleMedium, color = pm.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(label, style = MaterialTheme.typography.labelMedium, color = pm.inkSoft)
+            Text(if (extra != null) "$label · $extra" else label, style = MaterialTheme.typography.labelMedium, color = pm.inkSoft, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (status != null && !showCheck) Text(status, style = MaterialTheme.typography.labelMedium, color = if (active) pm.gold else pm.inkSoft, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
-        if (extra != null) Text(extra, Modifier.padding(end = 10.dp), style = MaterialTheme.typography.labelLarge, color = pm.inkSoft)
-        if (clock != null) TurnClock(clock, Modifier.padding(end = 8.dp))
-        if (showCheck) Text(stringResource(R.string.check), Modifier.clip(RoundedCornerShape(50)).background(pm.danger).padding(horizontal = 10.dp, vertical = 4.dp),
-            style = MaterialTheme.typography.labelMedium, color = Color.White)
-        else if (status != null) Text(status, style = MaterialTheme.typography.labelMedium, color = if (active) pm.gold else pm.inkSoft)
-        if (active && status == null) Box(Modifier.size(10.dp).clip(CircleShape).background(goldBrush()))
+        if (clock != null) TurnClock(clock, Modifier.padding(start = 6.dp))
+        if (showCheck) Text(stringResource(R.string.check), Modifier.padding(start = 6.dp).clip(RoundedCornerShape(50)).background(pm.danger).padding(horizontal = 10.dp, vertical = 4.dp),
+            style = MaterialTheme.typography.labelMedium, color = Color.White, maxLines = 1, softWrap = false)
+        if (active && status == null && clock == null) Box(Modifier.padding(start = 6.dp).size(10.dp).clip(CircleShape).background(goldBrush()))
     }
 }
 
