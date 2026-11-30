@@ -292,7 +292,7 @@ fun main() {
         expect("hilo: 8 × 3 ÷ 1 − 4 = 20", near(HiLoGame.evaluate(intArrayOf(8, 3, 1, 4), 0, intArrayOf(M, D, S)), 20.0))
         expect("hilo: 10 × 6 ÷ √4 − 9 = 21", near(HiLoGame.evaluate(intArrayOf(10, 6, 4, 9), 4, intArrayOf(M, D, S)), 21.0))
         expect("hilo: √9 ÷ 6 × 10 − 4 = 1", near(HiLoGame.evaluate(intArrayOf(9, 6, 10, 4), 1, intArrayOf(D, M, S)), 1.0))
-        expect("hilo: can tuy chon (2 the can, dung 0 can van hop le)", !HiLoGame.valueOf(HiLoGame.code(0, 0, 0), intArrayOf(1, 2, 3, 4), intArrayOf(A, S, D), 2).isNaN())
+        expect("hilo: bat buoc dung het can, moi can mot so", HiLoGame.valueOf(HiLoGame.code(0, 0, 1), intArrayOf(1, 2, 3, 4), intArrayOf(A, S, D), 2).isNaN() && !HiLoGame.valueOf(HiLoGame.code(0, 0, 3), intArrayOf(1, 2, 3, 4), intArrayOf(A, S, D), 2).isNaN())
         expect("hilo: chia cho 0 khong hop le", HiLoGame.evaluate(intArrayOf(5, 0, 1, 1), 0, intArrayOf(D, A, A)).isNaN())
         // ví dụ trong ảnh: 4 thẻ 10, 6, 4, 9 với × ÷ − và một √ ghép được đúng 1 (√9 ÷ 6 × 10 − 4)
         val d = HiLoGame.best(intArrayOf(10, 6, 4, 9), intArrayOf(M, D, S), 1)

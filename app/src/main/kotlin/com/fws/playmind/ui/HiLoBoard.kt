@@ -591,9 +591,9 @@ private fun Builder(vm: SessionViewModel, g: HiLoGame, me: Int, tick: Int) {
                 else if (numOrder[cur].isNotEmpty()) { numOrder[cur].removeAt(numOrder[cur].lastIndex); sq[cur].removeAt(sq[cur].lastIndex) }
                 sqrtArmed = false
             }, Modifier.weight(1f))
-            // √ tùy chọn: đủ 4 số + 3 dấu là nộp được
-            val ready = if (swing) (0..1).all { codeOf(it) >= 0 && !valueOf(it).isNaN() }
-                else codeOf(cur) >= 0 && !valueOf(cur).isNaN()
+            // bắt buộc dùng hết √ (mỗi √ một số): valueOf trả NaN nếu chưa dùng đủ
+            val ready = if (swing) (0..1).all { codeOf(it) >= 0 && !valueOf(it).isNaN() && sq[it].count { s -> s } == k }
+                else codeOf(cur) >= 0 && !valueOf(cur).isNaN() && usedSqrt == k
             GoldButton(stringResource(R.string.hl_submit), {
                 val mv = if (swing) codeOf(0) * HiLoGame.CODES + codeOf(1) else codeOf(cur)
                 vm.playMove(mv)

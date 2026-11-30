@@ -30,7 +30,7 @@ class HiLoShowdown(
  *    1 thẻ số và bỏ + hoặc − (không bỏ ÷; không còn + − thì bỏ ×). Rút trúng cả √ và × trong cùng lượt: bỏ ×, giữ √, nhận
  *    thẻ số. Thẻ đặc biệt cùng loại rút thêm trong lượt đó bị bỏ.
  *  - Sau vòng 3: chọn cửa kín (High / Low / Swing) và lập biểu thức, thẻ úp vẫn úp; vòng 4 lật bài, chia pot (mỗi cửa một nửa).
- * Biểu thức: đúng 4 số nối bằng đúng 3 dấu đang có; thẻ √ dùng tùy chọn (đặt trước số nào cũng được, hoặc không dùng).
+ * Biểu thức: đúng 4 số nối bằng đúng 3 dấu đang có; bắt buộc dùng hết thẻ √, mỗi √ đặt trước một số (người dùng chốt 30/11).
  * Mức cược: tổng cược mỗi vòng của một người không vượt số chip của người ít chip nhất còn trong ván.
  * Trận đấu: [MAX_HANDS] ván bài, hết thì ai nhiều chip nhất thắng (hết chip giữa chừng thì ra khỏi bàn).
  * Tính theo thứ tự thông thường (× ÷ trước + −), không có ngoặc; chia cho 0 là biểu thức không hợp lệ.
@@ -107,15 +107,15 @@ class HiLoGame(val players: Int = 8) : BoardGame, LeveledEngine, AutoOnTimeout {
         fun valueOf(code: Int, cards: IntArray, ops: IntArray, sqrtN: Int): Double {
             if (code !in 0 until CODES || cards.size != 4 || ops.size != 3) return Double.NaN
             val mask = code % 16; val op = (code / 16) % 6; val pm = code / 96
-            if (Integer.bitCount(mask) > sqrtN) return Double.NaN   // √ tùy chọn: dùng tối đa số thẻ √ đang có
+            if (Integer.bitCount(mask) != sqrtN) return Double.NaN   // bắt buộc dùng hết √, mỗi √ cho một số
             val p = PERM4[pm]; val q = PERM3[op]
             val v = IntArray(4) { value(cards[p[it]]) }
             val o = IntArray(3) { ops[q[it]] }
             return evaluate(v, mask, o)
         }
 
-        /** Mặt nạ √ hợp lệ khi có [k] thẻ √ (√ tùy chọn: 0..k căn). */
-        fun masks(k: Int): IntArray = (0 until 16).filter { Integer.bitCount(it) <= k }.toIntArray()
+        /** Mặt nạ √ hợp lệ khi có [k] thẻ √: đúng k số được lấy căn (mỗi √ một số). */
+        fun masks(k: Int): IntArray = (0 until 16).filter { Integer.bitCount(it) == k }.toIntArray()
 
         /** Khoảng cách nhỏ nhất tới 20 và tới 1 cùng mã biểu thức đạt được: [bestHiDist, bestLoDist] và [hiCode, loCode]. */
         fun best(cards: IntArray, ops: IntArray, sqrtN: Int, codesOut: IntArray? = null): DoubleArray {
