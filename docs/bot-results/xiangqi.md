@@ -6,9 +6,9 @@ Sinh tự động bởi `tools/bot-bench/make_reports.py` từ `tools/bot-bench/
 
 | Mục | Giá trị |
 |---|---|
-| Số đợt đo | 9 |
-| Tổng số ván đã đấu | 6994 |
-| Cặp kề đạt (kết quả mới nhất) | 3/6 |
+| Số đợt đo | 10 |
+| Tổng số ván đã đấu | 7234 |
+| Cặp kề đạt (kết quả mới nhất) | 4/6 |
 | Nghiệm thu | Chưa đạt (cần đủ 6 cặp kề với đủ số ván, 5 cặp cách hai cấp và đo trên điện thoại thật) |
 
 ## Chỉ số thông minh (PM-Elo ước lượng)
@@ -22,8 +22,8 @@ Neo cấp Dễ = 800 theo thang quy ước của guide (mục 1.2), rồi cộng
 | Khá | 1700 | ~2172 | +472 |
 | Giỏi | 2100 | ~2523 | +423 |
 | Cao thủ | 2300 | 2667 | +367 |
-| Thách đấu | 2500 | ~3085 | +585 |
-| Siêu việt | 2800 | 3270 | +470 |
+| Thách đấu | 2500 | ~3253 | +753 |
+| Siêu việt | 2800 | ~3510 | +710 |
 
 ## Kết quả mới nhất từng cặp kề
 
@@ -33,8 +33,8 @@ Neo cấp Dễ = 800 theo thang quy ước của guide (mục 1.2), rồi cộng
 | Khá vs Trung bình | r2 | 100 (200) | 93/1/6 | 93,5% | 88,7%–98,3% | 81,0%–95,0% | ~+451 (350) | Đạt, sơ bộ |
 | Giỏi vs Khá | g26-all-games-chess-standard | 204 (200) | 180/1/23 | 88,5% | 84,1%–92,8% | 85,0%–96,0% | ~+351 (400) | Đạt |
 | Cao thủ vs Giỏi | g26-all-games-chess-standard | 204 (200) | 138/8/58 | 69,6% | 63,4%–75,8% | 64,0%–88,0% | +143 (200) | Đạt |
-| Thách đấu vs Cao thủ | g38-xqnn3 | 120 (200) | 109/3/8 | 92,1% | 87,4%–96,7% | 64,0%–88,0% | ~+418 (200) | Cần thêm ván, sơ bộ |
-| Siêu việt vs Thách đấu | g38-xqnn3 | 120 (200) | 70/39/11 | 74,6% | 68,7%–80,5% | 76,0%–93,0% | +185 (300) | Cần thêm ván, sơ bộ |
+| Thách đấu vs Cao thủ | g40-xqnn4 | 120 (200) | 116/1/3 | 97,1% | 94,2%–100,0% | 64,0%–88,0% | ~+586 (200) | Không đạt (hai cấp quá xa), sơ bộ |
+| Siêu việt vs Thách đấu | g40-xqnn4 | 120 (200) | 86/24/10 | 81,7% | 76,0%–87,3% | 76,0%–93,0% | ~+257 (300) | Đạt, sơ bộ |
 
 "Sơ bộ" = chưa đủ số ván guide yêu cầu nên kết luận chỉ để tham khảo.
 
@@ -111,6 +111,15 @@ Mạng cờ tướng vòng 3 xqnn-3 (17,5 triệu thế tự đấu bằng xqnn-
 |---|---|---|---|---|---|---|
 | Thách đấu vs Cao thủ | 2000 ms | 120 | 109/3/8 | 92,1% | 0.94 / 0.90 | Cần thêm ván, sơ bộ |
 | Siêu việt vs Thách đấu | 2000 ms | 120 | 70/39/11 | 74,6% | 0.78 / 0.71 | Cần thêm ván, sơ bộ |
+
+### Đợt g40-xqnn4 (2026-11-30)
+
+Mạng cờ tướng vòng 4 xqnn-4 (nhãn 16000 nút, 7,26 triệu thế từ 9/20 máy kịp xong; sai số kiểm định 0,0102), nay là mạng đi kèm. A/B so xqnn-3 (cùng 1 s, cùng 50k nút); Pikafish 50k (xqnn-3: 26,6%); kiểm 5v4, 6v5 (g38: 92,1%, 74,6%).
+
+| Cặp | Thời gian Siêu việt (PC) | Số ván | Thắng/Hòa/Thua | Tỉ lệ điểm | Đi trước / đi sau | Kết luận |
+|---|---|---|---|---|---|---|
+| Thách đấu vs Cao thủ | 2000 ms | 120 | 116/1/3 | 97,1% | 0.98 / 0.96 | Không đạt (hai cấp quá xa), sơ bộ |
+| Siêu việt vs Thách đấu | 2000 ms | 120 | 86/24/10 | 81,7% | 0.90 / 0.73 | Đạt, sơ bộ |
 
 ### Đợt r1 (2026-11-27)
 
