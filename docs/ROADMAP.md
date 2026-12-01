@@ -34,7 +34,7 @@ Cập nhật lần cuối: 1/12/2026. Chi tiết số đo xem `docs/BOT_GUIDE.md
 
 ## Đang chờ
 
-- Mạng vòng 7 `xqnn-7s` (lớp ẩn 64), `xqnn-7m` (96) (nn.yml). Khi xong: `speed` trên máy với cả hai, A/B cùng 1 s so xqnn-6d (`nn:xqnn-6d`), Pikafish 50k với bản tốt nhất.
+- g44 (`g44-small-nets`): vòng 7 xong (1/12): xqnn-7s (64) val 0,01248, xqnn-7m (96) 0,01219, xqnn-6d 0,01198 (cùng tập kiểm định). Tốc độ trên máy: 541k / 460k / 393k nút/giây. A/B cùng 1 s, 2 s so xqnn-6d; mạng đi kèm vẫn là xqnn-6d. Sau đó Pikafish 50k với bản tốt nhất.
 
 ## Sắp làm
 
