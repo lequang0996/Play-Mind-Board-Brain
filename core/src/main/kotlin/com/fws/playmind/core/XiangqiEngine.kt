@@ -191,38 +191,77 @@ class XiangqiEngine(private val tt: ChessTT) {
     private val kingSq = IntArray(2)
 
     // ───── mạng đánh giá (XiangqiNet), null = đánh giá tuyến tính ─────
-    private var accU = Array(2) { IntArray(0) }
+    /** Bộ tích lũy lười theo tầng: [accS][k] (2h phần tử: góc nhìn Đỏ rồi Đen) ứng với thế ở chỉ số ngăn xếp k; đi quân
+     *  chỉ đánh dấu chưa tính, khi cần đánh giá mới cộng dồn từ tầng gần nhất đã tính (đi lùi không tốn gì). */
+    private val ACCN = MAXPLY + 16
+    private var accS = Array(0) { IntArray(0) }
+    private val accOk = BooleanArray(MAXPLY + 16)
+    private var accTmp = IntArray(0)
     private val netHid = FloatArray(XiangqiNet.L1)
     /** Gán mạng thì bộ tích lũy được tính lại từ thế hiện tại. */
     var net: XiangqiNet? = null
         set(v) {
             field = v
-            accU = Array(2) { IntArray(v?.h ?: 0) }
-            if (v != null) { for (c in 0..1) v.ftBias.forEachIndexed { i, b -> accU[c][i] = b.toInt() }
-                for (s in 0 until 90) if (pc[s] != 0) accAdd(pc[s], s, 1) }
+            val hh = v?.h ?: 0
+            accS = Array(if (v != null) ACCN else 0) { IntArray(2 * hh) }; accTmp = IntArray(2 * hh)
+            accOk.fill(false)
             evKey.fill(0)
         }
 
-    private fun accAdd(p: Int, s: Int, sign: Int) {
-        val n = net ?: return
+    /** Tính bộ tích lũy từ đầu cho thế hiện tại vào [a]. */
+    private fun accFull(n: XiangqiNet, a: IntArray) {
         val h = n.h; val ft = n.ft
         for (persp in 0..1) {
-            val a = accU[persp]; val o = XiangqiNet.feature(persp, p, s) * h
-            if (sign > 0) for (i in 0 until h) a[i] += ft[o + i] else for (i in 0 until h) a[i] -= ft[o + i]
+            val b = persp * h
+            for (i in 0 until h) a[b + i] = n.ftBias[i].toInt()
+            for (s in 0 until 90) { val p = pc[s]; if (p == 0) continue
+                val o = XiangqiNet.feature(persp, p, s) * h
+                for (i in 0 until h) a[b + i] += ft[o + i] }
         }
     }
 
-    private fun accMove(p: Int, from: Int, to: Int) {
-        val n = net ?: return
-        val h = n.h; val ft = n.ft
-        for (persp in 0..1) {
-            val a = accU[persp]; val of = XiangqiNet.feature(persp, p, from) * h; val ot = XiangqiNet.feature(persp, p, to) * h
-            for (i in 0 until h) a[i] += ft[ot + i] - ft[of + i]
+    /** Bộ tích lũy của thế hiện tại (tầng [sp]), cộng dồn các nước từ tầng gần nhất đã tính. */
+    private fun accCur(n: XiangqiNet): IntArray {
+        if (sp >= ACCN) { accFull(n, accTmp); return accTmp }
+        var k = sp
+        while (k > 0 && !accOk[k]) k--
+        if (!accOk[k]) {   // chưa có tầng nào: dựng lại thế ở tầng k bằng cách lùi các nước phía trên rồi tính từ đầu
+            for (j in sp - 1 downTo k) unmakeRaw(j)
+            accFull(n, accS[k]); accOk[k] = true
+            for (j in k until sp) makeRaw(j)
         }
+        val h = n.h; val ft = n.ft
+        for (j in k + 1..sp) {
+            val src = accS[j - 1]; val dst = accS[j]
+            val m = uMove[j - 1]
+            if (m == 0) { src.copyInto(dst); accOk[j] = true; continue }   // nước rỗng
+            val from = m and 127; val to = (m shr 7) and 127; val p = uPc[j - 1]; val cap = uCap[j - 1]
+            for (persp in 0..1) {
+                val b = persp * h
+                val of = XiangqiNet.feature(persp, p, from) * h; val ot = XiangqiNet.feature(persp, p, to) * h
+                if (cap == 0) for (i in 0 until h) dst[b + i] = src[b + i] + ft[ot + i] - ft[of + i]
+                else { val oc = XiangqiNet.feature(persp, cap, to) * h
+                    for (i in 0 until h) dst[b + i] = src[b + i] + ft[ot + i] - ft[of + i] - ft[oc + i] }
+            }
+            accOk[j] = true
+        }
+        return accS[sp]
+    }
+
+    /** Lùi / tiến lại bàn cờ (chỉ quân) theo bản ghi tầng [j], dùng khi dựng lại bộ tích lũy. */
+    private fun unmakeRaw(j: Int) {
+        val m = uMove[j]; if (m == 0) return
+        val from = m and 127; val to = (m shr 7) and 127
+        pc[from] = pc[to]; pc[to] = uCap[j]
+    }
+    private fun makeRaw(j: Int) {
+        val m = uMove[j]; if (m == 0) return
+        val from = m and 127; val to = (m shr 7) and 127
+        pc[to] = pc[from]; pc[from] = 0
     }
 
     private val STACK = 4096 + MAXPLY + 8
-    private val uMove = IntArray(STACK); private val uCap = IntArray(STACK); private val uHalf = IntArray(STACK); private val uHash = LongArray(STACK)
+    private val uMove = IntArray(STACK); private val uCap = IntArray(STACK); private val uPc = IntArray(STACK); private val uHalf = IntArray(STACK); private val uHash = LongArray(STACK)
     private var sp = 0
     private val posHash = LongArray(STACK)
     private var hp = 0
@@ -267,7 +306,6 @@ class XiangqiEngine(private val tt: ChessTT) {
     private fun put(s: Int, p: Int) {
         val c = p shr 3
         pc[s] = p; pix[s] = pcount[c]; plist[c][pcount[c]++] = s; cnt[p]++
-        if (net != null) accAdd(p, s, 1)
         hash = hash xor ZP[p][s]
         if (XQ.STRUCT[p and 7]) skey = skey xor ZP[p][s]
         if ((p and 7) == K) kingSq[c] = s
@@ -278,7 +316,6 @@ class XiangqiEngine(private val tt: ChessTT) {
         val i = pix[s]; val last = plist[c][--pcount[c]]
         plist[c][i] = last; pix[last] = i
         pc[s] = 0; cnt[p]--
-        if (net != null) accAdd(p, s, -1)
         hash = hash xor ZP[p][s]
         if (XQ.STRUCT[p and 7]) skey = skey xor ZP[p][s]
     }
@@ -287,7 +324,6 @@ class XiangqiEngine(private val tt: ChessTT) {
         val p = pc[from]; val c = p shr 3
         val i = pix[from]; plist[c][i] = to; pix[to] = i
         pc[to] = p; pc[from] = 0
-        if (net != null) accMove(p, from, to)
         hash = hash xor ZP[p][from] xor ZP[p][to]
         if (XQ.STRUCT[p and 7]) skey = skey xor ZP[p][from] xor ZP[p][to]
         if ((p and 7) == K) kingSq[c] = to
@@ -295,7 +331,7 @@ class XiangqiEngine(private val tt: ChessTT) {
 
     private fun clearBoard() {
         pc.fill(0); pcount.fill(0); cnt.fill(0); hash = 0; skey = 0; sp = 0; hp = 0; half = 0
-        net?.let { n -> for (c in 0..1) for (i in 0 until n.h) accU[c][i] = n.ftBias[i].toInt() }
+        accOk.fill(false)
     }
 
     /** FEN cờ tướng: hàng 9 (Đen) trước; chữ hoa = Đỏ; K A B N R C P. */
@@ -353,6 +389,7 @@ class XiangqiEngine(private val tt: ChessTT) {
             val keep = minOf(hp, half)
             System.arraycopy(posHash, hp - keep, posHash, 0, keep + 1)
             hp = keep; sp = 0
+            accOk.fill(false)
         }
     }
 
@@ -425,7 +462,8 @@ class XiangqiEngine(private val tt: ChessTT) {
     private fun make(m: Int) {
         val from = m and 127; val to = (m shr 7) and 127
         val cap = pc[to]
-        uMove[sp] = m; uCap[sp] = cap; uHalf[sp] = half; uHash[sp] = hash; sp++
+        uMove[sp] = m; uCap[sp] = cap; uPc[sp] = pc[from]; uHalf[sp] = half; uHash[sp] = hash; sp++
+        if (sp < ACCN) accOk[sp] = false
         hash = hash xor ZSIDE
         if (cap != 0) remove(to)
         movePiece(from, to)
@@ -446,6 +484,7 @@ class XiangqiEngine(private val tt: ChessTT) {
 
     private fun makeNull() {
         uMove[sp] = 0; uCap[sp] = 0; uHalf[sp] = half; uHash[sp] = hash; sp++
+        if (sp < ACCN) accOk[sp] = false
         hash = hash xor ZSIDE; half++; stm = stm xor 1
         hp++; posHash[hp] = hash
     }
@@ -568,7 +607,8 @@ class XiangqiEngine(private val tt: ChessTT) {
     /** Điểm của mạng theo góc nhìn bên đi; giữ luật co điểm khi bên mạnh không còn quân tấn công. */
     private fun evaluateNet(): Int {
         val n = net!!
-        var score = n.forward(accU[stm], accU[stm xor 1], netHid)
+        val a = accCur(n)
+        var score = n.forward(a, if (stm == 0) 0 else n.h, a, if (stm == 0) n.h else 0, netHid)
         val strongC = if (score > 0) stm else stm xor 1
         val so = strongC shl 3
         if (attackers(strongC) == 0 && cnt[P or so] == 0) score = 0

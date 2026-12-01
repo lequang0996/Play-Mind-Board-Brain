@@ -4,6 +4,9 @@ Cập nhật lần cuối: 1/12/2026. Chi tiết số đo xem `docs/BOT_GUIDE.md
 
 ## Đang làm
 
+- **g43** (1/12): xqnn-6d so xqnn-5 cùng 1 s **+22** (53,1%, 432 ván), cùng 50k nút +23 (53,2%); gộp 648 ván ~53% -> giữ xqnn-6d làm mạng đi kèm. Pikafish 50k 26,3% (0 thắng 84 hòa). Thang 5v4 92,9%, 6v5 77,9% (+219), đạt.
+- **Kết luận sau 6 vòng mạng:** Pikafish 50k đứng ở 26-28% (xqnn-2 → xqnn-6d), mỗi vòng chỉ +20-60 Elo trong nội bộ, không chuyển thành điểm trước Pikafish (luôn 0 thắng, chỉ hòa lặp). Thêm dữ liệu hay mạng to hơn không đủ; cần tăng sức tìm kiếm (tốc độ nút/giây, cắt tỉa, mở rộng) mới thu hẹp được ~170 Elo còn thiếu.
+- Tăng tốc (1/12): thêm `speed` vào bench (nút/giây, độ sâu). Trên máy: thủ công 383k nút/giây, mạng 128 chỉ 143k (độ sâu −1,7). Bộ tích lũy lười theo tầng (đi quân chỉ đánh dấu, cộng dồn khi cần đánh giá; đi lùi không tốn): 152k (+6%), SelfCheck so khớp với tính lại từ đầu. Lượt thuận (2×128 → 32) là phần tốn nhất vì gần như nút nào cũng được đánh giá. Vòng 7: mạng nhỏ hơn `xqnn-7s` (64), `xqnn-7m` (96) trên dữ liệu 31,6 triệu thế; A/B cùng thời gian so xqnn-6d.
 - Yêu cầu 30/11 (ảnh luật): **Công thức cao thấp** đổi luật (người dùng chốt 30/11): trận 5 ván bài, nhiều chip nhất thắng; vòng 1: + − ÷, 1 thẻ úp + 1 thẻ số ngửa, cược; vòng 2, 3: mỗi vòng 1 thẻ ngửa rồi cược (√: giữ √, nhận 1 thẻ số; ×: giữ ×, nhận 1 thẻ số, bỏ + hoặc −, không bỏ ÷; cả √ và ×: bỏ ×); sau vòng 3 chọn cửa và lập biểu thức (4 số, đúng 3 dấu, bắt buộc dùng hết √, mỗi √ một số); vòng 4 lật bài; mức cược không vượt người ít chip nhất. Bàn làm lại (lưới ghế đều nhau, 3 cỡ chữ thống nhất). **Lục giác trí nhớ**: 3 vòng, hòa là hòa, đối thủ máy có tên ngẫu nhiên. Hướng dẫn 8 ngôn ngữ đã sửa. Build #141 qua. **g39 xong: cả hai đạt** — Cao thấp 6 cặp kề 57,0–64,0%, đều có ý nghĩa, ×8 48,4%; Lục giác 6 cặp 65,7–82,8%, Siêu việt 43,8% trước bot tham chiếu. Không cần chỉnh cấp.
 - Sudoku **mỗi ngày một đề** (người dùng chọn 30/11): đề cố định theo ngày (`SudokuGame.daily`), lưu tiến độ, thoát ra không tính thua, xong thì chờ 0 giờ hôm sau; bỏ nút "Chơi lại". Mốc ngày mới của mọi game và điểm danh là 0 giờ theo giờ máy (`WalletRepo.today()`), đã đúng sẵn.
 - g38 xong (30/11): **xqnn-3** so xqnn-2 cùng 1 s **+64** (59,1%, 432 ván, có ý nghĩa), cùng 50k nút −16 -> giữ xqnn-3. Pikafish 50k: 26,6% (0 thắng, 85 hòa) — gần như không đổi so với xqnn-2. Thang: 5v4 92,1%, 6v5 74,6%, tổng **1876**, đạt.
@@ -31,8 +34,7 @@ Cập nhật lần cuối: 1/12/2026. Chi tiết số đo xem `docs/BOT_GUIDE.md
 
 ## Đang chờ
 
-- **g43** (1/12): xqnn-6d so xqnn-5 cùng 1 s **+22** (53,1%, 432 ván), cùng 50k nút +23 (53,2%); gộp 648 ván ~53% -> giữ xqnn-6d làm mạng đi kèm. Pikafish 50k 26,3% (0 thắng 84 hòa). Thang 5v4 92,9%, 6v5 77,9% (+219), đạt.
-- **Kết luận sau 6 vòng mạng:** Pikafish 50k đứng ở 26-28% (xqnn-2 → xqnn-6d), mỗi vòng chỉ +20-60 Elo trong nội bộ, không chuyển thành điểm trước Pikafish (luôn 0 thắng, chỉ hòa lặp). Thêm dữ liệu hay mạng to hơn không đủ; cần tăng sức tìm kiếm (tốc độ nút/giây, cắt tỉa, mở rộng) mới thu hẹp được ~170 Elo còn thiếu.
+- Mạng vòng 7 `xqnn-7s` (lớp ẩn 64), `xqnn-7m` (96) (nn.yml). Khi xong: `speed` trên máy với cả hai, A/B cùng 1 s so xqnn-6d (`nn:xqnn-6d`), Pikafish 50k với bản tốt nhất.
 
 ## Sắp làm
 

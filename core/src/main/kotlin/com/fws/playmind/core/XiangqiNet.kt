@@ -31,18 +31,21 @@ class XiangqiNet(
 
     /** Điểm theo góc nhìn bên đi (đơn vị điểm của engine). [us], [them]: bộ tích lũy hai góc nhìn; [hid]: bộ nhớ tạm
      *  [L1] phần tử của luồng gọi (mạng dùng chung giữa các luồng nên không giữ bộ nhớ tạm). */
-    fun forward(us: IntArray, them: IntArray, hid: FloatArray): Int {
+    fun forward(us: IntArray, them: IntArray, hid: FloatArray): Int = forward(us, 0, them, 0, hid)
+
+    /** Như trên, bộ tích lũy bắt đầu ở [uo] / [to] trong mảng. */
+    fun forward(us: IntArray, uo: Int, them: IntArray, to: Int, hid: FloatArray): Int {
         b1.copyInto(hid)
-        addSide(us, 0, hid); addSide(them, h, hid)
+        addSide(us, uo, 0, hid); addSide(them, to, h, hid)
         var out = b2
         for (j in 0 until L1) out += w2[j] * clamp01(hid[j])
         return (out * outScale).toInt()
     }
 
-    private fun addSide(acc: IntArray, off: Int, hid: FloatArray) {
+    private fun addSide(acc: IntArray, ao: Int, off: Int, hid: FloatArray) {
         val t = w1T
         for (i in 0 until h) {
-            val a = acc[i]
+            val a = acc[ao + i]
             if (a <= 0) continue
             val xv = if (a >= QAI) 1f else a * INV_QA
             val o = (off + i) * L1

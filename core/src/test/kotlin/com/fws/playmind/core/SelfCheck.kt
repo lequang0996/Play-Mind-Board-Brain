@@ -71,6 +71,22 @@ fun main() {
         }
     }
     expect("xiangqi engine sinh nuoc khop luat (perft + 60 the ngau nhien)", xeOk)
+    // bộ tích lũy lười của mạng: đánh giá sau chuỗi nước (có tìm kiếm xen giữa) phải bằng tính lại từ đầu
+    XiangqiNet.bundled?.let { xn ->
+        var lazyOk = true
+        val ea = XiangqiEngine(12).also { it.net = xn }; val eb = XiangqiEngine(12).also { it.net = xn }
+        repeat(20) {
+            val xg = XiangqiGame()
+            repeat(10 + xr.nextInt(60)) { val ms = xg.legalMoves(); if (ms.isNotEmpty()) xg.play(ms[xr.nextInt(ms.size)]) }
+            if (xg.result != Outcome.ONGOING) return@repeat
+            val hist = xg.history.toList(); val cut = hist.size - 1 - xr.nextInt(minOf(6, hist.size))
+            eb.clear(); eb.load(xStart, true, hist.subList(0, cut)); eb.search(SearchLimit(nodes = 3000), null, 0)
+            for (m in hist.subList(cut, hist.size)) eb.makeMove(m)
+            ea.clear(); ea.load(xStart, true, hist)
+            if (ea.evaluate() != eb.evaluate()) lazyOk = false
+        }
+        expect("xiangqi mang: bo tich luy luoi khop tinh lai tu dau (20 the)", lazyOk)
+    }
     val pin = XiangqiGame()
     pin.setPosition(mapOf(4 to 1, 85 to -1, 40 to 5, 8 to 5), true)
     expect("xiangqi tuong doi mat: xe bi ghim chi di tren cot", pin.legalMoves().filter { XiangqiGame.fromSq(it) == 40 }.all { XiangqiGame.toSq(it) % 9 == 4 })
