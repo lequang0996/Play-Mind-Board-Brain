@@ -1,0 +1,6 @@
+# date: 2026-12-01
+# note: Mạng nhỏ hơn để tìm nhanh hơn (vòng 7, cùng dữ liệu 31,6 triệu thế với xqnn-6d). Trên máy: xqnn-6d (128) 393k nút/giây, xqnn-7m (96) 460k (+17%), xqnn-7s (64) 541k (+37%); val 0,01198 / 0,01219 / 0,01248. Đã có bộ tích lũy lười. A/B cùng 1 s và 2 s so xqnn-6d.
+exp ab xiangqi new@nn:xqnn-7s-vs-new@nn:xqnn-6d ms=1000 props=- n=432  W/D/L=195/82/155  S=0.546 [0.504,0.589]  elo=+32  plies~168  {'CHECKMATE': 236, 'FIFTY': 69, 'NOMOVES': 36, 'NONE': 13, 'REPETITION': 78}
+exp ab xiangqi new@nn:xqnn-7m-vs-new@nn:xqnn-6d ms=1000 props=- n=432  W/D/L=197/85/150  S=0.554 [0.512,0.596]  elo=+38  plies~179  {'CHECKMATE': 242, 'FIFTY': 62, 'NOMOVES': 31, 'NONE': 23, 'REPETITION': 74}
+exp ab xiangqi new@nn:xqnn-7s-vs-new@nn:xqnn-6d ms=2000 props=- n=240  W/D/L=98/66/76  S=0.546 [0.492,0.599]  elo=+32  plies~195  {'CHECKMATE': 114, 'FIFTY': 59, 'NOMOVES': 19, 'NONE': 7, 'REPETITION': 41}
+exp ab xiangqi new@nn:xqnn-7m-vs-new@nn:xqnn-6d ms=2000 props=- n=240  W/D/L=99/60/81  S=0.537 [0.483,0.592]  elo=+26  plies~189  {'CHECKMATE': 118, 'FIFTY': 43, 'NOMOVES': 17, 'NONE': 17, 'REPETITION': 45}
