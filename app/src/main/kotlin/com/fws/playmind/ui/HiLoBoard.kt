@@ -36,7 +36,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -67,23 +70,46 @@ import kotlin.random.Random
 
 // ─────────────────────────── màu thẻ ───────────────────────────
 
-/** Mặt thẻ số theo chất (vàng > bạc > đồng > đen): nền, viền, màu chữ số khác hẳn nhau để nhìn là phân biệt. */
-private class SuitStyle(val bgTop: Color, val bgBottom: Color, val border: Color, val ink: Color)
-private val Suits = listOf(
-    SuitStyle(Color(0xFFFFF3C2), Color(0xFFF2C94C), Color(0xFFB8860B), Color(0xFF7A5200)),   // vàng
-    SuitStyle(Color(0xFFFFFFFF), Color(0xFFCFD8E2), Color(0xFF8A99AA), Color(0xFF3E4C5C)),   // bạc
-    SuitStyle(Color(0xFFFBE0CC), Color(0xFFD9895A), Color(0xFF9C4A1E), Color(0xFF6B2C0C)),   // đồng
-    SuitStyle(Color(0xFF3A3645), Color(0xFF15131C), Color(0xFF000000), Color(0xFFFFFFFF)),   // đen
+/** Màu kim loại của chữ số theo chất (vàng > bạc > đồng > đen), vẽ bằng dải chuyển màu như số mạ trên bộ bài thật. */
+private val Metals = listOf(
+    listOf(Color(0xFF7A5A0E), Color(0xFFF6DA7A), Color(0xFFB8860B), Color(0xFFFFF0B0), Color(0xFF8A6512)),   // vàng
+    listOf(Color(0xFF5B6470), Color(0xFFF1F3F6), Color(0xFF8D96A3), Color(0xFFFFFFFF), Color(0xFF4A5260)),   // bạc
+    listOf(Color(0xFF6E3412), Color(0xFFF0B488), Color(0xFF9E4F24), Color(0xFFF6CDAE), Color(0xFF6B2C0C)),   // đồng
+    listOf(Color(0xFF0D0D10), Color(0xFF6E6E76), Color(0xFF16161A), Color(0xFF8A8A92), Color(0xFF050507)),   // đen
 )
 
-/** Mỗi dấu một màu riêng: + xanh lá, − xanh dương, ÷ cam, × đỏ, √ tím. */
-private fun opColor(op: Int) = when (op) {
-    HiLoGame.OP_ADD -> Color(0xFF1E9E55); HiLoGame.OP_SUB -> Color(0xFF2F6FDB); HiLoGame.OP_DIV -> Color(0xFFE07B12); else -> Color(0xFFD12B3A)
+/** Mọi dấu (kể cả √) cùng màu đỏ trên nền trắng, như bộ bài thật. Màu đậm cho ô dấu nhỏ ở ghế đối thủ. */
+private val OpRed = Color(0xFFC81E2B)
+private val OpBrush = Brush.verticalGradient(listOf(Color(0xFFE5393F), Color(0xFFA5121D)))
+private val CardWhite = Color(0xFFFBFAF7)
+private val CardFacet = Color(0xFFEAE6DF)
+private val CardFrame = Color(0xFFD8CBB2)
+private val FeltTop = Color(0xFF6B4423)
+private val FeltBottom = Color(0xFF4A2D16)
+
+/** Mặt bàn gỗ (như bàn trong ảnh bộ bài): nền nâu sáng, vân gỗ lượn nhẹ. */
+private val WoodLight = Color(0xFFC48E4E)
+private val WoodMid = Color(0xFFA9733A)
+private val WoodGrain = Color(0xFF6E4520)
+private fun Modifier.woodGrain(seed: Int, light: Color = WoodLight, mid: Color = WoodMid): Modifier = drawWithCache {
+    val rnd = Random(seed)
+    val lines = ArrayList<Triple<androidx.compose.ui.graphics.Path, Float, Float>>()
+    var y = -10f
+    while (y < size.height + 10f) {
+        val path = androidx.compose.ui.graphics.Path()
+        val amp = 2f + rnd.nextFloat() * 7f; val per = 90f + rnd.nextFloat() * 160f; val ph = rnd.nextFloat() * 6.28f
+        var x = 0f
+        path.moveTo(0f, y + amp * kotlin.math.sin(ph))
+        while (x <= size.width + 12f) { x += 12f; path.lineTo(x, y + amp * kotlin.math.sin(x / per + ph)) }
+        lines.add(Triple(path, .07f + rnd.nextFloat() * .13f, 1f + rnd.nextFloat() * 2.4f))
+        y += 5f + rnd.nextFloat() * 13f
+    }
+    val base = Brush.linearGradient(listOf(light, mid, light.copy(alpha = 1f), mid), Offset.Zero, Offset(size.width, size.height))
+    onDrawBehind {
+        drawRect(base)
+        for ((path, a, w) in lines) drawPath(path, WoodGrain.copy(alpha = a), style = Stroke(w))
+    }
 }
-private val SqrtColor = Color(0xFF8E44D9)
-private val FeltTop = Color(0xFF2E2550)
-private val FeltBottom = Color(0xFF1C1736)
-private val CardBack = Color(0xFF5B3FA8)
 
 private fun opSymbol(op: Int) = when (op) { HiLoGame.OP_ADD -> "+"; HiLoGame.OP_SUB -> "−"; HiLoGame.OP_DIV -> "÷"; else -> "×" }
 
@@ -109,66 +135,71 @@ internal fun exprText(code: Int, cards: IntArray, ops: IntArray): String {
 
 // ─────────────────────────── thẻ bài ───────────────────────────
 
-/** Một thẻ bài trắng: số (màu theo chất), phép toán (đỏ) hoặc mặt sau (tím). */
+/** Một thẻ bài trắng như bộ bài thật: số mạ kim loại (vàng / bạc / đồng / đen) chữ có chân, phép toán đỏ, hoặc mặt sau đen. */
 @Composable
 private fun HlCard(
     card: Int, w: Dp, modifier: Modifier = Modifier, faceDown: Boolean = false, op: Int = -1, sqrt: Boolean = false,
     selected: Boolean = false, dim: Boolean = false, onClick: (() -> Unit)? = null,
 ) {
     val h = w * 1.4f
-    val shape = RoundedCornerShape(w * .14f)
+    val shape = RoundedCornerShape(w * .1f)
     val isNum = !faceDown && op < 0 && !sqrt
-    val st = if (isNum) Suits[HiLoGame.suit(card)] else null
-    val special = if (sqrt) SqrtColor else if (op >= 0) opColor(op) else null
     var m = modifier.size(w, h).alpha(if (dim) .32f else 1f).lift(shape, 3.dp).clip(shape)
-    m = when {
-        faceDown -> m
-        st != null -> m.background(Brush.verticalGradient(listOf(st.bgTop, st.bgBottom)))
-        // thẻ dấu: nền đặc màu của dấu, ký hiệu trắng to
-        special != null -> m.background(Brush.verticalGradient(listOf(special.copy(alpha = .85f), special)))
-        else -> m.background(Color.White)
+    if (!faceDown) m = m.drawBehind {
+        val cw = size.width; val ch = size.height
+        drawRect(CardWhite)
+        // mặt cắt chéo nhẹ (hai tam giác trái / phải sẫm hơn chút), như ánh sáng trên giấy bóng
+        val left = androidx.compose.ui.graphics.Path().apply { moveTo(0f, 0f); lineTo(cw / 2, ch / 2); lineTo(0f, ch); close() }
+        val right = androidx.compose.ui.graphics.Path().apply { moveTo(cw, 0f); lineTo(cw / 2, ch / 2); lineTo(cw, ch); close() }
+        drawPath(left, CardFacet.copy(alpha = .55f)); drawPath(right, CardFacet.copy(alpha = .9f))
+        val ins = cw * .07f
+        drawRoundRect(CardFrame.copy(alpha = .8f), Offset(ins, ins), Size(cw - 2 * ins, ch - 2 * ins), CornerRadius(cw * .05f), style = Stroke(cw * .012f))
     }
-    val edge = when { selected -> pm.goldBright; st != null -> st.border; special != null -> Color.White.copy(alpha = .7f); else -> Color(0x22000000) }
-    m = m.border(if (selected) 2.5.dp else if (st != null) 1.5.dp else 1.dp, edge, shape)
+    m = m.border(if (selected) 2.5.dp else 1.dp, if (selected) pm.goldBright else Color(0x33000000), shape)
     if (onClick != null) m = m.clickable(onClick = onClick)
     Box(m, contentAlignment = Alignment.Center) {
         val fs = (w.value * .62f).sp
+        val engraved = androidx.compose.ui.graphics.Shadow(Color(0x55000000), Offset(0f, w.value * .03f), w.value * .04f)
         when {
             faceDown -> CardBackFace(Modifier.fillMaxSize())
-            sqrt -> Text("√", color = Color.White, fontSize = fs * 1.15f, fontWeight = FontWeight.Black)
-            op >= 0 -> Text(opSymbol(op), color = Color.White, fontSize = fs * 1.3f, fontWeight = FontWeight.Black)
+            sqrt -> Text("√", style = TextStyle(brush = OpBrush, fontSize = fs * 1.2f, fontWeight = FontWeight.Bold, shadow = engraved))
+            op >= 0 -> Text(opSymbol(op), style = TextStyle(brush = OpBrush, fontSize = fs * 1.35f, fontWeight = FontWeight.Bold, shadow = engraved))
             else -> Text(
-                HiLoGame.value(card).toString(), color = st!!.ink,
-                fontSize = if (HiLoGame.value(card) == 10) fs * .85f else fs, fontWeight = FontWeight.Black, fontFamily = FontFamily.Serif,
+                HiLoGame.value(card).toString(),
+                style = TextStyle(
+                    brush = Brush.linearGradient(Metals[HiLoGame.suit(card)]),
+                    fontSize = if (HiLoGame.value(card) == 10) fs * .9f else fs * 1.05f,
+                    fontWeight = FontWeight.SemiBold, fontFamily = FontFamily.Serif, shadow = engraved,
+                ),
             )
         }
     }
 }
 
-/** Mặt sau bài úp: nền đỏ sẫm, viền trắng, lưới hình thoi và huy hiệu giữa (như mặt sau bộ bài thật). */
+/** Mặt sau bài úp: nền đen, hoa văn xoáy trắng mảnh, viền trắng và vòng tròn trắng ở giữa (như mặt sau bộ bài trong ảnh). */
 @Composable
 private fun CardBackFace(modifier: Modifier) {
     Canvas(modifier) {
         val w = size.width; val h = size.height
-        drawRect(Brush.linearGradient(listOf(Color(0xFF9E1B2F), Color(0xFF5E0B1A)), Offset.Zero, Offset(w, h)))
-        val m1 = w * .09f
-        drawRoundRect(Color.White, Offset(m1, m1), Size(w - 2 * m1, h - 2 * m1), CornerRadius(w * .06f), style = Stroke(w * .035f))
-        val m2 = w * .17f
-        val inner = Size(w - 2 * m2, h - 2 * m2)
-        clipRect(m2, m2, w - m2, h - m2) {
-            val step = w * .16f
-            var k = -h
-            while (k < w + h) {
-                drawLine(Color.White.copy(alpha = .28f), Offset(k, m2), Offset(k + inner.height, h - m2), w * .02f)
-                drawLine(Color.White.copy(alpha = .28f), Offset(k + inner.height, m2), Offset(k, h - m2), w * .02f)
-                k += step
+        drawRect(Color.White)
+        val m1 = w * .06f
+        val inner = Size(w - 2 * m1, h - 2 * m1)
+        drawRoundRect(Color(0xFF0C0C0E), Offset(m1, m1), inner, CornerRadius(w * .05f))
+        val c = Offset(w / 2, h / 2)
+        clipRect(m1, m1, w - m1, h - m1) {
+            val r = h * .62f
+            for (k in 0 until 30) rotate(k * 12f, c) {
+                drawOval(Color.White.copy(alpha = .22f), Offset(c.x - w * .09f, c.y - r / 2), Size(w * .18f, r), style = Stroke(w * .01f))
+            }
+            for (k in 0 until 24) rotate(k * 15f + 7f, c) {
+                drawOval(Color.White.copy(alpha = .13f), Offset(c.x - w * .2f, c.y - r * .36f), Size(w * .4f, r * .72f), style = Stroke(w * .008f))
             }
         }
-        drawRoundRect(Color.White.copy(alpha = .6f), Offset(m2, m2), inner, CornerRadius(w * .04f), style = Stroke(w * .02f))
-        val cx = w / 2; val cy = h / 2; val r = w * .17f
-        val path = androidx.compose.ui.graphics.Path().apply { moveTo(cx, cy - r * 1.3f); lineTo(cx + r, cy); lineTo(cx, cy + r * 1.3f); lineTo(cx - r, cy); close() }
-        drawPath(path, Brush.verticalGradient(listOf(Color(0xFFFFE08A), Color(0xFFC9971C)), cy - r, cy + r))
-        drawPath(path, Color.White, style = Stroke(w * .025f))
+        drawRoundRect(Color.White.copy(alpha = .35f), Offset(m1 + w * .04f, m1 + w * .04f), Size(inner.width - w * .08f, inner.height - w * .08f), CornerRadius(w * .04f), style = Stroke(w * .008f))
+        val rr = w * .14f
+        drawCircle(Color(0xFF0C0C0E), rr * 1.15f, c)
+        drawCircle(Color.White, rr, c, style = Stroke(w * .04f))
+        drawCircle(Color.White.copy(alpha = .5f), rr * .55f, c, style = Stroke(w * .012f))
     }
 }
 
@@ -204,9 +235,7 @@ private fun ChipDot(size: Dp, color: Color = Color(0xFFC62838)) {
 
 // ─────────────────────────── bàn chơi (kiểu bàn poker) ───────────────────────────
 
-private val FeltA = Color(0xFF23978F)
-private val FeltB = Color(0xFF0E5753)
-private val Rail = Color(0xFF5A3B22)
+private val Rail = Color(0xFF4A2D16)
 private val RailHi = Color(0xFF8A5E3A)
 
 /**
@@ -249,8 +278,8 @@ private fun Table(vm: SessionViewModel, info: GameInfo, g: HiLoGame, me: Int, ti
     val shape = RoundedCornerShape(24.dp)
     Column(
         modifier.lift(shape, 6.dp).clip(shape)
-            .background(Brush.radialGradient(listOf(FeltA, FeltB), radius = 900f))
-            .border(4.dp, Brush.verticalGradient(listOf(RailHi, Rail)), shape)
+            .woodGrain(7)
+            .border(3.dp, Brush.verticalGradient(listOf(RailHi, Rail)), shape)
             .padding(horizontal = 10.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -297,11 +326,11 @@ private fun statusText(g: HiLoGame, p: Int): String? = when {
 @Composable
 private fun OpsRow(g: HiLoGame, p: Int, size: Dp) {
     Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-        val items = g.ops[p].map { opSymbol(it) to opColor(it) } + List(g.sqrtN[p]) { "√" to SqrtColor }
-        for ((sym, col) in items) Box(
-            Modifier.size(size).clip(RoundedCornerShape(5.dp)).background(col).border(1.dp, Color.White.copy(alpha = .6f), RoundedCornerShape(5.dp)),
+        val items = g.ops[p].map { opSymbol(it) } + List(g.sqrtN[p]) { "√" }
+        for (sym in items) Box(
+            Modifier.size(size).clip(RoundedCornerShape(4.dp)).background(CardWhite).border(1.dp, CardFrame, RoundedCornerShape(4.dp)),
             contentAlignment = Alignment.Center,
-        ) { Text(sym, color = Color.White, fontSize = (size.value * .7f).sp, fontWeight = FontWeight.Black, maxLines = 1) }
+        ) { Text(sym, color = OpRed, fontSize = (size.value * .7f).sp, fontWeight = FontWeight.Bold, maxLines = 1) }
     }
 }
 
@@ -330,7 +359,7 @@ private fun Seat(vm: SessionViewModel, info: GameInfo, g: HiLoGame, p: Int, tick
     val name = seatName(vm, info, p)
     val cw = if (wide) 28.dp else 22.dp
     Column(
-        modifier.alpha(if (faded) .5f else 1f).clip(shape).background(Color(0xEE141220))
+        modifier.alpha(if (faded) .5f else 1f).clip(shape).background(Color(0xD91C120A))
             .border(if (turn) 2.dp else 1.dp, if (turn) Color(0xFFFFD54F) else Color.White.copy(alpha = .16f), shape)
             .padding(horizontal = 8.dp, vertical = 6.dp),
         verticalArrangement = Arrangement.spacedBy(5.dp),
@@ -368,7 +397,7 @@ private fun MyHand(vm: SessionViewModel, info: GameInfo, g: HiLoGame, me: Int, t
     val turn = g.turn == me && g.phase != HiLoPhase.OVER
     val name = seatName(vm, info, me)
     Column(
-        Modifier.fillMaxWidth().clip(shape).background(Brush.verticalGradient(listOf(FeltTop, FeltBottom)))
+        Modifier.fillMaxWidth().clip(shape).woodGrain(11, Color(0xFF8E5C2C), Color(0xFF6B4423)).background(Color.Black.copy(alpha = .25f))
             .border(if (turn) 2.dp else 1.dp, if (turn) Color(0xFFFFD54F) else Color.White.copy(alpha = .16f), shape).padding(10.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -385,8 +414,8 @@ private fun MyHand(vm: SessionViewModel, info: GameInfo, g: HiLoGame, me: Int, t
             horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.Bottom,
         ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                HlCard(g.nums[me][0], 40.dp, Modifier.border(2.dp, Color(0xFFCDB8FF), RoundedCornerShape(6.dp)))
-                Text(stringResource(R.string.hl_hidden), style = SeatSmall.copy(color = Color(0xFFCDB8FF)), maxLines = 1)
+                HlCard(g.nums[me][0], 40.dp, Modifier.border(2.dp, Color(0xFFFFD54F), RoundedCornerShape(4.dp)))
+                Text(stringResource(R.string.hl_hidden), style = SeatSmall.copy(color = Color(0xFFFFD54F)), maxLines = 1)
             }
             for (c in g.openCards[me]) if (HiLoGame.isNumber(c)) HlCard(c, 40.dp)
             Spacer(Modifier.width(6.dp))
