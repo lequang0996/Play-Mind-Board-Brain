@@ -1,7 +1,7 @@
 # Yêu cầu huấn luyện mạng đánh giá (xem .github/workflows/nn.yml). Sửa rồi push lên main để chạy. Mỗi dòng "train" là một mạng:
 #   train tag=<tên> game=xiangqi|quoridor|wallgo games=<ván mỗi tiến trình> nodes=<nút/nước> shards=<số máy> hidden=<lớp ẩn>
 #         [epochs=30] [selfnet=0|1 (1 = tự đấu bằng mạng đang đi kèm, cho vòng sau)] [lam=0.7 (tỉ trọng điểm tìm kiếm so với kết quả ván)]
-#         [reuse=<run id>:<tag>,... (dùng lại dữ liệu đợt cũ còn hạn 3 ngày; shards=0 = không sinh dữ liệu mới)]
+#         [reuse=<run id>:<tag>,... (dùng lại dữ liệu đợt cũ còn hạn 30 ngày; shards=0 = không sinh dữ liệu mới)]
 # Mỗi máy chạy 4 tiến trình.
 # xqnn-1 (cờ tướng, 20 máy × 4 × 1000 ván, 8000 nút, lớp ẩn 128) đã chạy theo định dạng cũ.
 # qnn-1, wgnn-1: đợt trước (29/11). xqnn-1: A/B g31 cùng 1 s +19 Elo, cùng 50k nút +148 Elo.
@@ -22,5 +22,4 @@
 # train tag=xqnn-7m game=xiangqi games=0 nodes=0 shards=0 hidden=96 epochs=20 reuse=46301208035:xqnn-3,46341736120:xqnn-4,46436777174:xqnn-6d
 # g44 (1/12): cùng thời gian so xqnn-6d: 7s (64) +32 (1 s) / +32 (2 s), 7m (96) +38 / +26 -> nhỏ hơn mạnh hơn; chọn 7s làm mạng đi kèm.
 # Vòng 8: nhỏ hơn nữa (dữ liệu hết hạn 3/12).
-train tag=xqnn-8a game=xiangqi games=0 nodes=0 shards=0 hidden=32 epochs=20 reuse=46301208035:xqnn-3,46341736120:xqnn-4,46436777174:xqnn-6d
-train tag=xqnn-8b game=xiangqi games=0 nodes=0 shards=0 hidden=48 epochs=20 reuse=46301208035:xqnn-3,46341736120:xqnn-4,46436777174:xqnn-6d
+train tag=xqnn-9 game=xiangqi games=1000 nodes=8000 shards=40 hidden=64 epochs=20 selfnet=1

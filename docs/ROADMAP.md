@@ -38,7 +38,9 @@ Cập nhật lần cuối: 2/12/2026. Chi tiết số đo xem `docs/BOT_GUIDE.md
 - **g44** (1/12): mạng nhỏ thắng khi cùng thời gian: xqnn-7s (64) so xqnn-6d +32 (1 s, 432 ván) / +32 (2 s); xqnn-7m (96) +38 / +26 -> **mạng đi kèm đổi sang xqnn-7s** (nhanh hơn, hợp điện thoại).
 - **g45** (3/12): xqnn-7s trước Pikafish 50k **27,5%** (1 thắng 86 hòa 73 thua, ván thắng đầu tiên); thang 5v4 92,5%, 6v5 73,3% -> tổng Dễ→SV 1874 (trong 1727–2027); 7s so 7m +4 (hòa) -> giữ 7s.
 - Vòng 8 xong: xqnn-8a (32) val 0,01304, xqnn-8b (48) 0,01273 (7s: 0,01248); trên máy chỉ nhanh hơn 7s ~10–25%.
-- g46 (`g46-xqnn8`): A/B 8a, 8b so 7s cùng 1 s; 8a so 7s cùng 2 s. Thắng thì đổi mạng đi kèm rồi đo Pikafish lại.
+- **g46** (3/12): cùng thời gian, 8a so 7s −10 (1 s) / +22 (2 s), 8b so 7s +6: đều trong sai số -> thu nhỏ mạng hết tác dụng, giữ xqnn-7s.
+- Dữ liệu cũ (xqnn-3/4/6d) hết hạn 3/12; dữ liệu NN giờ lưu 30 ngày để gộp các vòng sau.
+- Vòng 9 (nn.yml): `xqnn-9` (64) trên dữ liệu mới, 40 máy, bot tự đánh bằng mạng 7s, 8000 nút. Khi xong: A/B cùng 1 s / 2 s so 7s.
 
 ## Sắp làm
 
