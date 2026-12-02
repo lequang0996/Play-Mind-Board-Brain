@@ -71,7 +71,7 @@ DESIGNED WITH CARE
 • In-app updates: new versions download quietly while you play.
 
 ADS AND PRIVACY
-The app contains ads shown by Google AdMob. Only a banner on the home screen and an app-open ad are shown; there are no interstitial or rewarded ads. Where required, you can manage your ad consent at any time in Settings. The privacy policy is available in the app and on this store page.
+The app contains ads shown by Google AdMob. A banner on the home screen and an app-open ad are shown, and you can choose to watch a rewarded ad for one diamond (up to 5 per day); there are no interstitial ads. Where required, you can manage your ad consent at any time in Settings. The privacy policy is available in the app and on this store page.
 
 Questions or ideas? Write to 17eathday@gmail.com. We add new games over time. Thank you for playing!
 FWs
@@ -135,7 +135,7 @@ THIẾT KẾ TINH TẾ
 • Cập nhật trong ứng dụng: phiên bản mới được tải ngầm khi bạn đang chơi.
 
 QUẢNG CÁO VÀ QUYỀN RIÊNG TƯ
-Ứng dụng có quảng cáo do Google AdMob hiển thị. Quảng cáo xen kẽ chỉ hiện giữa các ván, và bạn có thể nhận một kim cương bằng cách chủ động xem quảng cáo có thưởng. Khi pháp luật yêu cầu, bạn có thể quản lý sự đồng ý quảng cáo bất cứ lúc nào trong Cài đặt. Chính sách quyền riêng tư có trong ứng dụng và trên trang cửa hàng này.
+Ứng dụng có quảng cáo do Google AdMob hiển thị. Có biểu ngữ ở trang chủ và quảng cáo khi mở app; bạn có thể chủ động xem quảng cáo có thưởng để nhận 1 kim cương (tối đa 5 lần mỗi ngày). Không có quảng cáo xen kẽ. Khi pháp luật yêu cầu, bạn có thể quản lý sự đồng ý quảng cáo bất cứ lúc nào trong Cài đặt. Chính sách quyền riêng tư có trong ứng dụng và trên trang cửa hàng này.
 
 Có thắc mắc hoặc ý tưởng? Hãy viết cho 17eathday@gmail.com. Chúng tôi sẽ bổ sung game mới theo thời gian. Cảm ơn bạn đã chơi!
 FWs

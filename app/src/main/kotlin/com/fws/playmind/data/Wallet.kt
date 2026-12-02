@@ -22,6 +22,7 @@ data class WalletState(
     val lastWall: Long = 0, val lastElapsed: Long = 0,
     val counter: Long = 0,
     val plan: Plan = Plan.NONE, val planAt: Long = 0,  // gói đăng ký lần cuối xác nhận được với Google Play
+    val adDay: Long = -1, val adCount: Int = 0,         // quảng cáo có thưởng: ngày và số lần đã xem trong ngày đó
 )
 
 /** Gói người dùng: NONE = miễn phí, MONTHLY = 1$/tháng, YEARLY = 10$/năm. */
@@ -50,6 +51,8 @@ sealed interface CheckIn {
  * Không có mức trần kim cương.
  */
 /** Chuỗi thắng: thắng liên tiếp [STREAK_1] ván +2 kim cương, [STREAK_2] ván +3 (rồi tính lại từ 0). */
+/** Số quảng cáo có thưởng tối đa mỗi ngày (mỗi lần +1 kim cương). */
+const val ADS_PER_DAY = 5
 const val STREAK_1 = 3
 const val STREAK_2 = 5
 
@@ -232,6 +235,24 @@ class WalletRepo(private val ctx: Context) {
         return CheckIn.Done(reward, streak)
     }
 
+    // ───── quảng cáo có thưởng ─────
+    /** Số quảng cáo có thưởng còn xem được hôm nay (mỗi lần +1 kim cương, tối đa [ADS_PER_DAY]/ngày, sang ngày mới lúc 0 giờ). */
+    fun adsLeftToday(): Int {
+        if (noDiamonds() || !rewardsAllowed) return 0
+        val st = _state.value; val day = today()
+        if (st.adDay > day) return 0                      // ngày lần trước ở "tương lai" (đã chỉnh giờ tới trước)
+        return if (st.adDay == day) (ADS_PER_DAY - st.adCount).coerceAtLeast(0) else ADS_PER_DAY
+    }
+
+    /** Gọi khi người dùng xem xong quảng cáo có thưởng: +1 kim cương nếu còn lượt. */
+    fun rewardAd(): Boolean {
+        if (adsLeftToday() <= 0) return false
+        val st = st(); val day = today()
+        val used = if (st.adDay == day) st.adCount else 0
+        commit(st.copy(diamonds = st.diamonds + 1, adDay = day, adCount = used + 1))
+        return true
+    }
+
     // ───── bắt đầu / kết thúc ván ─────
     /** Số lượt chơi miễn phí còn lại hôm nay của game (Int.MAX_VALUE = không giới hạn). */
     fun freeLeft(gameId: String): Int {
@@ -313,7 +334,7 @@ class WalletRepo(private val ctx: Context) {
 
     // ───── (de)serialize ─────
     private fun encode(s: WalletState): String = buildString {
-        append("v=2\nd=${s.diamonds}\ns=${s.streakDays}\nc=${s.lastCheckInDay}\nw=${s.lastWall}\ne=${s.lastElapsed}\nn=${s.counter}\np=${s.pending}\nl=${s.plan.ordinal}\nla=${s.planAt}\n")
+        append("v=2\nd=${s.diamonds}\ns=${s.streakDays}\nc=${s.lastCheckInDay}\nw=${s.lastWall}\ne=${s.lastElapsed}\nn=${s.counter}\np=${s.pending}\nl=${s.plan.ordinal}\nla=${s.planAt}\nad=${s.adDay}:${s.adCount}\n")
         s.freeUsed.forEach { (k, v) -> append("f.$k=${v.first}:${v.second}\n") }
         s.winStreak.forEach { (k, v) -> append("t.$k=$v\n") }
         s.stats.forEach { (k, v) -> append("st.$k=${v.joinToString(",")}\n") }
@@ -335,6 +356,7 @@ class WalletRepo(private val ctx: Context) {
                 k == "p" -> s = s.copy(pending = v)
                 k == "l" -> s = s.copy(plan = Plan.values().getOrElse(v.toInt()) { Plan.NONE })
                 k == "la" -> s = s.copy(planAt = v.toLong())
+                k == "ad" -> { val t = v.split(":"); s = s.copy(adDay = t[0].toLong(), adCount = t.getOrNull(1)?.toInt() ?: 0) }
                 k.startsWith("f.") -> { val t = v.split(":"); free = free + (k.substring(2) to (t[0].toLong() to (t.getOrNull(1)?.toInt() ?: 1))) }
                 k.startsWith("t.") -> ws = ws + (k.substring(2) to v.toInt())
                 k.startsWith("st.") -> stats = stats + (k.substring(3) to v.split(",").map { it.toInt() })

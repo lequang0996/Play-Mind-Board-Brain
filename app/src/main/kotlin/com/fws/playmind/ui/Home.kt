@@ -120,6 +120,7 @@ fun HomeScreen(
     val slot = nowMs / 1000L / FEATURED_SECONDS
     val remaining = (FEATURED_SECONDS - (nowMs / 1000L) % FEATURED_SECONDS).toInt()
     var checkIn by remember { mutableStateOf<CheckIn.Done?>(null) }
+    var adReward by remember { mutableStateOf(false) }
     val canCheckIn = wallet.lastCheckInDay != app.wallet.today()
     val plan = app.wallet.currentPlan()
     var searching by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
@@ -176,6 +177,15 @@ fun HomeScreen(
             if (!app.wallet.noDiamonds()) Vault(wallet.diamonds, wallet.streakDays, canCheckIn) {
                 val r = app.wallet.checkIn(); if (r is CheckIn.Done) checkIn = r
             }
+            if (!app.wallet.noDiamonds() && app.ads.canRequestAds) {
+                Gap(10)
+                // wallet (state) đọc ở đây để thẻ cập nhật số lượt còn lại ngay sau khi nhận thưởng
+                val left = wallet.let { app.wallet.adsLeftToday() }
+                LaunchedEffect(left) { if (left > 0) app.ads.loadRewarded() }
+                RewardedCard(left, app.ads.rewardedReady) {
+                    ctx.findActivity()?.let { act -> app.ads.showRewarded(act) { if (app.wallet.rewardAd()) adReward = true } }
+                }
+            }
             if (plan == Plan.NONE) {
                 Gap(10)
                 ShopTeaser(onShop)
@@ -220,6 +230,16 @@ fun HomeScreen(
         if (app.ads.bannerAllowed()) BannerAd()
     }
 
+    if (adReward) PmDialog(
+        stringResource(R.string.ad_reward_done), "",
+        stringResource(R.string.ok), { adReward = false }, tone = DialogTone.GEM,
+        body = {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("+1", style = MaterialTheme.typography.displaySmall, color = pm.gold)
+                GemMark(34.dp)
+            }
+        },
+    )
     checkIn?.let { d ->
         PmDialog(
             stringResource(R.string.check_in_done), "",
@@ -285,6 +305,40 @@ private fun Vault(diamonds: Int, streak: Int, canCheckIn: Boolean, onCheckIn: ()
             Icon(Ic.Check, null, Modifier.size(18.dp), tint = Color(0xFF3DDC97))
             Text(stringResource(R.string.checked_in), style = MaterialTheme.typography.labelLarge, color = Color(0xFF3DDC97))
         }
+    }
+}
+
+private fun android.content.Context.findActivity(): android.app.Activity? {
+    var c: android.content.Context? = this
+    while (c is android.content.ContextWrapper) { if (c is android.app.Activity) return c; c = c.baseContext }
+    return null
+}
+
+/** Xem quảng cáo có thưởng: +1 kim cương mỗi lần, tối đa ADS_PER_DAY lần mỗi ngày (sang ngày mới lúc 0 giờ). */
+@Composable
+private fun RewardedCard(left: Int, ready: Boolean, onWatch: () -> Unit) {
+    val shape = RoundedCornerShape(18.dp)
+    Row(
+        Modifier.fillMaxWidth().lift(shape, 6.dp).clip(shape).background(cardBrush()).border(1.dp, hairline(), shape).padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Box(Modifier.size(34.dp).clip(CircleShape).background(pm.goldSoft), contentAlignment = Alignment.Center) {
+            Icon(Ic.Video, null, Modifier.size(18.dp), tint = pm.gold)
+        }
+        Column(Modifier.weight(1f)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(stringResource(R.string.ad_reward_title), style = MaterialTheme.typography.titleSmall, color = pm.ink, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                GemMark(16.dp)
+            }
+            Text(
+                if (left > 0) stringResource(R.string.ad_reward_left, left, com.fws.playmind.data.ADS_PER_DAY) else stringResource(R.string.ad_reward_none),
+                style = MaterialTheme.typography.labelMedium, color = pm.inkSoft, maxLines = 2, overflow = TextOverflow.Ellipsis,
+            )
+        }
+        if (left > 0) GoldButton(
+            if (ready) stringResource(R.string.ad_reward_watch) else stringResource(R.string.ad_reward_loading),
+            onWatch, icon = Ic.Play, enabled = ready,
+        )
     }
 }
 

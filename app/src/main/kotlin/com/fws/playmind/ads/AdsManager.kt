@@ -14,14 +14,17 @@ import com.google.android.gms.ads.FullScreenContentCallback
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.MobileAds
 import com.google.android.gms.ads.appopen.AppOpenAd
+import com.google.android.gms.ads.rewarded.RewardedAd
+import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
 import com.google.android.ump.ConsentInformation
 import com.google.android.ump.ConsentRequestParameters
 import com.google.android.ump.UserMessagingPlatform
 
 /**
  * AdMob + UMP. Quảng cáo chỉ được yêu cầu sau khi có sự đồng ý hợp lệ (người dùng EEA/UK/…).
- * App CHỈ dùng 2 loại quảng cáo: banner (màn hình chính, [BuildConfig.ADMOB_BANNER]) và quảng cáo mở app
- * ([BuildConfig.ADMOB_APP_OPEN]). Không có quảng cáo xen kẽ hay quảng cáo có thưởng.
+ * App dùng 3 loại quảng cáo: banner (màn hình chính, [BuildConfig.ADMOB_BANNER]), quảng cáo mở app
+ * ([BuildConfig.ADMOB_APP_OPEN]) và quảng cáo có thưởng do người dùng tự bấm xem ([BuildConfig.ADMOB_REWARDED]:
+ * +1 kim cương mỗi lần, tối đa 5 lần/ngày, xem WalletRepo.adsLeftToday). Không có quảng cáo xen kẽ.
  */
 class AdsManager(private val app: Application, private val prefs: Prefs, private val plan: () -> Plan = { Plan.NONE }) {
     var canRequestAds by mutableStateOf(false); private set
@@ -34,6 +37,10 @@ class AdsManager(private val app: Application, private val prefs: Prefs, private
     /** Activity đang chờ hiện quảng cáo mở app lần đầu (khi quảng cáo tải xong sau lúc app đã mở). */
     private var pendingActivity: java.lang.ref.WeakReference<Activity>? = null
     private var pendingSince = 0L
+    private var rewarded: RewardedAd? = null
+    private var rewardedLoading = false
+    /** Quảng cáo có thưởng đã tải xong, sẵn sàng hiện. */
+    var rewardedReady by mutableStateOf(false); private set
 
     /** Banner chỉ hiện khi đã được phép yêu cầu quảng cáo VÀ gói hiện tại không bỏ banner. */
     fun bannerAllowed(): Boolean = canRequestAds && !plan().noBanner
@@ -59,6 +66,30 @@ class AdsManager(private val app: Application, private val prefs: Prefs, private
         MobileAds.initialize(app) {}
         canRequestAds = true
         loadAppOpen()
+        loadRewarded()
+    }
+
+    /** Tải quảng cáo có thưởng (mọi gói đều xem được, trừ gói năm vì gói năm không dùng kim cương). */
+    fun loadRewarded() {
+        if (!canRequestAds || rewardedLoading || rewarded != null || plan() == Plan.YEARLY) return
+        rewardedLoading = true
+        RewardedAd.load(app, BuildConfig.ADMOB_REWARDED, AdRequest.Builder().build(), object : RewardedAdLoadCallback() {
+            override fun onAdLoaded(ad: RewardedAd) { rewardedLoading = false; rewarded = ad; rewardedReady = true }
+            override fun onAdFailedToLoad(e: LoadAdError) { rewardedLoading = false; rewarded = null; rewardedReady = false }
+        })
+    }
+
+    /** Hiện quảng cáo có thưởng; [onReward] chạy khi người dùng xem đủ để nhận thưởng (do AdMob báo). */
+    fun showRewarded(activity: Activity, onReward: () -> Unit) {
+        val ad = rewarded ?: run { loadRewarded(); return }
+        if (fullScreenShowing) return
+        ad.fullScreenContentCallback = object : FullScreenContentCallback() {
+            override fun onAdDismissedFullScreenContent() { fullScreenShowing = false; prefs.lastAdAt = System.currentTimeMillis(); loadRewarded() }
+            override fun onAdFailedToShowFullScreenContent(e: AdError) { fullScreenShowing = false; loadRewarded() }
+        }
+        rewarded = null; rewardedReady = false
+        fullScreenShowing = true; lastAppOpenAt = System.currentTimeMillis()   // không bật quảng cáo mở app ngay sau đó
+        ad.show(activity) { _ -> onReward() }
     }
 
     private fun loadAppOpen() {

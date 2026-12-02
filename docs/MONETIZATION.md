@@ -7,10 +7,11 @@
 | Lượt chơi miễn phí / game / ngày | 1 | 3 | không giới hạn |
 | Quảng cáo biểu ngữ | có | **không** | **không** |
 | Quảng cáo mở app | có | **không** | **không** |
+| Quảng cáo có thưởng (tự bấm xem, +1 kim cương, tối đa 5 lần/ngày) | có | có | **không** (không dùng kim cương) |
 | Cấp độ máy | mở dần (thắng cấp L mở cấp L + 1) | mở dần | **mở ngay cả 7 cấp** |
 | Kim cương (tốn, thưởng, điểm danh) | có | có | **bỏ hẳn**: không hiện ở đâu trong app |
 
-App chỉ có 2 loại quảng cáo: biểu ngữ (`ADMOB_BANNER`) và mở app (`ADMOB_APP_OPEN`). Không có quảng cáo xen kẽ hay quảng cáo thưởng.
+App có 3 loại quảng cáo: biểu ngữ (`ADMOB_BANNER`), mở app (`ADMOB_APP_OPEN`) và có thưởng (`ADMOB_REWARDED`, thêm 2/12/2026). Quảng cáo có thưởng do người dùng tự bấm ở trang chủ: mỗi lần xem xong +1 kim cương, tối đa 5 lần mỗi ngày, sang ngày mới lúc 0 giờ theo giờ máy (`WalletRepo.adsLeftToday`, `rewardAd`; dùng thời gian tin cậy như điểm danh). Không có quảng cáo xen kẽ.
 
 Hết lượt miễn phí: mỗi ván tốn 1 kim cương. Thắng +1 kim cương, điểm danh +1, chuỗi thắng và thưởng gắn bó như cũ (xem trong app: Trợ giúp).
 
@@ -35,7 +36,7 @@ Tạo đúng các mã sản phẩm sau (phân biệt chữ thường), rồi **k
 Các bước khác:
 
 1. Ứng dụng phải được tải lên ít nhất một kênh (nội bộ/thử nghiệm kín) để Play Billing trả về sản phẩm. Thêm tài khoản kiểm thử ở *Cấu hình > Kiểm thử giấy phép*.
-2. Tạo đơn vị quảng cáo **App open** trong AdMob và đặt biến Actions `ADMOB_APP_OPEN` (cùng chỗ với `ADMOB_BANNER`, `ADMOB_APP_ID`). Nếu thiếu, workflow build release sẽ báo lỗi thay vì xuất bản dùng ID thử nghiệm.
+2. Tạo đơn vị quảng cáo **App open** và **Rewarded** trong AdMob và đặt `ADMOB_APP_OPEN`, `ADMOB_REWARDED` (cùng chỗ với `ADMOB_BANNER`, `ADMOB_APP_ID`). Nếu thiếu, workflow build release sẽ báo lỗi thay vì xuất bản dùng ID thử nghiệm.
 3. Cập nhật **Data safety** và chính sách quyền riêng tư: app dùng Google Play Billing, và lưu bản sao ví (số kim cương, số lượt miễn phí đã dùng) trong Google Block Store để khôi phục khi cài lại (xem bên dưới).
 
 ## Cách app xử lý giao dịch (`data/Billing.kt`)

@@ -7,7 +7,7 @@ plugins {
 }
 
 // ID AdMob: mặc định là ID TEST của Google. Khi phát hành thật, truyền qua gradle.properties
-// hoặc biến môi trường (xem README / docs): ADMOB_APP_ID, ADMOB_BANNER, ADMOB_APP_OPEN.
+// hoặc biến môi trường (xem README / docs): ADMOB_APP_ID, ADMOB_BANNER, ADMOB_APP_OPEN, ADMOB_REWARDED.
 // App chỉ dùng 2 loại quảng cáo: banner và quảng cáo mở app.
 fun cfg(name: String, fallback: String): String =
     (findProperty(name) as String?)?.trim()?.takeIf { it.isNotBlank() } ?: System.getenv(name)?.trim()?.takeIf { it.isNotBlank() } ?: fallback
@@ -30,6 +30,7 @@ android {
         manifestPlaceholders["admobAppId"] = cfg("ADMOB_APP_ID", "ca-app-pub-3940256099942544~3347511713")
         buildConfigField("String", "ADMOB_BANNER", "\"${cfg("ADMOB_BANNER", "ca-app-pub-3940256099942544/9214589741")}\"")
         buildConfigField("String", "ADMOB_APP_OPEN", "\"${cfg("ADMOB_APP_OPEN", "ca-app-pub-3940256099942544/9257395921")}\"")
+        buildConfigField("String", "ADMOB_REWARDED", "\"${cfg("ADMOB_REWARDED", "ca-app-pub-3940256099942544/5224354917")}\"")
         // Chống gian lận (data/PurchaseCheck.kt, data/Integrity.kt). Trống = bỏ qua bước kiểm tra tương ứng.
         // PLAY_LICENSE_KEY: khóa công khai RSA (Base64) của app ở Play Console > Kiếm tiền bằng Play > Thiết lập kiếm tiền.
         // CERT_SHA256: SHA-256 các chứng chỉ ký hợp lệ (khóa tải lên + khóa ký của Google Play), cách nhau bằng dấu phẩy.
@@ -95,7 +96,7 @@ android {
 // Đặt REQUIRE_REAL_ADS=true (CI làm sẵn) để biến cảnh báo thành lỗi build.
 gradle.taskGraph.whenReady {
     if (allTasks.any { it.path.startsWith(":app:") && it.name.contains("Release") }) {
-        val test = listOf("ADMOB_APP_ID", "ADMOB_BANNER", "ADMOB_APP_OPEN").filter { cfg(it, ADMOB_TEST_PUBLISHER).startsWith(ADMOB_TEST_PUBLISHER) }
+        val test = listOf("ADMOB_APP_ID", "ADMOB_BANNER", "ADMOB_APP_OPEN", "ADMOB_REWARDED").filter { cfg(it, ADMOB_TEST_PUBLISHER).startsWith(ADMOB_TEST_PUBLISHER) }
         if (test.isNotEmpty()) {
             val msg = "Bản release đang dùng ID quảng cáo THỬ NGHIỆM cho: ${test.joinToString()} -> app sẽ hiện quảng cáo \"Test Ad\". " +
                 "Đặt các biến này (GitHub: Settings > Secrets and variables > Actions > Variables hoặc Secrets)."
