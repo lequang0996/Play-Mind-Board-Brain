@@ -1,0 +1,23 @@
+# xqnn-8b: game=xiangqi games/proc=0 nodes=0 epochs=20 hidden=48 selfnet=0 lam=0.7 shards=3 reuse=46301208035:xqnn-3,46341736120:xqnn-4,46436777174:xqnn-6d date=2026-12-02
+đọc 31555359 thế (khác nhau) từ 196 tệp
+epoch 1/20 train 0.01694 val 0.01432 (572 s)
+epoch 2/20 train 0.01394 val 0.01363 (797 s)
+epoch 3/20 train 0.01352 val 0.01341 (1023 s)
+epoch 4/20 train 0.01333 val 0.01327 (1247 s)
+epoch 5/20 train 0.01322 val 0.01320 (1476 s)
+epoch 6/20 train 0.01314 val 0.01315 (1707 s)
+epoch 7/20 train 0.01307 val 0.01305 (1937 s)
+epoch 8/20 train 0.01301 val 0.01298 (2165 s)
+epoch 9/20 train 0.01296 val 0.01298 (2395 s)
+epoch 10/20 train 0.01292 val 0.01294 (2623 s)
+epoch 11/20 train 0.01288 val 0.01291 (2849 s)
+epoch 12/20 train 0.01284 val 0.01288 (3079 s)
+epoch 13/20 train 0.01280 val 0.01285 (3310 s)
+epoch 14/20 train 0.01277 val 0.01281 (3539 s)
+epoch 15/20 train 0.01274 val 0.01279 (3768 s)
+epoch 16/20 train 0.01272 val 0.01276 (3992 s)
+epoch 17/20 train 0.01270 val 0.01275 (4212 s)
+epoch 18/20 train 0.01268 val 0.01274 (4447 s)
+epoch 19/20 train 0.01266 val 0.01274 (4675 s)
+epoch 20/20 train 0.01266 val 0.01273 (4891 s)
+ghi tools/nn/results/xqnn-8b.bin: 133620 byte
