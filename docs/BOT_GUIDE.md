@@ -869,7 +869,7 @@ Tỉ lệ điểm đo được (khoảng 200 ván; 400 ván cho Trung bình vs D
 | Game | Trung bình vs Dễ (93–98%) | Khá vs Trung bình (81–95%) | Giỏi vs Khá (85–96%) | Cao thủ vs Giỏi (64–88%) | Thách đấu vs Cao thủ (64–88%) | Siêu việt vs Thách đấu (76–93%) |
 |---|---|---|---|---|---|---|
 | Cờ vua | 97,3% (g16) | 83,8% (g16) | 92,2% (g16) | 72,3% (g16) | 67,4% (g16) | 80,6% (g16) |
-| Cờ tướng (xiangqi-t2; mạng xqnn-6d ở TĐ/SV) | 93,5% (g37, Dễ p0.8) | 84,8% (g26) | 88,5% (g26) | 69,6% (g26) | 92,9% (g43) | 77,9% (g43) |
+| Cờ tướng (xiangqi-t2; mạng xqnn-7s ở TĐ/SV) | 93,5% (g37, Dễ p0.8) | 84,8% (g26) | 88,5% (g26) | 69,6% (g26) | 92,5% (g45) | 73,3% (g45) |
 | Cờ caro | 94,1% (g11) | 84,3% (g12) | 89,2% (g12) | 81,4% (g11) | 72,1% (g11) | 76,9% (g11) |
 | Cờ vây 19×19 (KataGo) | 97,9% (g28) | 95,8% ✗ sát (g28) | 93,8% (g28) | 68,5% (g28) | 79,2% (g28) | 76,4% (g28) |
 | Quoridor (engine v3, mạng ở TĐ/SV) | 85,2% (g35) | 90,7% (g35) | 87,0% (g35) | 72,2% (g35) | 86,1% (g35) | 92,6% (g35) |
@@ -1000,7 +1000,7 @@ hơn các cấp dưới đúng khoảng. Cờ vua đạt: Stockfish `UCI_Elo` 28
 | Game | Tổng Elo Dễ → Siêu việt | Lệch so với cờ vua | Siêu việt vs tham chiếu ×8 thời gian | Siêu việt so với chuẩn cờ vua |
 |---|---|---|---|---|
 | Cờ vua | 1877 (g16) | chuẩn | không cần | đạt (Stockfish 2800: 58,3%) |
-| Cờ tướng | 1878 (g26, thủ công); g38 mạng xqnn-3 ở Thách đấu, Siêu việt + Dễ p0.8: +464, +298, +356, +144, +427, +187 -> **1876** | — | không cần (có engine chuẩn) | thang đạt; Siêu việt trước Pikafish 50k: 25,9% (xqnn-2, g36), 26,6% (xqnn-3, g38, 0 thắng 85 hòa); xqnn-4 (g40) yếu hơn xqnn-3 −76 -> bỏ; xqnn-5 (g41, dữ liệu gộp) +33 so xqnn-3, Pikafish 50k 28,4% (1 thắng 89 hòa) -> mạng đi kèm; xqnn-6w (lớp ẩn 256, g42) −99 cùng 1 s -> bỏ; xqnn-6d (31,6 triệu thế, g43) +22 so xqnn-5 -> mạng đi kèm, Pikafish 50k 26,3%; mục tiêu ngang sức chưa đạt |
+| Cờ tướng | 1878 (g26, thủ công); g38 mạng xqnn-3 ở Thách đấu, Siêu việt + Dễ p0.8: +464, +298, +356, +144, +427, +187 -> **1876** | — | không cần (có engine chuẩn) | thang đạt; Siêu việt trước Pikafish 50k: 25,9% (xqnn-2, g36), 26,6% (xqnn-3, g38, 0 thắng 85 hòa); xqnn-4 (g40) yếu hơn xqnn-3 −76 -> bỏ; xqnn-5 (g41, dữ liệu gộp) +33 so xqnn-3, Pikafish 50k 28,4% (1 thắng 89 hòa) -> mạng đi kèm; xqnn-6w (lớp ẩn 256, g42) −99 cùng 1 s -> bỏ; xqnn-6d (31,6 triệu thế, g43) +22 so xqnn-5 -> mạng đi kèm, Pikafish 50k 26,3%; xqnn-7s (lớp ẩn 64, nhanh hơn, g44 +32 cùng thời gian) -> mạng đi kèm, Pikafish 50k 27,5% (1 thắng 86 hòa, g45), thang g45 5v4 +436, 6v5 +176 -> tổng 1874; mục tiêu ngang sức chưa đạt |
 | Cờ caro (và caro mù) | 1770 (g11, g12) | −107 | 32,4% (g27) | **đạt** |
 | Quoridor | 2031 (g22, g24, thủ công); g34 mạng mọi cấp 1438; g35 mạng ở Thách đấu, Siêu việt + Dễ p0.9: +304, +395, +331, +166, +317, +439 -> **1952** | đạt | 35,2% (g34, có mạng) | **đạt** |
 | Wall Go | **1946** (g34, thang mới: +464, +237, +395, +331, +227, +292) | đạt | 23,9% ở 2 s (g32); **32,1% ở 4 s** (g34, 360 ván; g30 33,3% / 240 ván) -> gộp ~32,6% | **đạt** (×8 tính ở 4 s, gần thời gian app 7 s) |
