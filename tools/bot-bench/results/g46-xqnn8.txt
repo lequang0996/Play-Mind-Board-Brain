@@ -1,0 +1,5 @@
+# date: 2026-12-02
+# note: Vòng 8: mạng nhỏ hơn (8a lớp ẩn 32, 8b lớp ẩn 48) so mạng đi kèm xqnn-7s cùng thời gian. g45: 7s trước Pikafish 50k 27,5% (thắng ván đầu tiên), 5v4 92,5%, 6v5 73,3%.
+exp ab xiangqi new@nn:xqnn-8a-vs-new@nn:xqnn-7s ms=1000 props=- n=432  W/D/L=166/87/179  S=0.485 [0.443,0.527]  elo=-10  plies~173  {'CHECKMATE': 251, 'FIFTY': 66, 'NOMOVES': 26, 'NONE': 21, 'REPETITION': 68}
+exp ab xiangqi new@nn:xqnn-8b-vs-new@nn:xqnn-7s ms=1000 props=- n=432  W/D/L=176/87/169  S=0.508 [0.466,0.550]  elo=+6  plies~182  {'CHECKMATE': 231, 'FIFTY': 63, 'NOMOVES': 24, 'NONE': 24, 'REPETITION': 90}
+exp ab xiangqi new@nn:xqnn-8a-vs-new@nn:xqnn-7s ms=2000 props=- n=240  W/D/L=101/53/86  S=0.531 [0.475,0.587]  elo=+22  plies~185  {'CHECKMATE': 118, 'FIFTY': 42, 'NOMOVES': 18, 'NONE': 11, 'REPETITION': 51}
