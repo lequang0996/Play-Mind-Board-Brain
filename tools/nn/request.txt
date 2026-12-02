@@ -18,5 +18,9 @@
 #   lần 1 (30/11) cả hai bị máy chạy dừng giữa chừng vì hết bộ nhớ (đổi toàn bộ chỉ số sang int64: 12-16 GB) -> train_xiangqi.py đổi theo lô. xqnn-6d dùng lại dữ liệu mới đã sinh ở lần 1 (run 46436777174, 31,6 triệu thế tổng).
 # xqnn-6d (1/12): 31,6 triệu thế; g43 +22 so xqnn-5 -> mạng đi kèm. xqnn-6w (256): g42 −99 cùng 1 s -> mạng to chậm hơn nhiều mà không mạnh hơn bao nhiêu.
 # Vòng 7: thử mạng NHỎ hơn để tìm nhanh hơn (đo trên máy: có mạng 152k nút/giây so 383k thủ công; lượt thuận chiếm phần lớn).
-train tag=xqnn-7s game=xiangqi games=0 nodes=0 shards=0 hidden=64 epochs=20 reuse=46301208035:xqnn-3,46341736120:xqnn-4,46436777174:xqnn-6d
-train tag=xqnn-7m game=xiangqi games=0 nodes=0 shards=0 hidden=96 epochs=20 reuse=46301208035:xqnn-3,46341736120:xqnn-4,46436777174:xqnn-6d
+# train tag=xqnn-7s game=xiangqi games=0 nodes=0 shards=0 hidden=64 epochs=20 reuse=46301208035:xqnn-3,46341736120:xqnn-4,46436777174:xqnn-6d
+# train tag=xqnn-7m game=xiangqi games=0 nodes=0 shards=0 hidden=96 epochs=20 reuse=46301208035:xqnn-3,46341736120:xqnn-4,46436777174:xqnn-6d
+# g44 (1/12): cùng thời gian so xqnn-6d: 7s (64) +32 (1 s) / +32 (2 s), 7m (96) +38 / +26 -> nhỏ hơn mạnh hơn; chọn 7s làm mạng đi kèm.
+# Vòng 8: nhỏ hơn nữa (dữ liệu hết hạn 3/12).
+train tag=xqnn-8a game=xiangqi games=0 nodes=0 shards=0 hidden=32 epochs=20 reuse=46301208035:xqnn-3,46341736120:xqnn-4,46436777174:xqnn-6d
+train tag=xqnn-8b game=xiangqi games=0 nodes=0 shards=0 hidden=48 epochs=20 reuse=46301208035:xqnn-3,46341736120:xqnn-4,46436777174:xqnn-6d

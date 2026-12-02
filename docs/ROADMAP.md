@@ -1,6 +1,6 @@
 # Lộ trình: đang làm, đang chờ, sắp làm
 
-Cập nhật lần cuối: 1/12/2026. Chi tiết số đo xem `docs/BOT_GUIDE.md` mục 13.
+Cập nhật lần cuối: 2/12/2026. Chi tiết số đo xem `docs/BOT_GUIDE.md` mục 13.
 
 ## Đang làm
 
@@ -34,7 +34,9 @@ Cập nhật lần cuối: 1/12/2026. Chi tiết số đo xem `docs/BOT_GUIDE.md
 
 ## Đang chờ
 
-- g44 (`g44-small-nets`): vòng 7 xong (1/12): xqnn-7s (64) val 0,01248, xqnn-7m (96) 0,01219, xqnn-6d 0,01198 (cùng tập kiểm định). Tốc độ trên máy: 541k / 460k / 393k nút/giây. A/B cùng 1 s, 2 s so xqnn-6d; mạng đi kèm vẫn là xqnn-6d. Sau đó Pikafish 50k với bản tốt nhất.
+- **g44** (1/12): mạng nhỏ thắng khi cùng thời gian: xqnn-7s (64) so xqnn-6d +32 (1 s, 432 ván) / +32 (2 s); xqnn-7m (96) +38 / +26 -> **mạng đi kèm đổi sang xqnn-7s** (nhanh hơn, hợp điện thoại).
+- g45 (`g45-xqnn7s`): Pikafish 50k và thang 5v4/6v5 với xqnn-7s; A/B 7s so 7m.
+- Vòng 8 (nn.yml): `xqnn-8a` (32), `xqnn-8b` (48). Khi xong: `speed` trên máy, A/B cùng 1 s / 2 s so xqnn-7s.
 
 ## Sắp làm
 
