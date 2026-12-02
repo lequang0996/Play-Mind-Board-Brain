@@ -6,9 +6,9 @@ Sinh tự động bởi `tools/bot-bench/make_reports.py` từ `tools/bot-bench/
 
 | Mục | Giá trị |
 |---|---|
-| Số đợt đo | 13 |
-| Tổng số ván đã đấu | 7954 |
-| Cặp kề đạt (kết quả mới nhất) | 4/6 |
+| Số đợt đo | 14 |
+| Tổng số ván đã đấu | 8194 |
+| Cặp kề đạt (kết quả mới nhất) | 3/6 |
 | Nghiệm thu | Chưa đạt (cần đủ 6 cặp kề với đủ số ván, 5 cặp cách hai cấp và đo trên điện thoại thật) |
 
 ## Chỉ số thông minh (PM-Elo ước lượng)
@@ -22,8 +22,8 @@ Neo cấp Dễ = 800 theo thang quy ước của guide (mục 1.2), rồi cộng
 | Khá | 1700 | ~2172 | +472 |
 | Giỏi | 2100 | ~2523 | +423 |
 | Cao thủ | 2300 | 2667 | +367 |
-| Thách đấu | 2500 | ~3105 | +605 |
-| Siêu việt | 2800 | 3321 | +521 |
+| Thách đấu | 2500 | ~3094 | +594 |
+| Siêu việt | 2800 | 3268 | +468 |
 
 ## Kết quả mới nhất từng cặp kề
 
@@ -33,8 +33,8 @@ Neo cấp Dễ = 800 theo thang quy ước của guide (mục 1.2), rồi cộng
 | Khá vs Trung bình | r2 | 100 (200) | 93/1/6 | 93,5% | 88,7%–98,3% | 81,0%–95,0% | ~+451 (350) | Đạt, sơ bộ |
 | Giỏi vs Khá | g26-all-games-chess-standard | 204 (200) | 180/1/23 | 88,5% | 84,1%–92,8% | 85,0%–96,0% | ~+351 (400) | Đạt |
 | Cao thủ vs Giỏi | g26-all-games-chess-standard | 204 (200) | 138/8/58 | 69,6% | 63,4%–75,8% | 64,0%–88,0% | +143 (200) | Đạt |
-| Thách đấu vs Cao thủ | g43-xqnn6d | 120 (200) | 111/1/8 | 92,9% | 88,4%–97,5% | 64,0%–88,0% | ~+438 (200) | Không đạt (hai cấp quá xa), sơ bộ |
-| Siêu việt vs Thách đấu | g43-xqnn6d | 120 (200) | 79/29/12 | 77,9% | 71,9%–83,9% | 76,0%–93,0% | +217 (300) | Đạt, sơ bộ |
+| Thách đấu vs Cao thủ | g45-xqnn7s | 120 (200) | 110/2/8 | 92,5% | 87,9%–97,1% | 64,0%–88,0% | ~+428 (200) | Cần thêm ván, sơ bộ |
+| Siêu việt vs Thách đấu | g45-xqnn7s | 120 (200) | 73/30/17 | 73,3% | 66,8%–79,9% | 76,0%–93,0% | +174 (300) | Cần thêm ván, sơ bộ |
 
 "Sơ bộ" = chưa đủ số ván guide yêu cầu nên kết luận chỉ để tham khảo.
 
@@ -147,6 +147,15 @@ Mạng cờ tướng xqnn-6d (lớp ẩn 128, 31,6 triệu thế: dữ liệu xq
 |---|---|---|---|---|---|---|
 | Thách đấu vs Cao thủ | 2000 ms | 120 | 111/1/8 | 92,9% | 0.97 / 0.89 | Không đạt (hai cấp quá xa), sơ bộ |
 | Siêu việt vs Thách đấu | 2000 ms | 120 | 79/29/12 | 77,9% | 0.82 / 0.73 | Đạt, sơ bộ |
+
+### Đợt g45-xqnn7s (2026-12-02)
+
+Mạng đi kèm đổi sang xqnn-7s (lớp ẩn 64; g44 cùng thời gian +32 so xqnn-6d). Pikafish 50k (xqnn-6d: 26,3%); kiểm thang 5v4, 6v5 (mạng nhanh hơn nên TĐ/SV mạnh lên).
+
+| Cặp | Thời gian Siêu việt (PC) | Số ván | Thắng/Hòa/Thua | Tỉ lệ điểm | Đi trước / đi sau | Kết luận |
+|---|---|---|---|---|---|---|
+| Thách đấu vs Cao thủ | 2000 ms | 120 | 110/2/8 | 92,5% | 0.96 / 0.89 | Cần thêm ván, sơ bộ |
+| Siêu việt vs Thách đấu | 2000 ms | 120 | 73/30/17 | 73,3% | 0.77 / 0.70 | Cần thêm ván, sơ bộ |
 
 ### Đợt r1 (2026-11-27)
 

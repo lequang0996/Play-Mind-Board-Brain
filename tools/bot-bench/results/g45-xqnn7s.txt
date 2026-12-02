@@ -1,0 +1,6 @@
+# date: 2026-12-02
+# note: Mạng đi kèm đổi sang xqnn-7s (lớp ẩn 64; g44 cùng thời gian +32 so xqnn-6d). Pikafish 50k (xqnn-6d: 26,3%); kiểm thang 5v4, 6v5 (mạng nhanh hơn nên TĐ/SV mạnh lên).
+exp gauge xiangqi nodes=50000 ms=2000 threads=3 props=- n=160  W/D/L=1/86/73  S=0.275 [0.235,0.315]  elo=-168  plies~69  {'CHECKMATE': 69, 'NOMOVES': 5, 'REPETITION': 86}  (engine Pikafish 2026-09-06 nodes=50000)
+xiangqi A=5 B=4 ms=2000 n=120  W/D/L=110/2/8  S=0.925 [0.879,0.971]  elo=-  first=0.96 second=0.89  plies~111  {'CHECKMATE': 82, 'FIFTY': 2, 'NOMOVES': 10, 'REPETITION': 26}  ci
+xiangqi A=6 B=5 ms=2000 n=120  W/D/L=73/30/17  S=0.733 [0.668,0.799]  elo=176  first=0.77 second=0.70  plies~191  {'CHECKMATE': 58, 'FIFTY': 30, 'NOMOVES': 12, 'REPETITION': 20}  ci
+exp ab xiangqi new@nn:xqnn-7s-vs-new@nn:xqnn-7m ms=1000 props=- n=432  W/D/L=169/99/164  S=0.506 [0.464,0.547]  elo=+4  plies~183  {'CHECKMATE': 230, 'FIFTY': 77, 'NOMOVES': 25, 'NONE': 22, 'REPETITION': 78}
