@@ -18,6 +18,7 @@ data class WalletState(
     val freeUsed: Map<String, Pair<Long, Int>> = emptyMap(),   // gameId -> (ngày, số lượt miễn phí đã dùng trong ngày đó)
     val winStreak: Map<String, Int> = emptyMap(),    // gameId -> chuỗi thắng hiện tại
     val stats: Map<String, List<Int>> = emptyMap(),  // gameId -> [thắng, thua, hòa]
+    val detail: Map<String, List<Long>> = emptyMap(), // "gameId|cấp" -> [thắng, thua, hòa, mili giây đã chơi]; cấp 0-6, -2 = với bạn bè, -1 = không chia cấp
     val pending: String = "",                        // ván đang chơi dở (thoát app = thua)
     val lastWall: Long = 0, val lastElapsed: Long = 0,
     val counter: Long = 0,
@@ -299,7 +300,7 @@ class WalletRepo(private val ctx: Context) {
      * (đúng cấp đó 2, thấp hơn 1 cấp 1, thấp hơn nữa 0; SessionViewModel.levelReward); các ván khác 1.
      * Chuỗi thắng chỉ tính các ván thắng có thưởng (base > 0).
      */
-    fun finishMatch(gameId: String, outcome: MatchOutcome, valid: Boolean, base: Int = 1): Reward {
+    fun finishMatch(gameId: String, outcome: MatchOutcome, valid: Boolean, base: Int = 1, level: Int = -1, ms: Long = 0): Reward {
         val st = st()
         var d = st.diamonds
         var ws = st.winStreak[gameId] ?: 0
@@ -318,7 +319,7 @@ class WalletRepo(private val ctx: Context) {
             else -> ws = 0
         }
         val idx = when (outcome) { MatchOutcome.WIN -> 0; MatchOutcome.LOSS -> 1; MatchOutcome.DRAW -> 2 }
-        commit(st.copy(diamonds = d + gained, winStreak = st.winStreak + (gameId to ws), stats = bump(st.stats, gameId, idx), pending = ""))
+        commit(st.copy(diamonds = d + gained, winStreak = st.winStreak + (gameId to ws), stats = bump(st.stats, gameId, idx), detail = bumpDetail(st.detail, "$gameId|$level", idx, ms), pending = ""))
         return Reward(gained, bonus, if (ws == 0 && bonus == 3) STREAK_2 else ws, blocked)
     }
 
@@ -332,17 +333,23 @@ class WalletRepo(private val ctx: Context) {
         return m + (g to cur)
     }
 
+    private fun bumpDetail(m: Map<String, List<Long>>, k: String, i: Int, ms: Long): Map<String, List<Long>> {
+        val cur = (m[k] ?: listOf(0L, 0L, 0L, 0L)).toMutableList(); cur[i] = cur[i] + 1; cur[3] = cur[3] + ms.coerceIn(0, 4 * 3_600_000L)
+        return m + (k to cur)
+    }
+
     // ───── (de)serialize ─────
     private fun encode(s: WalletState): String = buildString {
         append("v=2\nd=${s.diamonds}\ns=${s.streakDays}\nc=${s.lastCheckInDay}\nw=${s.lastWall}\ne=${s.lastElapsed}\nn=${s.counter}\np=${s.pending}\nl=${s.plan.ordinal}\nla=${s.planAt}\nad=${s.adDay}:${s.adCount}\n")
         s.freeUsed.forEach { (k, v) -> append("f.$k=${v.first}:${v.second}\n") }
         s.winStreak.forEach { (k, v) -> append("t.$k=$v\n") }
         s.stats.forEach { (k, v) -> append("st.$k=${v.joinToString(",")}\n") }
+        s.detail.forEach { (k, v) -> append("dt.$k=${v.joinToString(",")}\n") }
     }
 
     private fun decode(text: String): WalletState? = try {
         var s = WalletState()
-        var free = mapOf<String, Pair<Long, Int>>(); var ws = mapOf<String, Int>(); var stats = mapOf<String, List<Int>>()
+        var free = mapOf<String, Pair<Long, Int>>(); var ws = mapOf<String, Int>(); var stats = mapOf<String, List<Int>>(); var detail = mapOf<String, List<Long>>()
         for (line in text.lines()) {
             val i = line.indexOf('='); if (i < 0) continue
             val k = line.substring(0, i); val v = line.substring(i + 1)
@@ -359,10 +366,11 @@ class WalletRepo(private val ctx: Context) {
                 k == "ad" -> { val t = v.split(":"); s = s.copy(adDay = t[0].toLong(), adCount = t.getOrNull(1)?.toInt() ?: 0) }
                 k.startsWith("f.") -> { val t = v.split(":"); free = free + (k.substring(2) to (t[0].toLong() to (t.getOrNull(1)?.toInt() ?: 1))) }
                 k.startsWith("t.") -> ws = ws + (k.substring(2) to v.toInt())
+                k.startsWith("dt.") -> detail = detail + (k.substring(3) to v.split(",").map { it.toLong() })
                 k.startsWith("st.") -> stats = stats + (k.substring(3) to v.split(",").map { it.toInt() })
             }
         }
-        s.copy(freeUsed = free, winStreak = ws, stats = stats)
+        s.copy(freeUsed = free, winStreak = ws, stats = stats, detail = detail)
     } catch (e: Exception) { null }
 
     private fun sha(s: String): String = MessageDigest.getInstance("SHA-256").digest(s.toByteArray()).joinToString("") { "%02x".format(it) }

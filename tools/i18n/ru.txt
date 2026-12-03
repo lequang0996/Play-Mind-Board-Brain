@@ -461,3 +461,15 @@ perk_rooms_free|Бесплатные игры с друзьями (рядом / 
 perk_checkin4|Отметки подряд дольше 30 дней: +4 алмаза за раз (обычно +2)
 perk_favorites|Избранные игры на главном экране
 perk_stats|Статистика побед / поражений / ничьих по каждой игре
+stats_time_total|Общее время игры: %s
+stats_time_game|Время игры: %s
+stats_col_level|Уровень
+stats_col_time|Время
+stats_vs_friends|С друзьями
+stats_no_level|Обычный
+stats_unrecorded|Прежние партии (без уровня)
+stats_total|Итого
+stats_play|Играть
+dur_hm|%1$d ч %2$d мин
+dur_m|%d мин
+dur_s|%d с

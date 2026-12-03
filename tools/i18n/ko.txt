@@ -461,3 +461,15 @@ perk_rooms_free|친구와 대전(근처 / 인터넷) 무료
 perk_checkin4|30일 넘게 연속 출석: 매번 다이아 +4 (기본 +2)
 perk_favorites|좋아하는 게임을 홈에 고정
 perk_stats|게임별 승 / 패 / 무 통계
+stats_time_total|총 플레이 시간: %s
+stats_time_game|플레이 시간: %s
+stats_col_level|레벨
+stats_col_time|시간
+stats_vs_friends|친구와
+stats_no_level|일반
+stats_unrecorded|이전 게임 (레벨 없음)
+stats_total|합계
+stats_play|플레이
+dur_hm|%1$d시간 %2$d분
+dur_m|%d분
+dur_s|%d초

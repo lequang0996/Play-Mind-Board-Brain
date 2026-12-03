@@ -102,30 +102,3 @@ fun GameSearchResults(query: String, onOpen: (GameInfo) -> Unit) {
     }
 }
 
-/** Hàng game yêu thích (gói tháng / năm) ở đầu trang chủ. */
-@Composable
-fun FavoritesRow(app: PlayMindApp, onOpen: (GameInfo) -> Unit) {
-    val favs = app.prefs.favorites
-    val games = Catalog.games.filter { it.id in favs }
-    if (games.isEmpty()) return
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Icon(Ic.Heart, null, Modifier.size(18.dp), tint = androidx.compose.ui.graphics.Color(0xFFE5483D))
-            SectionTitle(stringResource(R.string.favorites))
-        }
-        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            for (g in games) {
-                val shape = RoundedCornerShape(18.dp)
-                Column(
-                    Modifier.width(96.dp).lift(shape, 6.dp).clip(shape).background(cardBrush()).border(1.dp, hairline(), shape).clickable { onOpen(g) }.padding(8.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    Box(Modifier.size(64.dp).clip(RoundedCornerShape(14.dp)).background(g.topic.color.copy(alpha = .18f)), contentAlignment = Alignment.Center) {
-                        GameArt(g.id, Modifier.size(56.dp))
-                    }
-                    Text(stringResource(g.name), style = MaterialTheme.typography.labelMedium, color = pm.ink, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                }
-            }
-        }
-    }
-}

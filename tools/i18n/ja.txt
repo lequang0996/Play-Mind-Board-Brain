@@ -461,3 +461,15 @@ perk_rooms_free|友だちとの対戦（近く / オンライン）が無料
 perk_checkin4|30日超の連続チェックイン: 毎回+4ダイヤ（通常+2）
 perk_favorites|お気に入りのゲームをホームに固定
 perk_stats|ゲームごとの勝ち・負け・引き分け統計
+stats_time_total|合計プレイ時間：%s
+stats_time_game|プレイ時間：%s
+stats_col_level|レベル
+stats_col_time|時間
+stats_vs_friends|友だちと
+stats_no_level|通常
+stats_unrecorded|以前の対局（レベルなし）
+stats_total|合計
+stats_play|プレイ
+dur_hm|%1$d時間%2$d分
+dur_m|%d分
+dur_s|%d秒

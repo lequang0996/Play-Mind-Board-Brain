@@ -461,3 +461,15 @@ perk_rooms_free|与好友对战（附近 / 联网）免费
 perk_checkin4|连续签到超过 30 天：每次 +4 钻石（普通 +2）
 perk_favorites|将收藏的游戏固定在首页
 perk_stats|每个游戏的胜 / 负 / 和统计
+stats_time_total|总游戏时间：%s
+stats_time_game|游戏时间：%s
+stats_col_level|等级
+stats_col_time|时间
+stats_vs_friends|与好友
+stats_no_level|普通
+stats_unrecorded|早期对局（无等级）
+stats_total|合计
+stats_play|开始
+dur_hm|%1$d 小时 %2$d 分钟
+dur_m|%d 分钟
+dur_s|%d 秒

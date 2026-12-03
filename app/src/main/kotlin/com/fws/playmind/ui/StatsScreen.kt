@@ -23,6 +23,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -45,8 +49,8 @@ private val DrawColor = Color(0xFF8C93A3)
 private fun hasLevels(g: GameInfo) = g.kind == GameKind.DUEL || g.id == Catalog.HEXAGON_ID || g.id == Catalog.TANGRAM_ID
 
 /**
- * Thống kê (gói tháng / năm): tổng số ván, thắng / thua / hòa, tỉ lệ thắng, chuỗi điểm danh,
- * rồi từng game (thắng / thua / hòa, thanh tỉ lệ, chuỗi thắng hiện tại, cấp đã mở). Dữ liệu lấy từ ví (WalletState.stats).
+ * Thống kê (gói tháng / năm): tổng số ván, thắng / thua / hòa, tỉ lệ thắng, tổng thời gian chơi, chuỗi điểm danh,
+ * rồi từng game (thắng / thua / hòa, thời gian chơi, chuỗi thắng, cấp đã mở); chạm để mở bảng theo từng cấp (thắng / thua / hòa / thời gian). Dữ liệu lấy từ ví (WalletState.stats).
  */
 @Composable
 fun StatsScreen(app: PlayMindApp, onBack: () -> Unit, onOpenGame: (GameInfo) -> Unit) {
@@ -57,6 +61,7 @@ fun StatsScreen(app: PlayMindApp, onBack: () -> Unit, onOpenGame: (GameInfo) -> 
     val l = rows.sumOf { it.second.getOrElse(1) { 0 } }
     val d = rows.sumOf { it.second.getOrElse(2) { 0 } }
     val total = w + l + d
+    val allMs = wallet.detail.values.sumOf { it.getOrElse(3) { 0L } }
     Column(Modifier.fillMaxSize()) {
         TopBar(stringResource(R.string.stats), onBack)
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 18.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -79,6 +84,11 @@ fun StatsScreen(app: PlayMindApp, onBack: () -> Unit, onOpenGame: (GameInfo) -> 
                         StatCell(stringResource(R.string.stats_losses), l, LossColor, Modifier.weight(1f))
                         StatCell(stringResource(R.string.stats_draws), d, DrawColor, Modifier.weight(1f))
                     }
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Ic.Hourglass, null, Modifier.size(16.dp), tint = pm.gold)
+                        Spacer(Modifier.width(6.dp))
+                        Text(stringResource(R.string.stats_time_total, durText(allMs)), style = MaterialTheme.typography.bodySmall, color = pm.inkSoft)
+                    }
                     if (!app.wallet.noDiamonds() && wallet.streakDays > 0) Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(Ic.Flame, null, Modifier.size(16.dp), tint = pm.gold)
                         Spacer(Modifier.width(6.dp))
@@ -90,7 +100,7 @@ fun StatsScreen(app: PlayMindApp, onBack: () -> Unit, onOpenGame: (GameInfo) -> 
                 Text(stringResource(R.string.stats_empty), Modifier.fillMaxWidth().padding(top = 24.dp), style = MaterialTheme.typography.bodyMedium, color = pm.inkSoft, textAlign = TextAlign.Center)
             } else {
                 SectionTitle(stringResource(R.string.stats_by_game))
-                for ((g, s) in rows) GameStatRow(app, g, s, wallet.winStreak[g.id] ?: 0) { onOpenGame(g) }
+                for ((g, s) in rows) GameStatRow(app, g, s, levelRows(wallet.detail, g.id), wallet.winStreak[g.id] ?: 0) { onOpenGame(g) }
             }
             Spacer(Modifier.height(18.dp))
         }
@@ -116,33 +126,104 @@ private fun WldBar(w: Int, l: Int, d: Int) {
     }
 }
 
+/** Một dòng thống kê theo cấp: [level] 0-6 = cấp máy, -2 = với bạn bè, -1 = không chia cấp, -9 = ván cũ chưa ghi cấp. */
+private data class LevelRow(val level: Int, val w: Long, val l: Long, val d: Long, val ms: Long)
+
+/** Các dòng theo cấp của một game (cấp Dễ → Siêu việt, rồi với bạn bè, không chia cấp). */
+private fun levelRows(detail: Map<String, List<Long>>, gameId: String): List<LevelRow> =
+    detail.mapNotNull { (k, v) ->
+        val cut = k.lastIndexOf('|')
+        if (cut < 0 || k.substring(0, cut) != gameId) null
+        else LevelRow(k.substring(cut + 1).toIntOrNull() ?: -1, v.getOrElse(0) { 0 }, v.getOrElse(1) { 0 }, v.getOrElse(2) { 0 }, v.getOrElse(3) { 0 })
+    }.sortedBy { if (it.level >= 0) it.level else 100 - it.level }
+
+/** Thời lượng dạng "1 giờ 5 phút" / "12 phút" / "40 giây". */
 @Composable
-private fun GameStatRow(app: PlayMindApp, g: GameInfo, s: List<Int>, streak: Int, onClick: () -> Unit) {
+private fun durText(ms: Long): String {
+    val s = ms / 1000; val h = s / 3600; val m = (s % 3600) / 60
+    return when {
+        h > 0 -> stringResource(R.string.dur_hm, h.toInt(), m.toInt())
+        m > 0 -> stringResource(R.string.dur_m, m.toInt())
+        else -> stringResource(R.string.dur_s, s.toInt())
+    }
+}
+
+/** Thời lượng gọn cho cột bảng: "0:45", "12:05", "1:02:33". */
+private fun clock(ms: Long): String {
+    val s = ms / 1000; val h = s / 3600; val m = (s % 3600) / 60; val ss = s % 60
+    return if (h > 0) "%d:%02d:%02d".format(h, m, ss) else "%d:%02d".format(m, ss)
+}
+
+@Composable
+private fun GameStatRow(app: PlayMindApp, g: GameInfo, s: List<Int>, levels: List<LevelRow>, streak: Int, onPlay: () -> Unit) {
     val w = s.getOrElse(0) { 0 }; val l = s.getOrElse(1) { 0 }; val d = s.getOrElse(2) { 0 }; val total = w + l + d
+    val gameMs = levels.sumOf { it.ms }
+    // ván chơi trước bản có thống kê theo cấp: chỉ biết tổng thắng / thua / hòa
+    val oldW = w - levels.sumOf { it.w }; val oldL = l - levels.sumOf { it.l }; val oldD = d - levels.sumOf { it.d }
+    val rows = if (oldW + oldL + oldD > 0) levels + LevelRow(-9, oldW.coerceAtLeast(0), oldL.coerceAtLeast(0), oldD.coerceAtLeast(0), 0) else levels
+    var open by rememberSaveable(g.id) { mutableStateOf(false) }
     val shape = RoundedCornerShape(18.dp)
-    Row(
-        Modifier.fillMaxWidth().lift(shape, 6.dp).clip(shape).background(cardBrush()).border(1.dp, hairline(), shape).clickable(onClick = onClick).padding(12.dp),
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Box(Modifier.size(52.dp).clip(RoundedCornerShape(14.dp)).background(g.topic.color.copy(alpha = .18f)), contentAlignment = Alignment.Center) {
-            GameArt(g.id, Modifier.size(46.dp))
-        }
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(g.name), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, color = pm.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text("${w * 100 / total}%", style = MaterialTheme.typography.titleSmall, color = pm.gold)
+    Column(Modifier.fillMaxWidth().lift(shape, 6.dp).clip(shape).background(cardBrush()).border(1.dp, hairline(), shape)) {
+        Row(
+            Modifier.fillMaxWidth().clickable { open = !open }.padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Box(Modifier.size(52.dp).clip(RoundedCornerShape(14.dp)).background(g.topic.color.copy(alpha = .18f)), contentAlignment = Alignment.Center) {
+                GameArt(g.id, Modifier.size(46.dp))
             }
-            WldBar(w, l, d)
-            Text(
-                "${stringResource(R.string.stats_wins)} $w · ${stringResource(R.string.stats_losses)} $l · ${stringResource(R.string.stats_draws)} $d",
-                style = MaterialTheme.typography.labelMedium, color = pm.inkSoft, maxLines = 1, overflow = TextOverflow.Ellipsis,
-            )
-            val extra = buildList {
-                if (streak > 0) add(stringResource(R.string.stats_streak_n, streak))
-                if (hasLevels(g)) add(stringResource(R.string.stats_level, levelName(app.prefs.unlockedLevel(g.id))))
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(stringResource(g.name), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, color = pm.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text("${w * 100 / total}%", style = MaterialTheme.typography.titleSmall, color = pm.gold)
+                }
+                WldBar(w, l, d)
+                Text(
+                    "${stringResource(R.string.stats_wins)} $w · ${stringResource(R.string.stats_losses)} $l · ${stringResource(R.string.stats_draws)} $d",
+                    style = MaterialTheme.typography.labelMedium, color = pm.inkSoft, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                )
+                val extra = buildList {
+                    add(stringResource(R.string.stats_time_game, durText(gameMs)))
+                    if (streak > 0) add(stringResource(R.string.stats_streak_n, streak))
+                    if (hasLevels(g)) add(stringResource(R.string.stats_level, levelName(app.prefs.unlockedLevel(g.id))))
+                }
+                Text(extra.joinToString(" · "), style = MaterialTheme.typography.labelSmall, color = pm.inkSoft.copy(alpha = .85f), maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
-            if (extra.isNotEmpty()) Text(extra.joinToString(" · "), style = MaterialTheme.typography.labelSmall, color = pm.inkSoft.copy(alpha = .85f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Icon(Ic.Chevron, null, Modifier.size(18.dp).rotate(if (open) 270f else 90f), tint = pm.inkSoft)
         }
+        if (open) Column(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            // bảng: cấp | thắng | thua | hòa | thời gian
+            TableRow(stringResource(R.string.stats_col_level), stringResource(R.string.stats_wins), stringResource(R.string.stats_losses), stringResource(R.string.stats_draws), stringResource(R.string.stats_col_time), header = true)
+            for (r in rows) {
+                val name = when {
+                    r.level in 0..6 -> levelName(r.level)
+                    r.level == -2 -> stringResource(R.string.stats_vs_friends)
+                    r.level == -9 -> stringResource(R.string.stats_unrecorded)
+                    else -> stringResource(R.string.stats_no_level)
+                }
+                TableRow(name, "${r.w}", "${r.l}", "${r.d}", if (r.level == -9) "–" else clock(r.ms))
+            }
+            Box(Modifier.fillMaxWidth().height(1.dp).background(pm.outline.copy(alpha = .6f)))
+            TableRow(stringResource(R.string.stats_total), "$w", "$l", "$d", clock(gameMs), header = true)
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                Text(
+                    stringResource(R.string.stats_play), Modifier.clip(RoundedCornerShape(50)).background(pm.gold.copy(alpha = .16f)).clickable(onClick = onPlay).padding(horizontal = 16.dp, vertical = 6.dp),
+                    style = MaterialTheme.typography.labelLarge, color = pm.gold,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun TableRow(name: String, w: String, l: String, d: String, time: String, header: Boolean = false) {
+    val st = if (header) MaterialTheme.typography.labelMedium else MaterialTheme.typography.bodySmall
+    val c = if (header) pm.inkSoft else pm.ink
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(name, Modifier.weight(2.2f), style = st, color = c, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(w, Modifier.weight(1f), style = st, color = if (header) c else WinColor, textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(l, Modifier.weight(1f), style = st, color = if (header) c else LossColor, textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(d, Modifier.weight(1f), style = st, color = if (header) c else DrawColor, textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(time, Modifier.weight(1.6f), style = st, color = c, textAlign = TextAlign.End, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 

@@ -461,3 +461,15 @@ perk_rooms_free|Chơi với bạn bè (gần nhau / qua internet) miễn phí
 perk_checkin4|Điểm danh liên tục trên 30 ngày: +4 kim cương mỗi lần (thường +2)
 perk_favorites|Ghim game yêu thích lên trang chủ
 perk_stats|Thống kê thắng / thua / hòa từng game
+stats_time_total|Tổng thời gian chơi: %s
+stats_time_game|Thời gian chơi: %s
+stats_col_level|Cấp
+stats_col_time|Thời gian
+stats_vs_friends|Với bạn bè
+stats_no_level|Thường
+stats_unrecorded|Ván cũ (chưa ghi cấp)
+stats_total|Tổng
+stats_play|Chơi
+dur_hm|%1$d giờ %2$d phút
+dur_m|%d phút
+dur_s|%d giây

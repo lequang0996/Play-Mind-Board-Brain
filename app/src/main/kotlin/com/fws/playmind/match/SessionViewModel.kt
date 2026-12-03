@@ -260,17 +260,17 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
         val inf = info
         val sd = sudoku
         if (phase == Phase.PLAYING && inf != null && (inf.id == Catalog.TANGRAM_ID || inf.id == Catalog.WORDS_ID || inf.id == Catalog.HEXAGON_ID)) {
-            wallet.finishMatch(inf.id, MatchOutcome.LOSS, true)
+            wallet.finishMatch(inf.id, MatchOutcome.LOSS, true, level = lvKey(), ms = playedMs())
         } else if (phase == Phase.PLAYING && sd != null && inf != null && sd.status == SudokuStatus.PLAYING) {
             saveSudoku()   // mỗi ngày một đề: thoát ra giữ nguyên bài, không tính thua
         } else if (phase == Phase.PLAYING && g != null && inf != null && g.result == Outcome.ONGOING) {
             if (mode == Mode.LOCAL) { /* chơi chung một máy: không tính thắng/thua */ } else if (multi) {
                 if (isHost) broadcast(Proto.QUIT) else transport?.send(Proto.QUIT)
-                if (!eliminated) wallet.finishMatch(inf.id, MatchOutcome.LOSS, true)
+                if (!eliminated) wallet.finishMatch(inf.id, MatchOutcome.LOSS, true, level = lvKey(), ms = playedMs())
             } else {
                 if (isOnline) transport?.send(Proto.QUIT)
                 g.forfeit(mySide, EndReason.LEAVE)
-                wallet.finishMatch(inf.id, MatchOutcome.LOSS, true)
+                wallet.finishMatch(inf.id, MatchOutcome.LOSS, true, level = lvKey(), ms = playedMs())
             }
         } else if (phase == Phase.ROOM && isOnline) { transport?.send(Proto.QUIT); broadcast(Proto.QUIT) }
         else if (phase == Phase.OVER && multi && isHost) broadcast(Proto.QUIT)
@@ -386,7 +386,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
         if (!wallet.canStart(inf.id)) { notice = Notice.NOT_ENOUGH; return false }
         teardown()
         if (wallet.startMatch(inf.id) == StartCost.INSUFFICIENT) { notice = Notice.NOT_ENOUGH; return false }
-        mode = Mode.SOLO; reward = null; finalized = false; unlockedNow = -1
+        mode = Mode.SOLO; reward = null; finalized = false; unlockedNow = -1; matchT0 = System.currentTimeMillis()
         words = WordBlocks.generate(Random(System.nanoTime()))
         phase = Phase.PLAYING; tick++; wbTick++
         val my = ++epoch
@@ -455,7 +455,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
         if (!wallet.canStart(inf.id)) { notice = Notice.NOT_ENOUGH; return false }
         teardown()
         if (wallet.startMatch(inf.id) == StartCost.INSUFFICIENT) { notice = Notice.NOT_ENOUGH; return false }
-        mode = Mode.SOLO; reward = null; finalized = false; unlockedNow = -1
+        mode = Mode.SOLO; reward = null; finalized = false; unlockedNow = -1; matchT0 = System.currentTimeMillis()
         phase = Phase.PLAYING; tick++
         val my = ++epoch
         val kinds = Tangram.kindsFor(botLevel)
@@ -487,7 +487,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
         if (!wallet.canStart(inf.id)) { notice = Notice.NOT_ENOUGH; return false }
         teardown()
         if (wallet.startMatch(inf.id) == StartCost.INSUFFICIENT) { notice = Notice.NOT_ENOUGH; return false }
-        mode = Mode.SOLO; reward = null; finalized = false; unlockedNow = -1
+        mode = Mode.SOLO; reward = null; finalized = false; unlockedNow = -1; matchT0 = System.currentTimeMillis()
         val m = HexagonMatch(intArrayOf(-1, botLevel), System.nanoTime())
         hexBotName = BotNames.pick(lang())
         hex = m; phase = Phase.PLAYING; tick++; hexTick++
@@ -954,7 +954,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
             multi && !isHost && phase == Phase.PLAYING && game?.result == Outcome.ONGOING -> hostLeftMulti()
             phase == Phase.PLAYING && game?.result == Outcome.ONGOING -> {
                 game?.forfeit(mySide, EndReason.LEAVE)
-                wallet.finishMatch(inf.id, MatchOutcome.LOSS, true)
+                wallet.finishMatch(inf.id, MatchOutcome.LOSS, true, level = lvKey(), ms = playedMs())
                 notice = Notice.CONN_LOST; phase = Phase.OVER; verifying = false; tick++
             }
             phase == Phase.ROOM && isHost && opp == Opp.HUMAN -> {
@@ -1044,7 +1044,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
             teardown(); phase = Phase.IDLE; mode = Mode.NONE
             return false
         }
-        epoch++
+        epoch++; matchT0 = System.currentTimeMillis()
         game = inf.make(option); reward = null; verifying = false; finalized = false
         // Công thức cao thấp với máy: người chơi hết chip thì ván dừng ngay (không phải ngồi xem máy đấu tiếp)
         (game as? HiLoGame)?.let { if (mode == Mode.BOT) it.stopSeat = mySide }
@@ -1268,11 +1268,29 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
         return levelReward(botLevel.coerceIn(0, Catalog.LEVELS - 1), top)
     }
 
+    /** Lúc bắt đầu ván hiện tại (giờ hệ thống), để ghi thời gian chơi vào thống kê. */
+    private var matchT0 = 0L
+
+    /** Cấp ghi vào thống kê: đấu máy / Xếp hình 7 mảnh / Lục giác trí nhớ = cấp máy (0-6), phòng với bạn bè = -2, còn lại -1. */
+    private fun lvKey(): Int = when {
+        roomMode -> -2
+        mode == Mode.BOT || (mode == Mode.SOLO && (info?.id == Catalog.TANGRAM_ID || info?.id == Catalog.HEXAGON_ID)) -> botLevel.coerceIn(0, Catalog.LEVELS - 1)
+        else -> -1
+    }
+
+    /** Thời gian đã chơi ván này: Sudoku / Ma phương dùng đồng hồ của đề (cộng dồn cả lần vào lại trong ngày), còn lại tính từ lúc bắt đầu ván. */
+    private fun playedMs(): Long = when {
+        sudoku != null -> sudokuSeconds * 1000L
+        magic != null -> magicSeconds * 1000L
+        matchT0 > 0 -> (System.currentTimeMillis() - matchT0).coerceIn(0, 4 * 3_600_000L)
+        else -> 0
+    }
+
     private fun settle(out: MatchOutcome, valid: Boolean) {
         if (finalized) return
         finalized = true
         val inf = info ?: return
-        reward = wallet.finishMatch(inf.id, out, valid, winBase(inf))
+        reward = wallet.finishMatch(inf.id, out, valid, winBase(inf), lvKey(), playedMs())
         tick++
     }
 

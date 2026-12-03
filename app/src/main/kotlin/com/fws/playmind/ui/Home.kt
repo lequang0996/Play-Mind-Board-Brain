@@ -215,7 +215,7 @@ fun HomeScreen(
             // yêu thích (gói tháng / năm)
             if (plan != Plan.NONE && app.prefs.favorites.isNotEmpty()) {
                 Gap(16)
-                FavoritesRow(app, onOpenGame)
+                FavoritesSection(app, onOpenGame, onFavorites)
             }
             Gap(18)
             val pager = rememberPagerState(pageCount = { Topic.entries.size })
@@ -473,15 +473,74 @@ private fun TopicSection(app: PlayMindApp, t: Topic, onOpen: (GameInfo) -> Unit,
  * Trí tuệ = bàn cờ ô vuông, Tính toán = các phép tính, Giải đố = mạng nút nối nhau, Ghi nhớ = các lá bài xếp chồng.
  */
 @Composable
-private fun TopicFrame(t: Topic, content: @Composable () -> Unit) {
+private fun TopicFrame(t: Topic, content: @Composable () -> Unit) = SectionFrame(t.color, { drawTopicMotif(t, t.color) }, content)
+
+/** Khung bọc một mục ở trang chủ (chủ đề, Yêu thích): nền chuyển màu nhẹ theo [c], họa tiết [motif] mờ ở góc phải, viền sáng. */
+@Composable
+private fun SectionFrame(c: Color, motif: androidx.compose.ui.graphics.drawscope.DrawScope.() -> Unit, content: @Composable () -> Unit) {
     val shape = RoundedCornerShape(30.dp)
-    val c = t.color
     Column(
         Modifier.fillMaxWidth().lift(shape, 12.dp, c.onLight(.5f)).clip(shape)
             .background(Brush.verticalGradient(listOf(c.copy(alpha = .16f), pm.surface.copy(alpha = .92f), pm.surfaceHigh)))
-            .drawBehind { drawTopicMotif(t, c) }
+            .drawBehind { motif() }
             .border(1.dp, Brush.verticalGradient(listOf(Color.White, c.copy(alpha = .40f))), shape),
     ) { content() }
+}
+
+private val FavRed = Color(0xFFE5483D)
+
+/** Mục Yêu thích (gói tháng / năm): cùng khung, đầu mục và thẻ game như các chủ đề; "Xem thêm" mở màn Yêu thích. */
+@Composable
+private fun FavoritesSection(app: PlayMindApp, onOpen: (GameInfo) -> Unit, onMore: () -> Unit) {
+    val favs = app.prefs.favorites
+    val games = Catalog.games.filter { it.id in favs }
+    if (games.isEmpty()) return
+    SectionFrame(FavRed, { drawHeartsMotif(FavRed) }) {
+        Row(Modifier.padding(start = 16.dp, end = 10.dp, top = 16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            val tile = RoundedCornerShape(13.dp)
+            Box(
+                Modifier.size(40.dp).lift(tile, 6.dp, FavRed).clip(tile)
+                    .background(Brush.linearGradient(listOf(FavRed, FavRed.onLight(.35f))))
+                    .background(Brush.verticalGradient(listOf(Color.White.copy(alpha = .35f), Color.Transparent))),
+                contentAlignment = Alignment.Center,
+            ) { Icon(Ic.Heart, null, Modifier.size(21.dp), tint = Color.White) }
+            Column(Modifier.weight(1f)) {
+                SectionTitle(stringResource(R.string.favorites))
+                Text(pluralStringResource(R.plurals.topic_games, games.size, games.size), style = MaterialTheme.typography.labelMedium, color = FavRed.onLight(.45f))
+            }
+            Row(
+                Modifier.clip(RoundedCornerShape(50)).background(pm.surface.copy(alpha = .75f)).border(1.dp, FavRed.copy(alpha = .35f), RoundedCornerShape(50))
+                    .clickable(onClick = onMore).padding(start = 12.dp, top = 6.dp, bottom = 6.dp, end = 6.dp),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
+                Text(stringResource(R.string.see_more), style = MaterialTheme.typography.labelLarge, color = FavRed.onLight(.45f))
+                Icon(Ic.Chevron, null, Modifier.size(16.dp), tint = FavRed.onLight(.45f))
+            }
+        }
+        Row(
+            Modifier.horizontalScroll(rememberScrollState()).padding(start = 14.dp, end = 14.dp, top = 14.dp, bottom = 18.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            for (g in games) GameTile(app, g, g.topic, onOpen)
+        }
+    }
+}
+
+/** Họa tiết mục Yêu thích: vài trái tim mờ dần về phía trái. */
+private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawHeartsMotif(c: Color) {
+    val u = 15.dp.toPx()
+    val right = size.width
+    val spots = listOf(Triple(1.6f, 1.5f, .62f), Triple(3.8f, 2.6f, .46f), Triple(5.6f, 1.2f, .38f), Triple(7.4f, 2.4f, .30f))
+    spots.forEachIndexed { i, (dx, dy, r) ->
+        val cx = right - u * dx; val cy = u * dy; val rr = u * r * 1.4f
+        val path = androidx.compose.ui.graphics.Path().apply {
+            moveTo(cx, cy + rr)
+            cubicTo(cx - rr * 1.6f, cy - rr * .2f, cx - rr * .8f, cy - rr * 1.4f, cx, cy - rr * .5f)
+            cubicTo(cx + rr * .8f, cy - rr * 1.4f, cx + rr * 1.6f, cy - rr * .2f, cx, cy + rr)
+            close()
+        }
+        drawPath(path, c.copy(alpha = (.20f - i * .04f).coerceAtLeast(.04f)))
+    }
 }
 
 private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawTopicMotif(t: Topic, c: Color) {

@@ -461,3 +461,15 @@ perk_rooms_free|Free games with friends (nearby / online)
 perk_checkin4|Check-in streak over 30 days: +4 diamonds each time (normally +2)
 perk_favorites|Pin favourite games to the home screen
 perk_stats|Win / loss / draw statistics for every game
+stats_time_total|Total play time: %s
+stats_time_game|Play time: %s
+stats_col_level|Level
+stats_col_time|Time
+stats_vs_friends|With friends
+stats_no_level|Standard
+stats_unrecorded|Earlier games (no level)
+stats_total|Total
+stats_play|Play
+dur_hm|%1$d h %2$d min
+dur_m|%d min
+dur_s|%d s

@@ -461,3 +461,15 @@ perk_rooms_free|Partidas grátis com amigos (por perto / online)
 perk_checkin4|Mais de 30 dias de check-in seguido: +4 diamantes cada vez (normalmente +2)
 perk_favorites|Fixe seus jogos favoritos na tela inicial
 perk_stats|Estatísticas de vitórias / derrotas / empates por jogo
+stats_time_total|Tempo total de jogo: %s
+stats_time_game|Tempo de jogo: %s
+stats_col_level|Nível
+stats_col_time|Tempo
+stats_vs_friends|Com amigos
+stats_no_level|Normal
+stats_unrecorded|Partidas anteriores (sem nível)
+stats_total|Total
+stats_play|Jogar
+dur_hm|%1$d h %2$d min
+dur_m|%d min
+dur_s|%d s
