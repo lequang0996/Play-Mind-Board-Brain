@@ -2,6 +2,8 @@
 #   train tag=<tên> game=xiangqi|quoridor|wallgo games=<ván mỗi tiến trình> nodes=<nút/nước> shards=<số máy> hidden=<lớp ẩn>
 #         [epochs=30] [selfnet=0|1 (1 = tự đấu bằng mạng đang đi kèm, cho vòng sau)] [lam=0.7 (tỉ trọng điểm tìm kiếm so với kết quả ván)]
 #         [reuse=<run id>:<tag>,... (dùng lại dữ liệu đợt cũ còn hạn 30 ngày; shards=0 = không sinh dữ liệu mới)]
+#         [buckets=1|9 (cờ tướng: 9 = đặc trưng theo ô tướng)] [eps=0.08 (xác suất nước ngẫu nhiên đầu ván khi sinh dữ liệu)]
+#         [label=none|fsf|pikafish lnodes=50000 lsample=1.0 (engine thầy chấm điểm lại mọi thế, nút mỗi thế, tỉ lệ thế được chấm)]
 # Mỗi máy chạy 4 tiến trình.
 # xqnn-1 (cờ tướng, 20 máy × 4 × 1000 ván, 8000 nút, lớp ẩn 128) đã chạy theo định dạng cũ.
 # qnn-1, wgnn-1: đợt trước (29/11). xqnn-1: A/B g31 cùng 1 s +19 Elo, cùng 50k nút +148 Elo.
@@ -26,4 +28,11 @@
 # xqnn-11 (3/12): 24,9 triệu thế (vòng 9 + 39 máy mới, run 47038299270), val 0,01390; g48 so 7s −30 (1 s) / −53 (2 s) -> bỏ. Ít dữ liệu hơn 7s (31,6 triệu) vẫn là nguyên nhân.
 # Vòng 12: 40 máy mới (900 ván mỗi tiến trình cho kịp giờ; vòng 11 có 1 máy quá giờ) + dữ liệu vòng 9 và vòng 11 -> khoảng 36 triệu thế, nhiều hơn 7s.
 # xqnn-12 lần 1 (run 47121030161): 40 máy sinh dữ liệu xong; huấn luyện lỗi khi tải dữ liệu cũ (503 "Egress is over the account limit") -> nn.yml thử lại; lần 2 chỉ huấn luyện, dùng lại dữ liệu mới của lần 1.
-train tag=xqnn-12 game=xiangqi games=0 nodes=0 shards=0 hidden=64 epochs=20 reuse=46948967194:xqnn-9,47038299270:xqnn-11,47121030161:xqnn-12
+# train tag=xqnn-12 game=xiangqi games=0 nodes=0 shards=0 hidden=64 epochs=20 reuse=46948967194:xqnn-9,47038299270:xqnn-11,47121030161:xqnn-12
+# 3/12 (người dùng chỉ ra Pikafish 50k đứng yên 26-28% suốt 7 lần đo): đổi cách làm.
+#   A: nhận mạng theo gauge trước Pikafish 400 ván (không theo A/B nội bộ); B: engine "thầy" chấm điểm (label=fsf|pikafish, CHỜ người dùng quyết giấy phép);
+#   C: buckets=9 (đặc trưng theo ô tướng, kiểu HalfKP, huấn luyện phân rã); D: khai cuộc 2-15 nước ngẫu nhiên + 8% nước ngẫu nhiên trong 50 nửa nước đầu (eps).
+# Vòng 13c: chỉ C, cùng dữ liệu vòng 9 + 11 + 12, điểm do engine ta chấm (tách riêng tác dụng của C).
+train tag=xqnn-13c game=xiangqi games=0 nodes=0 shards=0 hidden=64 epochs=20 buckets=9 reuse=46948967194:xqnn-9,47038299270:xqnn-11,47121030161:xqnn-12
+# Vòng 13b (khi người dùng đồng ý thầy): thêm 40 máy dữ liệu mới (D) + chấm lại toàn bộ bằng thầy, ví dụ:
+# train tag=xqnn-13b game=xiangqi games=700 nodes=8000 shards=40 hidden=64 epochs=20 buckets=9 selfnet=1 label=fsf lnodes=50000 lsample=0.6 reuse=46948967194:xqnn-9,47038299270:xqnn-11,47121030161:xqnn-12

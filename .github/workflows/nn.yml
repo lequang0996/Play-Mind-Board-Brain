@@ -3,7 +3,9 @@ name: NN train
 # Huấn luyện mạng đánh giá nhỏ (tự làm) cho engine: sinh dữ liệu tự đấu trên nhiều máy, huấn luyện bằng PyTorch (CPU),
 # commit mạng vào tools/nn/results/<tag>.*; chỉ ghi đè mạng đi kèm core/src/main/resources/nn/<game>.bin khi dòng train có bundle=1.
 # Kích hoạt: sửa tools/nn/request.txt rồi push lên main (hoặc chạy tay). Mỗi dòng "train ..." là một mạng.
-# Mạng chỉ được bật trong engine sau khi A/B trên bot-bench ("ab <game> new@nn new") cho thấy mạnh hơn.
+# Mạng chỉ được bật trong engine sau khi đo trên bot-bench cho thấy mạnh hơn (cờ tướng: gauge trước Pikafish, 400 ván).
+# Cờ tướng, thêm (xem tools/nn/request.txt): buckets=9 (đặc trưng theo ô tướng), label=fsf|pikafish (engine "thầy" chấm điểm
+# lại mọi thế của dữ liệu mới + dữ liệu reuse; job "label" trên nhiều máy; huấn luyện dùng điểm của thầy).
 
 on:
   push:
@@ -23,12 +25,15 @@ jobs:
       gen: ${{ steps.p.outputs.gen }}
       train: ${{ steps.p.outputs.train }}
       hasgen: ${{ steps.p.outputs.hasgen }}
+      lab: ${{ steps.p.outputs.lab }}
+      haslab: ${{ steps.p.outputs.haslab }}
     steps:
       - uses: actions/checkout@v5
       - id: p
+        env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           python3 - <<'EOF' >> "$GITHUB_OUTPUT"
-          import json
+          import json, subprocess
           jobs = []
           for line in open("tools/nn/request.txt", encoding="utf-8"):
               line = line.strip()
@@ -36,12 +41,28 @@ jobs:
                   continue
               kv = dict(t.split("=", 1) for t in line.split()[1:])
               kv.setdefault("selfnet", "0"); kv.setdefault("lam", "0.7"); kv.setdefault("epochs", "30"); kv.setdefault("reuse", ""); kv.setdefault("bundle", "0")
+              kv.setdefault("buckets", "1"); kv.setdefault("label", "none"); kv.setdefault("lnodes", "50000"); kv.setdefault("lsample", "1.0"); kv.setdefault("eps", "0.08")
               jobs.append(kv)
-          gen = [{"tag": j["tag"], "game": j["game"], "games": j["games"], "nodes": j["nodes"], "selfnet": j["selfnet"], "shard": s}
+          gen = [{"tag": j["tag"], "game": j["game"], "games": j["games"], "nodes": j["nodes"], "selfnet": j["selfnet"], "eps": j["eps"], "shard": s}
                  for j in jobs for s in range(int(j["shards"]))]
           print("hasgen=" + ("1" if gen else "0"))
           print("gen=" + json.dumps({"include": gen or [{"tag": "-", "shard": 0}]}))
           print("train=" + json.dumps({"include": jobs}))
+          # job chấm điểm: mỗi artifact dữ liệu (mới sinh trong run này hoặc reuse) một máy
+          lab = []
+          for j in jobs:
+              if j["label"] == "none":
+                  continue
+              base = {"tag": j["tag"], "teacher": j["label"], "lnodes": j["lnodes"], "lsample": j["lsample"]}
+              for sh in range(int(j["shards"])):
+                  lab.append(dict(base, src="self", name=f"nndata-{j['tag']}-{sh}"))
+              for r in filter(None, j["reuse"].split(",")):
+                  run, t = r.split(":")
+                  out = subprocess.run(["gh", "api", "--paginate", f"repos/${{ github.repository }}/actions/runs/{run}/artifacts?per_page=100",
+                                        "-q", ".artifacts[] | select(.expired | not) | .name"], capture_output=True, text=True, check=True).stdout.split()
+                  lab += [dict(base, src=run, name=n) for n in sorted(out) if n.startswith(f"nndata-{t}-")]
+          print("haslab=" + ("1" if lab else "0"))
+          print("lab=" + json.dumps({"include": lab or [{"tag": "-", "name": "-"}]}))
           EOF
 
   datagen:
@@ -65,15 +86,73 @@ jobs:
           mkdir -p data
           # hạt giống khác nhau giữa các run (run_number): cùng hạt giống + cùng mạng thì sinh lại y hệt các ván cũ
           for k in 0 1 2 3; do
-            java -Xss16m -Dpm.nndata.net="${{ matrix.selfnet }}" -cp "$CP" com.fws.playmind.core.bench.BenchMainKt nndata "${{ matrix.game }}" $(( ${{ github.run_number }} * 1000 + ${{ matrix.shard }} * 10 + k + 7001 )) "${{ matrix.games }}" "${{ matrix.nodes }}" "data/d-${{ matrix.shard }}-$k.txt" &
+            java -Xss16m -Dpm.nndata.net="${{ matrix.selfnet }}" -Dpm.nndata.eps="${{ matrix.eps }}" -cp "$CP" com.fws.playmind.core.bench.BenchMainKt nndata "${{ matrix.game }}" $(( ${{ github.run_number }} * 1000 + ${{ matrix.shard }} * 10 + k + 7001 )) "${{ matrix.games }}" "${{ matrix.nodes }}" "data/d-${{ matrix.shard }}-$k.txt" &
           done
           wait
           wc -l data/*.txt
       - uses: actions/upload-artifact@v4
         with: { name: "nndata-${{ matrix.tag }}-${{ matrix.shard }}", path: data/, retention-days: 30 }
 
-  train:
+  # Engine "thầy" chấm điểm lại thế cờ (chỉ chạy trên CI, không đưa vào app). fsf: Fairy-Stockfish (GPL-3.0) + mạng cờ tướng
+  # của nó; pikafish: Pikafish (GPL-3.0; trọng số cấm dùng thương mại khi chưa xin phép). Chọn thầy theo quyết định giấy phép.
+  label:
     needs: [plan, datagen]
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.haslab == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    permissions: { actions: read, contents: read }
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.lab) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Tải engine thầy
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p teacher && cd teacher
+          if [ "${{ matrix.teacher }}" = pikafish ]; then
+            rel=$(curl -s -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/official-pikafish/Pikafish/releases/latest)
+            url=$(echo "$rel" | python3 -c "import sys,json;print([a['browser_download_url'] for a in json.load(sys.stdin)['assets'] if a['name'].endswith('.7z')][0])")
+            curl -sL "$url" -o pf.7z && 7z x -y pf.7z >/dev/null
+            bin=$(find "$PWD" -type f -iname '*linux*' ! -iname '*.exe' | head -1)
+            net=$(find "$PWD" -name '*.nnue' | head -1)
+            echo "TBIN=$bin" >> "$GITHUB_ENV"; echo "TNET=$net" >> "$GITHUB_ENV"; echo "TVAR=" >> "$GITHUB_ENV"
+          else
+            # Fairy-Stockfish bản largeboard (bàn 9x10) + mạng cờ tướng (tên tệp phải bắt đầu bằng "xiangqi")
+            curl -sfL -o fsf https://github.com/fairy-stockfish/Fairy-Stockfish/releases/download/fairy_sf_14/fairy-stockfish-largeboard_x86-64-modern
+            curl -sfL -c ck -o xiangqi-c07e94a5c7cb.nnue "https://drive.usercontent.google.com/download?id=18-zDt7z4H9_IQVvcWIvndnKjC5LZhAfm&export=download&confirm=t"
+            bin="$PWD/fsf"; net="$PWD/xiangqi-c07e94a5c7cb.nnue"
+            echo "TBIN=$bin" >> "$GITHUB_ENV"; echo "TNET=$net" >> "$GITHUB_ENV"; echo "TVAR=xiangqi" >> "$GITHUB_ENV"
+          fi
+          test -s "$bin" && test -s "$net" || { ls -la; echo "::error::không tải được engine thầy hoặc mạng"; exit 1; }
+          head -c 4 "$net" | od -An -tx1; ls -la "$net"
+          chmod +x "$bin"
+          # thử nhanh: engine nạp mạng và trả điểm cho thế đầu
+          printf 'uci\nsetoption name UCI_Variant value xiangqi\nsetoption name EvalFile value %s\nisready\nposition fen rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w - - 0 1\ngo nodes 20000\n' "$net" \
+            | (cat; sleep 15; echo quit) | timeout 60 "$bin" | grep -E "NNUE|info string|score|bestmove" | tail -6
+      - uses: actions/download-artifact@v4
+        if: matrix.src == 'self'
+        with: { name: "${{ matrix.name }}", path: in }
+      - name: Tải dữ liệu cũ
+        if: matrix.src != 'self'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          for w in 0 60 120 300 600 900 1200; do
+            [ $w -gt 0 ] && { echo "Tải lỗi, thử lại sau ${w} s"; sleep $w; }
+            rm -rf in
+            gh run download "${{ matrix.src }}" -R "${{ github.repository }}" -n "${{ matrix.name }}" -D in && exit 0
+          done
+          exit 1
+      - name: Chấm điểm
+        run: python tools/nn/label_uci.py in out --engine "$TBIN" --evalfile "$TNET" --variant "$TVAR" --nodes "${{ matrix.lnodes }}" --sample "${{ matrix.lsample }}" --procs "$(nproc)" --max-min 300
+      - uses: actions/upload-artifact@v4
+        with: { name: "nnlab-${{ matrix.tag }}-${{ matrix.src }}-${{ matrix.name }}", path: out/, retention-days: 30 }
+
+  train:
+    needs: [plan, datagen, label]
     if: always() && needs.plan.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 340
@@ -88,10 +167,14 @@ jobs:
       - name: Cài PyTorch (CPU)
         run: pip install --quiet numpy torch --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
       - uses: actions/download-artifact@v4
-        if: needs.plan.outputs.hasgen == '1'
+        if: needs.plan.outputs.hasgen == '1' && matrix.label == 'none'
         with: { path: data, pattern: "nndata-${{ matrix.tag }}-*" }
+      # đã chấm điểm: chỉ dùng dữ liệu đã chấm (gồm cả dữ liệu mới và reuse)
+      - uses: actions/download-artifact@v4
+        if: matrix.label != 'none'
+        with: { path: data, pattern: "nnlab-${{ matrix.tag }}-*" }
       - name: Dùng lại dữ liệu cũ (reuse=<run id>:<tag>,...)
-        if: matrix.reuse != ''
+        if: matrix.reuse != '' && matrix.label == 'none'
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           # GitHub có lúc trả 503 "Egress is over the account limit" (giới hạn băng thông tải artifact): thử lại, chờ tăng dần (~1 giờ tổng)
@@ -110,13 +193,13 @@ jobs:
           tag="${{ matrix.tag }}"; game="${{ matrix.game }}"
           mkdir -p tools/nn/results core/src/main/resources/nn
           if [ "$game" = xiangqi ]; then
-            python tools/nn/train_xiangqi.py data "tools/nn/results/$tag.bin" --epochs "${{ matrix.epochs }}" --hidden "${{ matrix.hidden }}" --lam "${{ matrix.lam }}" | tee train.log
+            python tools/nn/train_xiangqi.py data "tools/nn/results/$tag.bin" --epochs "${{ matrix.epochs }}" --hidden "${{ matrix.hidden }}" --lam "${{ matrix.lam }}" --buckets "${{ matrix.buckets }}" | tee train.log
           else
             python tools/nn/train_sparse.py "$game" data "tools/nn/results/$tag.bin" --epochs "${{ matrix.epochs }}" --hidden "${{ matrix.hidden }}" --lam "${{ matrix.lam }}" | tee train.log
           fi
           # Mạng đi kèm chỉ đổi khi yêu cầu rõ (bundle=1); thường thì chọn mạng sau khi A/B bằng nn:<tag>.
           if [ "${{ matrix.bundle }}" = 1 ]; then cp "tools/nn/results/$tag.bin" "core/src/main/resources/nn/$game.bin"; fi
-          { echo "# $tag: game=$game games/proc=${{ matrix.games }} nodes=${{ matrix.nodes }} epochs=${{ matrix.epochs }} hidden=${{ matrix.hidden }} selfnet=${{ matrix.selfnet }} lam=${{ matrix.lam }} shards=$(ls data | wc -l) reuse=${{ matrix.reuse }} date=$(date -u +%F)"; cat train.log; } > "tools/nn/results/$tag.log"
+          { echo "# $tag: game=$game games/proc=${{ matrix.games }} nodes=${{ matrix.nodes }} epochs=${{ matrix.epochs }} hidden=${{ matrix.hidden }} selfnet=${{ matrix.selfnet }} lam=${{ matrix.lam }} buckets=${{ matrix.buckets }} label=${{ matrix.label }}/${{ matrix.lnodes }}/${{ matrix.lsample }} shards=$(ls data | wc -l) reuse=${{ matrix.reuse }} date=$(date -u +%F)"; cat train.log; } > "tools/nn/results/$tag.log"
           echo '```' >> "$GITHUB_STEP_SUMMARY"; cat "tools/nn/results/$tag.log" >> "$GITHUB_STEP_SUMMARY"; echo '```' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with: { name: "nnresult-${{ matrix.tag }}", path: "tools/nn/results/${{ matrix.tag }}.*", retention-days: 14 }

@@ -87,6 +87,28 @@ fun main() {
         }
         expect("xiangqi mang: bo tich luy luoi khop tinh lai tu dau (20 the)", lazyOk)
     }
+    // mạng chia theo ô tướng (9 nhóm, trọng số ngẫu nhiên): tướng đi thì góc nhìn bên đó tính lại; phải khớp tính từ đầu
+    run {
+        val hh = 16; val rr = java.util.Random(77)
+        val kn = XiangqiNet(hh, 9, IntArray(9 * XiangqiNet.IN * hh) { rr.nextInt(41) - 20 }, ShortArray(hh) { (rr.nextInt(41) - 10).toShort() },
+            FloatArray(XiangqiNet.L1 * 2 * hh) { rr.nextFloat() - 0.5f }, FloatArray(XiangqiNet.L1) { rr.nextFloat() - 0.5f },
+            FloatArray(XiangqiNet.L1) { rr.nextFloat() - 0.5f }, 0.1f, 400f)
+        var kOk = true; var kingMoves = 0
+        val ea = XiangqiEngine(12).also { it.net = kn }; val eb = XiangqiEngine(12).also { it.net = kn }
+        repeat(60) {
+            val xg = XiangqiGame()
+            repeat(20 + xr.nextInt(80)) { val ms = xg.legalMoves(); if (ms.isNotEmpty()) xg.play(ms[xr.nextInt(ms.size)]) }
+            if (xg.result != Outcome.ONGOING) return@repeat
+            val hist = xg.history.toList(); val cut = hist.size - 1 - xr.nextInt(minOf(10, hist.size))
+            eb.clear(); eb.load(xStart, true, hist.subList(0, cut)); eb.search(SearchLimit(nodes = 2000), null, 0)
+            for (m in hist.subList(cut, hist.size)) eb.makeMove(m)
+            ea.clear(); ea.load(xStart, true, hist)
+            if (ea.evaluate() != eb.evaluate()) kOk = false
+            val g0 = XiangqiGame()
+            for ((i, m) in hist.withIndex()) { if (i >= cut && kotlin.math.abs(g0.pieceAt(XiangqiGame.fromSq(m))) == 1) kingMoves++; g0.play(m) }
+        }
+        expect("xiangqi mang chia theo o tuong: bo tich luy luoi khop tinh lai (60 the, $kingMoves nuoc tuong)", kOk && kingMoves > 0)
+    }
     val pin = XiangqiGame()
     pin.setPosition(mapOf(4 to 1, 85 to -1, 40 to 5, 8 to 5), true)
     expect("xiangqi tuong doi mat: xe bi ghim chi di tren cot", pin.legalMoves().filter { XiangqiGame.fromSq(it) == 40 }.all { XiangqiGame.toSq(it) % 9 == 4 })

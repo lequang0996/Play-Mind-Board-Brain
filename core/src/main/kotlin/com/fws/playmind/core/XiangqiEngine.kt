@@ -208,26 +208,39 @@ class XiangqiEngine(private val tt: ChessTT) {
             evKey.fill(0)
         }
 
-    /** Tính bộ tích lũy từ đầu cho thế hiện tại vào [a]. */
-    private fun accFull(n: XiangqiNet, a: IntArray) {
-        val h = n.h; val ft = n.ft
-        for (persp in 0..1) {
-            val b = persp * h
-            for (i in 0 until h) a[b + i] = n.ftBias[i].toInt()
-            for (s in 0 until 90) { val p = pc[s]; if (p == 0) continue
-                val o = XiangqiNet.feature(persp, p, s) * h
-                for (i in 0 until h) a[b + i] += ft[o + i] }
-        }
+    /** Ô tướng Đỏ / Đen ở từng tầng (dùng khi cộng dồn bộ tích lũy của mạng chia theo ô tướng). */
+    private val tierK0 = IntArray(MAXPLY + 16); private val tierK1 = IntArray(MAXPLY + 16)
+
+    /** Tính từ đầu góc nhìn [persp] của bộ tích lũy [a] cho bàn cờ đang đặt trong pc[], tướng bên persp ở ô [ksq]. */
+    private fun accFullSide(n: XiangqiNet, a: IntArray, persp: Int, ksq: Int) {
+        val h = n.h; val ft = n.ft; val b = persp * h; val kb = n.bucket(persp, ksq)
+        for (i in 0 until h) a[b + i] = n.ftBias[i].toInt()
+        for (s in 0 until 90) { val p = pc[s]; if (p == 0) continue
+            val o = XiangqiNet.feature(persp, p, s, kb) * h
+            for (i in 0 until h) a[b + i] += ft[o + i] }
     }
 
-    /** Bộ tích lũy của thế hiện tại (tầng [sp]), cộng dồn các nước từ tầng gần nhất đã tính. */
+    /** Tính bộ tích lũy từ đầu cho bàn cờ đang đặt vào [a]; [k0], [k1]: ô tướng Đỏ, Đen. */
+    private fun accFull(n: XiangqiNet, a: IntArray, k0: Int = kingSq[0], k1: Int = kingSq[1]) {
+        accFullSide(n, a, 0, k0); accFullSide(n, a, 1, k1)
+    }
+
+    /** Bộ tích lũy của thế hiện tại (tầng [sp]), cộng dồn các nước từ tầng gần nhất đã tính. Tướng của một bên đi thì
+     *  nhóm đặc trưng của góc nhìn bên đó đổi (mạng chia theo ô tướng): góc nhìn đó tính lại từ đầu ở tầng ấy. */
     private fun accCur(n: XiangqiNet): IntArray {
         if (sp >= ACCN) { accFull(n, accTmp); return accTmp }
         var k = sp
         while (k > 0 && !accOk[k]) k--
+        // ô tướng ở các tầng k..sp: lùi từ thế hiện tại
+        tierK0[sp] = kingSq[0]; tierK1[sp] = kingSq[1]
+        for (j in sp - 1 downTo k) {
+            tierK0[j] = tierK0[j + 1]; tierK1[j] = tierK1[j + 1]
+            val m = uMove[j]; val p = uPc[j]
+            if (m != 0 && (p and 7) == K) { if (p shr 3 == 0) tierK0[j] = m and 127 else tierK1[j] = m and 127 }
+        }
         if (!accOk[k]) {   // chưa có tầng nào: dựng lại thế ở tầng k bằng cách lùi các nước phía trên rồi tính từ đầu
             for (j in sp - 1 downTo k) unmakeRaw(j)
-            accFull(n, accS[k]); accOk[k] = true
+            accFull(n, accS[k], tierK0[k], tierK1[k]); accOk[k] = true
             for (j in k until sp) makeRaw(j)
         }
         val h = n.h; val ft = n.ft
@@ -238,9 +251,18 @@ class XiangqiEngine(private val tt: ChessTT) {
             val from = m and 127; val to = (m shr 7) and 127; val p = uPc[j - 1]; val cap = uCap[j - 1]
             for (persp in 0..1) {
                 val b = persp * h
-                val of = XiangqiNet.feature(persp, p, from) * h; val ot = XiangqiNet.feature(persp, p, to) * h
+                val ksq = if (persp == 0) tierK0[j] else tierK1[j]
+                if (n.nb > 1 && (p and 7) == K && (p shr 3) == persp) {
+                    // tướng bên persp vừa đi: tính lại góc nhìn này trên bàn cờ ở tầng j
+                    for (jj in sp - 1 downTo j) unmakeRaw(jj)
+                    accFullSide(n, dst, persp, ksq)
+                    for (jj in j until sp) makeRaw(jj)
+                    continue
+                }
+                val kb = n.bucket(persp, ksq)
+                val of = XiangqiNet.feature(persp, p, from, kb) * h; val ot = XiangqiNet.feature(persp, p, to, kb) * h
                 if (cap == 0) for (i in 0 until h) dst[b + i] = src[b + i] + ft[ot + i] - ft[of + i]
-                else { val oc = XiangqiNet.feature(persp, cap, to) * h
+                else { val oc = XiangqiNet.feature(persp, cap, to, kb) * h
                     for (i in 0 until h) dst[b + i] = src[b + i] + ft[ot + i] - ft[of + i] - ft[oc + i] }
             }
             accOk[j] = true

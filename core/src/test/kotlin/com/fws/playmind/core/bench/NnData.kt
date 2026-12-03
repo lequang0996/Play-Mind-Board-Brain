@@ -27,10 +27,13 @@ private fun xiangqiData(seed: Int, games: Int, nodes: Long, out: File) {
     // -Dpm.nndata.net=1: tự đấu bằng mạng đi kèm (vòng huấn luyện sau)
     eng.net = if (System.getProperty("pm.nndata.net") == "1") XiangqiNet.bundled else null
     val start = IntArray(90).also { val g = XiangqiGame(); for (i in 0 until 90) it[i] = g.pieceAt(i) }
+    // Đa dạng thế cờ (dữ liệu cũ quá giống nhau, mạng không gặp các thế lạ khi đấu engine khác):
+    // khai cuộc 2..15 nước ngẫu nhiên, và trong 50 nửa nước đầu mỗi nước có xác suất pm.nndata.eps (mặc định 0,08) đi ngẫu nhiên.
+    val eps = System.getProperty("pm.nndata.eps")?.toDoubleOrNull() ?: 0.08
     out.bufferedWriter().use { w ->
         for (gi in 0 until games) {
             val g = XiangqiGame()
-            repeat(2 + rnd.nextInt(9)) { if (g.result == Outcome.ONGOING) { val l = g.legalMoves(); g.play(l[rnd.nextInt(l.size)]) } }
+            repeat(2 + rnd.nextInt(14)) { if (g.result == Outcome.ONGOING) { val l = g.legalMoves(); g.play(l[rnd.nextInt(l.size)]) } }
             eng.clear()
             val rows = ArrayList<String>()
             var result = -1.0; var winStreak = 0; var drawStreak = 0
@@ -45,7 +48,8 @@ private fun xiangqiData(seed: Int, games: Int, nodes: Long, out: File) {
                 if (g.plies > 160 && abs(red) <= 15) drawStreak++ else drawStreak = 0
                 if (winStreak >= 6) { result = if (red > 0) 1.0 else 0.0; break }
                 if (drawStreak >= 12) { result = 0.5; break }
-                g.play(r.best)
+                if (g.plies < 50 && rnd.nextDouble() < eps) { val l = g.legalMoves(); g.play(l[rnd.nextInt(l.size)]) }
+                else g.play(r.best)
             }
             if (result < 0) result = when {
                 g.result == Outcome.WIN_FIRST && g.reason != EndReason.REPETITION -> 1.0
