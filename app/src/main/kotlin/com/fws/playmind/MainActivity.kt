@@ -9,6 +9,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.activity.compose.setContent
 import com.fws.playmind.ads.UpdateManager
 import com.fws.playmind.match.SessionViewModel
+import androidx.compose.foundation.layout.fillMaxSize
+import com.fws.playmind.ui.AdSplash
 import com.fws.playmind.ui.AppRoot
 import com.fws.playmind.ui.PlayMindTheme
 
@@ -27,10 +29,15 @@ class MainActivity : AppCompatActivity() {
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         val app = application as PlayMindApp
         update = UpdateManager(this)
-        app.ads.gatherConsent(this)   // UMP trước, chỉ yêu cầu quảng cáo khi được phép
+        app.ads.gatherConsent(this, coldStart = savedInstanceState == null)   // UMP trước, chỉ yêu cầu quảng cáo khi được phép
         update.start()                // In-App Update (Flexible)
         setContent {
-            PlayMindTheme { AppRoot(app, vm, update) }
+            PlayMindTheme {
+                androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSize()) {
+                    AppRoot(app, vm, update)
+                    if (app.ads.splashWaiting) AdSplash()
+                }
+            }
         }
     }
 

@@ -24,6 +24,7 @@ class PlayMindApp : Application() {
         wallet = WalletRepo(this)
         prefs.allLevelsUnlocked = { wallet.noDiamonds() }
         ads = AdsManager(this, prefs) { wallet.currentPlan() }
+        ads.preload()   // tải quảng cáo mở app sớm nhất có thể (nếu lần trước đã được phép)
         billing = BillingManager(this, wallet)
         billing.start()
     }

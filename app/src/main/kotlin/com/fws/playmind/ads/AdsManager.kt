@@ -60,8 +60,31 @@ class AdsManager(private val app: Application, private val prefs: Prefs, private
     /** Banner chỉ hiện khi đã được phép yêu cầu quảng cáo VÀ gói hiện tại không bỏ banner. */
     fun bannerAllowed(): Boolean = canRequestAds && !plan().noBanner
 
-    fun gatherConsent(activity: Activity) {
-        pendingActivity = java.lang.ref.WeakReference(activity); pendingSince = System.currentTimeMillis()
+    /**
+     * Màn chờ lúc mở app từ đầu: đợi quảng cáo mở app (tối đa [SPLASH_MS]) rồi mới vào trang chủ.
+     * Không có màn này, quảng cáo thường tải xong sau khi trang chủ đã hiện và bị bỏ qua (hoặc bật đè lên lúc
+     * người dùng đang thao tác, điều AdMob khuyên tránh). Tắt khi: quảng cáo đã hiện, tải lỗi, hoặc hết giờ.
+     */
+    var splashWaiting by mutableStateOf(false); private set
+    private var coldStartHandled = false
+
+    private fun endSplash() { splashWaiting = false; pendingActivity = null }
+
+    /** Bắt đầu tải sớm ngay khi tiến trình khởi động (Application.onCreate) nếu lần trước đã được phép yêu cầu quảng cáo. */
+    fun preload() {
+        if (UserMessagingPlatform.getConsentInformation(app).canRequestAds()) start()
+    }
+
+    /** [coldStart]: activity tạo mới lần đầu (savedInstanceState == null), không phải xoay màn hình / tạo lại. */
+    fun gatherConsent(activity: Activity, coldStart: Boolean) {
+        if (coldStart && !coldStartHandled) {
+            coldStartHandled = true
+            if (!plan().noBanner) {
+                pendingActivity = java.lang.ref.WeakReference(activity); pendingSince = System.currentTimeMillis()
+                splashWaiting = true
+                main.postDelayed({ endSplash() }, SPLASH_MS)
+            }
+        }
         val ci = UserMessagingPlatform.getConsentInformation(activity)
         ci.requestConsentInfoUpdate(activity, ConsentRequestParameters.Builder().build(), {
             UserMessagingPlatform.loadAndShowConsentFormIfRequired(activity) { _ -> if (ci.canRequestAds()) start() }
@@ -118,13 +141,13 @@ class AdsManager(private val app: Application, private val prefs: Prefs, private
             override fun onAdLoaded(ad: AppOpenAd) {
                 appOpenLoading = false; appOpenFails = 0
                 appOpen = ad; appOpenLoadedAt = System.currentTimeMillis()
-                // lần mở app đầu tiên: quảng cáo thường tải xong sau onStart (chờ đồng ý + khởi tạo SDK + tải)
-                // -> vẫn hiện nếu còn trong lúc khởi động (<= 10 giây) và app đang ở trước mặt người dùng
-                val a = pendingActivity?.get(); pendingActivity = null
-                if (a != null && !a.isFinishing && foreground && System.currentTimeMillis() - pendingSince <= 10_000L) showAppOpenIfReady(a)
+                // mở app từ đầu: quảng cáo thường tải xong sau onStart -> hiện ngay nếu màn chờ vẫn đang đợi
+                val a = pendingActivity?.get()
+                if (a != null && splashWaiting && !a.isFinishing && foreground && System.currentTimeMillis() - pendingSince <= SPLASH_MS) showAppOpenIfReady(a)
+                endSplash()
             }
             override fun onAdFailedToLoad(e: LoadAdError) {
-                appOpenLoading = false; appOpen = null; pendingActivity = null
+                appOpenLoading = false; appOpen = null; endSplash()
                 loadFailed("app-open", e); appOpenFails++
                 main.postDelayed({ loadAppOpen() }, retryDelay(appOpenFails))
             }
@@ -144,6 +167,7 @@ class AdsManager(private val app: Application, private val prefs: Prefs, private
         }
         fullScreenShowing = true; lastAppOpenAt = now; prefs.lastAdAt = now
         ad.show(activity)
+        endSplash()   // quảng cáo đã phủ màn hình; đóng quảng cáo là vào thẳng trang chủ
     }
 
     /** App đang ở trước mặt người dùng (MainActivity onStart/onStop). */
@@ -152,5 +176,5 @@ class AdsManager(private val app: Application, private val prefs: Prefs, private
     /** Quảng cáo đang chiếm toàn màn hình (để không bật thêm gì đè lên). */
     val isShowingFullScreen: Boolean get() = fullScreenShowing
 
-    private companion object { const val TAG = "PlayMindAds" }
+    private companion object { const val TAG = "PlayMindAds"; const val SPLASH_MS = 7_000L }
 }
