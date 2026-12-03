@@ -29,7 +29,24 @@ base64 -w0 release.jks     # macOS: base64 -i release.jks
 Thêm vào *Settings → Secrets and variables → Actions → Secrets*: `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`. **Không commit file .jks.** Nên bật *Play App Signing* khi tạo app trên Play Console.
 
 ### ID AdMob thật
-Mặc định dùng **ID thử nghiệm của Google** (an toàn khi phát triển). Trước khi phát hành, thêm `ADMOB_APP_ID` (dạng `ca-app-pub-xxx~yyy`), `ADMOB_BANNER` và `ADMOB_APP_OPEN` (dạng `ca-app-pub-xxx/yyy`) vào tab **Variables** (hoặc **Secrets**). App chỉ dùng banner + quảng cáo mở app. Workflow `Build` sẽ **dừng** nếu thiếu ID thật hoặc còn ID thử nghiệm. **AAB release (`playmind-release-aab`, tải lên Google Play) dùng ID thật; APK release (`playmind-release-apk-test-ads`) cố ý dùng ID thử** (quảng cáo có nhãn "Test Ad") để cài thử trên máy, BlueStacks và crash check mà không có click thật; bước *Check ad IDs* kiểm tra cả hai. Không bấm vào quảng cáo thật của chính mình.
+Mặc định dùng **ID thử nghiệm của Google** (an toàn khi phát triển). Trước khi phát hành, thêm `ADMOB_APP_ID` (dạng `ca-app-pub-xxx~yyy`), `ADMOB_BANNER` và `ADMOB_APP_OPEN` (dạng `ca-app-pub-xxx/yyy`) vào tab **Variables** (hoặc **Secrets**). App dùng banner, quảng cáo mở app và quảng cáo có thưởng (`ADMOB_REWARDED`). Workflow `Build` sẽ **dừng** nếu thiếu ID thật hoặc còn ID thử nghiệm. **AAB release (`playmind-release-aab`, tải lên Google Play) dùng ID thật; APK release (`playmind-release-apk-test-ads`) cố ý dùng ID thử** (quảng cáo có nhãn "Test Ad") để cài thử trên máy, BlueStacks và crash check mà không có click thật; bước *Check ad IDs* kiểm tra cả hai. Không bấm vào quảng cáo thật của chính mình.
+
+### Trạm chuyển mã chơi qua internet (Firebase)
+Chế độ chơi qua internet nối thẳng hai máy bằng WebRTC. Firebase Realtime Database chỉ dùng để chuyển gói kết nối (offer / answer) khi quét QR `PM2.<mã>`: chủ phòng ghi `rooms/<mã>` (gói kết nối + mốc thời gian `t`), khách ghi `rooms/<mã>/a`. Nước đi, tên người chơi, kết quả **không** đi qua Firebase.
+
+* **Cài đặt:** tạo Realtime Database, dán luật [`firebase-rules.json`](firebase-rules.json) (tab *Rules*), đặt biến `SIGNAL_DB_URL` = địa chỉ database (tab **Variables**). Không đặt thì app dùng cách trao đổi mã hai chiều (`PM1`).
+* **App tự xóa phòng** khi khách đã vào (chủ phòng xóa ngay sau khi đọc answer), khi chủ phòng hủy / thoát / tạo phòng mới, hoặc khi kết nối hỏng.
+* **Phòng bị bỏ lại** khi app bị tắt hẳn (hết pin, mất mạng, hệ thống giết app) đúng lúc đang chờ khách. Firebase không tự xóa theo thời gian, nên workflow **Firebase cleanup** (`.github/workflows/firebase-cleanup.yml`, `tools/firebase_cleanup.py`) chạy 4 lần mỗi ngày, xóa phòng cũ hơn 60 phút. App không làm được việc này vì luật database cấm liệt kê danh sách phòng.
+
+Tạo khóa cho workflow dọn phòng (secret `FIREBASE_SA_JSON`), nên dùng tài khoản riêng chỉ có quyền Realtime Database:
+1. Mở https://console.cloud.google.com, chọn đúng dự án Firebase của app.
+2. *IAM & Admin → Service Accounts → Create service account*: tên `rtdb-cleanup` → *Create and continue*.
+3. *Grant this service account access*: chọn vai trò **Firebase Realtime Database Admin** → *Continue* → *Done*.
+4. Bấm vào tài khoản vừa tạo → tab *Keys* → *Add key → Create new key → JSON* → tải về một tệp `.json`.
+5. GitHub → *Settings → Secrets and variables → Actions → Secrets → New repository secret*: tên `FIREBASE_SA_JSON`, giá trị = **toàn bộ nội dung** tệp JSON. Lưu xong thì xóa tệp trên máy (đừng commit).
+6. *Actions → Firebase cleanup → Run workflow* (tích *Chỉ đếm, không xóa* để thử trước). Kết quả ghi ở phần tóm tắt của lần chạy.
+
+Cách nhanh hơn nhưng quyền rộng hơn: Firebase Console → ⚙ *Project settings → Service accounts → Generate new private key* (tài khoản `firebase-adminsdk`, có quyền quản trị cả dự án).
 
 ## 2. GitHub Pages (hosting privacy policy)
 *Settings → Pages → Build and deployment → Deploy from a branch → `main` / `/docs`*.
@@ -43,7 +60,7 @@ Mặc định dùng **ID thử nghiệm của Google** (an toàn khi phát tri�
 - [ ] Tạo app, bật Play App Signing, upload file `.aab` ký bằng keystore ở trên.
 - [ ] **Store listing**: dán mô tả từ `README.md` (EN + VI), upload `store/`.
 - [ ] **App content**: Privacy policy URL · Ads = *Yes, contains ads* · Data safety (xem dưới) · Content rating (IARC) · Target audience **13+** (không nhắm tới trẻ em) · Advertising ID = *Yes* (AdMob).
-- [ ] **Data safety gợi ý**: Device or other IDs (Advertising ID) và dữ liệu chẩn đoán/tương tác ứng dụng: *collected & shared với Google AdMob* cho *Advertising*. Không thu thập tên, e-mail, vị trí chính xác. Dữ liệu được mã hóa khi truyền (WebRTC DTLS); người dùng không có tài khoản nên *không có yêu cầu xóa dữ liệu* (dữ liệu chỉ nằm trên máy).
+- [ ] **Data safety gợi ý**: Device or other IDs (Advertising ID) và dữ liệu chẩn đoán/tương tác ứng dụng: *collected & shared với Google AdMob* cho *Advertising*. Không thu thập tên, e-mail, vị trí chính xác. Dữ liệu được mã hóa khi truyền (WebRTC DTLS); người dùng không có tài khoản nên *không có yêu cầu xóa dữ liệu* (dữ liệu chỉ nằm trên máy). Chơi qua internet: gói kết nối WebRTC (có địa chỉ IP) nằm tạm trên Firebase Realtime Database tới khi đối thủ vào, tối đa khoảng 7 giờ (workflow Firebase cleanup), chỉ để kết nối, không chứa tên hay tài khoản.
 - [ ] Mô tả đã nêu rõ có quảng cáo và đối thủ trong phòng có thể do máy điều khiển.
 - [ ] Kiểm thử In-App Update: dùng *Internal app sharing* hoặc một track kiểm thử, cài bản versionCode thấp hơn rồi đẩy bản cao hơn lên track đó.
 - [ ] Tải `mapping.txt` (Play Console → App bundle explorer → Downloads) để đọc stack trace đã làm rối.

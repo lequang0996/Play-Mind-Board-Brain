@@ -1,0 +1,36 @@
+name: Firebase cleanup
+
+# Xóa phòng chơi qua internet bị bỏ lại trên Firebase Realtime Database (app bị tắt hẳn khi đang chờ khách).
+# Cần: biến SIGNAL_DB_URL (tab Variables) và secret FIREBASE_SA_JSON (khóa service account, xem docs/DEVELOPER.md).
+# Thiếu một trong hai thì chỉ cảnh báo và bỏ qua.
+on:
+  schedule:
+    - cron: "17 */6 * * *"       # 4 lần mỗi ngày
+  workflow_dispatch:
+    inputs:
+      max_age_min: { description: "Xóa phòng cũ hơn (phút)", default: "60" }
+      dry_run: { description: "Chỉ đếm, không xóa", type: boolean, default: false }
+  push:
+    branches: [main]
+    paths: [".github/workflows/firebase-cleanup.yml", "tools/firebase_cleanup.py"]
+
+permissions:
+  contents: read
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install --quiet google-auth requests
+      - name: Dọn phòng cũ
+        run: |
+          args="--max-age-min ${{ github.event.inputs.max_age_min || '60' }}"
+          [ "${{ github.event.inputs.dry_run }}" = "true" ] && args="$args --dry-run"
+          python tools/firebase_cleanup.py $args
+        env:
+          SIGNAL_DB_URL: ${{ vars.SIGNAL_DB_URL }}
+          FIREBASE_SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}

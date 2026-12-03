@@ -33,12 +33,12 @@ noscript style{display:none}
 <p><a href="index.html">&larr; <span data-l="en">Home</span><span data-l="vi">Trang chủ</span></a></p>
 <div data-l="en">
 <h1>Privacy Policy</h1>
-<p class="muted">App: <b>Play Mind: Board & Brain</b> (Android) · Developer: <b>FWs</b> · Contact: <a href="mailto:17eathday@gmail.com">17eathday@gmail.com</a> · Last updated: November 20, 2026</p>
-<p>This policy explains what information Play Mind: Board & Brain (the "App") uses and how. We designed the App so that it works without an account and without any server operated by us. We do not sell personal information.</p>
+<p class="muted">App: <b>Play Mind: Board & Brain</b> (Android) · Developer: <b>FWs</b> · Contact: <a href="mailto:17eathday@gmail.com">17eathday@gmail.com</a> · Last updated: December 3, 2026</p>
+<p>This policy explains what information Play Mind: Board & Brain (the "App") uses and how. We designed the App so that it works without an account and without a game server operated by us. We do not sell personal information.</p>
 
 <h2>1. Summary</h2>
 <ul><li>No account, sign-up, e-mail or phone number is required.</li>
-<li>We (the developer) do not operate a server and do not receive your game data.</li>
+<li>We (the developer) do not operate a game server and do not receive your game data. The only data that passes through a service under our control is the short-lived connection details for internet play (see section 3), which contain no nickname, account or moves and are deleted automatically.</li>
 <li>The App shows ads served by <b>Google AdMob</b>, which may collect and use certain device information as described in section 4.</li>
 <li>Multiplayer connects your device directly to your opponent's device (peer-to-peer).</li></ul>
 
@@ -47,7 +47,7 @@ noscript style{display:none}
 
 <h2>3. Information used by multiplayer features</h2>
 <ul><li><b>Nearby play (Google Nearby Connections):</b> uses Bluetooth and Wi-Fi to discover and connect to devices close to you. On Android 12 and above the App asks for the "Nearby devices" permissions (Bluetooth scan/advertise/connect, Nearby Wi-Fi devices). On Android 11 and below it asks for the location permission, which the Android system requires for Bluetooth discovery; the App does not read or store your location. During a game, your nickname and moves are exchanged directly with your opponent's device.</li>
-<li><b>Internet play (WebRTC):</b> the App creates a peer-to-peer connection with your opponent. You and your opponent exchange a connection code (text or QR) yourselves; no server of ours is involved. To find a connection path, the App contacts Google's public STUN servers (stun.l.google.com), which means your IP address is visible to Google's STUN service and, as part of the connection code, to your opponent. Your nickname and moves are then sent directly to your opponent, encrypted in transit by WebRTC (DTLS).</li>
+<li><b>Internet play (WebRTC):</b> the App creates a peer-to-peer connection with your opponent. To connect, the host's device shows a short QR code; the connection details behind it (a WebRTC offer and answer, which contain IP addresses and a one-time encryption fingerprint, but no nickname, account or moves) are passed through <b>Firebase Realtime Database</b> (Google LLC) under a random room ID. The room is deleted as soon as your opponent has connected or the host cancels; rooms left behind (for example if the App is closed while waiting) are deleted automatically within about 7 hours. If this service is unavailable, you exchange the connection code yourselves. To find a connection path, the App contacts Google's public STUN servers (stun.l.google.com), which means your IP address is visible to Google's STUN service and, as part of the connection code, to your opponent. Your nickname and moves are then sent directly to your opponent, encrypted in transit by WebRTC (DTLS).</li>
 <li><b>QR scanning:</b> scanning a code uses Google's code scanner (ML Kit, delivered through Google Play services). The App itself does not request camera permission and does not store images.</li>
 <li><b>Opponents in rooms:</b> when you create a room and no human joins, an opponent controlled by the App (a computer player) may be added. Computer opponents do not collect or send any data.</li></ul>
 
@@ -77,12 +77,12 @@ noscript style{display:none}
 <p>FWs · <a href="mailto:17eathday@gmail.com">17eathday@gmail.com</a></p>
 </div><div data-l="vi">
 <h1>Chính sách quyền riêng tư</h1>
-<p class="muted">Ứng dụng: <b>Play Mind: Board & Brain</b> (Android) · Nhà phát triển: <b>FWs</b> · Liên hệ: <a href="mailto:17eathday@gmail.com">17eathday@gmail.com</a> · Cập nhật lần cuối: 20/11/2026</p>
-<p>Chính sách này giải thích Play Mind: Board & Brain ("Ứng dụng") sử dụng thông tin nào và như thế nào. Ứng dụng được thiết kế để chơi mà không cần tài khoản và không cần máy chủ do chúng tôi vận hành. Chúng tôi không bán thông tin cá nhân.</p>
+<p class="muted">Ứng dụng: <b>Play Mind: Board & Brain</b> (Android) · Nhà phát triển: <b>FWs</b> · Liên hệ: <a href="mailto:17eathday@gmail.com">17eathday@gmail.com</a> · Cập nhật lần cuối: 3/12/2026</p>
+<p>Chính sách này giải thích Play Mind: Board & Brain ("Ứng dụng") sử dụng thông tin nào và như thế nào. Ứng dụng được thiết kế để chơi mà không cần tài khoản và không cần máy chủ game do chúng tôi vận hành. Chúng tôi không bán thông tin cá nhân.</p>
 
 <h2>1. Tóm tắt</h2>
 <ul><li>Không cần tài khoản, đăng ký, e-mail hay số điện thoại.</li>
-<li>Chúng tôi (nhà phát triển) không vận hành máy chủ và không nhận dữ liệu chơi game của bạn.</li>
+<li>Chúng tôi (nhà phát triển) không vận hành máy chủ game và không nhận dữ liệu chơi game của bạn. Dữ liệu duy nhất đi qua dịch vụ do chúng tôi quản lý là thông tin kết nối ngắn hạn khi chơi qua internet (xem mục 3), không chứa biệt danh, tài khoản hay nước đi, và được tự động xóa.</li>
 <li>Ứng dụng hiển thị quảng cáo do <b>Google AdMob</b> cung cấp, AdMob có thể thu thập và sử dụng một số thông tin thiết bị như mô tả ở mục 4.</li>
 <li>Chế độ nhiều người chơi kết nối trực tiếp thiết bị của bạn với thiết bị đối thủ (ngang hàng).</li></ul>
 
@@ -91,7 +91,7 @@ noscript style{display:none}
 
 <h2>3. Thông tin dùng cho tính năng nhiều người chơi</h2>
 <ul><li><b>Chơi gần nhau (Google Nearby Connections):</b> dùng Bluetooth và Wi-Fi để tìm và kết nối với thiết bị ở gần. Trên Android 12 trở lên, Ứng dụng xin quyền "Thiết bị ở gần" (quét/quảng bá/kết nối Bluetooth, thiết bị Wi-Fi ở gần). Trên Android 11 trở xuống, Ứng dụng xin quyền vị trí vì hệ điều hành Android yêu cầu cho việc dò tìm Bluetooth; Ứng dụng không đọc hay lưu vị trí của bạn. Trong ván đấu, biệt danh và nước đi được trao đổi trực tiếp với thiết bị đối thủ.</li>
-<li><b>Chơi qua internet (WebRTC):</b> Ứng dụng tạo kết nối ngang hàng với đối thủ. Bạn và đối thủ tự trao đổi mã kết nối (văn bản hoặc QR); không có máy chủ của chúng tôi tham gia. Để tìm đường kết nối, Ứng dụng liên hệ máy chủ STUN công cộng của Google (stun.l.google.com), nghĩa là địa chỉ IP của bạn hiển thị với dịch vụ STUN của Google và, như một phần của mã kết nối, với đối thủ. Sau đó biệt danh và nước đi được gửi trực tiếp tới đối thủ, được WebRTC (DTLS) mã hóa khi truyền.</li>
+<li><b>Chơi qua internet (WebRTC):</b> Ứng dụng tạo kết nối ngang hàng với đối thủ. Để kết nối, máy chủ phòng hiện một mã QR ngắn; thông tin kết nối đằng sau mã (gói offer và answer của WebRTC, gồm địa chỉ IP và dấu vân tay mã hóa dùng một lần, không có biệt danh, tài khoản hay nước đi) được chuyển qua <b>Firebase Realtime Database</b> (Google LLC) dưới một mã phòng ngẫu nhiên. Phòng bị xóa ngay khi đối thủ đã kết nối hoặc chủ phòng hủy; phòng bị bỏ lại (ví dụ Ứng dụng bị tắt khi đang chờ) được tự động xóa trong khoảng 7 giờ. Nếu dịch vụ này không dùng được, bạn và đối thủ tự trao đổi mã kết nối. Để tìm đường kết nối, Ứng dụng liên hệ máy chủ STUN công cộng của Google (stun.l.google.com), nghĩa là địa chỉ IP của bạn hiển thị với dịch vụ STUN của Google và, như một phần của mã kết nối, với đối thủ. Sau đó biệt danh và nước đi được gửi trực tiếp tới đối thủ, được WebRTC (DTLS) mã hóa khi truyền.</li>
 <li><b>Quét QR:</b> việc quét mã dùng trình quét mã của Google (ML Kit, cung cấp qua Google Play services). Bản thân Ứng dụng không xin quyền camera và không lưu hình ảnh.</li>
 <li><b>Đối thủ trong phòng:</b> khi bạn tạo phòng mà không có người thật vào, một đối thủ do Ứng dụng điều khiển (người chơi máy) có thể được thêm vào. Đối thủ máy không thu thập hay gửi bất kỳ dữ liệu nào.</li></ul>
 
