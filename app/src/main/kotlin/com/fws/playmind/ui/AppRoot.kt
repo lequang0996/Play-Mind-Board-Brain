@@ -93,12 +93,14 @@ fun AppRoot(app: PlayMindApp, vm: SessionViewModel, update: UpdateManager) {
         if (top is Screen.Room) exitSession() else pop()
     }
 
-    // Cho chụp màn hình ở mọi màn, trừ khi đang ở trong một ván (FLAG_SECURE chỉ bật ở màn chơi)
+    // Chặn chụp / quay màn hình (FLAG_SECURE) khi đang trong một ván và ở màn hướng dẫn / luật chơi (yêu cầu 3/12);
+    // các màn khác cho chụp. Ảnh chụp ra màu đen, ảnh xem trước trong danh sách ứng dụng gần đây bị che.
     val activity = androidx.compose.ui.platform.LocalContext.current as? android.app.Activity
     val inGame = top is Screen.Play
-    androidx.compose.runtime.DisposableEffect(inGame) {
+    val secure = inGame || top is Screen.Guide
+    androidx.compose.runtime.DisposableEffect(secure) {
         val w = activity?.window
-        if (inGame) w?.addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE) else w?.clearFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
+        if (secure) w?.addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE) else w?.clearFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
         onDispose { }
     }
 

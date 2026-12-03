@@ -37,6 +37,8 @@ Cập nhật lần cuối: 2/12/2026. Chi tiết số đo xem `docs/BOT_GUIDE.md
 
 - 3/12 (yêu cầu theo ảnh): ô chọn số người (Cao thấp 2-8) chỉ ghi số, tiêu đề ghi số đã chọn, chữ không xuống dòng; cửa hàng ghi đủ quyền lợi gói (thêm chơi với bạn miễn phí, điểm danh +4, yêu thích, thống kê); menu trang chủ thêm **Yêu thích** và **Thống kê** dưới Cửa hàng (gói miễn phí: biểu tượng khóa, bấm hiện lời mời mua gói); màn **Thống kê** mới (tổng ván, thắng/thua/hòa, tỉ lệ thắng, chuỗi điểm danh; từng game: thanh tỉ lệ, chuỗi thắng, cấp đã mở) dùng `WalletState.stats` có sẵn; thẻ Cao thấp: giữ 4 màu kim loại (vàng / bạc / đồng / đá: thứ tự phân thắng khi bằng điểm), bạc làm đậm cho dễ nhìn, số đậm, nền trắng trơn (bỏ bóng chìm, mặt cắt chéo, khung trong). Chờ build; chưa xem trên máy thật.
 
+- 3/12: chặn chụp / quay màn hình ở màn hướng dẫn và luật chơi (Screen.Guide, gồm hướng dẫn từng game) bằng FLAG_SECURE, cùng chỗ với màn chơi (AppRoot). Crash check: bản 376b568 trên máy ảo không còn chạy sau 20 giây, không có crash Java; đã bắt thêm crash native và tải log, đang chờ chạy lại.
+
 ## Đang chờ
 
 - **g44** (1/12): mạng nhỏ thắng khi cùng thời gian: xqnn-7s (64) so xqnn-6d +32 (1 s, 432 ván) / +32 (2 s); xqnn-7m (96) +38 / +26 -> **mạng đi kèm đổi sang xqnn-7s** (nhanh hơn, hợp điện thoại).

@@ -212,6 +212,7 @@ fun GuideBody(text: String) {
 
 @Composable
 fun GuideScreen(onBack: () -> Unit, focusGame: String?) {
+    // không cho chụp / quay màn hình ở màn này: AppRoot bật FLAG_SECURE khi đang ở Screen.Guide
     Column(Modifier.fillMaxSize()) {
         TopBar(stringResource(R.string.how_to_use), onBack)
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
