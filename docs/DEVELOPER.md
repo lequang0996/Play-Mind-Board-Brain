@@ -36,7 +36,7 @@ Chế độ chơi qua internet nối thẳng hai máy bằng WebRTC. Firebase Re
 
 * **Cài đặt:** tạo Realtime Database, dán luật [`firebase-rules.json`](firebase-rules.json) (tab *Rules*), đặt `SIGNAL_DB_URL` = địa chỉ database (tab **Variables** hoặc **Secrets**; trống thì dùng địa chỉ mặc định trong `app/build.gradle.kts`). Không đặt thì app dùng cách trao đổi mã hai chiều (`PM1`).
 * **App tự xóa phòng** khi khách đã vào (chủ phòng xóa ngay sau khi đọc answer), khi chủ phòng hủy / thoát / tạo phòng mới, hoặc khi kết nối hỏng.
-* **Phòng bị bỏ lại** khi app bị tắt hẳn (hết pin, mất mạng, hệ thống giết app) đúng lúc đang chờ khách. Firebase không tự xóa theo thời gian, nên workflow **Firebase cleanup** (`.github/workflows/firebase-cleanup.yml`, `tools/firebase_cleanup.py`) chạy 4 lần mỗi ngày, xóa phòng cũ hơn 60 phút. App không làm được việc này vì luật database cấm liệt kê danh sách phòng.
+* **Phòng bị bỏ lại** khi app bị tắt hẳn (hết pin, mất mạng, hệ thống giết app) đúng lúc đang chờ khách. Firebase không tự xóa theo thời gian, nên workflow **Firebase cleanup** (`.github/workflows/firebase-cleanup.yml`, `tools/firebase_cleanup.py`) chạy mỗi ngày 1 lần (2:17 sáng giờ Việt Nam), xóa phòng cũ hơn 60 phút. App không làm được việc này vì luật database cấm liệt kê danh sách phòng.
 
 Tạo khóa cho workflow dọn phòng (secret `FIREBASE_SA_JSON`), nên dùng tài khoản riêng chỉ có quyền Realtime Database:
 1. Mở https://console.cloud.google.com, chọn đúng dự án Firebase của app.
@@ -60,7 +60,7 @@ Cách nhanh hơn nhưng quyền rộng hơn: Firebase Console → ⚙ *Project s
 - [ ] Tạo app, bật Play App Signing, upload file `.aab` ký bằng keystore ở trên.
 - [ ] **Store listing**: dán mô tả từ `README.md` (EN + VI), upload `store/`.
 - [ ] **App content**: Privacy policy URL · Ads = *Yes, contains ads* · Data safety (xem dưới) · Content rating (IARC) · Target audience **13+** (không nhắm tới trẻ em) · Advertising ID = *Yes* (AdMob).
-- [ ] **Data safety gợi ý**: Device or other IDs (Advertising ID) và dữ liệu chẩn đoán/tương tác ứng dụng: *collected & shared với Google AdMob* cho *Advertising*. Không thu thập tên, e-mail, vị trí chính xác. Dữ liệu được mã hóa khi truyền (WebRTC DTLS); người dùng không có tài khoản nên *không có yêu cầu xóa dữ liệu* (dữ liệu chỉ nằm trên máy). Chơi qua internet: gói kết nối WebRTC (có địa chỉ IP) nằm tạm trên Firebase Realtime Database tới khi đối thủ vào, tối đa khoảng 7 giờ (workflow Firebase cleanup), chỉ để kết nối, không chứa tên hay tài khoản.
+- [ ] **Data safety gợi ý**: Device or other IDs (Advertising ID) và dữ liệu chẩn đoán/tương tác ứng dụng: *collected & shared với Google AdMob* cho *Advertising*. Không thu thập tên, e-mail, vị trí chính xác. Dữ liệu được mã hóa khi truyền (WebRTC DTLS); người dùng không có tài khoản nên *không có yêu cầu xóa dữ liệu* (dữ liệu chỉ nằm trên máy). Chơi qua internet: gói kết nối WebRTC (có địa chỉ IP) nằm tạm trên Firebase Realtime Database tới khi đối thủ vào, tối đa khoảng 1 ngày (workflow Firebase cleanup), chỉ để kết nối, không chứa tên hay tài khoản.
 - [ ] Mô tả đã nêu rõ có quảng cáo và đối thủ trong phòng có thể do máy điều khiển.
 - [ ] Kiểm thử In-App Update: dùng *Internal app sharing* hoặc một track kiểm thử, cài bản versionCode thấp hơn rồi đẩy bản cao hơn lên track đó.
 - [ ] Tải `mapping.txt` (Play Console → App bundle explorer → Downloads) để đọc stack trace đã làm rối.

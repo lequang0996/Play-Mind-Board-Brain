@@ -5,14 +5,11 @@ name: Firebase cleanup
 # Thiếu một trong hai thì chỉ cảnh báo và bỏ qua.
 on:
   schedule:
-    - cron: "17 */6 * * *"       # 4 lần mỗi ngày
+    - cron: "17 19 * * *"        # mỗi ngày 1 lần (19:17 UTC = 2:17 sáng giờ Việt Nam)
   workflow_dispatch:
     inputs:
       max_age_min: { description: "Xóa phòng cũ hơn (phút)", default: "60" }
       dry_run: { description: "Chỉ đếm, không xóa", type: boolean, default: false }
-  push:
-    branches: [main]
-    paths: [".github/workflows/firebase-cleanup.yml", "tools/firebase_cleanup.py"]
 
 permissions:
   contents: read
