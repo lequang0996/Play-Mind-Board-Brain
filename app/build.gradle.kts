@@ -2,7 +2,6 @@ import java.io.File
 
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
 }
 
@@ -56,7 +55,7 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = true        // R8: thu nhỏ + làm rối mã
+            isMinifyEnabled = true        // R8 full mode: thu nhỏ + tối ưu + làm rối mã (gradle.properties)
             isShrinkResources = true      // loại bỏ tài nguyên không dùng
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfigs.findByName("release")?.let { signingConfig = it }
@@ -106,7 +105,6 @@ gradle.taskGraph.whenReady {
     }
 }
 
-kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
 
 dependencies {
     implementation(project(":core"))

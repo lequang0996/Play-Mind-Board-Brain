@@ -13,7 +13,7 @@ on:
 concurrency: { group: texel-tune, cancel-in-progress: false }
 
 env:
-  GRADLE_VERSION: "8.14.3"
+  GRADLE_VERSION: "9.9.3"
 
 jobs:
   plan:

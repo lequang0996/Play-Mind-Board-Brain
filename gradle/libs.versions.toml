@@ -1,6 +1,6 @@
 [versions]
-agp = "8.11.1"
-kotlin = "2.2.0"
+agp = "9.5.3"
+kotlin = "2.5.0"
 composeBom = "2025.06.01"
 coreKtx = "1.16.0"
 appcompat = "1.7.1"
@@ -42,6 +42,5 @@ play-services-blockstore = { module = "com.google.android.gms:play-services-auth
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }

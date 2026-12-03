@@ -19,7 +19,7 @@ Mỗi lần push lên `main` (và mỗi pull request), workflow **Build** (`.git
 4. Tải Artifacts (APK debug, AAB/APK release, `mapping.txt`, native debug symbols) với **`retention-days: 1`**, nghĩa là **Artifacts tự động bị xóa sau 1 ngày**.
 
 > Muốn áp dụng 1 ngày cho cả repo: *Settings → Actions → General → Artifact and log retention → 1 day*.
-> Dự án không kèm `gradle-wrapper.jar`; CI dùng `gradle/actions/setup-gradle` với Gradle 8.14.3. Muốn build cục bộ: cài Gradle rồi chạy `gradle wrapper`.
+> Dự án không kèm `gradle-wrapper.jar`; CI dùng `gradle/actions/setup-gradle` với Gradle 9.9.3 (AGP 9.5.3, Kotlin 2.5.0). Muốn build cục bộ: cài Gradle rồi chạy `gradle wrapper`.
 
 ### Ký bản release (bắt buộc để upload lên Play)
 ```bash

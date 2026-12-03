@@ -22,7 +22,7 @@
 ## Build và kiểm thử
 
 - Máy này không có Android SDK, nên module `app` chỉ build được trên GitHub CI (workflow Build). Đọc kỹ diff app trước khi push.
-- `core` build được trên máy bằng Gradle 8.14.3 trong một bản sao tạm; chạy SelfCheck.
+- `core` build được trên máy bằng Gradle 9.9.3 (AGP 9.5.3, Kotlin 2.5.0) trong một bản sao tạm; chạy SelfCheck.
 - Đo bot (ladder, gauge, tuning) **chỉ chạy trên GitHub Actions** (workflow `bot-bench.yml`). Trên máy chỉ làm việc nhẹ.
 - Không đẩy `request.txt` khi một đợt đo còn đang chờ, trừ khi gộp nội dung vào. Kiểm tra trạng thái job, không chỉ trạng thái run.
 - Không chạy engine tải về (Stockfish, Pikafish, KataGo) trên máy; chúng chỉ chạy trên CI.
