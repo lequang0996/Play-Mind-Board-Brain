@@ -56,6 +56,7 @@ Cập nhật lần cuối: 3/12/2026. Chi tiết số đo xem `docs/BOT_GUIDE.md
 - Vòng 9 xong (2/12): `xqnn-9` (64) trên 12,98 triệu thế mới (40 máy, bot tự đánh bằng mạng 7s, 8000 nút).
 - **g47** (3/12): xqnn-9 so 7s −49 (1 s) / −26 (2 s): 13 triệu thế không đủ (7s học trên 31,6 triệu) -> giữ 7s.
 - Vòng 10 hỏng (3/12): 320 tệp nhưng chỉ 12,98 triệu thế khác nhau, đúng bằng vòng 9. Hạt giống sinh dữ liệu cố định (`shard*10+k+7001`) + cùng mạng 7s -> đánh lại y hệt. Sửa: hạt giống cộng `run_number*1000`. Mạng đi kèm không bị ghi đè (bundle=1 có tác dụng).
+- **Vòng 12** (3/12): `xqnn-12` (64) = 40 máy dữ liệu mới (run 47121030161, xong) + vòng 9 + vòng 11, khoảng 36 triệu thế. Lần 1 lỗi khi tải dữ liệu cũ (503 "Egress is over the account limit"); nn.yml nay thử lại tới ~1 giờ; lần 2 (6c28ab3) chỉ huấn luyện. Khi xong: A/B so 7s cùng 1 s và 2 s.
 - Vòng 11 xong: `xqnn-11` (64) trên 24,9 triệu thế (vòng 9 + 40 máy mới), val 0,01390; g48 thua 7s -> giữ 7s.
 - Theo dõi CI bằng `sh tools/waitrun.sh <workflow> <sha> [nhãn]`: luôn kết thúc bằng KẾT QUẢ hoặc LỖI (không thấy run 30 phút, gh lỗi liên tục, quá 20 giờ). Bản cũ treo im lặng khi không tìm được run.
 
