@@ -1,0 +1,4 @@
+# date: 2026-12-03
+# note: Vòng 9: xqnn-9 (lớp ẩn 64) trên 13 triệu thế mới do bot tự đánh bằng mạng 7s, so mạng đi kèm xqnn-7s cùng thời gian.
+exp ab xiangqi new@nn:xqnn-9-vs-new@nn:xqnn-7s ms=1000 props=- n=432  W/D/L=149/73/210  S=0.429 [0.387,0.472]  elo=-49  plies~167  {'CHECKMATE': 220, 'FIFTY': 51, 'NOMOVES': 32, 'NONE': 22, 'REPETITION': 107}
+exp ab xiangqi new@nn:xqnn-9-vs-new@nn:xqnn-7s ms=2000 props=- n=240  W/D/L=80/62/98  S=0.463 [0.408,0.517]  elo=-26  plies~193  {'CHECKMATE': 122, 'FIFTY': 45, 'NOMOVES': 19, 'NONE': 17, 'REPETITION': 37}
