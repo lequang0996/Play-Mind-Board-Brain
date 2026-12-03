@@ -23,4 +23,6 @@
 # g44 (1/12): cùng thời gian so xqnn-6d: 7s (64) +32 (1 s) / +32 (2 s), 7m (96) +38 / +26 -> nhỏ hơn mạnh hơn; chọn 7s làm mạng đi kèm.
 # Vòng 8: nhỏ hơn nữa (dữ liệu hết hạn 3/12).
 # xqnn-10 (3/12): trùng hoàn toàn dữ liệu xqnn-9 (cùng hạt giống, cùng mạng) -> bỏ; nn.yml nay đổi hạt giống theo run.
-train tag=xqnn-11 game=xiangqi games=1000 nodes=8000 shards=40 hidden=64 epochs=20 selfnet=1 reuse=46948967194:xqnn-9
+# xqnn-11 (3/12): 24,9 triệu thế (vòng 9 + 39 máy mới, run 47038299270), val 0,01390; g48 so 7s −30 (1 s) / −53 (2 s) -> bỏ. Ít dữ liệu hơn 7s (31,6 triệu) vẫn là nguyên nhân.
+# Vòng 12: 40 máy mới (900 ván mỗi tiến trình cho kịp giờ; vòng 11 có 1 máy quá giờ) + dữ liệu vòng 9 và vòng 11 -> khoảng 36 triệu thế, nhiều hơn 7s.
+train tag=xqnn-12 game=xiangqi games=900 nodes=8000 shards=40 hidden=64 epochs=20 selfnet=1 reuse=46948967194:xqnn-9,47038299270:xqnn-11
