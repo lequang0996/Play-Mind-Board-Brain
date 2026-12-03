@@ -1,0 +1,6 @@
+# date: 2026-12-03 run 47148551370
+# Teacher check 50000 nút/nước (engine ngoài); ta 2 s/nước, 3 luồng
+Fairy-Stockfish vs Pikafish: không có kết quả
+Siêu việt (ta) vs Fairy-Stockfish: không có kết quả
+Siêu việt (ta) vs Pikafish: n=208 W/D/L=2/124/82 S=0.308 [0.245,0.370] elo=-141  (# engine Pikafish 2026-09-06 nodes=50000)
+
