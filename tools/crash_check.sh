@@ -51,7 +51,7 @@ awk -v pkg="$PKG" '
 ' "$OUT/logcat.txt" > "$OUT/crash-raw.txt"
 if grep -q "Process: $PKG\|ANR in $PKG\|>>> $PKG\|Fatal signal" "$OUT/crash-raw.txt"; then note "Logcat có crash/ANR của $PKG"; fail=1; fi
 # log liên quan (để đọc khi app chết mà không có stack trace): AndroidRuntime, ActivityManager về gói này, native, tiến trình chết
-grep -E "AndroidRuntime|DEBUG   :|libc    :|crash_dump|Fatal signal|$PKG|ActivityManager: (Process|Killing|Start proc)|lowmemorykiller|am_proc_died|am_kill" "$OUT/logcat.txt" | tail -400 > "$OUT/logcat-app.txt"
+grep -E "AndroidRuntime|DEBUG   :|libc    :|crash_dump|Fatal signal|chromium|cr_[A-Za-z]+ *:|Ads *:|$PKG|ActivityManager: (Process|Killing|Start proc)|lowmemorykiller|am_proc_died|am_kill" "$OUT/logcat.txt" | tail -400 > "$OUT/logcat-app.txt"
 if [ -s "$OUT/crash-raw.txt" ]; then
   RT=$(ls "$ANDROID_HOME"/cmdline-tools/*/bin/retrace 2>/dev/null | head -1)
   if [ -n "$RT" ] && [ -f "$MAP" ]; then timeout 120 "$RT" "$MAP" "$OUT/crash-raw.txt" > "$OUT/crash.txt" 2>&1 || cp "$OUT/crash-raw.txt" "$OUT/crash.txt"

@@ -199,5 +199,6 @@ jobs:
             ${{ runner.temp }}/crash/monkey.txt
             ${{ runner.temp }}/crash/logcat-app.txt
             ${{ runner.temp }}/crash/start.txt
+            ${{ runner.temp }}/crash/logcat.txt
           if-no-files-found: ignore
           retention-days: 7
