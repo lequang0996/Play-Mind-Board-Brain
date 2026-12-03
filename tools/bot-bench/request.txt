@@ -5,7 +5,7 @@
 #   ab     <game> <A> <B> games=<số ván> ms=<ms/nước> shards=<số máy> [nodes=<giới hạn nút>]   (A, B: new | smpN | ref | old; thêm @spec, ví dụ new@corr64)
 #   Mọi dòng thêm được props=k1=v1;k2=v2 (thuộc tính hệ thống, ví dụ pm.level.chess.5=n15000 để thử cấu hình cấp).
 # Cấp: 0 Dễ, 1 Trung bình, 2 Khá, 3 Giỏi, 4 Cao thủ, 5 Thách đấu, 6 Siêu việt.
-tag=g47-xqnn9
-note=Vòng 9: xqnn-9 (lớp ẩn 64) trên 13 triệu thế mới do bot tự đánh bằng mạng 7s, so mạng đi kèm xqnn-7s cùng thời gian.
-ab xiangqi new@nn:xqnn-9 new@nn:xqnn-7s games=400 ms=1000 shards=8
-ab xiangqi new@nn:xqnn-9 new@nn:xqnn-7s games=240 ms=2000 shards=8
+tag=g48-xqnn11
+note=Vòng 11: xqnn-11 (lớp ẩn 64) trên 24,9 triệu thế khác nhau (dữ liệu vòng 9 + vòng mới hạt giống khác), so mạng đi kèm xqnn-7s cùng thời gian.
+ab xiangqi new@nn:xqnn-11 new@nn:xqnn-7s games=400 ms=1000 shards=8
+ab xiangqi new@nn:xqnn-11 new@nn:xqnn-7s games=240 ms=2000 shards=8
