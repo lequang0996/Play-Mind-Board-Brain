@@ -41,7 +41,8 @@ Cập nhật lần cuối: 2/12/2026. Chi tiết số đo xem `docs/BOT_GUIDE.md
 - **g46** (3/12): cùng thời gian, 8a so 7s −10 (1 s) / +22 (2 s), 8b so 7s +6: đều trong sai số -> thu nhỏ mạng hết tác dụng, giữ xqnn-7s.
 - Dữ liệu cũ (xqnn-3/4/6d) hết hạn 3/12; dữ liệu NN giờ lưu 30 ngày để gộp các vòng sau.
 - Vòng 9 xong (2/12): `xqnn-9` (64) trên 12,98 triệu thế mới (40 máy, bot tự đánh bằng mạng 7s, 8000 nút).
-- g47 (`g47-xqnn9`): A/B xqnn-9 so 7s cùng 1 s / 2 s.
+- **g47** (3/12): xqnn-9 so 7s −49 (1 s) / −26 (2 s): 13 triệu thế không đủ (7s học trên 31,6 triệu) -> giữ 7s.
+- Vòng 10 (nn.yml): `xqnn-10` (64) = 40 máy dữ liệu mới (bot tự đánh bằng mạng 7s) + dữ liệu vòng 9, khoảng 26 triệu thế. Khi xong: A/B so 7s; dữ liệu tiếp tục gộp qua các vòng.
 - Theo dõi CI bằng `sh tools/waitrun.sh <workflow> <sha> [nhãn]`: luôn kết thúc bằng KẾT QUẢ hoặc LỖI (không thấy run 30 phút, gh lỗi liên tục, quá 20 giờ). Bản cũ treo im lặng khi không tìm được run.
 
 ## Sắp làm
