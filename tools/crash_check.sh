@@ -41,12 +41,17 @@ fi
 sleep 2; kill $LOGPID 2>/dev/null
 
 # Chỉ lấy lỗi của chính app (bỏ qua lỗi của máy ảo / dịch vụ Google)
+# Java (FATAL EXCEPTION), native (Fatal signal + tombstone của crash_dump / DEBUG), ANR
 awk -v pkg="$PKG" '
   /FATAL EXCEPTION/ {grab=1; n=0}
+  /Fatal signal/ && index($0, pkg) {grab=1; n=0}
+  / DEBUG   : \*\*\* \*\*\*/ {grab=1; n=0}
   /ANR in / && index($0, pkg) {grab=1; n=0}
-  grab {print; if (++n > 60) grab=0}
+  grab {print; if (++n > 80) grab=0}
 ' "$OUT/logcat.txt" > "$OUT/crash-raw.txt"
-if grep -q "Process: $PKG\|ANR in $PKG" "$OUT/crash-raw.txt"; then note "Logcat có crash/ANR của $PKG"; fail=1; fi
+if grep -q "Process: $PKG\|ANR in $PKG\|>>> $PKG\|Fatal signal" "$OUT/crash-raw.txt"; then note "Logcat có crash/ANR của $PKG"; fail=1; fi
+# log liên quan (để đọc khi app chết mà không có stack trace): AndroidRuntime, ActivityManager về gói này, native, tiến trình chết
+grep -E "AndroidRuntime|DEBUG   :|libc    :|crash_dump|Fatal signal|$PKG|ActivityManager: (Process|Killing|Start proc)|lowmemorykiller|am_proc_died|am_kill" "$OUT/logcat.txt" | tail -400 > "$OUT/logcat-app.txt"
 if [ -s "$OUT/crash-raw.txt" ]; then
   RT=$(ls "$ANDROID_HOME"/cmdline-tools/*/bin/retrace 2>/dev/null | head -1)
   if [ -n "$RT" ] && [ -f "$MAP" ]; then timeout 120 "$RT" "$MAP" "$OUT/crash-raw.txt" > "$OUT/crash.txt" 2>&1 || cp "$OUT/crash-raw.txt" "$OUT/crash.txt"
@@ -55,7 +60,7 @@ fi
 
 {
   echo "### Crash check (bản release R8 trên máy ảo)"
-  if [ $fail != 0 ]; then echo "**Có lỗi:**"; sed 's/^/- /' "$OUT/summary.txt"; echo '```'; head -80 "$OUT/crash.txt" 2>/dev/null; echo '```'
+  if [ $fail != 0 ]; then echo "**Có lỗi:**"; sed 's/^/- /' "$OUT/summary.txt"; echo '```'; if [ -s "$OUT/crash.txt" ]; then head -80 "$OUT/crash.txt"; else tail -60 "$OUT/logcat-app.txt"; fi; echo '```'
   elif [ $lost != 0 ]; then echo "Máy ảo mất kết nối giữa chừng; logcat không có crash của app (không kết luận được phần sau)."
   else echo "Không thấy crash: mở app, 400 thao tác ngẫu nhiên, mở lại từ nền."; fi
 } >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
