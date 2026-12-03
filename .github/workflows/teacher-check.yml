@@ -1,0 +1,139 @@
+name: Teacher check
+
+# Đo engine "thầy" ứng viên cho việc chấm điểm dữ liệu huấn luyện cờ tướng (phương án B, docs/ROADMAP.md):
+#   fsf-pika: Fairy-Stockfish (mạng cờ tướng) đấu Pikafish, cùng số nút mỗi nước;
+#   bot-fsf:  Siêu việt của ta (mạng đi kèm, 2 s/nước, 3 luồng) đấu Fairy-Stockfish;
+#   bot-pika: Siêu việt của ta đấu Pikafish (mốc so sánh, cùng đợt).
+# Chỉ đo sức; engine ngoài (GPL-3.0) chỉ chạy ở đây, không vào app. Kết quả: tools/nn/results/teacher-check.txt.
+on:
+  workflow_dispatch:
+    inputs:
+      nodes: { description: "Số nút mỗi nước của engine ngoài", default: "50000" }
+  push:
+    branches: [main]
+    paths: [".github/workflows/teacher-check.yml"]
+
+concurrency: { group: teacher-check, cancel-in-progress: false }
+
+env:
+  GRADLE_VERSION: "9.9.3"
+  NODES: ${{ github.event.inputs.nodes || '50000' }}
+
+jobs:
+  match:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { kind: fsf-pika, shard: 0, games: 50 }
+          - { kind: fsf-pika, shard: 1, games: 50 }
+          - { kind: fsf-pika, shard: 2, games: 50 }
+          - { kind: fsf-pika, shard: 3, games: 50 }
+          - { kind: bot-fsf, shard: 0, games: 26 }
+          - { kind: bot-fsf, shard: 1, games: 26 }
+          - { kind: bot-fsf, shard: 2, games: 26 }
+          - { kind: bot-fsf, shard: 3, games: 26 }
+          - { kind: bot-fsf, shard: 4, games: 26 }
+          - { kind: bot-fsf, shard: 5, games: 26 }
+          - { kind: bot-fsf, shard: 6, games: 26 }
+          - { kind: bot-fsf, shard: 7, games: 26 }
+          - { kind: bot-pika, shard: 0, games: 26 }
+          - { kind: bot-pika, shard: 1, games: 26 }
+          - { kind: bot-pika, shard: 2, games: 26 }
+          - { kind: bot-pika, shard: 3, games: 26 }
+          - { kind: bot-pika, shard: 4, games: 26 }
+          - { kind: bot-pika, shard: 5, games: 26 }
+          - { kind: bot-pika, shard: 6, games: 26 }
+          - { kind: bot-pika, shard: 7, games: 26 }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "${{ env.GRADLE_VERSION }}" }
+      - name: Tải Pikafish
+        if: matrix.kind != 'bot-fsf'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          rel=$(curl -s -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/official-pikafish/Pikafish/releases/latest)
+          url=$(echo "$rel" | python3 -c "import sys,json;print([a['browser_download_url'] for a in json.load(sys.stdin)['assets'] if a['name'].endswith('.7z')][0])")
+          mkdir -p pf && curl -sL "$url" -o pf/pf.7z && (cd pf && 7z x -y pf.7z >/dev/null)
+          bin=$(find "$PWD/pf" -type f -iname '*linux*' ! -iname '*.exe' | head -1)
+          [ -n "$bin" ] || bin=$(find "$PWD/pf" -type f -iname '*avx2*' ! -iname '*.exe' | grep -iv -e windows -e mac -e android | head -1)
+          net=$(find "$PWD/pf" -name '*.nnue' | head -1)
+          test -n "$bin" && test -n "$net" || { find pf -maxdepth 3; echo "::error::không tìm thấy Pikafish/nnue"; exit 1; }
+          chmod +x "$bin"; echo "PFBIN=$bin" >> "$GITHUB_ENV"; echo "PFNET=$net" >> "$GITHUB_ENV"
+      - name: Tải Fairy-Stockfish + mạng cờ tướng
+        if: matrix.kind != 'bot-pika'
+        run: |
+          mkdir -p fsf && cd fsf
+          curl -sfL -o fsf https://github.com/fairy-stockfish/Fairy-Stockfish/releases/download/fairy_sf_14/fairy-stockfish-largeboard_x86-64-modern
+          chmod +x fsf
+          # tên tệp mạng phải bắt đầu bằng "xiangqi" (quy ước của Fairy-Stockfish)
+          curl -sfL -o xiangqi-c07e94a5c7cb.nnue "https://drive.usercontent.google.com/download?id=18-zDt7z4H9_IQVvcWIvndnKjC5LZhAfm&export=download&confirm=t" || true
+          sz=$(stat -c %s xiangqi-c07e94a5c7cb.nnue 2>/dev/null || echo 0)
+          echo "mạng: $sz byte"; head -c 64 xiangqi-c07e94a5c7cb.nnue | od -An -c | head -2
+          [ "$sz" -gt 1000000 ] || { echo "::error::không tải được mạng cờ tướng của Fairy-Stockfish ($sz byte)"; exit 1; }
+          echo "FSFBIN=$PWD/fsf" >> "$GITHUB_ENV"; echo "FSFNET=$PWD/xiangqi-c07e94a5c7cb.nnue" >> "$GITHUB_ENV"
+          # thử: nạp mạng, chơi từ thế đầu
+          printf 'uci\nsetoption name UCI_Variant value xiangqi\nsetoption name EvalFile value %s\nisready\nposition startpos\ngo nodes 20000\n' "$PWD/xiangqi-c07e94a5c7cb.nnue" \
+            | (cat; sleep 10; echo quit) | timeout 40 ./fsf | grep -E "^id name|NNUE|info string|bestmove|score cp" | tail -5
+      - name: Đấu
+        run: |
+          CP=$(gradle :core:benchClasspath --no-daemon -q | sed -n 's/^CP=//p')
+          seed=$(( 500 + ${{ matrix.shard }} * 100 ))
+          M=com.fws.playmind.core.bench.BenchMainKt
+          case "${{ matrix.kind }}" in
+            fsf-pika) java -Xss16m -cp "$CP" $M uci2 "$FSFBIN" "$FSFNET" xiangqi "$PFBIN" "$PFNET" - "$NODES" "${{ matrix.games }}" $seed ;;
+            bot-fsf)  java -Xss16m -Dpm.uci.variant=xiangqi -cp "$CP" $M gauge xiangqi "$FSFBIN" "n$NODES" "${{ matrix.games }}" 2000 0 $seed 3 "$FSFNET" ;;
+            bot-pika) java -Xss16m -cp "$CP" $M gauge xiangqi "$PFBIN" "n$NODES" "${{ matrix.games }}" 2000 0 $seed 3 "$PFNET" ;;
+          esac 2>&1 | tee out.txt
+          grep -q "^TOTAL" out.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "tc-${{ matrix.kind }}-${{ matrix.shard }}", path: out.txt, retention-days: 7 }
+
+  report:
+    needs: match
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with: { path: tc, pattern: "tc-*" }
+      - name: Tổng hợp
+        run: |
+          python3 - <<'EOF' > report.txt
+          import glob, math, os, collections
+          tot = collections.defaultdict(lambda: [0, 0, 0]); names = {}
+          for f in glob.glob("tc/*/out.txt"):
+              kind = os.path.basename(os.path.dirname(f)).rsplit("-", 1)[0][3:]
+              for l in open(f, encoding="utf-8"):
+                  if l.startswith("TOTAL"):
+                      w, d, lo = map(int, l.split()[1:4]); t = tot[kind]; t[0] += w; t[1] += d; t[2] += lo
+                  if l.startswith("# A=") or l.startswith("# engine"):
+                      names[kind] = l.strip()
+          desc = {"fsf-pika": "Fairy-Stockfish vs Pikafish", "bot-fsf": "Siêu việt (ta) vs Fairy-Stockfish", "bot-pika": "Siêu việt (ta) vs Pikafish"}
+          print(f"# Teacher check {os.environ.get('NODES')} nút/nước (engine ngoài); ta 2 s/nước, 3 luồng")
+          for k in ("fsf-pika", "bot-fsf", "bot-pika"):
+              w, d, l = tot[k]; n = w + d + l
+              if n == 0:
+                  print(f"{desc[k]}: không có kết quả"); continue
+              s = (w + d / 2) / n; se = math.sqrt(max(s * (1 - s), 1e-9) / n)
+              elo = -400 * math.log10(1 / min(max(s, 1e-3), 1 - 1e-3) - 1)
+              print(f"{desc[k]}: n={n} W/D/L={w}/{d}/{l} S={s:.3f} [{s - 1.96 * se:.3f},{s + 1.96 * se:.3f}] elo={elo:+.0f}  ({names.get(k, '')})")
+          EOF
+          cat report.txt; { echo '```'; cat report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p tools/nn/results; { echo "# date: $(date -u +%F) run ${{ github.run_id }}"; cat report.txt; echo; } >> tools/nn/results/teacher-check.txt
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/nn/results/teacher-check.txt
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Teacher check: kết quả"
+          for n in 1 2 3 4 5; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep $((n * 10)); done
+          exit 1

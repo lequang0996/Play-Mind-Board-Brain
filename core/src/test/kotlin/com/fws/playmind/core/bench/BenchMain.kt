@@ -22,6 +22,7 @@ fun main(argv: Array<String>) {
         "texel" -> texelMain(args.drop(1))
         "nndata" -> nnDataMain(args.drop(1))
         "speed" -> xqSpeedMain(args.drop(1))
+        "uci2" -> uci2Main(args.drop(1))
         else -> error("usage: [-Dk=v ...] gauge|ladder|ab|texel|nndata ...")
     }
 }

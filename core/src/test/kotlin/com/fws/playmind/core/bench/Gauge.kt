@@ -33,7 +33,10 @@ internal val OPENINGS = listOf(
  * UCI_Elo hoặc [elo] nằm ngoài khoảng engine hỗ trợ (để không đo nhầm ở sức tối đa).
  */
 /** [limit]: "2800" = giới hạn UCI_Elo; "n20000" = giới hạn số nút mỗi nước (engine không có UCI_Elo, ví dụ Pikafish). */
-class UciEngine(path: String, limit: String, evalFile: String? = null) {
+/** [variant]: biến thể cho engine nhiều biến thể (Fairy-Stockfish: "xiangqi"); khi có thì nước đi cờ tướng ghi hàng 1..10
+ *  (kiểu Fairy-Stockfish) thay vì 0..9 (kiểu Pikafish), xem [fairy]. */
+class UciEngine(path: String, limit: String, evalFile: String? = null, val variant: String? = null) {
+    val fairy get() = variant != null
     private val nodes = if (limit.startsWith("n")) limit.drop(1).toLong() else 0L
     private val p = ProcessBuilder(path).redirectErrorStream(true).start()
     private val w: BufferedWriter = p.outputStream.bufferedWriter()
@@ -48,6 +51,7 @@ class UciEngine(path: String, limit: String, evalFile: String? = null) {
             if (l.startsWith("option name UCI_Elo ")) eloOpt = l
             if (l.startsWith("uciok")) break
         }
+        if (variant != null) send("setoption name UCI_Variant value $variant")
         if (evalFile != null) send("setoption name EvalFile value $evalFile")
         send("setoption name Threads value 1"); send("setoption name Hash value 64")
         if (nodes > 0) println("# engine $name nodes=$nodes")
@@ -84,12 +88,17 @@ fun applyUci(g: ChessGame, s: String): Boolean {
     return m >= 0 && g.play(m)
 }
 
-/** Ô cờ tướng theo ký hiệu UCI của Pikafish: cột a-i, hàng 0-9 (hàng 0 phía Đỏ), giống mã ô của XiangqiGame. */
-private fun xqUci(m: Int): String {
-    val f = XiangqiGame.fromSq(m); val t = XiangqiGame.toSq(m)
-    return "" + ('a' + f % 9) + ('0' + f / 9) + ('a' + t % 9) + ('0' + t / 9)
+/** Ô cờ tướng theo ký hiệu UCI: cột a-i, hàng 0-9 (Pikafish) hoặc 1-10 khi [fairy] (Fairy-Stockfish); hàng thấp nhất phía Đỏ. */
+private fun xqUci(m: Int, fairy: Boolean = false): String {
+    val f = XiangqiGame.fromSq(m); val t = XiangqiGame.toSq(m); val o = if (fairy) 1 else 0
+    return "" + ('a' + f % 9) + (f / 9 + o) + ('a' + t % 9) + (t / 9 + o)
 }
-private fun xqParse(s: String): Int = XiangqiGame.mk((s[1] - '0') * 9 + (s[0] - 'a'), (s[3] - '0') * 9 + (s[2] - 'a'))
+private val XQ_MOVE = Regex("^([a-i])([0-9]+)([a-i])([0-9]+)")
+private fun xqParse(s: String, fairy: Boolean = false): Int {
+    val g = XQ_MOVE.find(s)?.groupValues ?: return -1
+    val o = if (fairy) 1 else 0
+    return XiangqiGame.mk((g[2].toInt() - o) * 9 + (g[1][0] - 'a'), (g[4].toInt() - o) * 9 + (g[3][0] - 'a'))
+}
 
 fun gaugeMain(args: List<String>) {
     require(args.size >= 7 && args[0] in listOf("chess", "xiangqi")) { "args: chess|xiangqi <engine> <elo|nN> <games> <ourMs> <sfMs> <seed> [threads] [evalFile]" }
@@ -98,7 +107,8 @@ fun gaugeMain(args: List<String>) {
     val ourMs = args[4].toLong(); val sfMs = args[5].toInt(); val seed = args[6].toInt()
     val threads = args.getOrNull(7)?.toInt() ?: 1
     ChessGame.threads = threads; XiangqiGame.threads = threads
-    val sf = UciEngine(sfPath, limit, args.getOrNull(8))
+    // -Dpm.uci.variant=xiangqi: đối thủ là engine nhiều biến thể (Fairy-Stockfish)
+    val sf = UciEngine(sfPath, limit, args.getOrNull(8)?.takeIf { it.isNotBlank() && it != "-" }, if (game == "xiangqi") System.getProperty("pm.uci.variant") else null)
     var w = 0; var d = 0; var l = 0
     for (i in 0 until games) {
         val ourWhite = i % 2 == 0
@@ -111,7 +121,7 @@ fun gaugeMain(args: List<String>) {
         } else {
             val xg = XiangqiGame()
             val r = Random((seed + i / 2) * 7919L + 3)
-            repeat(2 + r.nextInt(3)) { val ms = xg.legalMoves(); val m = ms[r.nextInt(ms.size)]; xg.play(m); moves.add(xqUci(m)) }
+            repeat(2 + r.nextInt(3)) { val ms = xg.legalMoves(); val m = ms[r.nextInt(ms.size)]; xg.play(m); moves.add(xqUci(m, sf.fairy)) }
             g = xg
         }
         sf.newGame()
@@ -121,11 +131,11 @@ fun gaugeMain(args: List<String>) {
             if (ourTurn) {
                 val m = (g as LeveledEngine).levelMove(BotLevel.SUPREME, ourMs, rnd)
                 check(m >= 0) { "engine returned no move" }
-                moves.add(if (game == "chess") uciOf(m) else xqUci(m)); check(g.play(m))
+                moves.add(if (game == "chess") uciOf(m) else xqUci(m, sf.fairy)); check(g.play(m))
             } else {
                 val s = sf.best(moves, sfMs)
                 if (game == "chess") check(applyUci(g as ChessGame, s)) { "illegal engine move $s" }
-                else check(g.play(xqParse(s))) { "illegal engine move $s" }
+                else check(g.play(xqParse(s, sf.fairy))) { "illegal engine move $s" }
                 moves.add(s)
             }
         }
@@ -140,5 +150,45 @@ fun gaugeMain(args: List<String>) {
         System.out.flush()
     }
     sf.close()
+    println("TOTAL $w $d $l")
+}
+
+
+/**
+ * Hai engine UCI đấu nhau ở cờ tướng (đánh giá engine "thầy" trước khi dùng chấm điểm dữ liệu; chỉ chạy trên CI):
+ *   uci2 <engine A> <evalfile A|-> <variant A|-> <engine B> <evalfile B|-> <variant B|-> <nodes> <games> <seed>
+ * Thế mở đầu như gauge (2-4 nước ngẫu nhiên theo seed, mỗi thế đánh 2 ván đổi màu). In "G ..." từng ván, "TOTAL w d l" theo A.
+ */
+fun uci2Main(args: List<String>) {
+    require(args.size >= 9) { "args: <engA> <evalA|-> <varA|-> <engB> <evalB|-> <varB|-> <nodes> <games> <seed>" }
+    fun opt(s: String) = s.takeIf { it != "-" && it.isNotBlank() }
+    val nodes = args[6]; val games = args[7].toInt(); val seed = args[8].toInt()
+    val a = UciEngine(args[0], "n$nodes", opt(args[1]), opt(args[2]))
+    val b = UciEngine(args[3], "n$nodes", opt(args[4]), opt(args[5]))
+    println("# A=${a.name} B=${b.name} nodes=$nodes")
+    var w = 0; var d = 0; var l = 0
+    for (i in 0 until games) {
+        val aRed = i % 2 == 0
+        val g = XiangqiGame(); val hist = ArrayList<Int>()
+        val r = Random((seed + i / 2) * 7919L + 3)
+        repeat(2 + r.nextInt(3)) { val ms = g.legalMoves(); val m = ms[r.nextInt(ms.size)]; g.play(m); hist.add(m) }
+        a.newGame(); b.newGame()
+        while (g.result == Outcome.ONGOING && g.plies < 400) {
+            val e = if ((g.turn == 0) == aRed) a else b
+            val s = e.best(hist.map { xqUci(it, e.fairy) }, 0)
+            val m = xqParse(s, e.fairy)
+            check(m >= 0 && g.play(m)) { "illegal move $s from ${e.name}" }
+            hist.add(m)
+        }
+        val score = when {
+            g.result == Outcome.DRAW || g.result == Outcome.ONGOING || g.reason == EndReason.REPETITION -> 0.5
+            (g.result == Outcome.WIN_FIRST) == aRed -> 1.0
+            else -> 0.0
+        }
+        when (score) { 1.0 -> w++; 0.5 -> d++; else -> l++ }
+        println("G $i ${if (aRed) "w" else "b"} $score ${g.plies} ${g.reason}")
+        System.out.flush()
+    }
+    a.close(); b.close()
     println("TOTAL $w $d $l")
 }
