@@ -71,14 +71,15 @@ import kotlin.random.Random
 // ─────────────────────────── màu thẻ ───────────────────────────
 
 /**
- * Màu chữ số theo chất (vàng > bạc > đồng > đen): màu đặc, đậm, dễ đọc trên nền trắng (yêu cầu 3/12: chỉ số rõ, không hiệu ứng).
- * "Bạc" dùng xám thép đậm thay vì bạc sáng (bạc sáng gần như chìm vào nền trắng).
+ * Màu chữ số theo chất. Thứ tự này phân thắng khi bằng điểm (Cao: vàng > bạc > đồng > đá; Thấp: đá > đồng > bạc > vàng),
+ * nên 4 màu phải nhìn ra ngay. Mỗi chất là một dải kim loại đậm -> sáng -> đậm trên nền trắng.
+ * Bạc (3/12): dải xám bạc đậm, điểm sáng nhất vẫn tối hơn nền trắng rõ rệt (bản cũ gần trắng nên chìm vào thẻ).
  */
-private val SuitColors = listOf(
-    Color(0xFFB07800),   // vàng
-    Color(0xFF55697E),   // bạc
-    Color(0xFFA0461E),   // đồng
-    Color(0xFF16161A),   // đen
+private val Metals = listOf(
+    listOf(Color(0xFF7A5A0E), Color(0xFFD9A520), Color(0xFF9C7410), Color(0xFFE2B73A), Color(0xFF7A5A0E)),   // vàng
+    listOf(Color(0xFF3E4752), Color(0xFF8E99A6), Color(0xFF56606C), Color(0xFF9AA5B1), Color(0xFF3E4752)),   // bạc
+    listOf(Color(0xFF6E3412), Color(0xFFC77A45), Color(0xFF8E4520), Color(0xFFD08A58), Color(0xFF6B2C0C)),   // đồng
+    listOf(Color(0xFF0D0D10), Color(0xFF4A4A52), Color(0xFF16161A), Color(0xFF55555E), Color(0xFF050507)),   // đá
 )
 
 /** Mọi dấu (kể cả √) cùng màu đỏ trên nền trắng, như bộ bài thật. Màu đậm cho ô dấu nhỏ ở ghế đối thủ. */
@@ -136,7 +137,7 @@ internal fun exprText(code: Int, cards: IntArray, ops: IntArray): String {
 
 // ─────────────────────────── thẻ bài ───────────────────────────
 
-/** Một thẻ bài: mặt trước trắng trơn với số đậm một màu theo chất (vàng / bạc / đồng / đen) hoặc dấu đỏ; mặt sau đen hoa văn. */
+/** Một thẻ bài: mặt trước trắng trơn với số đậm màu kim loại theo chất (vàng / bạc / đồng / đá) hoặc dấu đỏ; mặt sau đen hoa văn. */
 @Composable
 private fun HlCard(
     card: Int, w: Dp, modifier: Modifier = Modifier, faceDown: Boolean = false, op: Int = -1, sqrt: Boolean = false,
@@ -156,7 +157,7 @@ private fun HlCard(
             op >= 0 -> Text(opSymbol(op), color = OpRed, fontSize = fs * 1.35f, fontWeight = FontWeight.Bold, maxLines = 1)
             else -> Text(
                 HiLoGame.value(card).toString(),
-                color = SuitColors[HiLoGame.suit(card)],
+                style = TextStyle(brush = Brush.linearGradient(Metals[HiLoGame.suit(card)])),
                 fontSize = if (HiLoGame.value(card) == 10) fs * .92f else fs * 1.08f,
                 fontWeight = FontWeight.ExtraBold, maxLines = 1, softWrap = false,
             )
