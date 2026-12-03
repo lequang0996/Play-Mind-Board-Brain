@@ -296,6 +296,7 @@
     <string name="qd_mode_wall_v">Tường dọc</string>
     <string name="qd_place_wall">Đặt tường</string>
     <string name="random">Ngẫu nhiên</string>
+    <string name="rate_app">Đánh giá ứng dụng</string>
     <string name="reason_checkmate">Chiếu hết</string>
     <string name="reason_chips">Chỉ còn một người có chip</string>
     <string name="reason_fifty">Hòa: quá lâu không có tiến triển</string>

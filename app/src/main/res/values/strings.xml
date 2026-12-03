@@ -297,6 +297,7 @@
     <string name="qd_mode_wall_v">V-wall</string>
     <string name="qd_place_wall">Place wall</string>
     <string name="random">Random</string>
+    <string name="rate_app">Rate the app</string>
     <string name="reason_checkmate">Checkmate</string>
     <string name="reason_chips">Only one player has chips left</string>
     <string name="reason_fifty">Draw: no progress for too long</string>

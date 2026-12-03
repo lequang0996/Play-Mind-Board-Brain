@@ -296,6 +296,7 @@
     <string name="qd_mode_wall_v">세로벽</string>
     <string name="qd_place_wall">벽 놓기</string>
     <string name="random">무작위</string>
+    <string name="rate_app">앱 평가하기</string>
     <string name="reason_checkmate">체크메이트</string>
     <string name="reason_chips">칩이 남은 사람이 한 명뿐</string>
     <string name="reason_fifty">무승부: 오랫동안 진전 없음</string>

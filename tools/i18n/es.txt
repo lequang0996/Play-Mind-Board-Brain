@@ -473,3 +473,4 @@ stats_play|Jugar
 dur_hm|%1$d h %2$d min
 dur_m|%d min
 dur_s|%d s
+rate_app|Valorar la app

@@ -296,6 +296,7 @@
     <string name="qd_mode_wall_v">Muro vert.</string>
     <string name="qd_place_wall">Colocar muro</string>
     <string name="random">Aleatório</string>
+    <string name="rate_app">Avaliar o app</string>
     <string name="reason_checkmate">Xeque-mate</string>
     <string name="reason_chips">Só um jogador ainda tem fichas</string>
     <string name="reason_fifty">Empate: muito tempo sem progresso</string>

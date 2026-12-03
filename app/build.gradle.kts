@@ -123,6 +123,7 @@ dependencies {
     implementation(libs.play.services.ads)
     implementation(libs.ump)
     implementation(libs.play.app.update)
+    implementation(libs.play.review)
     implementation(libs.play.services.nearby)
     implementation(libs.stream.webrtc)
     implementation(libs.play.services.code.scanner)

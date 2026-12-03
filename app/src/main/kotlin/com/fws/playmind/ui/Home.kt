@@ -168,6 +168,8 @@ fun HomeScreen(
                         HomeMenuItem(Ic.Book, stringResource(R.string.guide), pm.royal) { menuOpen = false; onGuide() }
                         HomeMenuItem(Ic.Sliders, stringResource(R.string.settings), Color(0xFF14937A)) { menuOpen = false; onSettings() }
                         OrnamentDivider(Modifier.padding(horizontal = 14.dp, vertical = 6.dp))
+                        // đánh giá: hộp đánh giá mặc định của Google Play ngay trong app (lần sau mở trang app trên Play)
+                        HomeMenuItem(Ic.Star, stringResource(R.string.rate_app), Color(0xFFF2A516)) { menuOpen = false; com.fws.playmind.ads.AppReview.open(ctx) }
                         HomeMenuItem(Ic.Apps, stringResource(R.string.other_apps), Color(0xFF8A4FD0)) {
                             menuOpen = false
                             try { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(DEVELOPER_URL))) } catch (e: ActivityNotFoundException) { }

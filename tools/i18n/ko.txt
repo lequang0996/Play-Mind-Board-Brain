@@ -473,3 +473,4 @@ stats_play|플레이
 dur_hm|%1$d시간 %2$d분
 dur_m|%d분
 dur_s|%d초
+rate_app|앱 평가하기

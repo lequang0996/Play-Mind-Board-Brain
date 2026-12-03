@@ -296,6 +296,7 @@
     <string name="qd_mode_wall_v">Muro vert.</string>
     <string name="qd_place_wall">Colocar muro</string>
     <string name="random">Aleatorio</string>
+    <string name="rate_app">Valorar la app</string>
     <string name="reason_checkmate">Jaque mate</string>
     <string name="reason_chips">Solo un jugador conserva fichas</string>
     <string name="reason_fifty">Tablas: demasiado tiempo sin progreso</string>

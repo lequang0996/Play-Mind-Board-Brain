@@ -473,3 +473,4 @@ stats_play|开始
 dur_hm|%1$d 小时 %2$d 分钟
 dur_m|%d 分钟
 dur_s|%d 秒
+rate_app|为应用评分

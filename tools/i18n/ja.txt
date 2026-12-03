@@ -473,3 +473,4 @@ stats_play|プレイ
 dur_hm|%1$d時間%2$d分
 dur_m|%d分
 dur_s|%d秒
+rate_app|アプリを評価

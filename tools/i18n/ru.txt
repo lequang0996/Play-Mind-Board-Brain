@@ -473,3 +473,4 @@ stats_play|Играть
 dur_hm|%1$d ч %2$d мин
 dur_m|%d мин
 dur_s|%d с
+rate_app|Оценить приложение

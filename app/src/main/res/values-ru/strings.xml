@@ -296,6 +296,7 @@
     <string name="qd_mode_wall_v">Верт.</string>
     <string name="qd_place_wall">Поставить стенку</string>
     <string name="random">Случайно</string>
+    <string name="rate_app">Оценить приложение</string>
     <string name="reason_checkmate">Мат</string>
     <string name="reason_chips">Фишки остались только у одного игрока</string>
     <string name="reason_fifty">Ничья: долго нет прогресса</string>

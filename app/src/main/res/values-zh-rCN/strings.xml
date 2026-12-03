@@ -296,6 +296,7 @@
     <string name="qd_mode_wall_v">竖墙</string>
     <string name="qd_place_wall">放墙</string>
     <string name="random">随机</string>
+    <string name="rate_app">为应用评分</string>
     <string name="reason_checkmate">将死</string>
     <string name="reason_chips">只剩一位玩家有筹码</string>
     <string name="reason_fifty">和棋：长时间没有进展</string>

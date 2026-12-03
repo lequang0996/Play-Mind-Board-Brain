@@ -296,6 +296,7 @@
     <string name="qd_mode_wall_v">縦壁</string>
     <string name="qd_place_wall">壁を置く</string>
     <string name="random">ランダム</string>
+    <string name="rate_app">アプリを評価</string>
     <string name="reason_checkmate">チェックメイト</string>
     <string name="reason_chips">チップが残っているのは 1 人だけ</string>
     <string name="reason_fifty">引き分け：長く進展なし</string>

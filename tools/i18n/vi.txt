@@ -473,3 +473,4 @@ stats_play|Chơi
 dur_hm|%1$d giờ %2$d phút
 dur_m|%d phút
 dur_s|%d giây
+rate_app|Đánh giá ứng dụng

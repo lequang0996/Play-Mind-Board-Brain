@@ -119,6 +119,7 @@ object Ic {
     /** Quả địa cầu có mạng lưới - chơi qua internet. */
     val Internet = build("internet", false, circle(12f, 12f, 8.5f), "M3.5 12h17M12 3.5c2.6 2.4 2.6 14.6 0 17M12 3.5c-2.6 2.4-2.6 14.6 0 17M5 7.5h14M5 16.5h14")
     /** Biểu đồ cột - thống kê. */
+    val Star = build("star", false, "M12 3.6l2.55 5.2 5.7.83-4.13 4.03.98 5.69L12 16.67l-5.1 2.68.98-5.69-4.13-4.03 5.7-.83z")
     val Chart = build("chart", false, "M4 20h16", "M7 16.5v-5M12 16.5V7M17 16.5V10")
     val Apps = build("apps", false, "M5.5 4h3A1.5 1.5 0 0110 5.5v3A1.5 1.5 0 018.5 10h-3A1.5 1.5 0 014 8.5v-3A1.5 1.5 0 015.5 4zM15.5 4h3A1.5 1.5 0 0120 5.5v3a1.5 1.5 0 01-1.5 1.5h-3A1.5 1.5 0 0114 8.5v-3A1.5 1.5 0 0115.5 4zM5.5 14h3a1.5 1.5 0 011.5 1.5v3A1.5 1.5 0 018.5 20h-3A1.5 1.5 0 014 18.5v-3A1.5 1.5 0 015.5 14z", circle(17f, 17f, 3f))
 }
