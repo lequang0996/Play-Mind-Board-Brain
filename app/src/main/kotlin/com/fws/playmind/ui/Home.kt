@@ -622,7 +622,13 @@ private fun GameTile(app: PlayMindApp, g: GameInfo, t: Topic, onOpen: (GameInfo)
         Box(
             Modifier.fillMaxWidth().height(116.dp).background(Brush.linearGradient(listOf(t.color.copy(alpha = .26f), pm.surfaceHigh), Offset(0f, 0f), Offset(500f, 400f))),
             contentAlignment = Alignment.Center,
-        ) { GameArt(g.id, Modifier.size(104.dp)) }
+        ) {
+            GameArt(g.id, Modifier.size(104.dp))
+            // số người đặt ở góc ảnh (không chung hàng với nhãn lượt miễn phí, hàng đó hẹp nên từng bị cắt thành "2-")
+            if (g.optionKind == OptionKind.PLAYERS) Box(Modifier.align(Alignment.TopStart).padding(8.dp).clip(RoundedCornerShape(50)).background(pm.surface.copy(alpha = .92f))) {
+                MetaChip("${g.options.min()}–${g.options.max()}", pm.royal) { Icon(Ic.Users, null, Modifier.size(13.dp), tint = pm.royal.onLight(.2f)) }
+            }
+        }
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(stringResource(g.name), style = MaterialTheme.typography.titleLarge.copy(fontSize = 15.sp), color = pm.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(stringResource(g.desc), style = MaterialTheme.typography.bodySmall, color = pm.inkSoft, maxLines = 2, overflow = TextOverflow.Ellipsis, minLines = 2)
@@ -630,7 +636,6 @@ private fun GameTile(app: PlayMindApp, g: GameInfo, t: Topic, onOpen: (GameInfo)
                 if (app.wallet.noDiamonds()) { /* gói năm: không còn kim cương / lượt miễn phí */ }
                 else if (free > 0) MetaChip(if (free == Int.MAX_VALUE) "∞" else stringResource(R.string.free_n, free), pm.good) { Icon(Ic.Check, null, Modifier.size(12.dp), tint = pm.good) }
                 else MetaChip("1", pm.goldBright) { GemMark(13.dp) }
-                if (g.optionKind == OptionKind.PLAYERS) MetaChip("${g.options.min()}–${g.options.max()}", pm.royal) { Icon(Ic.Users, null, Modifier.size(13.dp), tint = pm.royal.onLight(.2f)) }
             }
         }
     }
