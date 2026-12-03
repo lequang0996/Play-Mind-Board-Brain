@@ -94,8 +94,15 @@ jobs:
         if: matrix.reuse != ''
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
+          # GitHub có lúc trả 503 "Egress is over the account limit" (giới hạn băng thông tải artifact): thử lại, chờ tăng dần (~1 giờ tổng)
           for r in $(echo "${{ matrix.reuse }}" | tr ',' ' '); do
-            gh run download "${r%%:*}" -R "${{ github.repository }}" -p "nndata-${r#*:}-*" -D "data/reuse-${r#*:}"
+            d="data/reuse-${r#*:}"; ok=0
+            for w in 0 60 120 300 600 900 1200; do
+              [ $w -gt 0 ] && { echo "Tải ${r} lỗi, thử lại sau ${w} s"; sleep $w; }
+              rm -rf "$d"
+              if gh run download "${r%%:*}" -R "${{ github.repository }}" -p "nndata-${r#*:}-*" -D "$d"; then ok=1; break; fi
+            done
+            [ $ok = 1 ] || { echo "::error::Không tải được dữ liệu ${r} sau nhiều lần thử"; exit 1; }
           done
           find data -name '*.txt' | wc -l
       - name: Huấn luyện
