@@ -36,6 +36,11 @@ def main():
     a = ap.parse_args()
 
     base = os.environ.get("SIGNAL_DB_URL", "").strip().rstrip("/")
+    if not base:   # giống app: lấy địa chỉ mặc định trong app/build.gradle.kts
+        import re
+        g = open(os.path.join(os.path.dirname(__file__), "..", "app", "build.gradle.kts"), encoding="utf-8").read()
+        m = re.search(r'cfg\("SIGNAL_DB_URL", "([^"]+)"\)', g)
+        base = m.group(1).rstrip("/") if m else ""
     sa = os.environ.get("FIREBASE_SA_JSON", "").strip()
     if not base.startswith("https://"):
         print("::warning::Chưa có biến SIGNAL_DB_URL: bỏ qua"); return 0

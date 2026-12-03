@@ -1,7 +1,7 @@
 name: Firebase cleanup
 
 # Xóa phòng chơi qua internet bị bỏ lại trên Firebase Realtime Database (app bị tắt hẳn khi đang chờ khách).
-# Cần: biến SIGNAL_DB_URL (tab Variables) và secret FIREBASE_SA_JSON (khóa service account, xem docs/DEVELOPER.md).
+# Cần: SIGNAL_DB_URL (Variables hoặc Secrets; trống thì dùng địa chỉ mặc định trong app/build.gradle.kts) và secret FIREBASE_SA_JSON (khóa service account, xem docs/DEVELOPER.md).
 # Thiếu một trong hai thì chỉ cảnh báo và bỏ qua.
 on:
   schedule:
@@ -32,5 +32,5 @@ jobs:
           [ "${{ github.event.inputs.dry_run }}" = "true" ] && args="$args --dry-run"
           python tools/firebase_cleanup.py $args
         env:
-          SIGNAL_DB_URL: ${{ vars.SIGNAL_DB_URL }}
+          SIGNAL_DB_URL: ${{ vars.SIGNAL_DB_URL || secrets.SIGNAL_DB_URL }}
           FIREBASE_SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}

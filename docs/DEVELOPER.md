@@ -34,7 +34,7 @@ Mặc định dùng **ID thử nghiệm của Google** (an toàn khi phát tri�
 ### Trạm chuyển mã chơi qua internet (Firebase)
 Chế độ chơi qua internet nối thẳng hai máy bằng WebRTC. Firebase Realtime Database chỉ dùng để chuyển gói kết nối (offer / answer) khi quét QR `PM2.<mã>`: chủ phòng ghi `rooms/<mã>` (gói kết nối + mốc thời gian `t`), khách ghi `rooms/<mã>/a`. Nước đi, tên người chơi, kết quả **không** đi qua Firebase.
 
-* **Cài đặt:** tạo Realtime Database, dán luật [`firebase-rules.json`](firebase-rules.json) (tab *Rules*), đặt biến `SIGNAL_DB_URL` = địa chỉ database (tab **Variables**). Không đặt thì app dùng cách trao đổi mã hai chiều (`PM1`).
+* **Cài đặt:** tạo Realtime Database, dán luật [`firebase-rules.json`](firebase-rules.json) (tab *Rules*), đặt `SIGNAL_DB_URL` = địa chỉ database (tab **Variables** hoặc **Secrets**; trống thì dùng địa chỉ mặc định trong `app/build.gradle.kts`). Không đặt thì app dùng cách trao đổi mã hai chiều (`PM1`).
 * **App tự xóa phòng** khi khách đã vào (chủ phòng xóa ngay sau khi đọc answer), khi chủ phòng hủy / thoát / tạo phòng mới, hoặc khi kết nối hỏng.
 * **Phòng bị bỏ lại** khi app bị tắt hẳn (hết pin, mất mạng, hệ thống giết app) đúng lúc đang chờ khách. Firebase không tự xóa theo thời gian, nên workflow **Firebase cleanup** (`.github/workflows/firebase-cleanup.yml`, `tools/firebase_cleanup.py`) chạy 4 lần mỗi ngày, xóa phòng cũ hơn 60 phút. App không làm được việc này vì luật database cấm liệt kê danh sách phòng.
 

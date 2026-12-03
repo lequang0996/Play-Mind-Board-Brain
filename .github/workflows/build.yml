@@ -98,17 +98,30 @@ jobs:
       #     Play Console > Kiểm tra và phát hành > Thiết lập > Tính toàn vẹn của ứng dụng). Ghép thêm khóa tải lên lấy từ keystore.
       - name: Anti-tamper config
         env:
-          PLAY_CERT_SHA256: ${{ vars.PLAY_CERT_SHA256 }}
+          PLAY_CERT_SHA256: ${{ vars.PLAY_CERT_SHA256 || secrets.PLAY_CERT_SHA256 }}
           KS: ${{ steps.ks.outputs.path }}
+          PLAY_LICENSE_KEY: ${{ vars.PLAY_LICENSE_KEY || secrets.PLAY_LICENSE_KEY }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
         run: |
+          # giá trị sai định dạng thì dừng build (bật nhầm sẽ khóa người dùng tải từ Google Play)
+          for c in $(echo "$PLAY_CERT_SHA256" | tr ',' ' '); do
+            h=$(echo "$c" | tr -d ':' | tr 'A-F' 'a-f')
+            echo "$h" | grep -qE '^[0-9a-f]{64}$' || { echo "::error::PLAY_CERT_SHA256 không phải SHA-256 (64 ký tự hex, có thể có dấu :)"; exit 1; }
+          done
+          if [ -n "$PLAY_LICENSE_KEY" ]; then
+            echo "$PLAY_LICENSE_KEY" | tr -d ' \n' | base64 -d 2>/dev/null | openssl pkey -pubin -inform DER -noout 2>/dev/null \
+              || { echo "::error::PLAY_LICENSE_KEY không phải khóa công khai RSA (base64) lấy ở Play Console > Cấp phép"; exit 1; }
+            echo "Kiểm tra chữ ký giao dịch mua: bật"
+          else
+            echo "::warning::Chưa có PLAY_LICENSE_KEY: app bỏ qua kiểm tra chữ ký giao dịch mua"
+          fi
           if [ -n "$PLAY_CERT_SHA256" ] && [ -n "$KS" ]; then
             up=$(keytool -list -v -keystore "$KS" -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" | grep -i "SHA256:" | head -1 | sed 's/.*SHA256: *//')
             echo "CERT_SHA256=$up,$PLAY_CERT_SHA256" >> "$GITHUB_ENV"
             echo "Kiểm tra chữ ký app: bật"
           else
-            echo "Kiểm tra chữ ký app: tắt (chưa có biến PLAY_CERT_SHA256)"
+            echo "Kiểm tra chữ ký app: tắt (chưa có PLAY_CERT_SHA256 trong Variables hoặc Secrets)"
           fi
 
       # AAB (tải lên Google Play) dùng ID quảng cáo THẬT; APK (cài thử trên máy / BlueStacks, crash check) dùng ID quảng cáo THỬ của Google,
@@ -137,11 +150,11 @@ jobs:
           ADMOB_APP_OPEN: ${{ vars.ADMOB_APP_OPEN || secrets.ADMOB_APP_OPEN }}
           ADMOB_REWARDED: ${{ vars.ADMOB_REWARDED || secrets.ADMOB_REWARDED }}
           REQUIRE_REAL_ADS: "true"
-          PRIVACY_URL: ${{ vars.PRIVACY_URL }}
+          PRIVACY_URL: ${{ vars.PRIVACY_URL || secrets.PRIVACY_URL }}
           # Địa chỉ Firebase Realtime Database làm trạm chuyển mã khi chơi qua internet (tab Variables). Trống = trao đổi mã hai chiều.
-          SIGNAL_DB_URL: ${{ vars.SIGNAL_DB_URL }}
+          SIGNAL_DB_URL: ${{ vars.SIGNAL_DB_URL || secrets.SIGNAL_DB_URL }}
           # Khóa công khai RSA của app trên Google Play (tab Variables): kiểm tra chữ ký giao dịch mua.
-          PLAY_LICENSE_KEY: ${{ vars.PLAY_LICENSE_KEY }}
+          PLAY_LICENSE_KEY: ${{ vars.PLAY_LICENSE_KEY || secrets.PLAY_LICENSE_KEY }}
 
       - name: Build release APK (quảng cáo THỬ, R8 bật)
         run: |
@@ -160,9 +173,9 @@ jobs:
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
           REQUIRE_REAL_ADS: "false"
-          PRIVACY_URL: ${{ vars.PRIVACY_URL }}
-          SIGNAL_DB_URL: ${{ vars.SIGNAL_DB_URL }}
-          PLAY_LICENSE_KEY: ${{ vars.PLAY_LICENSE_KEY }}
+          PRIVACY_URL: ${{ vars.PRIVACY_URL || secrets.PRIVACY_URL }}
+          SIGNAL_DB_URL: ${{ vars.SIGNAL_DB_URL || secrets.SIGNAL_DB_URL }}
+          PLAY_LICENSE_KEY: ${{ vars.PLAY_LICENSE_KEY || secrets.PLAY_LICENSE_KEY }}
 
       # Kiểm tra đúng loại ID trong từng bản: AAB không được chứa ID thử, APK phải chứa ID thử (đọc AndroidManifest đã biên dịch)
       - name: Check ad IDs (AAB thật, APK thử)
