@@ -2,6 +2,9 @@ package com.fws.playmind.ads
 
 import android.app.Activity
 import android.app.Application
+import android.os.Handler
+import android.os.Looper
+import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -41,6 +44,18 @@ class AdsManager(private val app: Application, private val prefs: Prefs, private
     private var rewardedLoading = false
     /** Quảng cáo có thưởng đã tải xong, sẵn sàng hiện. */
     var rewardedReady by mutableStateOf(false); private set
+    /** Lỗi tải quảng cáo có thưởng gần nhất (mã AdMob + thông báo), hiện trên thẻ để chẩn đoán; null khi tải được. */
+    var lastLoadError by mutableStateOf<String?>(null); private set
+    private val main = Handler(Looper.getMainLooper())
+    private var appOpenFails = 0
+    private var rewardedFails = 0
+
+    /** Tải lỗi (mạng, không có quảng cáo phù hợp...): thử lại sau 30 s, 60 s, 120 s... tối đa 10 phút. */
+    private fun retryDelay(fails: Int): Long = (30_000L shl (fails - 1).coerceIn(0, 5)).coerceAtMost(600_000L)
+
+    private fun loadFailed(kind: String, e: LoadAdError) {
+        Log.w(TAG, "tải quảng cáo $kind lỗi: code=${e.code} domain=${e.domain} msg=${e.message}")
+    }
 
     /** Banner chỉ hiện khi đã được phép yêu cầu quảng cáo VÀ gói hiện tại không bỏ banner. */
     fun bannerAllowed(): Boolean = canRequestAds && !plan().noBanner
@@ -74,8 +89,12 @@ class AdsManager(private val app: Application, private val prefs: Prefs, private
         if (!canRequestAds || rewardedLoading || rewarded != null || plan() == Plan.YEARLY) return
         rewardedLoading = true
         RewardedAd.load(app, BuildConfig.ADMOB_REWARDED, AdRequest.Builder().build(), object : RewardedAdLoadCallback() {
-            override fun onAdLoaded(ad: RewardedAd) { rewardedLoading = false; rewarded = ad; rewardedReady = true }
-            override fun onAdFailedToLoad(e: LoadAdError) { rewardedLoading = false; rewarded = null; rewardedReady = false }
+            override fun onAdLoaded(ad: RewardedAd) { rewardedLoading = false; rewarded = ad; rewardedReady = true; rewardedFails = 0; lastLoadError = null }
+            override fun onAdFailedToLoad(e: LoadAdError) {
+                rewardedLoading = false; rewarded = null; rewardedReady = false
+                lastLoadError = "${e.code} ${e.message}"; loadFailed("rewarded", e); rewardedFails++
+                main.postDelayed({ loadRewarded() }, retryDelay(rewardedFails))
+            }
         })
     }
 
@@ -93,17 +112,22 @@ class AdsManager(private val app: Application, private val prefs: Prefs, private
     }
 
     private fun loadAppOpen() {
-        if (plan().noBanner || appOpenLoading) return       // gói tháng/năm đều bỏ quảng cáo mở app
+        if (!canRequestAds || plan().noBanner || appOpenLoading || appOpen != null) return       // gói tháng/năm đều bỏ quảng cáo mở app
         appOpenLoading = true
         AppOpenAd.load(app, BuildConfig.ADMOB_APP_OPEN, AdRequest.Builder().build(), object : AppOpenAd.AppOpenAdLoadCallback() {
             override fun onAdLoaded(ad: AppOpenAd) {
-                appOpenLoading = false
+                appOpenLoading = false; appOpenFails = 0
                 appOpen = ad; appOpenLoadedAt = System.currentTimeMillis()
-                // lần mở app đầu tiên: quảng cáo thường tải xong sau onStart -> hiện nếu vẫn đang trong lúc khởi động (<= 5 giây)
+                // lần mở app đầu tiên: quảng cáo thường tải xong sau onStart (chờ đồng ý + khởi tạo SDK + tải)
+                // -> vẫn hiện nếu còn trong lúc khởi động (<= 10 giây) và app đang ở trước mặt người dùng
                 val a = pendingActivity?.get(); pendingActivity = null
-                if (a != null && !a.isFinishing && System.currentTimeMillis() - pendingSince <= 5_000L) showAppOpenIfReady(a)
+                if (a != null && !a.isFinishing && foreground && System.currentTimeMillis() - pendingSince <= 10_000L) showAppOpenIfReady(a)
             }
-            override fun onAdFailedToLoad(e: LoadAdError) { appOpenLoading = false; appOpen = null; pendingActivity = null }
+            override fun onAdFailedToLoad(e: LoadAdError) {
+                appOpenLoading = false; appOpen = null; pendingActivity = null
+                loadFailed("app-open", e); appOpenFails++
+                main.postDelayed({ loadAppOpen() }, retryDelay(appOpenFails))
+            }
         })
     }
 
@@ -122,6 +146,11 @@ class AdsManager(private val app: Application, private val prefs: Prefs, private
         ad.show(activity)
     }
 
+    /** App đang ở trước mặt người dùng (MainActivity onStart/onStop). */
+    var foreground = false
+
     /** Quảng cáo đang chiếm toàn màn hình (để không bật thêm gì đè lên). */
     val isShowingFullScreen: Boolean get() = fullScreenShowing
+
+    private companion object { const val TAG = "PlayMindAds" }
 }

@@ -98,6 +98,13 @@ fun BannerAd(modifier: Modifier = Modifier) {
             AdView(c).apply {
                 setAdSize(AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(c, width))
                 adUnitId = BuildConfig.ADMOB_BANNER
+                adListener = object : com.google.android.gms.ads.AdListener() {
+                    override fun onAdFailedToLoad(e: com.google.android.gms.ads.LoadAdError) {
+                        android.util.Log.w("PlayMindAds", "tải banner lỗi: code=${e.code} msg=${e.message}")
+                        // AdMob không tự thử lại sau lần tải lỗi -> thử lại sau 60 giây (nếu banner vẫn còn trên màn hình)
+                        postDelayed({ if (isAttachedToWindow) loadAd(AdRequest.Builder().build()) }, 60_000L)
+                    }
+                }
                 loadAd(AdRequest.Builder().build())
             }
         },
@@ -182,7 +189,7 @@ fun HomeScreen(
                 // wallet (state) đọc ở đây để thẻ cập nhật số lượt còn lại ngay sau khi nhận thưởng
                 val left = wallet.let { app.wallet.adsLeftToday() }
                 LaunchedEffect(left) { if (left > 0) app.ads.loadRewarded() }
-                RewardedCard(left, app.ads.rewardedReady) {
+                RewardedCard(left, app.ads.rewardedReady, app.ads.lastLoadError) {
                     ctx.findActivity()?.let { act -> app.ads.showRewarded(act) { if (app.wallet.rewardAd()) adReward = true } }
                 }
             }
@@ -316,7 +323,7 @@ private fun android.content.Context.findActivity(): android.app.Activity? {
 
 /** Xem quảng cáo có thưởng: +1 kim cương mỗi lần, tối đa ADS_PER_DAY lần mỗi ngày (sang ngày mới lúc 0 giờ). */
 @Composable
-private fun RewardedCard(left: Int, ready: Boolean, onWatch: () -> Unit) {
+private fun RewardedCard(left: Int, ready: Boolean, error: String?, onWatch: () -> Unit) {
     val shape = RoundedCornerShape(18.dp)
     Row(
         Modifier.fillMaxWidth().lift(shape, 6.dp).clip(shape).background(cardBrush()).border(1.dp, hairline(), shape).padding(horizontal = 14.dp, vertical = 12.dp),
@@ -333,6 +340,10 @@ private fun RewardedCard(left: Int, ready: Boolean, onWatch: () -> Unit) {
             Text(
                 if (left > 0) stringResource(R.string.ad_reward_left, left, com.fws.playmind.data.ADS_PER_DAY) else stringResource(R.string.ad_reward_none),
                 style = MaterialTheme.typography.labelMedium, color = pm.inkSoft, maxLines = 2, overflow = TextOverflow.Ellipsis,
+            )
+            // chẩn đoán: mã lỗi AdMob khi tải không được (vd "3 No fill" = AdMob chưa có quảng cáo cho app/đơn vị này)
+            if (left > 0 && !ready && error != null) Text(
+                "AdMob $error", style = MaterialTheme.typography.labelSmall, color = pm.inkSoft.copy(alpha = .7f), maxLines = 2, overflow = TextOverflow.Ellipsis,
             )
         }
         if (left > 0) GoldButton(

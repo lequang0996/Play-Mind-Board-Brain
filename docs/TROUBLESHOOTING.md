@@ -71,6 +71,14 @@ Thêm thư viện mới dùng JNI/reflection thì thêm rule `-keep` tương ứ
 
 Mọi bước `upload-artifact` đặt `retention-days: 1` để Artifacts tự xóa sau 1 ngày. Muốn áp dụng cho cả repo: *Settings → Actions → General → Artifact and log retention*.
 
+### 2.7 Mở app không thấy quảng cáo (bản release, ID thật)
+
+- Thẻ "Xem quảng cáo" ở trang chủ hiện dòng `AdMob <mã> <thông báo>` khi tải lỗi; log có thẻ `PlayMindAds` (`adb logcat -s PlayMindAds Ads`).
+- Mã 3 "No fill": AdMob chưa có quảng cáo cho app/đơn vị này. Thường gặp khi app chưa lên Google Play hoặc chưa liên kết Play trong AdMob, app đang chờ AdMob duyệt ("Sẵn sàng"/"Cần xem xét"), đơn vị quảng cáo mới tạo (chờ vài giờ), hoặc tài khoản AdMob chưa xác minh thanh toán/địa chỉ.
+- Mã 0 lỗi nội bộ, mã 1 yêu cầu sai (kiểm tra ADMOB_APP_ID dạng `~` và đơn vị quảng cáo dạng `/`), mã 2 lỗi mạng.
+- Thử trên máy mình: thêm máy làm thiết bị thử trong AdMob (Cài đặt > Thiết bị thử) để thấy quảng cáo thử; không bấm quảng cáo thật của chính mình.
+- App tự thử lại khi tải lỗi (30 s, 60 s, ... tối đa 10 phút; banner 60 s). Quảng cáo mở app lần đầu hiện nếu tải xong trong 10 giây sau khi mở app, các lần sau hiện khi quay lại app (cách nhau ≥ 3 phút).
+
 ## 3. Checklist trước khi push một game mới
 
 - [ ] `gradle :core:selfCheck` xanh (perft/tình huống/AI của game mới).
