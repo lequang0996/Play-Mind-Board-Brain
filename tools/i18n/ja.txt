@@ -444,3 +444,20 @@ ad_reward_none|本日の上限です。0時以降にまた来てね
 ad_reward_watch|見る
 ad_reward_loading|読み込み中…
 ad_reward_done|ダイヤを獲得しました！
+stats|統計
+stats_played|対局数
+stats_wins|勝ち
+stats_losses|負け
+stats_draws|引き分け
+stats_winrate|勝率
+stats_by_game|ゲーム別
+stats_streak_n|連勝: %d
+stats_level|解放レベル: %s
+stats_checkin_n|連続チェックイン: %d日
+stats_empty|まだ対局がありません。1局終えると統計が表示されます。
+fav_empty|お気に入りはまだありません。ゲーム画面のハートをタップすると追加されます。
+notice_stats_locked|統計は月額または年額プランで使えます。
+perk_rooms_free|友だちとの対戦（近く / オンライン）が無料
+perk_checkin4|30日超の連続チェックイン: 毎回+4ダイヤ（通常+2）
+perk_favorites|お気に入りのゲームをホームに固定
+perk_stats|ゲームごとの勝ち・負け・引き分け統計

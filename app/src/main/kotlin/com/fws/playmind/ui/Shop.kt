@@ -128,12 +128,18 @@ fun ShopScreen(app: PlayMindApp, onBack: () -> Unit) {
             // Gói năm đang có hiệu lực: ẩn mọi gói khác (chỉ hiện lại khi gói năm bị hủy / hết hạn)
             if (!noGems) PlanCard(
                 stringResource(R.string.plan_monthly), price(BillingManager.SUB_MONTHLY), stringResource(R.string.per_month),
-                listOf(stringResource(R.string.perk_no_ads), stringResource(R.string.perk_free3)),
+                listOf(
+                    stringResource(R.string.perk_no_ads), stringResource(R.string.perk_free3), stringResource(R.string.perk_rooms_free),
+                    stringResource(R.string.perk_checkin4), stringResource(R.string.perk_favorites), stringResource(R.string.perk_stats),
+                ),
                 plan == Plan.MONTHLY, false, ready(BillingManager.SUB_MONTHLY),
             ) { billing.buy(activity, BillingManager.SUB_MONTHLY) }
             PlanCard(
                 stringResource(R.string.plan_yearly), price(BillingManager.SUB_YEARLY), stringResource(R.string.per_year),
-                listOf(stringResource(R.string.perk_no_ads), stringResource(R.string.perk_unlimited), stringResource(R.string.perk_all_levels)),
+                listOf(
+                    stringResource(R.string.perk_no_ads), stringResource(R.string.perk_unlimited), stringResource(R.string.perk_all_levels),
+                    stringResource(R.string.perk_rooms_free), stringResource(R.string.perk_favorites), stringResource(R.string.perk_stats),
+                ),
                 plan == Plan.YEARLY, true, ready(BillingManager.SUB_YEARLY),
             ) { billing.buy(activity, BillingManager.SUB_YEARLY) }
             if (plan != Plan.NONE) OutlineButton(stringResource(R.string.manage_sub), {

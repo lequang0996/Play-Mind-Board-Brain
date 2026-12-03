@@ -117,6 +117,7 @@ fun BannerAd(modifier: Modifier = Modifier) {
 fun HomeScreen(
     app: PlayMindApp, updateReady: Boolean, onRestart: () -> Unit,
     onOpenGame: (GameInfo) -> Unit, onSettings: () -> Unit, onGuide: () -> Unit, onShop: () -> Unit,
+    onFavorites: () -> Unit = {}, onStats: () -> Unit = {},
     onTopic: (Topic) -> Unit = {},
 ) {
     val ctx = LocalContext.current
@@ -161,6 +162,9 @@ fun HomeScreen(
                         border = BorderStroke(1.dp, pm.outline),
                     ) {
                         HomeMenuItem(Ic.Bag, stringResource(R.string.shop), pm.goldBright) { menuOpen = false; onShop() }
+                        // yêu thích, thống kê: mở với gói tháng / năm (gói miễn phí: biểu tượng khóa, bấm vào hiện lời mời mua gói)
+                        HomeMenuItem(Ic.Heart, stringResource(R.string.favorites), Color(0xFFE5483D), locked = plan == Plan.NONE) { menuOpen = false; onFavorites() }
+                        HomeMenuItem(Ic.Chart, stringResource(R.string.stats), Color(0xFF2F80ED), locked = plan == Plan.NONE) { menuOpen = false; onStats() }
                         HomeMenuItem(Ic.Book, stringResource(R.string.guide), pm.royal) { menuOpen = false; onGuide() }
                         HomeMenuItem(Ic.Sliders, stringResource(R.string.settings), Color(0xFF14937A)) { menuOpen = false; onSettings() }
                         OrnamentDivider(Modifier.padding(horizontal = 14.dp, vertical = 6.dp))
@@ -263,7 +267,7 @@ fun HomeScreen(
 }
 
 @Composable
-private fun HomeMenuItem(icon: androidx.compose.ui.graphics.vector.ImageVector, text: String, accent: Color, onClick: () -> Unit) {
+private fun HomeMenuItem(icon: androidx.compose.ui.graphics.vector.ImageVector, text: String, accent: Color, locked: Boolean = false, onClick: () -> Unit) {
     DropdownMenuItem(
         text = { Text(text, style = MaterialTheme.typography.titleSmall, color = pm.ink, maxLines = 2, overflow = TextOverflow.Ellipsis) },
         leadingIcon = {
@@ -274,7 +278,7 @@ private fun HomeMenuItem(icon: androidx.compose.ui.graphics.vector.ImageVector, 
                 contentAlignment = Alignment.Center,
             ) { Icon(icon, null, Modifier.size(20.dp), tint = accent.onLight(.25f)) }
         },
-        trailingIcon = { Icon(Ic.Chevron, null, Modifier.size(16.dp), tint = pm.inkSoft.copy(alpha = .6f)) },
+        trailingIcon = { Icon(if (locked) Ic.Lock else Ic.Chevron, null, Modifier.size(16.dp), tint = pm.inkSoft.copy(alpha = .6f)) },
         onClick = onClick,
         modifier = Modifier.padding(horizontal = 6.dp).clip(RoundedCornerShape(16.dp)),
         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),

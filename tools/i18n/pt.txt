@@ -444,3 +444,20 @@ ad_reward_none|Acabou por hoje, volte após a meia-noite
 ad_reward_watch|Assistir
 ad_reward_loading|Carregando…
 ad_reward_done|Você ganhou um diamante!
+stats|Estatísticas
+stats_played|Partidas jogadas
+stats_wins|Vitórias
+stats_losses|Derrotas
+stats_draws|Empates
+stats_winrate|Taxa de vitórias
+stats_by_game|Por jogo
+stats_streak_n|Sequência de vitórias: %d
+stats_level|Nível liberado: %s
+stats_checkin_n|Check-ins seguidos: %d dias
+stats_empty|Ainda não há partidas. Termine uma partida para ver suas estatísticas.
+fav_empty|Ainda não há favoritos. Toque no coração na página de um jogo para adicioná-lo.
+notice_stats_locked|As estatísticas são liberadas com o plano mensal ou anual.
+perk_rooms_free|Partidas grátis com amigos (por perto / online)
+perk_checkin4|Mais de 30 dias de check-in seguido: +4 diamantes cada vez (normalmente +2)
+perk_favorites|Fixe seus jogos favoritos na tela inicial
+perk_stats|Estatísticas de vitórias / derrotas / empates por jogo

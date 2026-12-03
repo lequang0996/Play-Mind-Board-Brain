@@ -444,3 +444,20 @@ ad_reward_none|No quedan más hoy, vuelve después de medianoche
 ad_reward_watch|Ver
 ad_reward_loading|Cargando…
 ad_reward_done|¡Has ganado un diamante!
+stats|Estadísticas
+stats_played|Partidas jugadas
+stats_wins|Victorias
+stats_losses|Derrotas
+stats_draws|Empates
+stats_winrate|Porcentaje de victorias
+stats_by_game|Por juego
+stats_streak_n|Racha de victorias: %d
+stats_level|Nivel desbloqueado: %s
+stats_checkin_n|Racha de registros: %d días
+stats_empty|Aún no hay partidas. Termina una partida para ver tus estadísticas.
+fav_empty|Aún no hay favoritos. Toca el corazón en la página de un juego para añadirlo.
+notice_stats_locked|Las estadísticas se desbloquean con el plan mensual o anual.
+perk_rooms_free|Partidas gratis con amigos (cerca / en línea)
+perk_checkin4|Racha de más de 30 días: +4 diamantes cada vez (normalmente +2)
+perk_favorites|Fija tus juegos favoritos en la pantalla de inicio
+perk_stats|Estadísticas de victorias / derrotas / empates por juego

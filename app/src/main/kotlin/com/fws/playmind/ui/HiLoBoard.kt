@@ -70,19 +70,20 @@ import kotlin.random.Random
 
 // ─────────────────────────── màu thẻ ───────────────────────────
 
-/** Màu kim loại của chữ số theo chất (vàng > bạc > đồng > đen), vẽ bằng dải chuyển màu như số mạ trên bộ bài thật. */
-private val Metals = listOf(
-    listOf(Color(0xFF7A5A0E), Color(0xFFF6DA7A), Color(0xFFB8860B), Color(0xFFFFF0B0), Color(0xFF8A6512)),   // vàng
-    listOf(Color(0xFF5B6470), Color(0xFFF1F3F6), Color(0xFF8D96A3), Color(0xFFFFFFFF), Color(0xFF4A5260)),   // bạc
-    listOf(Color(0xFF6E3412), Color(0xFFF0B488), Color(0xFF9E4F24), Color(0xFFF6CDAE), Color(0xFF6B2C0C)),   // đồng
-    listOf(Color(0xFF0D0D10), Color(0xFF6E6E76), Color(0xFF16161A), Color(0xFF8A8A92), Color(0xFF050507)),   // đen
+/**
+ * Màu chữ số theo chất (vàng > bạc > đồng > đen): màu đặc, đậm, dễ đọc trên nền trắng (yêu cầu 3/12: chỉ số rõ, không hiệu ứng).
+ * "Bạc" dùng xám thép đậm thay vì bạc sáng (bạc sáng gần như chìm vào nền trắng).
+ */
+private val SuitColors = listOf(
+    Color(0xFFB07800),   // vàng
+    Color(0xFF55697E),   // bạc
+    Color(0xFFA0461E),   // đồng
+    Color(0xFF16161A),   // đen
 )
 
 /** Mọi dấu (kể cả √) cùng màu đỏ trên nền trắng, như bộ bài thật. Màu đậm cho ô dấu nhỏ ở ghế đối thủ. */
 private val OpRed = Color(0xFFC81E2B)
-private val OpBrush = Brush.verticalGradient(listOf(Color(0xFFE5393F), Color(0xFFA5121D)))
 private val CardWhite = Color(0xFFFBFAF7)
-private val CardFacet = Color(0xFFEAE6DF)
 private val CardFrame = Color(0xFFD8CBB2)
 private val FeltTop = Color(0xFF6B4423)
 private val FeltBottom = Color(0xFF4A2D16)
@@ -135,7 +136,7 @@ internal fun exprText(code: Int, cards: IntArray, ops: IntArray): String {
 
 // ─────────────────────────── thẻ bài ───────────────────────────
 
-/** Một thẻ bài trắng như bộ bài thật: số mạ kim loại (vàng / bạc / đồng / đen) chữ có chân, phép toán đỏ, hoặc mặt sau đen. */
+/** Một thẻ bài: mặt trước trắng trơn với số đậm một màu theo chất (vàng / bạc / đồng / đen) hoặc dấu đỏ; mặt sau đen hoa văn. */
 @Composable
 private fun HlCard(
     card: Int, w: Dp, modifier: Modifier = Modifier, faceDown: Boolean = false, op: Int = -1, sqrt: Boolean = false,
@@ -143,34 +144,21 @@ private fun HlCard(
 ) {
     val h = w * 1.4f
     val shape = RoundedCornerShape(w * .1f)
-    val isNum = !faceDown && op < 0 && !sqrt
     var m = modifier.size(w, h).alpha(if (dim) .32f else 1f).lift(shape, 3.dp).clip(shape)
-    if (!faceDown) m = m.drawBehind {
-        val cw = size.width; val ch = size.height
-        drawRect(CardWhite)
-        // mặt cắt chéo nhẹ (hai tam giác trái / phải sẫm hơn chút), như ánh sáng trên giấy bóng
-        val left = androidx.compose.ui.graphics.Path().apply { moveTo(0f, 0f); lineTo(cw / 2, ch / 2); lineTo(0f, ch); close() }
-        val right = androidx.compose.ui.graphics.Path().apply { moveTo(cw, 0f); lineTo(cw / 2, ch / 2); lineTo(cw, ch); close() }
-        drawPath(left, CardFacet.copy(alpha = .55f)); drawPath(right, CardFacet.copy(alpha = .9f))
-        val ins = cw * .07f
-        drawRoundRect(CardFrame.copy(alpha = .8f), Offset(ins, ins), Size(cw - 2 * ins, ch - 2 * ins), CornerRadius(cw * .05f), style = Stroke(cw * .012f))
-    }
+    if (!faceDown) m = m.background(CardWhite)   // mặt trước: nền trắng trơn, chỉ có số / dấu
     m = m.border(if (selected) 2.5.dp else 1.dp, if (selected) pm.goldBright else Color(0x33000000), shape)
     if (onClick != null) m = m.clickable(onClick = onClick)
     Box(m, contentAlignment = Alignment.Center) {
         val fs = (w.value * .62f).sp
-        val engraved = androidx.compose.ui.graphics.Shadow(Color(0x55000000), Offset(0f, w.value * .03f), w.value * .04f)
         when {
             faceDown -> CardBackFace(Modifier.fillMaxSize())
-            sqrt -> Text("√", style = TextStyle(brush = OpBrush, fontSize = fs * 1.2f, fontWeight = FontWeight.Bold, shadow = engraved))
-            op >= 0 -> Text(opSymbol(op), style = TextStyle(brush = OpBrush, fontSize = fs * 1.35f, fontWeight = FontWeight.Bold, shadow = engraved))
+            sqrt -> Text("√", color = OpRed, fontSize = fs * 1.2f, fontWeight = FontWeight.Bold, maxLines = 1)
+            op >= 0 -> Text(opSymbol(op), color = OpRed, fontSize = fs * 1.35f, fontWeight = FontWeight.Bold, maxLines = 1)
             else -> Text(
                 HiLoGame.value(card).toString(),
-                style = TextStyle(
-                    brush = Brush.linearGradient(Metals[HiLoGame.suit(card)]),
-                    fontSize = if (HiLoGame.value(card) == 10) fs * .9f else fs * 1.05f,
-                    fontWeight = FontWeight.SemiBold, fontFamily = FontFamily.Serif, shadow = engraved,
-                ),
+                color = SuitColors[HiLoGame.suit(card)],
+                fontSize = if (HiLoGame.value(card) == 10) fs * .92f else fs * 1.08f,
+                fontWeight = FontWeight.ExtraBold, maxLines = 1, softWrap = false,
             )
         }
     }

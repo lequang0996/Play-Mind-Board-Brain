@@ -444,3 +444,20 @@ ad_reward_none|오늘은 모두 사용했어요. 자정 이후에 다시 오세�
 ad_reward_watch|보기
 ad_reward_loading|불러오는 중…
 ad_reward_done|다이아를 받았어요!
+stats|통계
+stats_played|플레이한 판
+stats_wins|승
+stats_losses|패
+stats_draws|무
+stats_winrate|승률
+stats_by_game|게임별
+stats_streak_n|연승: %d
+stats_level|열린 단계: %s
+stats_checkin_n|연속 출석: %d일
+stats_empty|아직 기록이 없습니다. 한 판을 끝내면 통계가 표시됩니다.
+fav_empty|즐겨찾기가 없습니다. 게임 화면의 하트를 눌러 추가하세요.
+notice_stats_locked|통계는 월간 또는 연간 이용권이 있으면 열립니다.
+perk_rooms_free|친구와 대전(근처 / 인터넷) 무료
+perk_checkin4|30일 넘게 연속 출석: 매번 다이아 +4 (기본 +2)
+perk_favorites|좋아하는 게임을 홈에 고정
+perk_stats|게임별 승 / 패 / 무 통계

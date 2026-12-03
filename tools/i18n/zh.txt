@@ -444,3 +444,20 @@ ad_reward_none|今天次数已用完，0 点后再来
 ad_reward_watch|观看
 ad_reward_loading|加载中…
 ad_reward_done|你获得了一颗钻石！
+stats|统计
+stats_played|已玩局数
+stats_wins|胜
+stats_losses|负
+stats_draws|和
+stats_winrate|胜率
+stats_by_game|按游戏
+stats_streak_n|连胜：%d
+stats_level|已解锁等级：%s
+stats_checkin_n|连续签到：%d 天
+stats_empty|还没有对局。完成一局后即可查看统计。
+fav_empty|还没有收藏。在游戏页面点击爱心即可添加。
+notice_stats_locked|统计功能需开通月度或年度套餐。
+perk_rooms_free|与好友对战（附近 / 联网）免费
+perk_checkin4|连续签到超过 30 天：每次 +4 钻石（普通 +2）
+perk_favorites|将收藏的游戏固定在首页
+perk_stats|每个游戏的胜 / 负 / 和统计

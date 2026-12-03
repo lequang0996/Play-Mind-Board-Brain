@@ -444,3 +444,20 @@ ad_reward_none|No more today, back after midnight
 ad_reward_watch|Watch
 ad_reward_loading|Loading…
 ad_reward_done|You got a diamond!
+stats|Statistics
+stats_played|Games played
+stats_wins|Wins
+stats_losses|Losses
+stats_draws|Draws
+stats_winrate|Win rate
+stats_by_game|By game
+stats_streak_n|Win streak: %d
+stats_level|Unlocked level: %s
+stats_checkin_n|Check-in streak: %d days
+stats_empty|No games yet. Finish a game to see your statistics.
+fav_empty|No favourites yet. Tap the heart on a game's page to add it here.
+notice_stats_locked|Statistics unlock with the monthly or yearly plan.
+perk_rooms_free|Free games with friends (nearby / online)
+perk_checkin4|Check-in streak over 30 days: +4 diamonds each time (normally +2)
+perk_favorites|Pin favourite games to the home screen
+perk_stats|Win / loss / draw statistics for every game

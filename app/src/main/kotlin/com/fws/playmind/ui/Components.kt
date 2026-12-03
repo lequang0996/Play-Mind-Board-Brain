@@ -46,6 +46,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -252,7 +253,7 @@ fun OptionChips(labels: List<String>, selected: Int, onSelect: (Int) -> Unit, mo
                     .border(1.2.dp, if (on) Brush.verticalGradient(listOf(pm.goldHi, pm.goldBright)) else hairline(), shape)
                     .tap(src, role = Role.RadioButton) { onSelect(i) },
                 contentAlignment = Alignment.Center,
-            ) { Text(text, style = MaterialTheme.typography.labelLarge, color = if (on) pm.gold else pm.inkSoft, textAlign = TextAlign.Center) }
+            ) { Text(text, style = MaterialTheme.typography.labelLarge, color = if (on) pm.gold else pm.inkSoft, textAlign = TextAlign.Center, maxLines = 1, softWrap = false, overflow = TextOverflow.Clip) }
         }
     }
 }

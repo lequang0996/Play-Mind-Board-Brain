@@ -51,6 +51,7 @@
     <string name="create_room">Create room</string>
     <string name="empty">\</string>
     <string name="enter_invite">Enter invitation code</string>
+    <string name="fav_empty">No favourites yet. Tap the heart on a game\'s page to add it here.</string>
     <string name="favorite">Favourite</string>
     <string name="favorites">Favourites</string>
     <string name="free_left_n">%d free plays left today</string>
@@ -256,6 +257,7 @@
     <string name="notice_opp_left">Your opponent left the room.</string>
     <string name="notice_permission">Permission is needed to find players nearby. You can allow it in the app settings.</string>
     <string name="notice_room_taken">Someone else joined this room first, or it has closed.</string>
+    <string name="notice_stats_locked">Statistics unlock with the monthly or yearly plan.</string>
     <string name="notice_sudoku_done">You have finished today\'s Sudoku. A new puzzle arrives at midnight.</string>
     <string name="notice_title">Notice</string>
     <string name="notice_unverified">The result couldn\'t be verified with your opponent, so no reward was given.</string>
@@ -268,8 +270,12 @@
     <string name="per_month">/ month</string>
     <string name="per_year">/ year</string>
     <string name="perk_all_levels">Every computer level unlocked</string>
+    <string name="perk_checkin4">Check-in streak over 30 days: +4 diamonds each time (normally +2)</string>
+    <string name="perk_favorites">Pin favourite games to the home screen</string>
     <string name="perk_free3">3 free plays per game every day</string>
     <string name="perk_no_ads">No ads at all</string>
+    <string name="perk_rooms_free">Free games with friends (nearby / online)</string>
+    <string name="perk_stats">Win / loss / draw statistics for every game</string>
     <string name="perk_unlimited">No more diamonds: unlimited play, no check-in needed</string>
     <string name="plan_active">Active</string>
     <string name="plan_monthly">Plus (monthly)</string>
@@ -355,6 +361,17 @@
     <string name="st_walls">%d walls</string>
     <string name="start">Start</string>
     <string name="start_game">Start game</string>
+    <string name="stats">Statistics</string>
+    <string name="stats_by_game">By game</string>
+    <string name="stats_checkin_n">Check-in streak: %d days</string>
+    <string name="stats_draws">Draws</string>
+    <string name="stats_empty">No games yet. Finish a game to see your statistics.</string>
+    <string name="stats_level">Unlocked level: %s</string>
+    <string name="stats_losses">Losses</string>
+    <string name="stats_played">Games played</string>
+    <string name="stats_streak_n">Win streak: %d</string>
+    <string name="stats_winrate">Win rate</string>
+    <string name="stats_wins">Wins</string>
     <string name="stone_black">X (dark wood)</string>
     <string name="stone_white">O (light wood)</string>
     <string name="store_unavailable">Unavailable</string>

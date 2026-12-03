@@ -50,6 +50,7 @@
     <string name="create_room">Criar sala</string>
     <string name="empty">\</string>
     <string name="enter_invite">Inserir código de convite</string>
+    <string name="fav_empty">Ainda não há favoritos. Toque no coração na página de um jogo para adicioná-lo.</string>
     <string name="favorite">Favorito</string>
     <string name="favorites">Favoritos</string>
     <string name="free_left_n">Hoje restam %d partidas grátis</string>
@@ -255,6 +256,7 @@
     <string name="notice_opp_left">Seu adversário saiu da sala.</string>
     <string name="notice_permission">É necessária permissão para encontrar jogadores por perto. Você pode permitir nas configurações do app.</string>
     <string name="notice_room_taken">Outra pessoa entrou primeiro nesta sala ou ela já foi fechada.</string>
+    <string name="notice_stats_locked">As estatísticas são liberadas com o plano mensal ou anual.</string>
     <string name="notice_sudoku_done">Você já terminou o Sudoku de hoje. Um novo chega à meia-noite.</string>
     <string name="notice_title">Aviso</string>
     <string name="notice_unverified">Não foi possível verificar o resultado com seu adversário, então nenhuma recompensa foi dada.</string>
@@ -267,8 +269,12 @@
     <string name="per_month">/ mês</string>
     <string name="per_year">/ ano</string>
     <string name="perk_all_levels">Todos os níveis da máquina desbloqueados</string>
+    <string name="perk_checkin4">Mais de 30 dias de check-in seguido: +4 diamantes cada vez (normalmente +2)</string>
+    <string name="perk_favorites">Fixe seus jogos favoritos na tela inicial</string>
     <string name="perk_free3">3 partidas grátis por jogo por dia</string>
     <string name="perk_no_ads">Sem nenhum anúncio</string>
+    <string name="perk_rooms_free">Partidas grátis com amigos (por perto / online)</string>
+    <string name="perk_stats">Estatísticas de vitórias / derrotas / empates por jogo</string>
     <string name="perk_unlimited">Sem diamantes: jogo ilimitado, sem check-in</string>
     <string name="plan_active">Ativo</string>
     <string name="plan_monthly">Plus (mensal)</string>
@@ -354,6 +360,17 @@
     <string name="st_walls">%d muros</string>
     <string name="start">Iniciar</string>
     <string name="start_game">Iniciar partida</string>
+    <string name="stats">Estatísticas</string>
+    <string name="stats_by_game">Por jogo</string>
+    <string name="stats_checkin_n">Check-ins seguidos: %d dias</string>
+    <string name="stats_draws">Empates</string>
+    <string name="stats_empty">Ainda não há partidas. Termine uma partida para ver suas estatísticas.</string>
+    <string name="stats_level">Nível liberado: %s</string>
+    <string name="stats_losses">Derrotas</string>
+    <string name="stats_played">Partidas jogadas</string>
+    <string name="stats_streak_n">Sequência de vitórias: %d</string>
+    <string name="stats_winrate">Taxa de vitórias</string>
+    <string name="stats_wins">Vitórias</string>
     <string name="stone_black">Peças X (madeira escura)</string>
     <string name="stone_white">Peças O (madeira clara)</string>
     <string name="store_unavailable">Indisponível</string>

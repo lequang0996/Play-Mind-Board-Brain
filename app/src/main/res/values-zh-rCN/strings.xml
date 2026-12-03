@@ -50,6 +50,7 @@
     <string name="create_room">创建房间</string>
     <string name="empty">\</string>
     <string name="enter_invite">输入邀请码</string>
+    <string name="fav_empty">还没有收藏。在游戏页面点击爱心即可添加。</string>
     <string name="favorite">收藏</string>
     <string name="favorites">收藏</string>
     <string name="free_left_n">今天还剩 %d 次免费游戏</string>
@@ -255,6 +256,7 @@
     <string name="notice_opp_left">对手已离开房间。</string>
     <string name="notice_permission">需要权限才能查找附近的玩家，你可以在系统设置中允许。</string>
     <string name="notice_room_taken">已有其他人先加入该房间，或房间已关闭。</string>
+    <string name="notice_stats_locked">统计功能需开通月度或年度套餐。</string>
     <string name="notice_sudoku_done">你已完成今天的数独，新题将在午夜 0 点开放。</string>
     <string name="notice_title">提示</string>
     <string name="notice_unverified">未能与对手核对结果，因此不发放奖励。</string>
@@ -267,8 +269,12 @@
     <string name="per_month">/ 月</string>
     <string name="per_year">/ 年</string>
     <string name="perk_all_levels">立即解锁所有电脑难度</string>
+    <string name="perk_checkin4">连续签到超过 30 天：每次 +4 钻石（普通 +2）</string>
+    <string name="perk_favorites">将收藏的游戏固定在首页</string>
     <string name="perk_free3">每个游戏每天 3 次免费游戏</string>
     <string name="perk_no_ads">完全无广告</string>
+    <string name="perk_rooms_free">与好友对战（附近 / 联网）免费</string>
+    <string name="perk_stats">每个游戏的胜 / 负 / 和统计</string>
     <string name="perk_unlimited">彻底取消钻石：无限畅玩，无需签到</string>
     <string name="plan_active">使用中</string>
     <string name="plan_monthly">Plus（月度）</string>
@@ -354,6 +360,17 @@
     <string name="st_walls">%d 堵墙</string>
     <string name="start">开始</string>
     <string name="start_game">开始游戏</string>
+    <string name="stats">统计</string>
+    <string name="stats_by_game">按游戏</string>
+    <string name="stats_checkin_n">连续签到：%d 天</string>
+    <string name="stats_draws">和</string>
+    <string name="stats_empty">还没有对局。完成一局后即可查看统计。</string>
+    <string name="stats_level">已解锁等级：%s</string>
+    <string name="stats_losses">负</string>
+    <string name="stats_played">已玩局数</string>
+    <string name="stats_streak_n">连胜：%d</string>
+    <string name="stats_winrate">胜率</string>
+    <string name="stats_wins">胜</string>
     <string name="stone_black">X（深色木）</string>
     <string name="stone_white">O（浅色木）</string>
     <string name="store_unavailable">暂不可用</string>

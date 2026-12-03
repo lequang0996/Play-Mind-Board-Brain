@@ -10,6 +10,12 @@
 | Quảng cáo có thưởng (tự bấm xem, +1 kim cương, tối đa 5 lần/ngày) | có | có | **không** (không dùng kim cương) |
 | Cấp độ máy | mở dần (thắng cấp L mở cấp L + 1) | mở dần | **mở ngay cả 7 cấp** |
 | Kim cương (tốn, thưởng, điểm danh) | có | có | **bỏ hẳn**: không hiện ở đâu trong app |
+| Chơi với bạn bè (gần nhau / internet) | -1 kim cương mỗi ván | **miễn phí** | **miễn phí** |
+| Điểm danh liên tục > 30 ngày | +2 mỗi lần | **+4** mỗi lần | (không điểm danh) |
+| Yêu thích (ghim game lên trang chủ, mục Yêu thích trong menu) | khóa | **có** | **có** |
+| Thống kê (thắng / thua / hòa, tỉ lệ thắng, chuỗi thắng, cấp đã mở từng game; mục Thống kê trong menu) | khóa | **có** | **có** |
+
+Cửa hàng liệt kê đủ các quyền lợi trên ở thẻ từng gói (3/12/2026). Gói miễn phí bấm Yêu thích / Thống kê thì hiện lời mời mua gói.
 
 App có 3 loại quảng cáo: biểu ngữ (`ADMOB_BANNER`), mở app (`ADMOB_APP_OPEN`) và có thưởng (`ADMOB_REWARDED`, thêm 2/12/2026). Quảng cáo có thưởng do người dùng tự bấm ở trang chủ: mỗi lần xem xong +1 kim cương, tối đa 5 lần mỗi ngày, sang ngày mới lúc 0 giờ theo giờ máy (`WalletRepo.adsLeftToday`, `rewardAd`; dùng thời gian tin cậy như điểm danh). Không có quảng cáo xen kẽ.
 

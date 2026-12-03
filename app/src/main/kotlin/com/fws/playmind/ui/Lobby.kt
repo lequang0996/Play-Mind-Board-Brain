@@ -64,6 +64,8 @@ fun TopBar(title: String, onBack: () -> Unit, trailing: @Composable () -> Unit =
 /** Nhãn của tùy chọn trước ván: chỉ còn số người chơi (Wall Go, Quoridor). Cờ vây luôn 19x19, Sudoku chỉ có một chế độ chuẩn. */
 @Composable
 private fun optionLabels(info: GameInfo): List<String> = when {
+    // nhiều lựa chọn (Cao thấp 2-8 người): ô chỉ ghi số cho khỏi xuống dòng, số người đã chọn ghi ở tiêu đề
+    info.optionKind == OptionKind.PLAYERS && info.options.size > 4 -> info.options.map { it.toString() }
     info.optionKind == OptionKind.PLAYERS -> info.options.map { stringResource(R.string.n_players, it) }
     else -> emptyList()
 }
@@ -239,7 +241,11 @@ fun LobbyScreen(app: PlayMindApp, vm: SessionViewModel, info: GameInfo, onBack: 
             // ── Số người chơi (chỉ Wall Go và Quoridor) ──
             if (hasOptions) {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    SectionTitle(stringResource(R.string.players))
+                    SectionTitle(
+                        if (info.optionKind == OptionKind.PLAYERS && info.options.size > 4)
+                            stringResource(R.string.players) + " · " + stringResource(R.string.n_players, vm.option)
+                        else stringResource(R.string.players)
+                    )
                     OptionChips(optionLabels(info), optIndex, { vm.selectOption(info.options[it]) })
                 }
             }

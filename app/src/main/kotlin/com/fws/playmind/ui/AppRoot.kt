@@ -63,6 +63,8 @@ sealed interface Screen {
     data object Play : Screen
     data object Settings : Screen
     data object Shop : Screen
+    data object Favorites : Screen
+    data object Stats : Screen
     /** Danh sách đầy đủ game của một chủ đề, xếp từ dễ chơi / ván ngắn đến khó chơi / ván dài. */
     data class TopicList(val topic: com.fws.playmind.catalog.Topic) : Screen
     data class Guide(val gameId: String?) : Screen
@@ -120,6 +122,9 @@ fun AppRoot(app: PlayMindApp, vm: SessionViewModel, update: UpdateManager) {
                 app, update.downloaded, { update.complete() },
                 onOpenGame = { vm.open(it); push(Screen.Lobby(it.id)) },
                 onSettings = { push(Screen.Settings) }, onGuide = { push(Screen.Guide(null)) }, onShop = { push(Screen.Shop) },
+                // yêu thích, thống kê: chỉ mở với gói tháng / năm
+                onFavorites = { if (app.wallet.currentPlan() == com.fws.playmind.data.Plan.NONE) vm.notice = Notice.FAV_LOCKED else push(Screen.Favorites) },
+                onStats = { if (app.wallet.currentPlan() == com.fws.playmind.data.Plan.NONE) vm.notice = Notice.STATS_LOCKED else push(Screen.Stats) },
                 onTopic = { push(Screen.TopicList(it)) },
             )
             is Screen.TopicList -> TopicScreen(app, s.topic, { pop() }) { vm.open(it); push(Screen.Lobby(it.id)) }
@@ -128,6 +133,8 @@ fun AppRoot(app: PlayMindApp, vm: SessionViewModel, update: UpdateManager) {
             Screen.Play -> vm.info?.let { if (it.id == Catalog.MAGIC_ID) MagicScreen(app, vm, it) { exitSession() } else if (it.id == Catalog.TANGRAM_ID) TangramScreen(app, vm, it) { exitSession() } else if (it.id == Catalog.WORDS_ID) WordBlocksScreen(app, vm, it) { exitSession() } else if (it.id == Catalog.HEXAGON_ID) HexagonScreen(app, vm, it) { exitSession() } else if (it.kind == GameKind.SOLO) SudokuScreen(app, vm, it) { exitSession() } else GameScreen(app, vm, it) { exitSession() } }
             Screen.Settings -> SettingsScreen(app, { pop() }, { push(Screen.Guide(null)) }, { push(Screen.Shop) })
             Screen.Shop -> ShopScreen(app) { pop() }
+            Screen.Favorites -> FavoritesScreen(app, { pop() }) { vm.open(it); push(Screen.Lobby(it.id)) }
+            Screen.Stats -> StatsScreen(app, { pop() }) { vm.open(it); push(Screen.Lobby(it.id)) }
             is Screen.Guide -> GuideScreen({ pop() }, s.gameId)
         } }
     }
@@ -153,9 +160,10 @@ fun AppRoot(app: PlayMindApp, vm: SessionViewModel, update: UpdateManager) {
             Notice.SUDOKU_DONE -> R.string.notice_sudoku_done
             Notice.NO_HINTS -> R.string.notice_no_hints
             Notice.FAV_LOCKED -> R.string.notice_fav_locked
+            Notice.STATS_LOCKED -> R.string.notice_stats_locked
             Notice.NONE -> R.string.empty
         }
-        if (n == Notice.NOT_ENOUGH || n == Notice.FAV_LOCKED) {
+        if (n == Notice.NOT_ENOUGH || n == Notice.FAV_LOCKED || n == Notice.STATS_LOCKED) {
             SimpleDialog(
                 stringResource(R.string.notice_title), stringResource(msg),
                 stringResource(R.string.shop), { vm.notice = Notice.NONE; if (stack.last() !is Screen.Shop) push(Screen.Shop) },

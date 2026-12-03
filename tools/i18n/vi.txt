@@ -444,3 +444,20 @@ ad_reward_none|Hết lượt hôm nay, quay lại sau 0 giờ
 ad_reward_watch|Xem
 ad_reward_loading|Đang tải…
 ad_reward_done|Bạn nhận được kim cương!
+stats|Thống kê
+stats_played|Ván đã chơi
+stats_wins|Thắng
+stats_losses|Thua
+stats_draws|Hòa
+stats_winrate|Tỉ lệ thắng
+stats_by_game|Từng game
+stats_streak_n|Chuỗi thắng: %d
+stats_level|Cấp đã mở: %s
+stats_checkin_n|Điểm danh liên tục: %d ngày
+stats_empty|Chưa có ván nào. Chơi xong một ván để xem thống kê.
+fav_empty|Chưa có game yêu thích. Bấm biểu tượng trái tim trong trang của một game để thêm vào đây.
+notice_stats_locked|Tính năng thống kê mở khi có gói tháng hoặc gói năm.
+perk_rooms_free|Chơi với bạn bè (gần nhau / qua internet) miễn phí
+perk_checkin4|Điểm danh liên tục trên 30 ngày: +4 kim cương mỗi lần (thường +2)
+perk_favorites|Ghim game yêu thích lên trang chủ
+perk_stats|Thống kê thắng / thua / hòa từng game

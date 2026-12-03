@@ -50,6 +50,7 @@
     <string name="create_room">Tạo phòng</string>
     <string name="empty">\</string>
     <string name="enter_invite">Nhập mã mời</string>
+    <string name="fav_empty">Chưa có game yêu thích. Bấm biểu tượng trái tim trong trang của một game để thêm vào đây.</string>
     <string name="favorite">Yêu thích</string>
     <string name="favorites">Yêu thích</string>
     <string name="free_left_n">Hôm nay còn %d ván miễn phí</string>
@@ -255,6 +256,7 @@
     <string name="notice_opp_left">Đối thủ đã rời phòng.</string>
     <string name="notice_permission">Cần cấp quyền để tìm người chơi ở gần. Bạn có thể cho phép trong phần cài đặt ứng dụng.</string>
     <string name="notice_room_taken">Phòng đã có người vào trước hoặc đã đóng.</string>
+    <string name="notice_stats_locked">Tính năng thống kê mở khi có gói tháng hoặc gói năm.</string>
     <string name="notice_sudoku_done">Bạn đã chơi xong Sudoku hôm nay. Đề mới có lúc 0 giờ ngày mai.</string>
     <string name="notice_title">Thông báo</string>
     <string name="notice_unverified">Không thể đối chiếu kết quả với đối thủ nên không có thưởng.</string>
@@ -267,8 +269,12 @@
     <string name="per_month">/ tháng</string>
     <string name="per_year">/ năm</string>
     <string name="perk_all_levels">Mở khóa ngay mọi cấp độ máy</string>
+    <string name="perk_checkin4">Điểm danh liên tục trên 30 ngày: +4 kim cương mỗi lần (thường +2)</string>
+    <string name="perk_favorites">Ghim game yêu thích lên trang chủ</string>
     <string name="perk_free3">3 ván miễn phí mỗi game mỗi ngày</string>
     <string name="perk_no_ads">Không còn quảng cáo</string>
+    <string name="perk_rooms_free">Chơi với bạn bè (gần nhau / qua internet) miễn phí</string>
+    <string name="perk_stats">Thống kê thắng / thua / hòa từng game</string>
     <string name="perk_unlimited">Bỏ hẳn kim cương: chơi không giới hạn, không cần điểm danh</string>
     <string name="plan_active">Đang dùng</string>
     <string name="plan_monthly">Plus (theo tháng)</string>
@@ -354,6 +360,17 @@
     <string name="st_walls">%d tường</string>
     <string name="start">Bắt đầu</string>
     <string name="start_game">Bắt đầu ván</string>
+    <string name="stats">Thống kê</string>
+    <string name="stats_by_game">Từng game</string>
+    <string name="stats_checkin_n">Điểm danh liên tục: %d ngày</string>
+    <string name="stats_draws">Hòa</string>
+    <string name="stats_empty">Chưa có ván nào. Chơi xong một ván để xem thống kê.</string>
+    <string name="stats_level">Cấp đã mở: %s</string>
+    <string name="stats_losses">Thua</string>
+    <string name="stats_played">Ván đã chơi</string>
+    <string name="stats_streak_n">Chuỗi thắng: %d</string>
+    <string name="stats_winrate">Tỉ lệ thắng</string>
+    <string name="stats_wins">Thắng</string>
     <string name="stone_black">Quân X (gỗ sẫm)</string>
     <string name="stone_white">Quân O (gỗ sáng)</string>
     <string name="store_unavailable">Chưa khả dụng</string>
