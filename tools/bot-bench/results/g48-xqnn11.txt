@@ -1,0 +1,4 @@
+# date: 2026-12-03
+# note: Vòng 11: xqnn-11 (lớp ẩn 64) trên 24,9 triệu thế khác nhau (dữ liệu vòng 9 + vòng mới hạt giống khác), so mạng đi kèm xqnn-7s cùng thời gian.
+exp ab xiangqi new@nn:xqnn-11-vs-new@nn:xqnn-7s ms=1000 props=- n=432  W/D/L=156/83/193  S=0.457 [0.415,0.499]  elo=-30  plies~176  {'CHECKMATE': 245, 'FIFTY': 62, 'NOMOVES': 21, 'NONE': 21, 'REPETITION': 83}
+exp ab xiangqi new@nn:xqnn-11-vs-new@nn:xqnn-7s ms=2000 props=- n=240  W/D/L=80/44/116  S=0.425 [0.369,0.481]  elo=-53  plies~183  {'CHECKMATE': 121, 'FIFTY': 35, 'NOMOVES': 14, 'NONE': 9, 'REPETITION': 61}
