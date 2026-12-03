@@ -67,12 +67,8 @@ jobs:
           curl -sfL -o fsf "$base/fairy-stockfish_x86-64-$a" && chmod +x fsf
           echo "FSFBIN=$PWD/fsf" >> "$GITHUB_ENV"; echo "FSFNET=-" >> "$GITHUB_ENV"
           # thử: phải trả bestmove và không báo lỗi mạng, nếu không thì dừng job ngay
-          printf 'uci
-setoption name UCI_Variant value xiangqi
-isready
-position startpos
-go nodes 20000
-'             | (cat; sleep 10; echo quit) | timeout 40 ./fsf > smoke.txt 2>&1 || true
+          printf 'uci\nsetoption name UCI_Variant value xiangqi\nisready\nposition startpos\ngo nodes 20000\n' \
+            | (cat; sleep 10; echo quit) | timeout 40 ./fsf > smoke.txt 2>&1 || true
           grep -E "^id name|NNUE|ERROR|score cp|bestmove" smoke.txt | tail -6
           grep -q "^bestmove" smoke.txt && ! grep -q "ERROR" smoke.txt || { echo "::error::Fairy-Stockfish không chạy được"; exit 1; }
       - name: Đấu
