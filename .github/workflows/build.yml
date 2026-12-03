@@ -165,3 +165,35 @@ jobs:
           path: app/build/outputs/bundle/release/*.aab
           if-no-files-found: error
           retention-days: 1
+
+      # 7) Crash check: chạy chính APK release (đã qua R8) trên máy ảo Android: mở app, 600 thao tác ngẫu nhiên,
+      #    mở lại từ nền. Có crash/ANR -> build báo lỗi, stack trace đã dịch ngược (mapping.txt của R8) hiện ở
+      #    trang tóm tắt và chú thích. Chạy sau bước tải APK/AAB nên vẫn lấy được file khi bước này lỗi.
+      #    mapping.txt không được tải lên (repo công khai, giữ hiệu quả làm rối mã).
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Crash check (release R8 trên máy ảo)
+        timeout-minutes: 25
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash tools/crash_check.sh "$(ls app/build/outputs/apk/release/*.apk | head -1)" app/build/outputs/mapping/release/mapping.txt "$RUNNER_TEMP/crash"
+      - name: Crash log (chỉ khi lỗi)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: crash-log
+          path: |
+            ${{ runner.temp }}/crash/crash.txt
+            ${{ runner.temp }}/crash/summary.txt
+            ${{ runner.temp }}/crash/monkey.txt
+          if-no-files-found: ignore
+          retention-days: 7
