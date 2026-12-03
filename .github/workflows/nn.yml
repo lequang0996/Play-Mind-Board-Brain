@@ -1,7 +1,7 @@
 name: NN train
 
 # Huấn luyện mạng đánh giá nhỏ (tự làm) cho engine: sinh dữ liệu tự đấu trên nhiều máy, huấn luyện bằng PyTorch (CPU),
-# commit mạng vào core/src/main/resources/nn/<game>.bin và tools/nn/results/<tag>.*.
+# commit mạng vào tools/nn/results/<tag>.*; chỉ ghi đè mạng đi kèm core/src/main/resources/nn/<game>.bin khi dòng train có bundle=1.
 # Kích hoạt: sửa tools/nn/request.txt rồi push lên main (hoặc chạy tay). Mỗi dòng "train ..." là một mạng.
 # Mạng chỉ được bật trong engine sau khi A/B trên bot-bench ("ab <game> new@nn new") cho thấy mạnh hơn.
 
@@ -35,7 +35,7 @@ jobs:
               if not line.startswith("train "):
                   continue
               kv = dict(t.split("=", 1) for t in line.split()[1:])
-              kv.setdefault("selfnet", "0"); kv.setdefault("lam", "0.7"); kv.setdefault("epochs", "30"); kv.setdefault("reuse", "")
+              kv.setdefault("selfnet", "0"); kv.setdefault("lam", "0.7"); kv.setdefault("epochs", "30"); kv.setdefault("reuse", ""); kv.setdefault("bundle", "0")
               jobs.append(kv)
           gen = [{"tag": j["tag"], "game": j["game"], "games": j["games"], "nodes": j["nodes"], "selfnet": j["selfnet"], "shard": s}
                  for j in jobs for s in range(int(j["shards"]))]
@@ -106,7 +106,8 @@ jobs:
           else
             python tools/nn/train_sparse.py "$game" data "tools/nn/results/$tag.bin" --epochs "${{ matrix.epochs }}" --hidden "${{ matrix.hidden }}" --lam "${{ matrix.lam }}" | tee train.log
           fi
-          cp "tools/nn/results/$tag.bin" "core/src/main/resources/nn/$game.bin"
+          # Mạng đi kèm chỉ đổi khi yêu cầu rõ (bundle=1); thường thì chọn mạng sau khi A/B bằng nn:<tag>.
+          if [ "${{ matrix.bundle }}" = 1 ]; then cp "tools/nn/results/$tag.bin" "core/src/main/resources/nn/$game.bin"; fi
           { echo "# $tag: game=$game games/proc=${{ matrix.games }} nodes=${{ matrix.nodes }} epochs=${{ matrix.epochs }} hidden=${{ matrix.hidden }} selfnet=${{ matrix.selfnet }} lam=${{ matrix.lam }} shards=$(ls data | wc -l) reuse=${{ matrix.reuse }} date=$(date -u +%F)"; cat train.log; } > "tools/nn/results/$tag.log"
           echo '```' >> "$GITHUB_STEP_SUMMARY"; cat "tools/nn/results/$tag.log" >> "$GITHUB_STEP_SUMMARY"; echo '```' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
@@ -119,7 +120,7 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Mạng đánh giá: ${{ matrix.tag }} (${{ matrix.game }})"
           for n in 1 2 3 4 5 6 7 8; do
-            # Nhiều dòng train cùng ghi <game>.bin: khi xung đột, giữ bản của job này (bench chọn mạng bằng nn:<tag>).
+            # Khi xung đột (thường do bundle=1), giữ bản của job này.
             git pull --rebase -X theirs -q origin main && git push -q origin HEAD:main && exit 0
             git rebase --abort 2>/dev/null || true
             sleep $((n * 15))
