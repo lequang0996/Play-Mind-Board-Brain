@@ -63,8 +63,9 @@ jobs:
         run: |
           CP=$(gradle :core:benchClasspath --no-daemon -q | sed -n 's/^CP=//p')
           mkdir -p data
+          # hạt giống khác nhau giữa các run (run_number): cùng hạt giống + cùng mạng thì sinh lại y hệt các ván cũ
           for k in 0 1 2 3; do
-            java -Xss16m -Dpm.nndata.net="${{ matrix.selfnet }}" -cp "$CP" com.fws.playmind.core.bench.BenchMainKt nndata "${{ matrix.game }}" $(( ${{ matrix.shard }} * 10 + k + 7001 )) "${{ matrix.games }}" "${{ matrix.nodes }}" "data/d-${{ matrix.shard }}-$k.txt" &
+            java -Xss16m -Dpm.nndata.net="${{ matrix.selfnet }}" -cp "$CP" com.fws.playmind.core.bench.BenchMainKt nndata "${{ matrix.game }}" $(( ${{ github.run_number }} * 1000 + ${{ matrix.shard }} * 10 + k + 7001 )) "${{ matrix.games }}" "${{ matrix.nodes }}" "data/d-${{ matrix.shard }}-$k.txt" &
           done
           wait
           wc -l data/*.txt

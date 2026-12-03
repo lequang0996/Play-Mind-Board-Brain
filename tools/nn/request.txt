@@ -22,4 +22,5 @@
 # train tag=xqnn-7m game=xiangqi games=0 nodes=0 shards=0 hidden=96 epochs=20 reuse=46301208035:xqnn-3,46341736120:xqnn-4,46436777174:xqnn-6d
 # g44 (1/12): cùng thời gian so xqnn-6d: 7s (64) +32 (1 s) / +32 (2 s), 7m (96) +38 / +26 -> nhỏ hơn mạnh hơn; chọn 7s làm mạng đi kèm.
 # Vòng 8: nhỏ hơn nữa (dữ liệu hết hạn 3/12).
-train tag=xqnn-10 game=xiangqi games=1000 nodes=8000 shards=40 hidden=64 epochs=20 selfnet=1 reuse=46948967194:xqnn-9
+# xqnn-10 (3/12): trùng hoàn toàn dữ liệu xqnn-9 (cùng hạt giống, cùng mạng) -> bỏ; nn.yml nay đổi hạt giống theo run.
+train tag=xqnn-11 game=xiangqi games=1000 nodes=8000 shards=40 hidden=64 epochs=20 selfnet=1 reuse=46948967194:xqnn-9
