@@ -111,14 +111,16 @@ jobs:
             echo "Kiểm tra chữ ký app: tắt (chưa có biến PLAY_CERT_SHA256)"
           fi
 
-      - name: Build release (AAB + APK, R8 bật)
+      # AAB (tải lên Google Play) dùng ID quảng cáo THẬT; APK (cài thử trên máy / BlueStacks, crash check) dùng ID quảng cáo THỬ của Google,
+      # để bấm thử không bị AdMob tính là click gian lận. Hai bản build riêng: AAB trước, APK sau (mapping.txt cuối cùng là của APK).
+      - name: Build release AAB (quảng cáo thật, R8 bật)
         run: |
           # NDK có sẵn trên máy CI: Gradle dùng nó để trích biểu tượng gỡ lỗi native vào .aab và strip thư viện
           export ANDROID_NDK_VERSION="$(basename "${ANDROID_NDK_LATEST_HOME:-$ANDROID_NDK_HOME}")"
           echo "NDK $ANDROID_NDK_VERSION"
           # lỗi biên dịch / lint hiện thành chú thích (đọc được trên trang Actions và qua API mà không cần mở log)
           set -o pipefail
-          gradle :app:bundleRelease :app:assembleRelease --no-daemon 2>&1 | tee "$RUNNER_TEMP/build.log" || {
+          gradle :app:bundleRelease --no-daemon 2>&1 | tee "$RUNNER_TEMP/build.log" || {
             grep -E "^e: |Error:|error:|FAILURE|What went wrong" -A2 "$RUNNER_TEMP/build.log" | head -40 | sed 's/^/::error::/'
             exit 1
           }
@@ -141,6 +143,38 @@ jobs:
           # Khóa công khai RSA của app trên Google Play (tab Variables): kiểm tra chữ ký giao dịch mua.
           PLAY_LICENSE_KEY: ${{ vars.PLAY_LICENSE_KEY }}
 
+      - name: Build release APK (quảng cáo THỬ, R8 bật)
+        run: |
+          export ANDROID_NDK_VERSION="$(basename "${ANDROID_NDK_LATEST_HOME:-$ANDROID_NDK_HOME}")"
+          set -o pipefail
+          # không truyền ADMOB_* -> build.gradle.kts dùng ID thử nghiệm của Google (quảng cáo có nhãn "Test Ad")
+          gradle :app:assembleRelease --no-daemon 2>&1 | tee "$RUNNER_TEMP/build-apk.log" || {
+            grep -E "^e: |Error:|error:|FAILURE|What went wrong" -A2 "$RUNNER_TEMP/build-apk.log" | head -40 | sed 's/^/::error::/'
+            exit 1
+          }
+          echo "### APK release dùng quảng cáo THỬ (Test Ad); AAB dùng quảng cáo thật" >> "$GITHUB_STEP_SUMMARY"
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+          KEYSTORE_PATH: ${{ steps.ks.outputs.path }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          REQUIRE_REAL_ADS: "false"
+          PRIVACY_URL: ${{ vars.PRIVACY_URL }}
+          SIGNAL_DB_URL: ${{ vars.SIGNAL_DB_URL }}
+          PLAY_LICENSE_KEY: ${{ vars.PLAY_LICENSE_KEY }}
+
+      # Kiểm tra đúng loại ID trong từng bản: AAB không được chứa ID thử, APK phải chứa ID thử (đọc AndroidManifest đã biên dịch)
+      - name: Check ad IDs (AAB thật, APK thử)
+        run: |
+          AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
+          apk=$(ls app/build/outputs/apk/release/*.apk | head -1)
+          "$AAPT" dump xmltree --file AndroidManifest.xml "$apk" | grep -A3 "com.google.android.gms.ads.APPLICATION_ID" | grep -q "ca-app-pub-3940256099942544~" \
+            && echo "APK: ID quảng cáo thử nghiệm (đúng)" || { echo "::error::APK release không dùng ID quảng cáo thử"; exit 1; }
+          aab=$(ls app/build/outputs/bundle/release/*.aab | head -1)
+          if unzip -p "$aab" base/manifest/AndroidManifest.xml | grep -a -q "3940256099942544"; then echo "::error::AAB đang chứa ID quảng cáo THỬ"; exit 1; fi
+          echo "AAB: ID quảng cáo thật (đúng)"
+
       # 5b) Biểu tượng gỡ lỗi native phải nằm trong .aab (nếu không, Play Console cảnh báo và không phân tích được crash/ANR)
       - name: Check native debug symbols in AAB
         run: |
@@ -151,10 +185,10 @@ jobs:
             exit 1
           fi
 
-      # 6) Chỉ xuất đúng 2 file: APK release và AAB release
+      # 6) Chỉ xuất đúng 2 file: APK release (quảng cáo thử, để cài thử) và AAB release (quảng cáo thật, tải lên Google Play)
       - uses: actions/upload-artifact@v4
         with:
-          name: playmind-release-apk
+          name: playmind-release-apk-test-ads
           path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error
           retention-days: 1
