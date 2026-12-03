@@ -42,11 +42,21 @@ class UciEngine(path: String, limit: String, evalFile: String? = null, val varia
     private val w: BufferedWriter = p.outputStream.bufferedWriter()
     private val r: BufferedReader = p.inputStream.bufferedReader()
     var name = "?"; private set
+    // Canh treo: engine hỏng có thể kẹt mà không thoát (Fairy-Stockfish nạp mạng lỗi: lỗi glibc rồi treo), readLine sẽ chờ mãi.
+    // Im lặng quá 120 s khi đang chờ trả lời thì buộc dừng tiến trình -> readLine trả null -> báo lỗi.
+    @Volatile private var waitingSince = 0L
     init {
+        Thread {
+            while (p.isAlive) {
+                Thread.sleep(5000)
+                val t = waitingSince
+                if (t > 0 && System.currentTimeMillis() - t > 120_000) { System.err.println("engine $name treo, buộc dừng"); p.destroyForcibly() }
+            }
+        }.apply { isDaemon = true }.start()
         send("uci")
         var eloOpt: String? = null
         while (true) {
-            val l = r.readLine() ?: error("engine exited")
+            val l = readLine() ?: error("engine exited")
             if (l.startsWith("id name ")) name = l.removePrefix("id name ")
             if (l.startsWith("option name UCI_Elo ")) eloOpt = l
             if (l.startsWith("uciok")) break
@@ -66,7 +76,8 @@ class UciEngine(path: String, limit: String, evalFile: String? = null, val varia
         send("isready"); wait("readyok")
     }
     fun send(s: String) { w.write(s); w.newLine(); w.flush() }
-    fun wait(tok: String): String { while (true) { val l = r.readLine() ?: error("engine exited"); if (l.startsWith(tok)) return l } }
+    private fun readLine(): String? { waitingSince = System.currentTimeMillis(); try { return r.readLine() } finally { waitingSince = 0L } }
+    fun wait(tok: String): String { while (true) { val l = readLine() ?: error("engine exited"); if (l.startsWith(tok)) return l } }
     fun newGame() { send("ucinewgame"); send("isready"); wait("readyok") }
     fun best(moves: List<String>, ms: Int): String {
         send("position startpos" + if (moves.isEmpty()) "" else " moves " + moves.joinToString(" "))

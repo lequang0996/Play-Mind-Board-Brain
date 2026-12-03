@@ -3,7 +3,7 @@ name: Teacher check
 # Đo engine "thầy" ứng viên cho việc chấm điểm dữ liệu huấn luyện cờ tướng (phương án B, docs/ROADMAP.md):
 #   fsf-pika: Fairy-Stockfish (mạng cờ tướng) đấu Pikafish, cùng số nút mỗi nước;
 #   bot-fsf:  Siêu việt của ta (mạng đi kèm, 2 s/nước, 3 luồng) đấu Fairy-Stockfish;
-#   bot-pika: Siêu việt của ta đấu Pikafish (mốc so sánh, cùng đợt).
+#   bot-pika: Siêu việt của ta đấu Pikafish (mốc so sánh; đã đo ở run 47148551370, nay tắt trong ma trận).
 # Chỉ đo sức; engine ngoài (GPL-3.0) chỉ chạy ở đây, không vào app. Kết quả: tools/nn/results/teacher-check.txt.
 on:
   workflow_dispatch:
@@ -39,14 +39,6 @@ jobs:
           - { kind: bot-fsf, shard: 5, games: 26 }
           - { kind: bot-fsf, shard: 6, games: 26 }
           - { kind: bot-fsf, shard: 7, games: 26 }
-          - { kind: bot-pika, shard: 0, games: 26 }
-          - { kind: bot-pika, shard: 1, games: 26 }
-          - { kind: bot-pika, shard: 2, games: 26 }
-          - { kind: bot-pika, shard: 3, games: 26 }
-          - { kind: bot-pika, shard: 4, games: 26 }
-          - { kind: bot-pika, shard: 5, games: 26 }
-          - { kind: bot-pika, shard: 6, games: 26 }
-          - { kind: bot-pika, shard: 7, games: 26 }
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
@@ -65,22 +57,26 @@ jobs:
           net=$(find "$PWD/pf" -name '*.nnue' | head -1)
           test -n "$bin" && test -n "$net" || { find pf -maxdepth 3; echo "::error::không tìm thấy Pikafish/nnue"; exit 1; }
           chmod +x "$bin"; echo "PFBIN=$bin" >> "$GITHUB_ENV"; echo "PFNET=$net" >> "$GITHUB_ENV"
-      - name: Tải Fairy-Stockfish + mạng cờ tướng
+      - name: Tải Fairy-Stockfish (bản cờ tướng, mạng nhúng sẵn)
         if: matrix.kind != 'bot-pika'
         run: |
+          # fairy_sf_14 (2021) không nạp được mạng 2025 -> dùng bản dựng kèm mạng xiangqi-c07e94a5c7cb (repo Fairy-Stockfish-NNUE, 11/2025)
           mkdir -p fsf && cd fsf
-          curl -sfL -o fsf https://github.com/fairy-stockfish/Fairy-Stockfish/releases/download/fairy_sf_14/fairy-stockfish-largeboard_x86-64-modern
-          chmod +x fsf
-          # tên tệp mạng phải bắt đầu bằng "xiangqi" (quy ước của Fairy-Stockfish)
-          curl -sfL -o xiangqi-c07e94a5c7cb.nnue "https://drive.usercontent.google.com/download?id=18-zDt7z4H9_IQVvcWIvndnKjC5LZhAfm&export=download&confirm=t" || true
-          sz=$(stat -c %s xiangqi-c07e94a5c7cb.nnue 2>/dev/null || echo 0)
-          echo "mạng: $sz byte"; head -c 64 xiangqi-c07e94a5c7cb.nnue | od -An -c | head -2
-          [ "$sz" -gt 1000000 ] || { echo "::error::không tải được mạng cờ tướng của Fairy-Stockfish ($sz byte)"; exit 1; }
-          echo "FSFBIN=$PWD/fsf" >> "$GITHUB_ENV"; echo "FSFNET=$PWD/xiangqi-c07e94a5c7cb.nnue" >> "$GITHUB_ENV"
-          # thử: nạp mạng, chơi từ thế đầu
-          printf 'uci\nsetoption name UCI_Variant value xiangqi\nsetoption name EvalFile value %s\nisready\nposition startpos\ngo nodes 20000\n' "$PWD/xiangqi-c07e94a5c7cb.nnue" \
-            | (cat; sleep 10; echo quit) | timeout 40 ./fsf | grep -E "^id name|NNUE|info string|bestmove|score cp" | tail -5
+          base=https://github.com/fairy-stockfish/Fairy-Stockfish-NNUE/releases/download/xiangqi-c07e94a5c7cb
+          if grep -q avx2 /proc/cpuinfo; then a=avx2; else a=modern; fi
+          curl -sfL -o fsf "$base/fairy-stockfish_x86-64-$a" && chmod +x fsf
+          echo "FSFBIN=$PWD/fsf" >> "$GITHUB_ENV"; echo "FSFNET=-" >> "$GITHUB_ENV"
+          # thử: phải trả bestmove và không báo lỗi mạng, nếu không thì dừng job ngay
+          printf 'uci
+setoption name UCI_Variant value xiangqi
+isready
+position startpos
+go nodes 20000
+'             | (cat; sleep 10; echo quit) | timeout 40 ./fsf > smoke.txt 2>&1 || true
+          grep -E "^id name|NNUE|ERROR|score cp|bestmove" smoke.txt | tail -6
+          grep -q "^bestmove" smoke.txt && ! grep -q "ERROR" smoke.txt || { echo "::error::Fairy-Stockfish không chạy được"; exit 1; }
       - name: Đấu
+        timeout-minutes: 280
         run: |
           CP=$(gradle :core:benchClasspath --no-daemon -q | sed -n 's/^CP=//p')
           seed=$(( 500 + ${{ matrix.shard }} * 100 ))
