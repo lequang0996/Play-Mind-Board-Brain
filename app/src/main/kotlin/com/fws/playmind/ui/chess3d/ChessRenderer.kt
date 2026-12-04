@@ -320,14 +320,13 @@ varying vec3 vW; varying vec3 vN; varying vec3 vC; varying float vM;
 const vec3 KEY = vec3(-0.45, 0.80, 0.40);
 const vec3 CANDLE = vec3(-0.62, 0.42, -0.66);
 vec3 env(vec3 r) {
+  // phòng chụp trung tính: sàn tối, tường sáng, hai đèn hộp mềm
   float t = clamp(r.y * 0.5 + 0.5, 0.0, 1.0);
-  vec3 floorC = vec3(0.20, 0.11, 0.05);
-  vec3 hor = vec3(0.95, 0.72, 0.45);
-  vec3 sky = vec3(0.50, 0.46, 0.42);
-  vec3 c = mix(floorC, hor, smoothstep(0.30, 0.52, t));
-  c = mix(c, sky, smoothstep(0.55, 0.95, t));
-  c += vec3(1.0, 0.78, 0.45) * pow(max(dot(r, normalize(CANDLE)), 0.0), 24.0) * 2.2;
-  c += vec3(1.0) * pow(max(dot(r, normalize(KEY)), 0.0), 60.0) * 1.2;
+  vec3 c = mix(vec3(0.16, 0.15, 0.14), vec3(0.86, 0.86, 0.87), smoothstep(0.36, 0.62, t));
+  c = mix(c, vec3(0.68, 0.70, 0.73), smoothstep(0.78, 1.0, t));
+  c += vec3(1.0) * smoothstep(0.86, 0.97, dot(r, normalize(vec3(-0.5, 0.75, 0.45)))) * 1.7;
+  c += vec3(1.0, 0.97, 0.92) * smoothstep(0.90, 0.985, dot(r, normalize(vec3(0.75, 0.45, -0.25)))) * 1.0;
+  c += vec3(1.0, 0.85, 0.6) * pow(max(dot(r, normalize(CANDLE)), 0.0), 40.0) * 0.6;
   return c;
 }
 void main() {
@@ -345,10 +344,12 @@ void main() {
     col = vC * (0.25 + 0.85 * ndl) + vec3(0.12) * pow(ndh, 32.0);
   } else if (vM < 1.5) {
     vec3 e = env(R);
-    col = vC * (e * 1.0 + 0.18 * ndl) + vC * pow(ndh, 70.0) * 1.8;
+    col = vC * (e * 0.95 + 0.14 * ndl + 0.04) + vC * pow(ndh, 80.0) * 1.6;
   } else if (vM < 2.5) {
     vec3 e = env(R);
-    col = vC * (0.32 + 0.62 * ndl) + e * (0.10 + 0.55 * fres) + vec3(1.0, 0.97, 0.92) * pow(ndh, 45.0) * 0.55;
+    // bạc xước mờ: kim loại, phản chiếu hơi nhòe (trộn với khuếch tán), vệt xước ngang rất mảnh
+    float brush = 0.94 + 0.06 * sin(vW.y * 260.0 + sin(atan(vW.z, vW.x) * 3.0));
+    col = vC * (e * 0.62 + 0.30 * ndl + 0.10) * brush + vec3(1.0) * pow(ndh, 60.0) * 0.55 + e * 0.10 * fres;
   } else if (vM < 3.5) {
     vec3 e = env(R);
     col = vC * (0.25 + 0.6 * ndl) + e * (0.06 + 0.65 * fres) + vec3(1.0, 0.95, 0.88) * pow(ndh, 110.0) * 1.1;
