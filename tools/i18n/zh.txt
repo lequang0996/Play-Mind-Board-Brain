@@ -476,6 +476,8 @@ perk_hints_monthly|益智解谜游戏可用提示
 perk_hints_yearly|益智解谜游戏提示比月度套餐更多
 board_3d|3D 棋盘
 board_3d_desc|银色与亮黑金饰棋子。拖动旋转。
+board_3d_desc_qd|蓝色底座、铜色格子、银色立墙。拖动可旋转。
+board_3d_desc_wg|带槽托盘与彩色墙板。拖动可旋转。
 board_3d_plan|包含在 Plus 和 Pro 中。上方可预览。
 notice_3d_locked|3D 棋盘需要月度或年度方案。
-perk_board3d|3D 国际象棋棋盘
+perk_board3d|国际象棋、Quoridor、Wall Go 的 3D 棋盘

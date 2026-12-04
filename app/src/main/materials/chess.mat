@@ -1,10 +1,11 @@
-// Vật liệu bàn cờ vua 3D (Filament). Biên dịch: matc -p mobile -a opengl -o chess.filamat chess.mat (CI làm tự động).
-// Đỉnh: uv0 = (x, z) gốc của lưới, uv1 = (y gốc, mã vật liệu). Mã: 0 mờ, 1 vàng, 2 bạc xước, 3 sơn đen bóng,
-// 4 ô trắng ngọc, 5 sàn xám; cộng 10 = thuộc quân cờ (tối dần sát chân).
+// Vật liệu các bàn cờ 3D (Filament). Biên dịch: matc -p mobile -a opengl -o chess.filamat chess.mat (CI làm tự động).
+// Đỉnh: uv0 = (x, z) gốc của lưới, uv1 = (y gốc, mã vật liệu), màu đỉnh. Mã: 0 mờ, 1 vàng, 2 bạc xước, 3 sơn đen bóng,
+// 4 ô trắng ngọc, 5 sàn xám (cờ vua); theo màu đỉnh: 6 nhựa bóng, 7 nhựa in 3D (vân lớp in), 8 nhựa mịn,
+// 9 nhựa ánh kim (silk), 10 mặt bàn mờ. Cộng 100 = thuộc quân cờ (tối dần sát chân).
 material {
     name : chess,
     shadingModel : lit,
-    requires : [ uv0, uv1, tangents ],
+    requires : [ uv0, uv1, tangents, color ],
     flipUV : false,
     specularAntiAliasing : true,
     specularAntiAliasingVariance : 0.15,
@@ -21,8 +22,9 @@ fragment {
         float2 xz = getUV0();
         float2 yi = getUV1();
         float id = floor(yi.y + 0.5);
-        bool piece = id > 9.5;
-        if (piece) id -= 10.0;
+        bool piece = id > 99.5;
+        if (piece) id -= 100.0;
+        float3 vc = getColor().rgb;
         float3 wp = getUserWorldPosition();
 
         float3 base = float3(0.5);
@@ -61,9 +63,33 @@ fragment {
             rough = 0.28;
             cc = 0.8;
             ccr = 0.06;
-        } else {
+        } else if (id < 5.5) {
             // sàn phòng chụp
             base = float3(0.58, 0.58, 0.60);
+            rough = 0.85;
+        } else if (id < 6.5) {
+            // nhựa bóng (quân, tường màu)
+            base = vc;
+            rough = 0.30;
+            cc = 0.6;
+            ccr = 0.10;
+        } else if (id < 7.5) {
+            // nhựa in 3D: vân lớp in chéo rất nhẹ
+            float line = sin((wp.x + wp.z) * 55.0 + sin(wp.x * 3.0) * 0.6);
+            base = vc * (0.97 + 0.03 * line);
+            rough = 0.55 + 0.05 * line;
+        } else if (id < 8.5) {
+            // nhựa mịn (khay đúc)
+            base = vc;
+            rough = 0.48;
+        } else if (id < 9.5) {
+            // nhựa ánh kim (silk PLA): bóng như kim loại nhưng mềm
+            base = vc;
+            metal = 0.85;
+            rough = 0.30;
+        } else {
+            // mặt bàn mờ theo màu
+            base = vc;
             rough = 0.85;
         }
 

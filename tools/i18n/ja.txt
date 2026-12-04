@@ -476,6 +476,8 @@ perk_hints_monthly|パズルゲームでヒントが使える
 perk_hints_yearly|パズルゲームのヒントが月額プランより多い
 board_3d|3Dボード
 board_3d_desc|銀と艶やかな黒に金の装飾の駒。ドラッグで回転。
+board_3d_desc_qd|青い台座、銅色のマス、銀の壁。ドラッグで回転。
+board_3d_desc_wg|溝付きトレーと色付きの壁。ドラッグで回転。
 board_3d_plan|PlusとProで利用できます。上でプレビュー。
 notice_3d_locked|3Dボードは月額または年額プランで使えます。
-perk_board3d|3Dチェス盤
+perk_board3d|チェス・Quoridor・Wall Goの3Dボード

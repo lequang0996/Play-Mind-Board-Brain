@@ -22,13 +22,13 @@ import androidx.compose.ui.viewinterop.AndroidView
 import kotlin.math.hypot
 
 /**
- * TextureView có xử lý chạm chung cho hai bộ vẽ bàn 3D: chạm nhẹ = chọn ô ([onTap] nhận ô 0..63), kéo = xoay bàn
+ * TextureView có xử lý chạm chung cho hai bộ vẽ bàn 3D: chạm nhẹ = chọn ô ([onTap] nhận ô / điểm chạm), kéo = xoay bàn
  * (giới hạn góc), chạm hai lần ở chế độ xem = về góc mặc định. Dùng TextureView (không dùng SurfaceView) để bàn 3D là một
  * lớp bình thường trong giao diện: bo góc, cuộn, hiệu ứng đều đúng (SurfaceView trong khung bo góc làm BlueStacks crash).
  */
 @SuppressLint("ViewConstructor")
-internal abstract class Board3DTouchView(ctx: Context, val logic: Board3DLogic) : TextureView(ctx) {
-    var onTap: ((Int) -> Unit)? = null
+internal abstract class Board3DTouchView(ctx: Context, val logic: Camera3D) : TextureView(ctx) {
+    var onTap: ((Tap3D) -> Unit)? = null
     private val slop = ViewConfiguration.get(ctx).scaledTouchSlop.toFloat()
     private var downX = 0f; private var downY = 0f; private var lastX = 0f; private var lastY = 0f
     private var dragging = false
@@ -57,8 +57,7 @@ internal abstract class Board3DTouchView(ctx: Context, val logic: Board3DLogic) 
                     val now = System.currentTimeMillis()
                     val tap = onTap
                     if (tap != null) {
-                        val sq = logic.pick(e.x, e.y, logic.state.board)
-                        if (sq >= 0) tap(sq)
+                        logic.pickAt(e.x, e.y)?.let(tap)
                     } else if (now - lastTapAt < 320) { logic.yaw = 0f; logic.pitch = Board3DLogic.DEFAULT_PITCH; redraw() }
                     lastTapAt = now
                     performClick()
@@ -200,13 +199,13 @@ internal fun gl3dDebugFlags(): Int = runCatching {
 fun Chess3DBoard(state: Chess3DState, onTap: ((Int) -> Unit)?, modifier: Modifier = Modifier, autoRotate: Boolean = false) {
     val ctx = androidx.compose.ui.platform.LocalContext.current
     val view = remember {
-        (if (FilamentBoardView.supported(ctx)) runCatching { FilamentBoardView(ctx, FilamentLogic()) }.onFailure { Log.w("PlayMind3D", "Filament lỗi, dùng OpenGL ES 2", it) }.getOrNull() else null)
+        (if (FilamentSceneView.supported(ctx)) runCatching { FilamentBoardView(ctx, FilamentLogic()).also { it.setup() } }.onFailure { Log.w("PlayMind3D", "Filament lỗi, dùng OpenGL ES 2", it) }.getOrNull() else null)
             ?: Chess3DSurface(ctx, ChessRenderer())
     }
     AndroidView(factory = { view }, modifier = modifier, update = {
         it.logic.autoRotate = autoRotate
-        it.logic.state = state
-        it.onTap = onTap
+        (it.logic as Board3DLogic).state = state
+        it.onTap = onTap?.let { f -> { t: Tap3D -> if (t.sq >= 0) f(t.sq) } }
         it.redraw()
     })
 }

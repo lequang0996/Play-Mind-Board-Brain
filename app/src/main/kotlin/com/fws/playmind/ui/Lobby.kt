@@ -289,8 +289,8 @@ fun LobbyScreen(app: PlayMindApp, vm: SessionViewModel, info: GameInfo, onBack: 
                 )
             }
 
-            // ── Bàn cờ 3D (cờ vua, gói tháng / năm) ──
-            if (info.id == "chess") Board3DCard(app, vm)
+            // ── Bàn cờ 3D (cờ vua, Quoridor, Wall Go; gói tháng / năm) ──
+            if (info.id in BOARD3D_GAMES) Board3DCard(app, vm, info.id)
 
             // ── Chơi với bạn bè: qua internet (mã QR) ──
             if (!solo) {

@@ -113,6 +113,10 @@ class Prefs(ctx: Context) {
         get() = sp.getBoolean("chess3d", true)
         set(v) = sp.edit().putBoolean("chess3d", v).apply()
 
+    /** Bàn 3D của từng game có bản 3D (cờ vua dùng khóa cũ "chess3d"; chỉ có tác dụng khi có gói tháng / năm). */
+    fun board3d(game: String): Boolean = if (game == "chess") chess3d else sp.getBoolean("${game}3d", true)
+    fun setBoard3d(game: String, v: Boolean) { if (game == "chess") chess3d = v else sp.edit().putBoolean("${game}3d", v).apply() }
+
     /** Nhóm tuổi lần gần nhất Play Age Signals trả về (lưu lại để cấu hình quảng cáo ngay khi mở app). */
     var ageBand: com.fws.playmind.ads.AgeBand
         get() = runCatching { com.fws.playmind.ads.AgeBand.valueOf(sp.getString("age_band", "UNKNOWN")!!) }.getOrDefault(com.fws.playmind.ads.AgeBand.UNKNOWN)

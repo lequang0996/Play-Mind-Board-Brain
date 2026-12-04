@@ -224,14 +224,16 @@ fun GameScreen(app: PlayMindApp, vm: SessionViewModel, info: GameInfo, onExit: (
     val myTurn = !over && g.turn == bottomSeat
     val oppTurn = !over && g.turn == topSeat
     val inCheck = !over && g.inCheck()
-    var board3d by remember { mutableStateOf(app.prefs.chess3d) }
+    var board3d by remember { mutableStateOf(app.prefs.board3d(info.id)) }
+    val has3d = info.id in BOARD3D_GAMES
+    val use3d = has3d && board3d && board3dOn(app, info.id)
 
     Column(Modifier.fillMaxSize()) {
         TopBar(stringResource(info.name), { if (over) onExit() else confirmLeave = true }) {
-            // cờ vua: đổi bàn 2D / 3D ngay trong ván (3D cần gói tháng / năm)
-            if (info.id == "chess") PmIconButton(Ic.Cube, stringResource(R.string.board_3d), {
+            // cờ vua, Quoridor, Wall Go: đổi bàn 2D / 3D ngay trong ván (3D cần gói tháng / năm)
+            if (has3d) PmIconButton(Ic.Cube, stringResource(R.string.board_3d), {
                 if (app.wallet.currentPlan() == com.fws.playmind.data.Plan.NONE) vm.notice = Notice.BOARD3D_LOCKED
-                else { app.prefs.chess3d = !board3d; board3d = !board3d }
+                else { app.prefs.setBoard3d(info.id, !board3d); board3d = !board3d }
             }, tint = if (board3d && app.wallet.currentPlan() != com.fws.playmind.data.Plan.NONE) pm.gold else pm.inkSoft)
             if (!over) PmIconButton(Ic.Flag, stringResource(R.string.resign), { confirmResign = true })
         }
@@ -246,11 +248,11 @@ fun GameScreen(app: PlayMindApp, vm: SessionViewModel, info: GameInfo, onExit: (
         )
         Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), contentAlignment = Alignment.Center) {
             when (info.id) {
-                "chess" -> if (board3d && chess3dOn(app)) Chess3DGameView(vm) else ChessBoardView(vm)
+                "chess" -> if (use3d) Chess3DGameView(vm) else ChessBoardView(vm)
                 "xiangqi" -> XiangqiBoardView(vm)
                 "go" -> GoBoardView(vm)
-                "quoridor" -> QuoridorBoardView(vm)
-                "wallgo" -> WallGoBoardView(vm)
+                "quoridor" -> QuoridorBoardView(vm, use3d = use3d)
+                "wallgo" -> WallGoBoardView(vm, use3d = use3d)
                 "meadow" -> MeadowBoardView(vm)
                 "hilo" -> HiLoBoardView(vm, info)
                 "morris" -> MorrisBoardView(vm)

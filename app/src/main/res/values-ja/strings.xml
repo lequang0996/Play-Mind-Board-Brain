@@ -27,6 +27,8 @@
     <string name="bill_pending">お支払いは保留中です。確認され次第、特典が反映されます。</string>
     <string name="board_3d">3Dボード</string>
     <string name="board_3d_desc">銀と艶やかな黒に金の装飾の駒。ドラッグで回転。</string>
+    <string name="board_3d_desc_qd">青い台座、銅色のマス、銀の壁。ドラッグで回転。</string>
+    <string name="board_3d_desc_wg">溝付きトレーと色付きの壁。ドラッグで回転。</string>
     <string name="board_3d_plan">PlusとProで利用できます。上でプレビュー。</string>
     <string name="bot_level">コンピューターのレベル</string>
     <string name="cancel">キャンセル</string>
@@ -271,7 +273,7 @@
     <string name="per_month">/ 月</string>
     <string name="per_year">/ 年</string>
     <string name="perk_all_levels">コンピューターの全レベルを解放</string>
-    <string name="perk_board3d">3Dチェス盤</string>
+    <string name="perk_board3d">チェス・Quoridor・Wall Goの3Dボード</string>
     <string name="perk_checkin4">30日超の連続チェックイン: 毎回+4ダイヤ（通常+2）</string>
     <string name="perk_favorites">お気に入りのゲームをホームに固定</string>
     <string name="perk_free3">各ゲーム1日3回まで無料</string>

@@ -476,6 +476,8 @@ perk_hints_monthly|Dicas nos jogos de quebra-cabeça
 perk_hints_yearly|Mais dicas que o plano mensal nos jogos de quebra-cabeça
 board_3d|Tabuleiro 3D
 board_3d_desc|Peças prateadas e preto brilhante com detalhes dourados. Arraste para girar.
+board_3d_desc_qd|Base azul, casas de cobre e muros prateados. Arraste para girar.
+board_3d_desc_wg|Bandeja com ranhuras e muros coloridos. Arraste para girar.
 board_3d_plan|Incluído no Plus e no Pro. Prévia acima.
 notice_3d_locked|O tabuleiro 3D vem com o plano mensal ou anual.
-perk_board3d|Tabuleiro de xadrez 3D
+perk_board3d|Tabuleiros 3D para xadrez, Quoridor e Wall Go

@@ -40,10 +40,18 @@ import com.fws.playmind.match.Notice
 import com.fws.playmind.match.SessionViewModel
 import com.fws.playmind.ui.chess3d.Chess3DBoard
 import com.fws.playmind.ui.chess3d.Chess3DState
+import com.fws.playmind.ui.chess3d.Quoridor3DBoard
+import com.fws.playmind.ui.chess3d.Quoridor3DState
+import com.fws.playmind.ui.chess3d.WallGo3DBoard
+import com.fws.playmind.ui.chess3d.WallGo3DState
+import com.fws.playmind.ui.chess3d.toy3dSupported
 import kotlin.math.abs
 
-/** Bàn 3D chỉ dùng được khi có gói tháng / năm và người dùng đã bật. */
-fun chess3dOn(app: PlayMindApp) = app.prefs.chess3d && app.wallet.currentPlan() != Plan.NONE
+/** Các game có bàn 3D. */
+val BOARD3D_GAMES = setOf("chess", "quoridor", "wallgo")
+
+/** Bàn 3D chỉ dùng được khi có gói tháng / năm và người dùng đã bật cho game đó. */
+fun board3dOn(app: PlayMindApp, game: String) = app.prefs.board3d(game) && app.wallet.currentPlan() != Plan.NONE
 
 /** Bàn cờ vua 3D trong ván: cùng luật chạm như bàn 2D (chạm quân rồi chạm ô đích), kéo để xoay bàn. */
 @Composable
@@ -97,19 +105,28 @@ fun Chess3DGameView(vm: SessionViewModel, modifier: Modifier = Modifier) {
     }
 }
 
-/** Thẻ "Bàn cờ 3D" ở sảnh cờ vua: xem trước bàn 3D tự quay (ai cũng xem được) và công tắc bật (cần gói). */
+/**
+ * Thẻ "Bàn cờ 3D" ở sảnh cờ vua / Quoridor / Wall Go: xem trước bàn 3D tự quay (ai cũng xem được) và công tắc bật (cần gói).
+ * Máy không vẽ được Filament thì Quoridor / Wall Go không có thẻ (cờ vua còn bộ vẽ OpenGL ES 2).
+ */
 @Composable
-fun Board3DCard(app: PlayMindApp, vm: SessionViewModel) {
+fun Board3DCard(app: PlayMindApp, vm: SessionViewModel, game: String = "chess") {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val can3d = remember(game) { game == "chess" || toy3dSupported(ctx) }
+    if (!can3d) return
     val locked = app.wallet.currentPlan() == Plan.NONE
-    var on by remember { mutableStateOf(app.prefs.chess3d) }
-    val preview = remember { Chess3DState(ChessGame().board.copyOf(), false) }
+    var on by remember { mutableStateOf(app.prefs.board3d(game)) }
     val shape = RoundedCornerShape(24.dp)
-    fun toggle() { if (locked) vm.notice = Notice.BOARD3D_LOCKED else { on = !on; app.prefs.chess3d = on } }
+    fun toggle() { if (locked) vm.notice = Notice.BOARD3D_LOCKED else { on = !on; app.prefs.setBoard3d(game, on) } }
     Column(
         Modifier.fillMaxWidth().lift(shape, 10.dp).clip(shape).background(cardBrush()).border(1.dp, hairline(), shape),
     ) {
         Box(Modifier.fillMaxWidth().height(210.dp)) {
-            Chess3DBoard(preview, onTap = null, modifier = Modifier.fillMaxSize(), autoRotate = true)
+            when (game) {
+                "quoridor" -> Quoridor3DBoard(remember { quoridorPreview() }, onTap = null, modifier = Modifier.fillMaxSize(), autoRotate = true)
+                "wallgo" -> WallGo3DBoard(remember { wallGoPreview() }, onTap = null, modifier = Modifier.fillMaxSize(), autoRotate = true)
+                else -> Chess3DBoard(remember { Chess3DState(ChessGame().board.copyOf(), false) }, onTap = null, modifier = Modifier.fillMaxSize(), autoRotate = true)
+            }
         }
         Row(
             Modifier.fillMaxWidth().clickable { toggle() }.padding(horizontal = 16.dp, vertical = 10.dp),
@@ -118,7 +135,8 @@ fun Board3DCard(app: PlayMindApp, vm: SessionViewModel) {
             Icon(if (locked) Ic.Lock else Ic.Cube, null, Modifier.size(20.dp), tint = pm.gold)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(stringResource(R.string.board_3d), style = MaterialTheme.typography.titleSmall, color = pm.ink)
-                Text(stringResource(if (locked) R.string.board_3d_plan else R.string.board_3d_desc), style = MaterialTheme.typography.bodySmall, color = pm.inkSoft)
+                val desc = when (game) { "quoridor" -> R.string.board_3d_desc_qd; "wallgo" -> R.string.board_3d_desc_wg; else -> R.string.board_3d_desc }
+                Text(stringResource(if (locked) R.string.board_3d_plan else desc), style = MaterialTheme.typography.bodySmall, color = pm.inkSoft)
             }
             Switch(
                 on && !locked, { toggle() },
@@ -129,4 +147,25 @@ fun Board3DCard(app: PlayMindApp, vm: SessionViewModel) {
             )
         }
     }
+}
+
+/** Thế cờ mẫu cho thẻ xem trước Quoridor: hai quân giữa ván, vài bức tường đã đặt. */
+private fun quoridorPreview(): Quoridor3DState {
+    val walls = BooleanArray(128); val owner = IntArray(128) { -1 }
+    fun w(h: Boolean, r: Int, c: Int, who: Int) { val i = (if (h) 0 else 64) + r * 8 + c; walls[i] = true; owner[i] = who }
+    w(true, 2, 3, 0); w(false, 4, 5, 1); w(true, 5, 1, 1); w(false, 1, 6, 0)
+    return Quoridor3DState(pawns = intArrayOf(6 * 9 + 4, 2 * 9 + 5), walls = walls, wallOwner = owner, wallsLeft = intArrayOf(8, 8))
+}
+
+/** Thế cờ mẫu cho thẻ xem trước Wall Go: bốn quân hai màu, vài tường. */
+private fun wallGoPreview(): WallGo3DState {
+    val owners = IntArray(49) { -1 }; val walls = IntArray(49); val wo = IntArray(196) { -1 }
+    owners[1 * 7 + 1] = 0; owners[2 * 7 + 4] = 1; owners[4 * 7 + 2] = 0; owners[5 * 7 + 5] = 1
+    fun wall(c: Int, side: Int, who: Int) {
+        val nb = when (side) { 0 -> c - 7; 1 -> c + 1; 2 -> c + 7; else -> c - 1 }
+        walls[c] = walls[c] or (1 shl side); walls[nb] = walls[nb] or (1 shl ((side + 2) % 4))
+        wo[c * 4 + side] = who; wo[nb * 4 + (side + 2) % 4] = who
+    }
+    wall(1 * 7 + 1, 1, 0); wall(2 * 7 + 4, 2, 1); wall(4 * 7 + 2, 1, 0); wall(5 * 7 + 5, 0, 1); wall(3 * 7 + 3, 2, 0)
+    return WallGo3DState(owners = owners, walls = walls, wallOwner = wo)
 }
