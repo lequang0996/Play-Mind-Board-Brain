@@ -199,7 +199,7 @@ winner_is|%s 승리!
 menu|메뉴
 other_apps|FWs Studio의 다른 앱
 see_more_n|더 보기 (%d)
-sorted_hint|인기순: 독특한 게임이 먼저. 태그를 고르면 해당 게임이 위로 올라옵니다. 핀을 누르면 게임이 맨 위에 고정됩니다.
+sorted_hint|덜 알려진 게임이 먼저(위키백과 문서가 있는 언어 수가 적은 순). 태그를 고르면 해당 게임이 위로 올라옵니다. 핀을 누르면 게임이 맨 위에 고정됩니다.
 minutes_n|약 %d분
 internet_card_desc|친구와 방 코드 또는 QR을 교환
 continue_label|계속

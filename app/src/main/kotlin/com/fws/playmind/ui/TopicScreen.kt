@@ -49,7 +49,7 @@ import com.fws.playmind.catalog.Tag
 import com.fws.playmind.catalog.Topic
 
 /**
- * Màn "Xem thêm" của một chủ đề: chỉ hiển thị game của chủ đề đó, xếp theo độ phổ biến tăng dần (game độc lạ lên trước,
+ * Màn "Xem thêm" của một chủ đề: chỉ hiển thị game của chủ đề đó, xếp theo độ phổ biến tăng dần (số ngôn ngữ Wikipedia có bài về game; game độc lạ lên trước,
  * [GameInfo.popularity]). Hàng thẻ ở trên (nội dung + thời lượng): chọn một thẻ thì game có thẻ đó lên đầu,
  * game còn lại mờ đi ở phía dưới; chạm lại thẻ đang chọn để bỏ chọn.
  * Nút ghim nhỏ ở góc trên phải mỗi thẻ: game đã ghim lên đầu danh sách này và đầu hàng thẻ của chủ đề ở trang chủ

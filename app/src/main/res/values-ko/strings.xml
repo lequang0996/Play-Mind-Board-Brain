@@ -356,7 +356,7 @@
     <string name="side_x">X</string>
     <string name="side_yellow">노랑</string>
     <string name="solo_play">혼자 하기</string>
-    <string name="sorted_hint">인기순: 독특한 게임이 먼저. 태그를 고르면 해당 게임이 위로 올라옵니다. 핀을 누르면 게임이 맨 위에 고정됩니다.</string>
+    <string name="sorted_hint">덜 알려진 게임이 먼저(위키백과 문서가 있는 언어 수가 적은 순). 태그를 고르면 해당 게임이 위로 올라옵니다. 핀을 누르면 게임이 맨 위에 고정됩니다.</string>
     <string name="sound">사운드</string>
     <string name="st_captured">따낸 돌 %d</string>
     <string name="st_cells">%d칸</string>

@@ -199,7 +199,7 @@ winner_is|¡Gana %s!
 menu|Menú
 other_apps|Más apps de FWs Studio
 see_more_n|Ver más (%d)
-sorted_hint|Ordenado por popularidad: primero los juegos más originales. Elige una etiqueta para subir los juegos que coinciden. Toca la chincheta para dejar un juego arriba.
+sorted_hint|Primero los juegos menos conocidos (menos idiomas de Wikipedia hablan de ellos). Elige una etiqueta para subir los juegos que coinciden. Toca la chincheta para dejar un juego arriba.
 minutes_n|~%d min
 internet_card_desc|Comparte un código de sala o QR con tu amigo
 continue_label|Continuar

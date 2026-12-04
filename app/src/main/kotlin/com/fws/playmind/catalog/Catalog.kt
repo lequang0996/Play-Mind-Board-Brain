@@ -63,8 +63,13 @@ data class GameInfo(
     /** Thời lượng một ván điển hình (phút), hiển thị ở trang "Xem thêm". */
     val minutes: Int = 10,
     val create: ((Int) -> BoardGame)? = null,
-    /** Độ phổ biến trên thế giới (0-100). Trang chủ đề xếp game ít phổ biến (độc lạ) lên trước. */
-    val popularity: Int = 50,
+    /**
+     * Độ phổ biến = số phiên bản ngôn ngữ Wikipedia có bài viết về game (Wikidata sitelinks, lấy 4/12/2026; game tự thiết kế
+     * hoặc chưa có bài viết = 0). Trang chủ đề xếp số nhỏ (độc lạ) lên trước, bằng nhau thì ván ngắn hơn trước.
+     * Wikidata: cờ vua Q718 203, cờ vây Q11413 122, Sudoku Q44914 90, cờ tướng Q191448 58, ma phương Q192089 56,
+     * Tangram Q245336 50, cờ cối xay Q209669 40, caro Q908381 27, Quoridor Q959189 18. Game mới: tra Wikidata rồi ghi số vào đây.
+     */
+    val popularity: Int = 0,
     /** Thẻ nội dung (không gồm thẻ thời lượng, xem [tags]). */
     val contentTags: List<Tag> = emptyList(),
 ) {
@@ -112,28 +117,28 @@ object Catalog {
     val games: List<GameInfo> = listOf(
         GameInfo("chess", Topic.MIND, R.string.game_chess, R.string.game_chess_desc, R.string.guide_chess,
             R.string.side_white, R.string.side_black, 12, { 8000L }, order = 4, minutes = 20, create = { ChessGame() },
-            popularity = 100, contentTags = listOf(Tag.DUEL, Tag.BOARD, Tag.STRATEGY, Tag.CLASSIC)),
+            popularity = 203, contentTags = listOf(Tag.DUEL, Tag.BOARD, Tag.STRATEGY, Tag.CLASSIC)),
         GameInfo("xiangqi", Topic.MIND, R.string.game_xiangqi, R.string.game_xiangqi_desc, R.string.guide_xiangqi,
             R.string.side_red, R.string.side_black, 12, { 8000L }, order = 5, minutes = 20, create = { XiangqiGame() },
-            popularity = 80, contentTags = listOf(Tag.DUEL, Tag.BOARD, Tag.STRATEGY, Tag.CLASSIC)),
+            popularity = 58, contentTags = listOf(Tag.DUEL, Tag.BOARD, Tag.STRATEGY, Tag.CLASSIC)),
         GameInfo("go", Topic.MIND, R.string.game_go, R.string.game_go_desc, R.string.guide_go,
             R.string.stone_black, R.string.stone_white, 20, { 15000L }, order = 6, minutes = 40,
-            create = { GoGame(GO_SIZE) }, popularity = 85, contentTags = listOf(Tag.DUEL, Tag.BOARD, Tag.STRATEGY, Tag.CLASSIC)),
+            create = { GoGame(GO_SIZE) }, popularity = 122, contentTags = listOf(Tag.DUEL, Tag.BOARD, Tag.STRATEGY, Tag.CLASSIC)),
         GameInfo("quoridor", Topic.MIND, R.string.game_quoridor, R.string.game_quoridor_desc, R.string.guide_quoridor,
             R.string.side_red, R.string.side_blue, 10, { n -> if (n == 2) 7000L else 5000L },
             optionKind = OptionKind.PLAYERS, options = listOf(2, 4), defaultOption = 2, order = 3, minutes = 12,
-            create = { n -> QuoridorGame(n) }, popularity = 30, contentTags = listOf(Tag.DUEL, Tag.PARTY, Tag.BOARD, Tag.STRATEGY)),
+            create = { n -> QuoridorGame(n) }, popularity = 18, contentTags = listOf(Tag.DUEL, Tag.PARTY, Tag.BOARD, Tag.STRATEGY)),
         GameInfo("wallgo", Topic.MIND, R.string.game_wallgo, R.string.game_wallgo_desc, R.string.guide_wallgo,
             R.string.side_red, R.string.side_blue, 12, { 7000L },
             optionKind = OptionKind.PLAYERS, options = listOf(2, 3, 4), defaultOption = 2, order = 2, minutes = 8,
-            create = { n -> WallGoGame(n) }, popularity = 10, contentTags = listOf(Tag.DUEL, Tag.PARTY, Tag.BOARD, Tag.STRATEGY)),
+            create = { n -> WallGoGame(n) }, popularity = 0, contentTags = listOf(Tag.DUEL, Tag.PARTY, Tag.BOARD, Tag.STRATEGY)),
         GameInfo("caro", Topic.MIND, R.string.game_caro, R.string.game_caro_desc, R.string.guide_caro,
             R.string.stone_black, R.string.stone_white, 9, { 6000L }, order = 1, minutes = 5, create = { GomokuGame() },
-            popularity = 75, contentTags = listOf(Tag.DUEL, Tag.BOARD, Tag.CLASSIC)),
+            popularity = 27, contentTags = listOf(Tag.DUEL, Tag.BOARD, Tag.CLASSIC)),
         // Ghi nhớ: luật như cờ caro nhưng quân chỉ có màu, phải tự nhớ quân nào của mình (bot dùng nguyên bot caro)
         GameInfo("blindcaro", Topic.MEMORY, R.string.game_blindcaro, R.string.game_blindcaro_desc, R.string.guide_blindcaro,
             R.string.side_x, R.string.side_o, 9, { 6000L }, order = 1, minutes = 8, create = { BlindCaroGame() },
-            popularity = 5, contentTags = listOf(Tag.DUEL, Tag.BOARD, Tag.MEMORY)),
+            popularity = 0, contentTags = listOf(Tag.DUEL, Tag.BOARD, Tag.MEMORY)),
         GameInfo("sudoku", Topic.PUZZLE, R.string.game_sudoku, R.string.game_sudoku_desc, R.string.guide_sudoku,
             R.string.side_white, R.string.side_black, 0, { 0L }, kind = GameKind.SOLO, order = 1, minutes = 10,
             popularity = 90, contentTags = listOf(Tag.SOLO, Tag.NUMBERS, Tag.CLASSIC)),
@@ -142,34 +147,34 @@ object Catalog {
             popularity = 50, contentTags = listOf(Tag.SOLO, Tag.SHAPES, Tag.COUNTDOWN, Tag.CLASSIC)),
         GameInfo(MAGIC_ID, Topic.PUZZLE, R.string.game_magic7, R.string.game_magic7_desc, R.string.guide_magic7,
             R.string.side_white, R.string.side_black, 0, { 0L }, kind = GameKind.SOLO, order = 2, minutes = 30,
-            popularity = 20, contentTags = listOf(Tag.SOLO, Tag.NUMBERS, Tag.DAILY)),
+            popularity = 56, contentTags = listOf(Tag.SOLO, Tag.NUMBERS, Tag.DAILY)),
         // Trí tuệ: Lãnh địa đồng cỏ, 2-8 người (chơi với máy mặc định 8 người: bạn và 7 máy)
         GameInfo(MEADOW_ID, Topic.MIND, R.string.game_meadow, R.string.game_meadow_desc, R.string.guide_meadow,
             R.string.side_red, R.string.side_blue, 10, { 3000L },
             optionKind = OptionKind.PLAYERS, options = listOf(2, 3, 4, 5, 6, 7, 8), defaultOption = 8, order = 7, minutes = 30,
-            create = { n -> MeadowGame(n) }, popularity = 3, contentTags = listOf(Tag.DUEL, Tag.PARTY, Tag.BOARD, Tag.STRATEGY, Tag.SHAPES)),
+            create = { n -> MeadowGame(n) }, popularity = 0, contentTags = listOf(Tag.DUEL, Tag.PARTY, Tag.BOARD, Tag.STRATEGY, Tag.SHAPES)),
         // Tính toán: Công thức cao thấp, 2-8 người (chơi với máy mặc định 8 người: bạn và 7 máy)
         GameInfo(HILO_ID, Topic.MATH, R.string.game_hilo, R.string.game_hilo_desc, R.string.guide_hilo,
             R.string.side_red, R.string.side_blue, 12, { 1500L },
             optionKind = OptionKind.PLAYERS, options = listOf(2, 3, 4, 5, 6, 7, 8), defaultOption = 8, order = 1, minutes = 25,
-            create = { n -> HiLoGame(n) }, popularity = 4, contentTags = listOf(Tag.DUEL, Tag.PARTY, Tag.NUMBERS, Tag.STRATEGY, Tag.COUNTDOWN)),
+            create = { n -> HiLoGame(n) }, popularity = 0, contentTags = listOf(Tag.DUEL, Tag.PARTY, Tag.NUMBERS, Tag.STRATEGY, Tag.COUNTDOWN)),
         // Trí tuệ: Cờ cối xay, 2 người, bot alpha-beta 7 cấp
         GameInfo(MORRIS_ID, Topic.MIND, R.string.game_morris, R.string.game_morris_desc, R.string.guide_morris,
             R.string.stone_black, R.string.stone_white, 14, { 3000L }, order = 8, minutes = 10, create = { MorrisGame() },
-            popularity = 25, contentTags = listOf(Tag.DUEL, Tag.BOARD, Tag.STRATEGY, Tag.CLASSIC)),
+            popularity = 40, contentTags = listOf(Tag.DUEL, Tag.BOARD, Tag.STRATEGY, Tag.CLASSIC)),
         // Ghi nhớ: Lục giác trí nhớ, đấu với máy (bấm chuông thời gian thực trên một máy)
         GameInfo(HEXAGON_ID, Topic.MEMORY, R.string.game_hexagon, R.string.game_hexagon_desc, R.string.guide_hexagon,
             R.string.side_white, R.string.side_black, 0, { 0L }, kind = GameKind.SOLO, order = 2, minutes = 15,
-            popularity = 6, contentTags = listOf(Tag.DUEL, Tag.NUMBERS, Tag.MEMORY, Tag.COUNTDOWN)),
+            popularity = 0, contentTags = listOf(Tag.DUEL, Tag.NUMBERS, Tag.MEMORY, Tag.COUNTDOWN)),
         // Giải đố: ghép 7 từ tiếng Anh cùng chủ đề từ các khối gỗ chữ cái, 10 phút (chuyển từ Trí tuệ 4/12)
         GameInfo(WORDS_ID, Topic.PUZZLE, R.string.game_wordblocks, R.string.game_wordblocks_desc, R.string.guide_wordblocks,
             R.string.side_white, R.string.side_black, 0, { 0L }, kind = GameKind.SOLO, order = 0, minutes = 10,
-            popularity = 15, contentTags = listOf(Tag.SOLO, Tag.WORDS, Tag.COUNTDOWN)),
+            popularity = 0, contentTags = listOf(Tag.SOLO, Tag.WORDS, Tag.COUNTDOWN)),
     )
 
     fun byId(id: String) = games.first { it.id == id }
-    /** Game của một chủ đề, xếp theo độ phổ biến tăng dần: game độc lạ lên trước. */
-    fun byTopic(t: Topic) = games.filter { it.topic == t }.sortedWith(compareBy({ it.popularity }, { it.order }))
+    /** Game của một chủ đề, xếp theo [GameInfo.popularity] tăng dần (game độc lạ lên trước), bằng nhau thì ván ngắn trước. */
+    fun byTopic(t: Topic) = games.filter { it.topic == t }.sortedWith(compareBy({ it.popularity }, { it.minutes }, { it.order }))
 
     /** Đưa game đã ghim ([pins], theo thứ tự ghim) lên đầu, phần còn lại giữ nguyên thứ tự. Khi có [tag], game hợp thẻ vẫn đứng trước. */
     fun pinnedFirst(list: List<GameInfo>, pins: List<String>, tag: Tag? = null) = list.sortedWith(

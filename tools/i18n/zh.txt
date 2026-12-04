@@ -199,7 +199,7 @@ winner_is|%s 获胜！
 menu|菜单
 other_apps|FWs Studio 的更多应用
 see_more_n|查看更多（%d）
-sorted_hint|按热门程度排序：小众游戏在前。选择标签可把相关游戏排到最前。点击图钉可将游戏固定在最前。
+sorted_hint|冷门游戏在前（有维基百科条目的语言越少越靠前）。选择标签可把相关游戏排到最前。点击图钉可将游戏固定在最前。
 minutes_n|约 %d 分钟
 internet_card_desc|与朋友交换房间码或二维码
 continue_label|继续

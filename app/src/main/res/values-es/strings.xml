@@ -356,7 +356,7 @@
     <string name="side_x">X</string>
     <string name="side_yellow">Amarillo</string>
     <string name="solo_play">Un jugador</string>
-    <string name="sorted_hint">Ordenado por popularidad: primero los juegos más originales. Elige una etiqueta para subir los juegos que coinciden. Toca la chincheta para dejar un juego arriba.</string>
+    <string name="sorted_hint">Primero los juegos menos conocidos (menos idiomas de Wikipedia hablan de ellos). Elige una etiqueta para subir los juegos que coinciden. Toca la chincheta para dejar un juego arriba.</string>
     <string name="sound">Sonido</string>
     <string name="st_captured">Capturas %d</string>
     <string name="st_cells">%d casillas</string>

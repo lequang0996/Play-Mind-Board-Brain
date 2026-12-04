@@ -356,7 +356,7 @@
     <string name="side_x">X</string>
     <string name="side_yellow">Жёлтые</string>
     <string name="solo_play">Одиночная игра</string>
-    <string name="sorted_hint">По популярности: необычные игры сначала. Выберите тег, чтобы поднять подходящие игры наверх. Нажмите на булавку, чтобы закрепить игру наверху.</string>
+    <string name="sorted_hint">Сначала менее известные игры (о них пишет меньше языковых разделов Википедии). Выберите тег, чтобы поднять подходящие игры наверх. Нажмите на булавку, чтобы закрепить игру наверху.</string>
     <string name="sound">Звук</string>
     <string name="st_captured">Взято: %d</string>
     <string name="st_cells">%d клеток</string>
