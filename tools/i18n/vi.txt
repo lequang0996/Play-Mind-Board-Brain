@@ -477,6 +477,7 @@ board_3d|Bàn cờ 3D
 board_3d_desc|Quân bạc và đen bóng viền vàng. Kéo để xoay bàn.
 board_3d_desc_qd|Đế xanh, ô đồng, tường bạc dựng đứng. Kéo để xoay bàn.
 board_3d_desc_wg|Khay nhựa có khe, tường màu cắm khe. Kéo để xoay bàn.
+board_3d_desc_xq|Bàn trà gỗ hồng, quân gỗ khắc chữ. Kéo để xoay bàn.
 board_3d_plan|Có trong gói Plus và Pro. Xem trước ở trên.
 notice_3d_locked|Bàn cờ 3D dành cho gói tháng hoặc gói năm.
-perk_board3d|Bàn 3D cho cờ vua, Quoridor, Wall Go
+perk_board3d|Bàn 3D: cờ vua, cờ tướng, Quoridor, Wall Go

@@ -29,6 +29,7 @@
     <string name="board_3d_desc">Quân bạc và đen bóng viền vàng. Kéo để xoay bàn.</string>
     <string name="board_3d_desc_qd">Đế xanh, ô đồng, tường bạc dựng đứng. Kéo để xoay bàn.</string>
     <string name="board_3d_desc_wg">Khay nhựa có khe, tường màu cắm khe. Kéo để xoay bàn.</string>
+    <string name="board_3d_desc_xq">Bàn trà gỗ hồng, quân gỗ khắc chữ. Kéo để xoay bàn.</string>
     <string name="board_3d_plan">Có trong gói Plus và Pro. Xem trước ở trên.</string>
     <string name="bot_level">Cấp độ máy</string>
     <string name="cancel">Hủy</string>
@@ -272,7 +273,7 @@
     <string name="per_month">/ tháng</string>
     <string name="per_year">/ năm</string>
     <string name="perk_all_levels">Mở khóa ngay mọi cấp độ máy</string>
-    <string name="perk_board3d">Bàn 3D cho cờ vua, Quoridor, Wall Go</string>
+    <string name="perk_board3d">Bàn 3D: cờ vua, cờ tướng, Quoridor, Wall Go</string>
     <string name="perk_checkin4">Điểm danh liên tục trên 30 ngày: +4 kim cương mỗi lần (thường +2)</string>
     <string name="perk_favorites">Ghim game yêu thích lên trang chủ</string>
     <string name="perk_free3">3 ván miễn phí mỗi game mỗi ngày</string>

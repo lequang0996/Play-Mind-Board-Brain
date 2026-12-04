@@ -219,4 +219,93 @@ internal object ToyModels {
         b.lathe(p, col, M_GLOSS, segs = 36)
         return b.toArray()
     }
+
+    // ───────────── Cờ tướng ─────────────
+
+    /** Nửa bề rộng / dài mặt bàn cờ (lưới 8 x 9 bước + lề XQ_MARGIN 0.86, khớp ảnh mặt bàn và xiangqi.mat). */
+    const val X_HX = 4.86f
+    const val X_HZ = 5.36f
+    const val X_LIP = 0.32f
+    const val X_LIP_H = 0.07f
+    const val X_TOP_HX = X_HX + X_LIP + 0.14f
+    const val X_TOP_HZ = X_HZ + X_LIP + 0.14f
+    const val X_FLOOR = -1.95f
+    const val X_PIECE_R = 0.44f
+    const val X_PIECE_H = 0.26f
+    const val M_FLOORWOOD = 10f
+    const val M_XBOARD = 11f
+    const val M_ROSE = 13f
+    const val M_BEECH = 14f
+    val X_ROSE = srgb(0x8E4A2B)
+    val X_ROSE_DARK = srgb(0x6A3220)
+    val X_BEECH = srgb(0xE7CD9E)
+    val X_FLOOR_COL = srgb(0x7A5A40)
+
+    /** Bàn trà gỗ hồng: mặt bàn cờ (ảnh), gờ khung, mặt bàn dày bo góc, eo thắt có ô chạm, thanh dưới, bốn chân móng ngựa. */
+    fun xiangqiTable(): FloatArray {
+        val b = Models.Builder()
+        b.quadY(-X_HX, -X_HZ, X_HX, X_HZ, 0f, X_ROSE, M_XBOARD)
+        // gờ khung quanh mặt bàn cờ
+        val lx = X_HX + X_LIP / 2; val lz = X_HZ + X_LIP / 2
+        slab(b, 0f, -lz, X_HX + X_LIP, X_LIP / 2, -0.02f, X_LIP_H, X_ROSE, M_ROSE, r = 0.04f, ch = 0.025f, seg = 2)
+        slab(b, 0f, lz, X_HX + X_LIP, X_LIP / 2, -0.02f, X_LIP_H, X_ROSE, M_ROSE, r = 0.04f, ch = 0.025f, seg = 2)
+        slab(b, -lx, 0f, X_LIP / 2, X_HZ, -0.02f, X_LIP_H, X_ROSE, M_ROSE, r = 0.01f, ch = 0.025f, seg = 2)
+        slab(b, lx, 0f, X_LIP / 2, X_HZ, -0.02f, X_LIP_H, X_ROSE, M_ROSE, r = 0.01f, ch = 0.025f, seg = 2)
+        // mặt bàn dày
+        slab(b, 0f, 0f, X_TOP_HX, X_TOP_HZ, -0.36f, -0.005f, X_ROSE, M_ROSE, r = 0.30f, ch = 0.08f, seg = 8)
+        // eo thắt (lùi vào) + gờ chạm nổi chạy quanh
+        slab(b, 0f, 0f, X_TOP_HX - 0.30f, X_TOP_HZ - 0.30f, -0.70f, -0.36f, X_ROSE_DARK, M_ROSE, r = 0.12f, ch = 0.01f, seg = 6)
+        slab(b, 0f, 0f, X_TOP_HX - 0.24f, X_TOP_HZ - 0.24f, -0.56f, -0.50f, X_ROSE, M_ROSE, r = 0.14f, ch = 0.02f, seg = 6)
+        // ô chạm lõm giả: các khung nổi mảnh trên eo, mỗi cạnh 3 ô
+        val ex = X_TOP_HX - 0.30f; val ez = X_TOP_HZ - 0.30f
+        for (side in 0 until 4) {
+            val along = if (side % 2 == 0) ex else ez
+            for (k in -1..1) {
+                val c = k * along * 0.62f; val half = along * 0.26f
+                fun bar(u: Float, hu: Float, y0: Float, y1: Float) {
+                    val d = 0.025f
+                    when (side) {
+                        0 -> b.box(u, (y0 + y1) / 2, ez + d / 2, hu * 2, y1 - y0, d, X_ROSE, M_ROSE)
+                        2 -> b.box(u, (y0 + y1) / 2, -ez - d / 2, hu * 2, y1 - y0, d, X_ROSE, M_ROSE)
+                        1 -> b.box(ex + d / 2, (y0 + y1) / 2, u, d, y1 - y0, hu * 2, X_ROSE, M_ROSE)
+                        else -> b.box(-ex - d / 2, (y0 + y1) / 2, u, d, y1 - y0, hu * 2, X_ROSE, M_ROSE)
+                    }
+                }
+                bar(c, half, -0.66f, -0.635f); bar(c, half, -0.425f, -0.40f)
+                bar(c - half, 0.0125f, -0.66f, -0.40f); bar(c + half, 0.0125f, -0.66f, -0.40f)
+            }
+        }
+        // thanh dưới
+        slab(b, 0f, 0f, X_TOP_HX - 0.12f, X_TOP_HZ - 0.12f, -0.86f, -0.70f, X_ROSE, M_ROSE, r = 0.22f, ch = 0.04f, seg = 6)
+        // chân: thân vuông thon dần + móng ngựa quặp vào trong
+        for (sx in intArrayOf(-1, 1)) for (sz in intArrayOf(-1, 1)) {
+            val cx = sx * (X_TOP_HX - 0.48f); val cz = sz * (X_TOP_HZ - 0.48f)
+            slab(b, cx, cz, 0.27f, 0.27f, -1.55f, -0.86f, X_ROSE, M_ROSE, r = 0.05f, ch = 0.01f, seg = 2)
+            slab(b, cx - sx * 0.04f, cz - sz * 0.04f, 0.24f, 0.24f, -1.80f, -1.55f, X_ROSE, M_ROSE, r = 0.08f, ch = 0.03f, seg = 3)
+            slab(b, cx + sx * 0.03f, cz + sz * 0.03f, 0.29f, 0.29f, X_FLOOR, -1.80f, X_ROSE_DARK, M_ROSE, r = 0.10f, ch = 0.04f, seg = 3)
+        }
+        return b.toArray()
+    }
+
+    fun xiangqiFloor(): FloatArray { val b = Models.Builder(); b.quadY(-60f, -60f, 60f, 60f, X_FLOOR, X_FLOOR_COL, M_FLOORWOOD); return b.toArray() }
+
+    /** Quân cờ tướng: đĩa gỗ dẻ dày cạnh bo tròn, mặt trên mang chữ thứ [glyph] (0..13) màu mực [ink]. */
+    fun xiangqiPiece(glyph: Int, ink: FloatArray): FloatArray {
+        val b = Models.Builder()
+        val r = X_PIECE_R; val h = X_PIECE_H; val top = 0.37f
+        val prof = listOf(
+            Models.P(0f, 0f), Models.P(r - 0.05f, 0f), Models.P(r - 0.012f, 0.012f), Models.P(r, 0.05f), Models.P(r, h - 0.07f),
+            Models.P(r - 0.008f, h - 0.035f), Models.P(r - 0.03f, h - 0.01f), Models.P(top + 0.01f, h),
+        )
+        b.lathe(prof, X_BEECH, M_BEECH, segs = 48)
+        val n = 48; val id = 20f + glyph
+        for (i in 0 until n) {
+            val a0 = (2 * PI * i / n).toFloat(); val a1 = (2 * PI * (i + 1) / n).toFloat()
+            val rt = top + 0.01f
+            b.vertex(0f, h, 0f, 0f, 1f, 0f, ink, id)
+            b.vertex(rt * cos(a1), h, rt * sin(a1), 0f, 1f, 0f, ink, id)
+            b.vertex(rt * cos(a0), h, rt * sin(a0), 0f, 1f, 0f, ink, id)
+        }
+        return b.toArray()
+    }
 }

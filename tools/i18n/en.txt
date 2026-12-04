@@ -477,6 +477,7 @@ board_3d|3D board
 board_3d_desc|Silver and glossy black pieces with gold trim. Drag to rotate.
 board_3d_desc_qd|Blue base, copper tiles, standing silver walls. Drag to rotate.
 board_3d_desc_wg|Slotted tray with colored walls. Drag to rotate.
+board_3d_desc_xq|Rosewood tea table, carved wooden pieces. Drag to rotate.
 board_3d_plan|Included with Plus and Pro. Preview above.
 notice_3d_locked|The 3D board comes with the monthly or yearly plan.
-perk_board3d|3D boards for chess, Quoridor, Wall Go
+perk_board3d|3D boards: chess, xiangqi, Quoridor, Wall Go

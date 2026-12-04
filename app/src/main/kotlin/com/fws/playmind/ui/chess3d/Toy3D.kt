@@ -307,13 +307,13 @@ internal class WallGoBoardView3D(ctx: Context, private val lg: WallGoLogic) : Fi
 fun toy3dSupported(ctx: Context): Boolean = FilamentSceneView.supported(ctx)
 
 @Composable
-private fun <V : FilamentSceneView> Toy3DHost(
+internal fun <V : FilamentSceneView> Toy3DHost(
     make: (Context) -> V, modifier: Modifier, autoRotate: Boolean, onTap: ((Tap3D) -> Unit)?,
-    apply: (V) -> Unit, fallback: @Composable () -> Unit,
+    apply: (V) -> Unit, fallback: @Composable () -> Unit, supported: (Context) -> Boolean = ::toy3dSupported,
 ) {
     val ctx = LocalContext.current
     val view = remember {
-        if (!toy3dSupported(ctx)) null
+        if (!supported(ctx)) null
         else runCatching { make(ctx).also { it.setup() } }.onFailure { Log.w("PlayMind3D", "Filament lỗi", it) }.getOrNull()
     }
     if (view == null) { fallback(); return }

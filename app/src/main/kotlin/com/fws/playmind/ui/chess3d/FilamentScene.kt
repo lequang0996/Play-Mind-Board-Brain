@@ -96,6 +96,25 @@ internal abstract class FilamentSceneView(ctx: Context, private val cam: Camera3
     /** Đặt quân, lớp phủ cho khung hiện tại (luồng giao diện). */
     protected abstract fun fill(f: Frame)
 
+    /** Tên vật liệu có chiếu sáng (assets/materials/<tên>.filamat) dùng cho bàn và quân. */
+    protected open val litMaterialName: String get() = "chess"
+
+    /** Gán tham số (ảnh mặt bàn, bản đồ chữ...) cho vật liệu sau khi nạp; ảnh tạo ra phải thêm vào [textures] để dọn. */
+    protected open fun prepareMaterial(engine: Engine, mi: MaterialInstance, textures: MutableList<Texture>) {}
+
+    /** Đưa ảnh [bmp] (ARGB_8888) lên GPU thành texture có mipmap; [srgb] = ảnh màu (không phải mặt nạ). */
+    protected fun bitmapTexture(engine: Engine, bmp: android.graphics.Bitmap, srgb: Boolean): Texture {
+        val w = bmp.width; val h = bmp.height
+        val levels = 32 - Integer.numberOfLeadingZeros(max(w, h))
+        val tex = Texture.Builder().width(w).height(h).levels(levels).sampler(Texture.Sampler.SAMPLER_2D)
+            .format(if (srgb) Texture.InternalFormat.SRGB8_A8 else Texture.InternalFormat.RGBA8).build(engine)
+        val buf = ByteBuffer.allocateDirect(w * h * 4).order(ByteOrder.nativeOrder())
+        bmp.copyPixelsToBuffer(buf); buf.flip()
+        tex.setImage(engine, 0, Texture.PixelBufferDescriptor(buf, Texture.Format.RGBA, Texture.Type.UBYTE))
+        tex.generateMipmaps(engine)
+        return tex
+    }
+
     override fun redraw() { dirty = true }
 
     override fun onAttachedToWindow() {
@@ -136,7 +155,8 @@ internal abstract class FilamentSceneView(ctx: Context, private val cam: Camera3
                 r.view.setAmbientOcclusionOptions(View.AmbientOcclusionOptions().apply { enabled = true; radius = 0.22f; intensity = 1.1f; power = 1.2f })
                 r.view.setBloomOptions(View.BloomOptions().apply { enabled = true; strength = 0.05f })
             }
-            r.litMat = loadMaterial(engine, "chess")
+            r.litMat = loadMaterial(engine, litMaterialName)
+            prepareMaterial(engine, r.litMat.defaultInstance, r.textures)
             r.overMat = loadMaterial(engine, "overlay")
             setupLights(r)
             r.quad = quadMesh(r)
@@ -484,12 +504,12 @@ internal abstract class FilamentSceneView(ctx: Context, private val cam: Camera3
         @Volatile private var initState = 0   // 0 chưa thử, 1 được, -1 lỗi
 
         /** Máy có OpenGL ES 3, có vật liệu đã biên dịch và nạp được thư viện Filament. */
-        fun supported(ctx: Context): Boolean {
+        fun supported(ctx: Context, material: String = "chess"): Boolean {
             if (gl3dDebugFlags() and 16 != 0) return false
             val am = ctx.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager ?: return false
             if (am.deviceConfigurationInfo.reqGlEsVersion < 0x30000) return false
             val mats = runCatching { ctx.assets.list("materials")?.toList() ?: emptyList() }.getOrDefault(emptyList())
-            if ("chess.filamat" !in mats || "overlay.filamat" !in mats) return false
+            if ("chess.filamat" !in mats || "overlay.filamat" !in mats || "$material.filamat" !in mats) return false
             if (initState == 0) initState = if (runCatching { Filament.init() }.isSuccess) 1 else -1
             return initState == 1
         }

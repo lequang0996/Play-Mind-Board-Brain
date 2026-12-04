@@ -230,7 +230,7 @@ fun GameScreen(app: PlayMindApp, vm: SessionViewModel, info: GameInfo, onExit: (
 
     Column(Modifier.fillMaxSize()) {
         TopBar(stringResource(info.name), { if (over) onExit() else confirmLeave = true }) {
-            // cờ vua, Quoridor, Wall Go: đổi bàn 2D / 3D ngay trong ván (3D cần gói tháng / năm)
+            // cờ vua, cờ tướng, Quoridor, Wall Go: đổi bàn 2D / 3D ngay trong ván (3D cần gói tháng / năm)
             if (has3d) PmIconButton(Ic.Cube, stringResource(R.string.board_3d), {
                 if (app.wallet.currentPlan() == com.fws.playmind.data.Plan.NONE) vm.notice = Notice.BOARD3D_LOCKED
                 else { app.prefs.setBoard3d(info.id, !board3d); board3d = !board3d }
@@ -249,7 +249,7 @@ fun GameScreen(app: PlayMindApp, vm: SessionViewModel, info: GameInfo, onExit: (
         Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), contentAlignment = Alignment.Center) {
             when (info.id) {
                 "chess" -> if (use3d) Chess3DGameView(vm) else ChessBoardView(vm)
-                "xiangqi" -> XiangqiBoardView(vm)
+                "xiangqi" -> XiangqiBoardView(vm, use3d = use3d)
                 "go" -> GoBoardView(vm)
                 "quoridor" -> QuoridorBoardView(vm, use3d = use3d)
                 "wallgo" -> WallGoBoardView(vm, use3d = use3d)

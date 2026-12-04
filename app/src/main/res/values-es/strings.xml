@@ -29,6 +29,7 @@
     <string name="board_3d_desc">Piezas plateadas y negro brillante con ribetes dorados. Arrastra para girar.</string>
     <string name="board_3d_desc_qd">Base azul, casillas de cobre y muros plateados. Arrastra para girar.</string>
     <string name="board_3d_desc_wg">Bandeja con ranuras y muros de colores. Arrastra para girar.</string>
+    <string name="board_3d_desc_xq">Mesa de té de palisandro y fichas de madera talladas. Arrastra para girar.</string>
     <string name="board_3d_plan">Incluido en Plus y Pro. Vista previa arriba.</string>
     <string name="bot_level">Nivel de la máquina</string>
     <string name="cancel">Cancelar</string>
@@ -272,7 +273,7 @@
     <string name="per_month">/ mes</string>
     <string name="per_year">/ año</string>
     <string name="perk_all_levels">Todos los niveles de la máquina desbloqueados</string>
-    <string name="perk_board3d">Tableros 3D para ajedrez, Quoridor y Wall Go</string>
+    <string name="perk_board3d">Tableros 3D: ajedrez, xiangqi, Quoridor, Wall Go</string>
     <string name="perk_checkin4">Racha de más de 30 días: +4 diamantes cada vez (normalmente +2)</string>
     <string name="perk_favorites">Fija tus juegos favoritos en la pantalla de inicio</string>
     <string name="perk_free3">3 partidas gratis por juego al día</string>

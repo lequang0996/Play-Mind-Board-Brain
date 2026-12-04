@@ -477,6 +477,7 @@ board_3d|Tablero 3D
 board_3d_desc|Piezas plateadas y negro brillante con ribetes dorados. Arrastra para girar.
 board_3d_desc_qd|Base azul, casillas de cobre y muros plateados. Arrastra para girar.
 board_3d_desc_wg|Bandeja con ranuras y muros de colores. Arrastra para girar.
+board_3d_desc_xq|Mesa de té de palisandro y fichas de madera talladas. Arrastra para girar.
 board_3d_plan|Incluido en Plus y Pro. Vista previa arriba.
 notice_3d_locked|El tablero 3D viene con el plan mensual o anual.
-perk_board3d|Tableros 3D para ajedrez, Quoridor y Wall Go
+perk_board3d|Tableros 3D: ajedrez, xiangqi, Quoridor, Wall Go

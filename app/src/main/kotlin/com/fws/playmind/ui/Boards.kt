@@ -52,6 +52,8 @@ import com.fws.playmind.core.GomokuGame
 import com.fws.playmind.core.Outcome
 import com.fws.playmind.core.XiangqiGame
 import com.fws.playmind.match.SessionViewModel
+import com.fws.playmind.ui.chess3d.Xiangqi3DBoard
+import com.fws.playmind.ui.chess3d.Xiangqi3DState
 import kotlin.math.abs
 import kotlin.math.floor
 import kotlin.math.max
@@ -161,7 +163,7 @@ fun ChessBoardView(vm: SessionViewModel, modifier: Modifier = Modifier) {
 
 // ───────────────────────── Cờ tướng ─────────────────────────
 @Composable
-fun XiangqiBoardView(vm: SessionViewModel, modifier: Modifier = Modifier) {
+fun XiangqiBoardView(vm: SessionViewModel, modifier: Modifier = Modifier, use3d: Boolean = false) {
     val g = vm.game as? XiangqiGame ?: return
     val tick = vm.tick
     val flip = vm.mySide == 1
@@ -170,6 +172,28 @@ fun XiangqiBoardView(vm: SessionViewModel, modifier: Modifier = Modifier) {
     val legal = remember(tick) { g.legalMoves() }
     val targets = if (sel >= 0) legal.filter { XiangqiGame.fromSq(it) == sel }.map { XiangqiGame.toSq(it) } else emptyList()
     val tm = rememberTextMeasurer()
+    val onTap: (Int) -> Unit = { sq ->
+        if (vm.myTurn) {
+            if (sel >= 0 && sq in targets) { vm.playMove(XiangqiGame.mk(sel, sq)); sel = -1 }
+            else {
+                val p = g.board[sq]
+                sel = if (p != 0 && (p > 0) == (vm.actingSide == 0) && legal.any { XiangqiGame.fromSq(it) == sq }) sq else -1
+            }
+        }
+    }
+    if (use3d) {
+        val state3d = remember(tick, sel, flip) {
+            val last = g.lastMove
+            Xiangqi3DState(
+                board = g.board.copyOf(), flip = flip, selected = sel,
+                targets = targets.filter { g.board[it] == 0 }.toIntArray(), captures = targets.filter { g.board[it] != 0 }.toIntArray(),
+                lastFrom = if (last >= 0) XiangqiGame.fromSq(last) else -1, lastTo = if (last >= 0) XiangqiGame.toSq(last) else -1,
+                checkSq = if (g.result == Outcome.ONGOING && g.inCheck()) g.kingSquare(g.side) else -1, moveSeq = tick,
+            )
+        }
+        Xiangqi3DBoard(state3d, onTap, modifier.fillMaxSize().clip(RoundedCornerShape(18.dp)), fallback = { XiangqiBoardView(vm, modifier, use3d = false) })
+        return
+    }
 
     Canvas(
         modifier.boardFrame().boardShadow(14).aspectRatio(XQ_ASPECT).clip(RoundedCornerShape(14.dp))
@@ -180,12 +204,7 @@ fun XiangqiBoardView(vm: SessionViewModel, modifier: Modifier = Modifier) {
                     val col = ((off.x - m) / s).roundToInt().coerceIn(0, 8); val row = ((off.y - m) / s).roundToInt().coerceIn(0, 9)
                     val f = if (flip) 8 - col else col
                     val r = if (flip) row else 9 - row
-                    val sq = r * 9 + f
-                    if (sel >= 0 && sq in targets) { vm.playMove(XiangqiGame.mk(sel, sq)); sel = -1 }
-                    else {
-                        val p = g.board[sq]
-                        sel = if (p != 0 && (p > 0) == (vm.actingSide == 0) && legal.any { XiangqiGame.fromSq(it) == sq }) sq else -1
-                    }
+                    onTap(r * 9 + f)
                 }
             },
     ) {

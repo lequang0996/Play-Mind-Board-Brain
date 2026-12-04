@@ -29,6 +29,7 @@
     <string name="board_3d_desc">은색과 광택 검정에 금장식을 두른 말. 드래그해 회전.</string>
     <string name="board_3d_desc_qd">파란 받침, 구리색 칸, 은색 벽. 드래그해 회전하세요.</string>
     <string name="board_3d_desc_wg">홈이 파인 트레이와 색깔 벽. 드래그해 회전하세요.</string>
+    <string name="board_3d_desc_xq">자단 찻상과 글자를 새긴 나무 말. 드래그해 회전하세요.</string>
     <string name="board_3d_plan">Plus와 Pro에 포함. 위에서 미리 보기.</string>
     <string name="bot_level">컴퓨터 레벨</string>
     <string name="cancel">취소</string>
@@ -272,7 +273,7 @@
     <string name="per_month">/ 월</string>
     <string name="per_year">/ 년</string>
     <string name="perk_all_levels">모든 컴퓨터 레벨 즉시 해제</string>
-    <string name="perk_board3d">체스·Quoridor·Wall Go 3D 보드</string>
+    <string name="perk_board3d">3D 보드: 체스·샹치·Quoridor·Wall Go</string>
     <string name="perk_checkin4">30일 넘게 연속 출석: 매번 다이아 +4 (기본 +2)</string>
     <string name="perk_favorites">좋아하는 게임을 홈에 고정</string>
     <string name="perk_free3">게임마다 하루 3회 무료</string>
