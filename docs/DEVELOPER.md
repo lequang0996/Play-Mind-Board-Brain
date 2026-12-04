@@ -54,7 +54,7 @@ Cách nhanh hơn nhưng quyền rộng hơn: Firebase Console → ⚙ *Project s
 
 ## 3. Ảnh cho cửa hàng (`store/`)
 * `icon-512.png`, `feature-graphic-1024x500.png`: sinh bằng `python3 tools/make_assets.py`.
-* `screenshots/`: chạy workflow **Store screenshots** (*Actions → Store screenshots → Run workflow*). Workflow mở `ScreenshotActivity` (chỉ có trong bản debug) trên emulator, chụp màn hình thật của app (sáng/tối, English/Tiếng Việt) rồi commit vào `store/screenshots/`.
+* Ảnh chụp màn hình cửa hàng: chụp tay trên máy thật / BlueStacks rồi tải lên Play Console.
 
 ## 4. Checklist đăng Google Play
 - [ ] Tạo app, bật Play App Signing, upload file `.aab` ký bằng keystore ở trên.

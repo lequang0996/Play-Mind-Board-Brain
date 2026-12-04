@@ -1277,13 +1277,6 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
         tick++
     }
 
-    /** Chỉ dùng cho ScreenshotActivity (bản debug): nạp sẵn một thế cờ mẫu để chụp ảnh cửa hàng. */
-    fun loadDemo(g: GameInfo, board: BoardGame, side: Int, opponent: String) {
-        teardown()
-        info = g; game = board; mySide = side; mode = Mode.BOT; opp = Opp.HUMAN; oppName = opponent
-        phase = Phase.PLAYING; tick++
-    }
-
     // ───────────────────────── chơi lại ─────────────────────────
     fun rematch() {
         val inf = info ?: return
