@@ -24,10 +24,10 @@ internal object Models {
     const val M_MARBLE = 4f
     const val M_WOOD = 5f
 
-    val GOLD = floatArrayOf(1.00f, 0.74f, 0.30f)
+    val GOLD = floatArrayOf(1.00f, 0.79f, 0.36f)
     val PEARL = floatArrayOf(0.93f, 0.91f, 0.87f)
     val LACQUER = floatArrayOf(0.035f, 0.035f, 0.042f)
-    val MARBLE = floatArrayOf(0.94f, 0.93f, 0.90f)
+    val MARBLE = floatArrayOf(0.97f, 0.96f, 0.94f)
 
     /** Điểm biên dạng: bán kính r, độ cao y; [gold] = đoạn kết thúc ở điểm này dùng màu vàng. */
     class P(val r: Float, val y: Float, val gold: Boolean = false)
@@ -35,11 +35,14 @@ internal object Models {
     class Builder {
         private var data = FloatArray(4096)
         var size = 0; private set
+        /** Kéo giãn theo trục y (quân cao hơn); pháp tuyến chia cho hệ số rồi chuẩn hóa lại. */
+        var yScale = 1f
 
         fun vertex(x: Float, y: Float, z: Float, nx: Float, ny: Float, nz: Float, c: FloatArray, m: Float) {
             if (size + STRIDE > data.size) data = data.copyOf(data.size * 2)
-            data[size++] = x; data[size++] = y; data[size++] = z
-            data[size++] = nx; data[size++] = ny; data[size++] = nz
+            val ny2 = ny / yScale; val l = sqrt(nx * nx + ny2 * ny2 + nz * nz).coerceAtLeast(1e-6f)
+            data[size++] = x; data[size++] = y * yScale; data[size++] = z
+            data[size++] = nx / l; data[size++] = ny2 / l; data[size++] = nz / l
             data[size++] = c[0]; data[size++] = c[1]; data[size++] = c[2]; data[size++] = m
         }
 
@@ -160,8 +163,8 @@ internal object Models {
 
     /** Đế chung: đĩa rộng, viền vàng, thắt lại. Trả về điểm cuối ở độ cao ~0.14. */
     private fun base(r: Float = 0.36f): List<P> = listOf(
-        P(0f, 0f), P(r, 0f), P(r, 0.045f), P(r - 0.015f, 0.06f, true), P(r - 0.015f, 0.085f, true),
-        P(r - 0.04f, 0.095f), P(r - 0.07f, 0.125f), P(r - 0.11f, 0.15f),
+        P(0f, 0f), P(r, 0f), P(r, 0.04f), P(r - 0.01f, 0.05f, true), P(r - 0.01f, 0.095f, true),
+        P(r - 0.04f, 0.105f), P(r - 0.07f, 0.13f, true), P(r - 0.11f, 0.155f, true),
     )
 
     private fun arc(cy: Float, rx: Float, ry: Float, from: Double, to: Double, steps: Int, gold: Boolean = false) =
@@ -169,37 +172,38 @@ internal object Models {
 
     private fun pawn(): List<P> = base(0.33f) + listOf(
         P(0.18f, 0.22f), P(0.14f, 0.32f), P(0.13f, 0.40f),
-        P(0.21f, 0.43f, true), P(0.21f, 0.46f, true), P(0.14f, 0.485f),
-    ) + arc(0.60f, 0.145f, 0.145f, -PI / 2 + 0.55, PI / 2, 12) + listOf(P(0f, 0.745f))
+        P(0.22f, 0.42f, true), P(0.22f, 0.47f, true), P(0.14f, 0.49f, true),
+    ) + arc(0.60f, 0.145f, 0.145f, -PI / 2 + 0.55, -0.15, 6) + arc(0.60f, 0.145f, 0.145f, -0.15, 0.12, 2, gold = true) +
+        arc(0.60f, 0.145f, 0.145f, 0.12, PI / 2, 6) + listOf(P(0f, 0.745f))
 
     private fun rook(): List<P> = base(0.36f) + listOf(
         P(0.21f, 0.24f), P(0.19f, 0.40f), P(0.19f, 0.58f), P(0.22f, 0.64f),
-        P(0.24f, 0.66f, true), P(0.24f, 0.70f, true), P(0.25f, 0.72f), P(0.27f, 0.80f),
-        P(0.27f, 0.84f), P(0.19f, 0.84f), P(0.19f, 0.79f), P(0f, 0.79f),
+        P(0.25f, 0.65f, true), P(0.25f, 0.71f, true), P(0.25f, 0.72f), P(0.27f, 0.79f),
+        P(0.27f, 0.84f, true), P(0.19f, 0.84f, true), P(0.19f, 0.79f), P(0f, 0.79f),
     )
 
     private fun bishop(): List<P> = base(0.34f) + listOf(
         P(0.17f, 0.24f), P(0.13f, 0.38f), P(0.12f, 0.50f),
-        P(0.22f, 0.53f, true), P(0.22f, 0.565f, true), P(0.13f, 0.59f),
-    ) + arc(0.76f, 0.15f, 0.20f, -PI / 2 + 0.75, PI / 2, 14) + listOf(P(0f, 0.96f)) +
+        P(0.23f, 0.52f, true), P(0.23f, 0.575f, true), P(0.13f, 0.595f, true),
+    ) + arc(0.76f, 0.15f, 0.20f, -PI / 2 + 0.75, -0.75, 3, gold = true) + arc(0.76f, 0.15f, 0.20f, -0.75, PI / 2, 11) + listOf(P(0f, 0.96f)) +
         arc(0.995f, 0.04f, 0.04f, -PI / 2 + 0.3, PI / 2, 6, gold = true)
 
     private fun queen(): List<P> = base(0.37f) + listOf(
         P(0.19f, 0.26f), P(0.14f, 0.42f), P(0.13f, 0.58f),
-        P(0.23f, 0.62f, true), P(0.23f, 0.655f, true), P(0.14f, 0.68f),
-        P(0.16f, 0.78f), P(0.22f, 0.90f), P(0.25f, 0.93f, true), P(0.25f, 0.965f, true),
+        P(0.24f, 0.61f, true), P(0.24f, 0.665f, true), P(0.14f, 0.685f, true),
+        P(0.16f, 0.78f), P(0.21f, 0.88f), P(0.25f, 0.92f, true), P(0.25f, 0.965f, true),
         P(0.17f, 0.975f), P(0.11f, 0.95f), P(0f, 0.95f),
     )
 
     private fun king(): List<P> = base(0.38f) + listOf(
         P(0.20f, 0.27f), P(0.15f, 0.45f), P(0.14f, 0.64f),
-        P(0.24f, 0.68f, true), P(0.24f, 0.715f, true), P(0.15f, 0.74f),
-        P(0.17f, 0.86f), P(0.23f, 0.98f), P(0.24f, 1.00f, true), P(0.24f, 1.03f, true),
+        P(0.25f, 0.67f, true), P(0.25f, 0.725f, true), P(0.15f, 0.745f, true),
+        P(0.17f, 0.86f), P(0.22f, 0.96f), P(0.25f, 0.99f, true), P(0.25f, 1.03f, true),
         P(0.19f, 1.04f), P(0.12f, 1.08f), P(0f, 1.09f),
     )
 
     private fun knightBase(): List<P> = base(0.35f) + listOf(
-        P(0.22f, 0.20f), P(0.20f, 0.25f), P(0.25f, 0.27f, true), P(0.25f, 0.30f, true), P(0.20f, 0.31f), P(0f, 0.31f),
+        P(0.22f, 0.20f), P(0.20f, 0.24f), P(0.26f, 0.26f, true), P(0.26f, 0.31f, true), P(0.20f, 0.315f, true), P(0f, 0.315f),
     )
 
     /** Đầu ngựa nhìn nghiêng, mõm hướng +x (ngược chiều kim đồng hồ). */
@@ -211,13 +215,16 @@ internal object Models {
     )
 
     /** Chiều cao quân (để chọn quân bằng tia chạm). Chỉ số = loại quân (1..6). */
-    val HEIGHT = floatArrayOf(0f, 0.75f, 1.06f, 1.04f, 0.93f, 1.10f, 1.28f)
+    /** Hệ số kéo cao quân (ảnh mẫu: quân cao, thon). */
+    const val PIECE_Y = 1.22f
+    val HEIGHT = floatArrayOf(0f, 0.75f, 1.06f, 1.04f, 0.93f, 1.10f, 1.28f).map { it * PIECE_Y }.toFloatArray()
 
     /** Mảng đỉnh của quân [type] (ChessGame.P..K), [white] = quân trắng (ngọc trai) / đen (sơn mài). */
     fun piece(type: Int, white: Boolean): FloatArray {
         val main = if (white) PEARL else LACQUER
         val mat = if (white) M_PEARL else M_LACQUER
         val b = Builder()
+        b.yScale = PIECE_Y
         when (type) {
             1 -> b.lathe(pawn(), main, mat)
             2 -> {

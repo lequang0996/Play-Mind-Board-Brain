@@ -102,10 +102,11 @@ class ChessRenderer : GLSurfaceView.Renderer {
         var y = yaw
         if (autoRotate) y += ((SystemClock.uptimeMillis() - startTime) / 1000f * 9f) % 360f
         val base = if (state.flip) 180f else 0f
-        val yr = Math.toRadians((base + y).toDouble()); val pr = Math.toRadians(pitch.toDouble())
+        val yr = Math.toRadians((base + y).toDouble()); val pr = Math.toRadians((if (autoRotate) 34f else pitch).toDouble())
         // khoảng cách để bàn (rộng ~9.3) vừa khung theo chiều hẹp hơn
         val fit = if (aspect < 1f) 1f / aspect else 1f
-        val dist = (14.2f * min(fit, 1.6f)).coerceAtLeast(13.2f)
+        var dist = (14.2f * min(fit, 1.6f)).coerceAtLeast(13.2f)
+        if (autoRotate) dist = 11.5f
         eye[0] = (dist * cos(pr) * sin(yr)).toFloat()
         eye[1] = (dist * sin(pr)).toFloat()
         eye[2] = (dist * cos(pr) * cos(yr)).toFloat()
@@ -341,7 +342,7 @@ void main() {
     col = vC * (0.25 + 0.85 * ndl) + vec3(0.12) * pow(ndh, 32.0);
   } else if (vM < 1.5) {
     vec3 e = env(R);
-    col = vC * (e * 0.85 + 0.12 * ndl) + vC * pow(ndh, 70.0) * 1.6;
+    col = vC * (e * 1.0 + 0.18 * ndl) + vC * pow(ndh, 70.0) * 1.8;
   } else if (vM < 2.5) {
     vec3 e = env(R);
     col = vC * (0.32 + 0.62 * ndl) + e * (0.10 + 0.55 * fres) + vec3(1.0, 0.97, 0.92) * pow(ndh, 45.0) * 0.55;
@@ -349,9 +350,10 @@ void main() {
     vec3 e = env(R);
     col = vC * (0.25 + 0.6 * ndl) + e * (0.06 + 0.65 * fres) + vec3(1.0, 0.95, 0.88) * pow(ndh, 110.0) * 1.1;
   } else if (vM < 4.5) {
-    float w = sin(vW.x * 2.7 + sin(vW.z * 1.9 + vW.x) * 2.2 + sin((vW.x + vW.z) * 6.3) * 0.5);
-    float vein = smoothstep(0.90, 1.0, abs(w));
-    vec3 base = vC * (1.0 - 0.10 * vein);
+    float w = sin(vW.x * 1.7 + vW.z * 0.9 + sin(vW.z * 3.1 + vW.x * 1.3) * 1.4 + sin((vW.x - vW.z) * 9.0) * 0.25);
+    float vein = smoothstep(0.975, 1.0, abs(w));
+    float cloud = sin(vW.x * 5.3 + vW.z * 4.1) * sin(vW.z * 3.7 - vW.x * 2.2);
+    vec3 base = vC * (1.0 - 0.07 * vein - 0.02 * cloud);
     vec3 e = env(R);
     col = base * (0.36 + 0.68 * ndl) + e * (0.04 + 0.45 * fres) + vec3(1.0) * pow(ndh, 90.0) * 0.6;
   } else {
