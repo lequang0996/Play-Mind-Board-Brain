@@ -147,7 +147,6 @@ guide_sudoku|Mục tiêu: điền mọi ô trống sao cho mỗi hàng, mỗi c�
 guide_wallgo|Mục tiêu: kết thúc ván với nhiều lãnh thổ hơn các đối thủ.\n• Đặt quân: lần lượt đặt quân lên ô trống (2 người: mỗi người 4 quân, 3 người: 3 quân, 4 người: 2 quân).\n• Lượt đi: chọn một quân của mình rồi đi 0, 1 hoặc 2 ô lên, xuống, trái, phải. Không đi xuyên tường hay quân khác.\n• Tường: sau khi đi, BẮT BUỘC đặt một bức tường lên một cạnh còn trống của ô bạn đang đứng.\n• Lãnh thổ: khi mọi vùng bị tường ngăn chỉ còn quân của một người, ván kết thúc. Bạn ghi điểm bằng số ô của các vùng chỉ có quân của bạn.\n• Hòa điểm: vùng đơn lớn hơn thắng; nếu vẫn bằng thì hòa. Người không còn nước đi sẽ bị bỏ lượt.
 leave_confirm_local|Rời ván này? Ván chơi chung một máy không được ghi nhận.
 local_no_reward|Ván chơi chung một máy không tặng kim cương và không tốn lượt.
-manage_sub|Quản lý gói đăng ký
 n_players|%d người
 online_two_only|Phòng online hiện chỉ hỗ trợ 2 người. Hãy chọn 2 người ở trên hoặc chơi với máy.
 per_month|/ tháng

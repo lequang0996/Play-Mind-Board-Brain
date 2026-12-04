@@ -147,7 +147,6 @@ guide_sudoku|Goal: fill every empty square so each row, column and 3×3 box cont
 guide_wallgo|Goal: end the game with more territory than your rivals.\n• Setup: take turns placing your stones on empty squares (4 each with 2 players, 3 with 3 players, 2 with 4 players).\n• Your turn: choose one of your stones and move it 0, 1 or 2 squares up, down, left or right. It cannot pass through walls or other stones.\n• Wall: after moving you MUST place a wall on one free side of the square you stand on.\n• Territory: when every walled-off area holds stones of only one player, the game ends. You score the squares of the areas that contain only your stones.\n• Ties: the larger single area wins; otherwise it is a draw. A player who cannot move skips the turn.
 leave_confirm_local|Leave this game? Nothing is recorded for same-device games.
 local_no_reward|Same-device games give no diamonds and use no plays.
-manage_sub|Manage subscription
 n_players|%d players
 online_two_only|Online rooms support 2 players. Choose 2 players above, or play against the computer.
 per_month|/ month

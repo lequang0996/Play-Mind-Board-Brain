@@ -147,7 +147,6 @@ guide_sudoku|Objetivo: rellena todas las casillas para que cada fila, columna y 
 guide_wallgo|Objetivo: terminar con más territorio que tus rivales.\n• Preparación: por turnos, coloca tus piedras en casillas vacías (4 cada uno con 2 jugadores, 3 con 3 jugadores, 2 con 4 jugadores).\n• Tu turno: elige una de tus piedras y muévela 0, 1 o 2 casillas arriba, abajo, izquierda o derecha. No puede atravesar muros ni otras piedras.\n• Muro: tras mover, DEBES colocar un muro en un lado libre de la casilla donde te quedas.\n• Territorio: cuando cada zona cercada tenga piedras de un solo jugador, la partida termina. Puntúas las casillas de las zonas que solo contienen tus piedras.\n• Empates: gana la zona única más grande; si no, hay empate. Quien no pueda mover pierde el turno.
 leave_confirm_local|¿Salir de esta partida? Las partidas en un solo dispositivo no se registran.
 local_no_reward|Las partidas en un solo dispositivo no dan diamantes ni gastan partidas.
-manage_sub|Gestionar suscripción
 n_players|%d jugadores
 online_two_only|Las salas en línea admiten 2 jugadores. Elige 2 jugadores arriba o juega contra la máquina.
 per_month|/ mes

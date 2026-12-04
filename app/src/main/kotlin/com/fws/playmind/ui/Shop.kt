@@ -1,8 +1,6 @@
 package com.fws.playmind.ui
 
 import android.app.Activity
-import android.content.Intent
-import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -144,9 +142,6 @@ fun ShopScreen(app: PlayMindApp, onBack: () -> Unit) {
                 ),
                 plan == Plan.YEARLY, true, ready(BillingManager.SUB_YEARLY),
             ) { billing.buy(activity, BillingManager.SUB_YEARLY) }
-            if (plan != Plan.NONE) OutlineButton(stringResource(R.string.manage_sub), {
-                ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/account/subscriptions?package=${ctx.packageName}")))
-            }, Modifier.fillMaxWidth())
 
             if (!noGems) {
                 Spacer(Modifier.height(6.dp))

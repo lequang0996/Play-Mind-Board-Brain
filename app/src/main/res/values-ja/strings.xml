@@ -200,7 +200,6 @@
     <string name="level_unlocked">「%s」を解放しました！</string>
     <string name="licenses">オープンソースライセンス</string>
     <string name="local_no_reward">1台での対戦ではダイヤは獲得できず、プレイ回数も消費しません。</string>
-    <string name="manage_sub">サブスクリプションの管理</string>
     <string name="md_buy_coupon">券を買う（1 Piece）</string>
     <string name="md_clear_stone">石を除く（1 Piece）</string>
     <string name="md_discard">捨てる</string>

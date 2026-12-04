@@ -147,7 +147,6 @@ guide_sudoku|Objetivo: preencha todas as casas para que cada linha, coluna e blo
 guide_wallgo|Objetivo: terminar com mais território que os rivais.\n• Preparação: em turnos, coloque suas pedras em casas vazias (4 cada com 2 jogadores, 3 com 3 jogadores, 2 com 4 jogadores).\n• Sua vez: escolha uma das suas pedras e mova-a 0, 1 ou 2 casas para cima, baixo, esquerda ou direita. Ela não atravessa muros nem outras pedras.\n• Muro: depois de mover, você DEVE colocar um muro em um lado livre da casa onde parou.\n• Território: quando cada área cercada tiver pedras de um só jogador, a partida termina. Você pontua as casas das áreas que contêm só as suas pedras.\n• Empates: vence a maior área única; senão, empate. Quem não puder mover perde a vez.
 leave_confirm_local|Sair desta partida? Partidas no mesmo aparelho não são registradas.
 local_no_reward|Partidas no mesmo aparelho não dão diamantes nem gastam partidas.
-manage_sub|Gerenciar assinatura
 n_players|%d jogadores
 online_two_only|Salas online aceitam 2 jogadores. Escolha 2 jogadores acima ou jogue contra a máquina.
 per_month|/ mês

@@ -200,7 +200,6 @@
     <string name="level_unlocked">%s 레벨이 열렸습니다!</string>
     <string name="licenses">오픈소스 라이선스</string>
     <string name="local_no_reward">한 기기 대결은 다이아를 주지 않고 플레이 횟수도 쓰지 않습니다.</string>
-    <string name="manage_sub">구독 관리</string>
     <string name="md_buy_coupon">교환권 구매(1 Piece)</string>
     <string name="md_clear_stone">돌 치우기(1 Piece)</string>
     <string name="md_discard">버리기</string>
