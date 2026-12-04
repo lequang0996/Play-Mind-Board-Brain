@@ -199,7 +199,7 @@ internal fun gl3dDebugFlags(): Int = runCatching {
 fun Chess3DBoard(state: Chess3DState, onTap: ((Int) -> Unit)?, modifier: Modifier = Modifier, autoRotate: Boolean = false) {
     val ctx = androidx.compose.ui.platform.LocalContext.current
     val view = remember {
-        (if (FilamentSceneView.supported(ctx)) runCatching { FilamentBoardView(ctx, FilamentLogic()).also { it.setup() } }.onFailure { Log.w("PlayMind3D", "Filament lỗi, dùng OpenGL ES 2", it) }.getOrNull() else null)
+        (if (FilamentSceneView.supported(ctx)) runCatching { FilamentBoardView(ctx, FilamentLogic()).also { it.setup() } }.onFailure { Log.e("PlayMind3D", "Filament lỗi, dùng OpenGL ES 2", it) }.getOrNull() else null)
             ?: Chess3DSurface(ctx, ChessRenderer())
     }
     AndroidView(factory = { view }, modifier = modifier, update = {

@@ -188,10 +188,14 @@ internal abstract class FilamentSceneView(ctx: Context, private val cam: Camera3
         }
         // dựng lưới (vài trăm nghìn đỉnh) trên luồng phụ rồi đưa lên GPU ở luồng giao diện
         Thread({
-            val sm = buildMeshes()
-            val statics = sm.statics.map { it to convert(it.data, it.idOffset) }
-            val dyn = sm.dynamic.map { s -> s?.let { it to convert(it.data, it.idOffset) } }
-            post { if (res === r) uploadMeshes(r, statics, dyn) }
+            try {
+                val sm = buildMeshes()
+                val statics = sm.statics.map { it to convert(it.data, it.idOffset) }
+                val dyn = sm.dynamic.map { s -> s?.let { it to convert(it.data, it.idOffset) } }
+                post { if (res === r) runCatching { uploadMeshes(r, statics, dyn) }.onFailure { Log.e(TAG, "đưa lưới lên GPU lỗi", it) } }
+            } catch (t: Throwable) {
+                Log.e(TAG, "dựng lưới lỗi", t)
+            }
         }, "PlayMind3D-mesh").start()
     }
 
@@ -211,7 +215,7 @@ internal abstract class FilamentSceneView(ctx: Context, private val cam: Camera3
             r.swapChain?.let { e.destroySwapChain(it) }
             e.destroyRenderer(r.renderer); e.destroyView(r.view); e.destroyScene(r.scene)
             e.destroyCameraComponent(r.camEntity); EntityManager.get().destroy(r.camEntity)
-        }.onFailure { Log.w(TAG, "dọn Filament lỗi", it) }
+        }.onFailure { Log.e(TAG, "dọn Filament lỗi", it) }
         runCatching { e.destroy() }
     }
 
@@ -411,7 +415,7 @@ internal abstract class FilamentSceneView(ctx: Context, private val cam: Camera3
                 dirty = false
             }
         } catch (t: Throwable) {
-            Log.w(TAG, "khung Filament lỗi", t)
+            Log.e(TAG, "khung Filament lỗi", t)
             running = false
         }
     }

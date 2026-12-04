@@ -314,7 +314,7 @@ internal fun <V : FilamentSceneView> Toy3DHost(
     val ctx = LocalContext.current
     val view = remember {
         if (!supported(ctx)) null
-        else runCatching { make(ctx).also { it.setup() } }.onFailure { Log.w("PlayMind3D", "Filament lỗi", it) }.getOrNull()
+        else runCatching { make(ctx).also { it.setup() } }.onFailure { Log.e("PlayMind3D", "Filament lỗi", it) }.getOrNull()
     }
     if (view == null) { fallback(); return }
     AndroidView(factory = { view }, modifier = modifier, update = {
