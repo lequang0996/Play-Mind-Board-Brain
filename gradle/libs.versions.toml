@@ -16,6 +16,7 @@ codeScanner = "16.1.0"
 zxing = "3.5.3"
 billing = "8.0.0"
 blockstore = "16.4.0"
+ageSignals = "0.0.6"
 
 [libraries]
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
@@ -39,6 +40,7 @@ play-services-code-scanner = { module = "com.google.android.gms:play-services-co
 zxing-core = { module = "com.google.zxing:core", version.ref = "zxing" }
 play-billing = { module = "com.android.billingclient:billing", version.ref = "billing" }
 play-services-blockstore = { module = "com.google.android.gms:play-services-auth-blockstore", version.ref = "blockstore" }
+play-age-signals = { module = "com.google.android.play:age-signals", version.ref = "ageSignals" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

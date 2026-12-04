@@ -129,4 +129,5 @@ dependencies {
     implementation(libs.zxing.core)
     implementation(libs.play.billing)
     implementation(libs.play.services.blockstore)
+    implementation(libs.play.age.signals)
 }

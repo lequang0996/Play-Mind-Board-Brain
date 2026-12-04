@@ -16,6 +16,7 @@ import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.FullScreenContentCallback
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.MobileAds
+import com.google.android.gms.ads.RequestConfiguration
 import com.google.android.gms.ads.appopen.AppOpenAd
 import com.google.android.gms.ads.rewarded.RewardedAd
 import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
@@ -28,6 +29,10 @@ import com.google.android.ump.UserMessagingPlatform
  * App dùng 3 loại quảng cáo: banner (màn hình chính, [BuildConfig.ADMOB_BANNER]), quảng cáo mở app
  * ([BuildConfig.ADMOB_APP_OPEN]) và quảng cáo có thưởng do người dùng tự bấm xem ([BuildConfig.ADMOB_REWARDED]:
  * +1 kim cương mỗi lần, tối đa 5 lần/ngày, xem WalletRepo.adsLeftToday). Không có quảng cáo xen kẽ.
+ *
+ * Độ tuổi ([AgeBand], từ Play Age Signals qua [AgeGate]): mặc định quảng cáo tối đa mức T (app khai báo 13+).
+ * Dưới 18: mức PG và gắn cờ chưa đủ tuổi đồng ý. Dưới 13: mức G, gắn cờ trẻ em (AdMob chỉ phát quảng cáo
+ * không cá nhân hóa, phù hợp gia đình).
  */
 class AdsManager(private val app: Application, private val prefs: Prefs, private val plan: () -> Plan = { Plan.NONE }) {
     var canRequestAds by mutableStateOf(false); private set
@@ -98,9 +103,32 @@ class AdsManager(private val app: Application, private val prefs: Prefs, private
 
     fun showPrivacyOptions(activity: Activity) { UserMessagingPlatform.showPrivacyOptionsForm(activity) { _ -> } }
 
+    /** Cấu hình AdMob theo nhóm tuổi; áp cho mọi lần yêu cầu quảng cáo sau đó (kể cả banner). */
+    private fun applyAgeConfig(band: AgeBand) {
+        val b = RequestConfiguration.Builder().setMaxAdContentRating(
+            when (band) {
+                AgeBand.CHILD -> RequestConfiguration.MAX_AD_CONTENT_RATING_G
+                AgeBand.TEEN -> RequestConfiguration.MAX_AD_CONTENT_RATING_PG
+                else -> RequestConfiguration.MAX_AD_CONTENT_RATING_T
+            },
+        )
+        if (band == AgeBand.CHILD) b.setTagForChildDirectedTreatment(RequestConfiguration.TAG_FOR_CHILD_DIRECTED_TREATMENT_TRUE)
+        if (band == AgeBand.CHILD || band == AgeBand.TEEN) b.setTagForUnderAgeOfConsent(RequestConfiguration.TAG_FOR_UNDER_AGE_OF_CONSENT_TRUE)
+        MobileAds.setRequestConfiguration(b.build())
+    }
+
+    /** [AgeGate] báo nhóm tuổi mới: đổi cấu hình, bỏ quảng cáo đã tải theo cấu hình cũ rồi tải lại. */
+    fun onAgeBand(band: AgeBand) {
+        applyAgeConfig(band)
+        if (!started) return
+        appOpen = null; rewarded = null; rewardedReady = false
+        loadAppOpen(); loadRewarded()
+    }
+
     private fun start() {
         if (started) return
         started = true
+        applyAgeConfig(prefs.ageBand)
         MobileAds.initialize(app) {}
         canRequestAds = true
         loadAppOpen()

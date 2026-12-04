@@ -29,6 +29,7 @@ class MainActivity : AppCompatActivity() {
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         val app = application as PlayMindApp
         update = UpdateManager(this)
+        app.age.check(this)           // Play Age Signals: nhóm tuổi để cấu hình quảng cáo (không có tín hiệu thì giữ mặc định)
         app.ads.gatherConsent(this, coldStart = savedInstanceState == null)   // UMP trước, chỉ yêu cầu quảng cáo khi được phép
         update.start()                // In-App Update (Flexible)
         setContent {
