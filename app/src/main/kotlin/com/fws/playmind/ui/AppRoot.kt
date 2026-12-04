@@ -129,7 +129,7 @@ fun AppRoot(app: PlayMindApp, vm: SessionViewModel, update: UpdateManager) {
                 onStats = { if (app.wallet.currentPlan() == com.fws.playmind.data.Plan.NONE) vm.notice = Notice.STATS_LOCKED else push(Screen.Stats) },
                 onTopic = { push(Screen.TopicList(it)) },
             )
-            is Screen.TopicList -> TopicScreen(app, s.topic, { pop() }) { vm.open(it); push(Screen.Lobby(it.id)) }
+            is Screen.TopicList -> TopicScreen(app, s.topic, { pop() }, { vm.notice = Notice.FAV_LOCKED }) { vm.open(it); push(Screen.Lobby(it.id)) }
             is Screen.Lobby -> LobbyScreen(app, vm, Catalog.byId(s.gameId), { pop() }, { push(Screen.Room) }, { push(Screen.Guide(s.gameId)) })
             Screen.Room -> RoomScreen(vm) { exitSession() }
             Screen.Play -> vm.info?.let { if (it.id == Catalog.MAGIC_ID) MagicScreen(app, vm, it) { exitSession() } else if (it.id == Catalog.TANGRAM_ID) TangramScreen(app, vm, it) { exitSession() } else if (it.id == Catalog.WORDS_ID) WordBlocksScreen(app, vm, it) { exitSession() } else if (it.id == Catalog.HEXAGON_ID) HexagonScreen(app, vm, it) { exitSession() } else if (it.kind == GameKind.SOLO) SudokuScreen(app, vm, it) { exitSession() } else GameScreen(app, vm, it) { exitSession() } }
