@@ -2,45 +2,61 @@ package com.fws.playmind.ui.chess3d
 
 import android.annotation.SuppressLint
 import android.content.Context
-import android.opengl.GLSurfaceView
+import android.graphics.SurfaceTexture
+import android.opengl.EGL14
+import android.opengl.EGLConfig
+import android.opengl.EGLContext
+import android.opengl.EGLDisplay
+import android.opengl.EGLSurface
+import android.os.SystemClock
+import android.util.Log
 import android.view.MotionEvent
+import android.view.TextureView
 import android.view.ViewConfiguration
+import java.util.concurrent.locks.ReentrantLock
+import kotlin.concurrent.withLock
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.AndroidView
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
-import androidx.lifecycle.compose.LocalLifecycleOwner
-import javax.microedition.khronos.egl.EGL10
-import javax.microedition.khronos.egl.EGLConfig
-import javax.microedition.khronos.egl.EGLDisplay
 import kotlin.math.hypot
 
 /**
- * GLSurfaceView vẽ bàn cờ 3D. Chạm nhẹ = chọn ô ([onTap] nhận ô 0..63), kéo = xoay bàn (giới hạn góc),
- * chạm hai lần = về góc nhìn mặc định. Chỉ vẽ lại khi cần (RENDERMODE_WHEN_DIRTY) để đỡ tốn pin.
+ * TextureView vẽ bàn cờ 3D bằng luồng OpenGL ES 2.0 riêng. Dùng TextureView (không dùng GLSurfaceView) để bàn 3D
+ * là một lớp bình thường trong giao diện: bo góc, cuộn, hiệu ứng đều đúng, không phải "đục lỗ" như SurfaceView
+ * (trên BlueStacks và một số máy cũ việc đục lỗ trong khung bo góc làm app crash / vẽ sai).
+ *
+ * Chạm nhẹ = chọn ô ([onTap] nhận ô 0..63), kéo = xoay bàn (giới hạn góc), chạm hai lần ở chế độ xem = về góc mặc định.
+ * Chỉ vẽ khi cần (đổi trạng thái / đang có hiệu ứng / đang xoay) để đỡ tốn pin.
  */
 @SuppressLint("ViewConstructor")
-internal class Chess3DSurface(ctx: Context, val renderer: ChessRenderer) : GLSurfaceView(ctx) {
+internal class Chess3DSurface(ctx: Context, val renderer: ChessRenderer) : TextureView(ctx), TextureView.SurfaceTextureListener {
     var onTap: ((Int) -> Unit)? = null
     private val slop = ViewConfiguration.get(ctx).scaledTouchSlop.toFloat()
     private var downX = 0f; private var downY = 0f; private var lastX = 0f; private var lastY = 0f
     private var dragging = false
     private var lastTapAt = 0L
-    private val tick = object : Runnable {
-        override fun run() { requestRender(); if (renderer.animating()) postOnAnimation(this) }
-    }
+    private var thread: GlThread? = null
 
     init {
-        setEGLContextClientVersion(2)
-        setEGLConfigChooser(MsaaChooser())
-        setRenderer(renderer)
-        renderMode = RENDERMODE_WHEN_DIRTY
+        surfaceTextureListener = this
+        isOpaque = true
     }
 
-    fun redraw() { removeCallbacks(tick); postOnAnimation(tick) }
+    fun redraw() { thread?.request() }
+
+    override fun onSurfaceTextureAvailable(st: SurfaceTexture, w: Int, h: Int) {
+        thread = GlThread(st, renderer, w, h).also { it.start() }
+    }
+
+    override fun onSurfaceTextureSizeChanged(st: SurfaceTexture, w: Int, h: Int) { thread?.resize(w, h) }
+
+    override fun onSurfaceTextureDestroyed(st: SurfaceTexture): Boolean {
+        thread?.finish(); thread = null
+        return true
+    }
+
+    override fun onSurfaceTextureUpdated(st: SurfaceTexture) {}
 
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(e: MotionEvent): Boolean {
@@ -77,30 +93,80 @@ internal class Chess3DSurface(ctx: Context, val renderer: ChessRenderer) : GLSur
     override fun performClick(): Boolean { super.performClick(); return true }
 }
 
-/** Ưu tiên khử răng cưa 4x (MSAA), máy không hỗ trợ thì dùng cấu hình thường. */
-private class MsaaChooser : GLSurfaceView.EGLConfigChooser {
-    override fun chooseConfig(egl: EGL10, display: EGLDisplay): EGLConfig {
-        val renderable = 4 // EGL_OPENGL_ES2_BIT
-        fun pick(samples: Int): EGLConfig? {
-            val attrs = if (samples > 0) intArrayOf(
-                EGL10.EGL_RED_SIZE, 8, EGL10.EGL_GREEN_SIZE, 8, EGL10.EGL_BLUE_SIZE, 8, EGL10.EGL_DEPTH_SIZE, 16,
-                EGL10.EGL_RENDERABLE_TYPE, renderable, EGL10.EGL_SAMPLE_BUFFERS, 1, EGL10.EGL_SAMPLES, samples, EGL10.EGL_NONE,
-            ) else intArrayOf(
-                EGL10.EGL_RED_SIZE, 8, EGL10.EGL_GREEN_SIZE, 8, EGL10.EGL_BLUE_SIZE, 8, EGL10.EGL_DEPTH_SIZE, 16,
-                EGL10.EGL_RENDERABLE_TYPE, renderable, EGL10.EGL_NONE,
-            )
-            val n = IntArray(1)
-            if (!egl.eglChooseConfig(display, attrs, null, 0, n) || n[0] <= 0) return null
-            val cfgs = arrayOfNulls<EGLConfig>(n[0])
-            egl.eglChooseConfig(display, attrs, cfgs, n[0], n)
-            return cfgs.firstOrNull()
-        }
-        return pick(4) ?: pick(2) ?: pick(0) ?: run {
-            val n = IntArray(1); val cfgs = arrayOfNulls<EGLConfig>(1)
-            egl.eglChooseConfig(display, intArrayOf(EGL10.EGL_RENDERABLE_TYPE, renderable, EGL10.EGL_NONE), cfgs, 1, n)
-            cfgs[0]!!
+/** Luồng OpenGL: tạo EGL trên SurfaceTexture, vẽ khi được yêu cầu hoặc khi renderer còn hiệu ứng (tối đa ~60 khung/giây). */
+private class GlThread(private val st: SurfaceTexture, private val renderer: ChessRenderer, w: Int, h: Int) : Thread("PlayMind3D") {
+    private val lock = ReentrantLock()
+    private val cond = lock.newCondition()
+    private var pending = true
+    private var running = true
+    private var width = w; private var height = h
+    private var sizeChanged = true
+
+    fun request() = lock.withLock { pending = true; cond.signalAll() }
+    fun resize(w: Int, h: Int) = lock.withLock { width = w; height = h; sizeChanged = true; pending = true; cond.signalAll() }
+    fun finish() { lock.withLock { running = false; cond.signalAll() }; runCatching { join(1500) } }
+
+    override fun run() {
+        var dpy: EGLDisplay = EGL14.EGL_NO_DISPLAY
+        var ctx: EGLContext = EGL14.EGL_NO_CONTEXT
+        var surf: EGLSurface = EGL14.EGL_NO_SURFACE
+        try {
+            dpy = EGL14.eglGetDisplay(EGL14.EGL_DEFAULT_DISPLAY)
+            val ver = IntArray(2)
+            if (!EGL14.eglInitialize(dpy, ver, 0, ver, 1)) return
+            val cfg = chooseConfig(dpy) ?: return
+            ctx = EGL14.eglCreateContext(dpy, cfg, EGL14.EGL_NO_CONTEXT, intArrayOf(EGL14.EGL_CONTEXT_CLIENT_VERSION, 2, EGL14.EGL_NONE), 0)
+            surf = EGL14.eglCreateWindowSurface(dpy, cfg, st, intArrayOf(EGL14.EGL_NONE), 0)
+            if (ctx == EGL14.EGL_NO_CONTEXT || surf == EGL14.EGL_NO_SURFACE) return
+            if (!EGL14.eglMakeCurrent(dpy, surf, surf, ctx)) return
+            renderer.onSurfaceCreated(null, null)
+            while (true) {
+                var w: Int; var h: Int; var resized: Boolean
+                lock.withLock {
+                    while (running && !pending) cond.await()
+                    if (!running) return
+                    pending = false
+                    w = width; h = height; resized = sizeChanged; sizeChanged = false
+                }
+                if (resized) renderer.onSurfaceChanged(null, w, h)
+                val t0 = SystemClock.uptimeMillis()
+                renderer.onDrawFrame(null)
+                if (!EGL14.eglSwapBuffers(dpy, surf)) Log.w(TAG, "swap lỗi 0x" + Integer.toHexString(EGL14.eglGetError()))
+                if (renderer.animating()) {
+                    val dt = SystemClock.uptimeMillis() - t0
+                    if (dt < 16) sleep(16 - dt)
+                    lock.withLock { pending = true }
+                }
+            }
+        } catch (_: InterruptedException) {
+        } catch (e: Exception) {
+            Log.w(TAG, "luồng 3D lỗi", e)
+        } finally {
+            if (dpy != EGL14.EGL_NO_DISPLAY) {
+                EGL14.eglMakeCurrent(dpy, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_CONTEXT)
+                if (surf != EGL14.EGL_NO_SURFACE) EGL14.eglDestroySurface(dpy, surf)
+                if (ctx != EGL14.EGL_NO_CONTEXT) EGL14.eglDestroyContext(dpy, ctx)
+                EGL14.eglTerminate(dpy)
+            }
         }
     }
+
+    /** Ưu tiên khử răng cưa 4x (MSAA), không có thì 2x, rồi cấu hình thường. */
+    private fun chooseConfig(dpy: EGLDisplay): EGLConfig? {
+        for (samples in intArrayOf(4, 2, 0)) {
+            val attrs = mutableListOf(
+                EGL14.EGL_RED_SIZE, 8, EGL14.EGL_GREEN_SIZE, 8, EGL14.EGL_BLUE_SIZE, 8, EGL14.EGL_ALPHA_SIZE, 8,
+                EGL14.EGL_DEPTH_SIZE, 16, EGL14.EGL_RENDERABLE_TYPE, EGL14.EGL_OPENGL_ES2_BIT,
+            )
+            if (samples > 0) attrs += listOf(EGL14.EGL_SAMPLE_BUFFERS, 1, EGL14.EGL_SAMPLES, samples)
+            attrs += EGL14.EGL_NONE
+            val cfgs = arrayOfNulls<EGLConfig>(1); val n = IntArray(1)
+            if (EGL14.eglChooseConfig(dpy, attrs.toIntArray(), 0, cfgs, 0, 1, n, 0) && n[0] > 0 && cfgs[0] != null) return cfgs[0]
+        }
+        return null
+    }
+
+    companion object { const val TAG = "PlayMind3D" }
 }
 
 /**
@@ -111,18 +177,6 @@ fun Chess3DBoard(state: Chess3DState, onTap: ((Int) -> Unit)?, modifier: Modifie
     val ctx = androidx.compose.ui.platform.LocalContext.current
     val renderer = remember { ChessRenderer() }
     val view = remember { Chess3DSurface(ctx, renderer) }
-    val owner = LocalLifecycleOwner.current
-    DisposableEffect(owner) {
-        val obs = LifecycleEventObserver { _, ev ->
-            when (ev) {
-                Lifecycle.Event.ON_RESUME -> { view.onResume(); view.redraw() }
-                Lifecycle.Event.ON_PAUSE -> view.onPause()
-                else -> {}
-            }
-        }
-        owner.lifecycle.addObserver(obs)
-        onDispose { owner.lifecycle.removeObserver(obs) }
-    }
     AndroidView(factory = { view }, modifier = modifier, update = {
         renderer.autoRotate = autoRotate
         renderer.state = state
