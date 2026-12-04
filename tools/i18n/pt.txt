@@ -199,7 +199,7 @@ winner_is|%s venceu!
 menu|Menu
 other_apps|Mais apps da FWs Studio
 see_more_n|Ver mais (%d)
-sorted_hint|Ordenado por popularidade: jogos mais originais primeiro. Escolha uma etiqueta para trazer os jogos correspondentes ao topo.
+sorted_hint|Ordenado por popularidade: jogos mais originais primeiro. Escolha uma etiqueta para trazer os jogos correspondentes ao topo. Toque no alfinete para manter um jogo no topo.
 minutes_n|~%d min
 internet_card_desc|Compartilhe um código de sala ou QR com seu amigo
 continue_label|Continuar
@@ -363,6 +363,8 @@ search_results_n|%d resultados
 search_none|Nenhum jogo encontrado.
 favorite|Favorito
 favorites|Favoritos
+pin|Fixar
+unpin|Desafixar
 notice_fav_locked|Os favoritos são liberados com o plano mensal ou anual.
 win_reward_n|Vencer este nível: +%d diamantes
 bc_reveal|Ver X/O

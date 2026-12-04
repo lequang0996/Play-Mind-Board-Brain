@@ -199,7 +199,7 @@ winner_is|%s 승리!
 menu|메뉴
 other_apps|FWs Studio의 다른 앱
 see_more_n|더 보기 (%d)
-sorted_hint|인기순: 독특한 게임이 먼저. 태그를 고르면 해당 게임이 위로 올라옵니다.
+sorted_hint|인기순: 독특한 게임이 먼저. 태그를 고르면 해당 게임이 위로 올라옵니다. 핀을 누르면 게임이 맨 위에 고정됩니다.
 minutes_n|약 %d분
 internet_card_desc|친구와 방 코드 또는 QR을 교환
 continue_label|계속
@@ -363,6 +363,8 @@ search_results_n|%d개 결과
 search_none|게임을 찾지 못했습니다.
 favorite|즐겨찾기
 favorites|즐겨찾기
+pin|고정
+unpin|고정 해제
 notice_fav_locked|즐겨찾기는 월간 또는 연간 이용권이 있으면 열립니다.
 win_reward_n|이 단계 승리: +%d 다이아몬드
 bc_reveal|X/O 보기

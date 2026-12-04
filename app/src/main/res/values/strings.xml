@@ -273,6 +273,7 @@
     <string name="perk_rooms_free">Free games with friends (online)</string>
     <string name="perk_stats">Win / loss / draw statistics for every game</string>
     <string name="perk_unlimited">No more diamonds: unlimited play, no check-in needed</string>
+    <string name="pin">Pin</string>
     <string name="plan_active">Active</string>
     <string name="plan_monthly">Plus (monthly)</string>
     <string name="plan_yearly">Pro (yearly)</string>
@@ -350,7 +351,7 @@
     <string name="side_x">X</string>
     <string name="side_yellow">Yellow</string>
     <string name="solo_play">Solo</string>
-    <string name="sorted_hint">Sorted by popularity: unusual games first. Pick a tag to bring matching games to the top.</string>
+    <string name="sorted_hint">Sorted by popularity: unusual games first. Pick a tag to bring matching games to the top. Tap the pin to keep a game at the top.</string>
     <string name="sound">Sound</string>
     <string name="st_captured">Captured %d</string>
     <string name="st_cells">%d cells</string>
@@ -416,6 +417,7 @@
     <string name="topic_mind">Intellect</string>
     <string name="topic_puzzle">Puzzle</string>
     <string name="turn_of">%s\'s turn</string>
+    <string name="unpin">Unpin</string>
     <string name="update_ready">An update has been downloaded.</string>
     <string name="verifying">Verifying the result with your opponent…</string>
     <string name="view_guide">View how to play</string>

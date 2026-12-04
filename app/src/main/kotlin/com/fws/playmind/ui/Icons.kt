@@ -108,6 +108,8 @@ object Ic {
     val Skip = build("skip", false, "M6 5v14l9-7zM18 5v14")
     val Brick = build("brick", false, "M3.5 7h17v10h-17zM3.5 12h17M9 7v5M15 12v5")
     val Search = build("search", false, circle(10.5f, 10.5f, 6f), "M15 15l5 5")
+    val Pin = build("pin", false, "M9 3.5h6M10 3.5l-.8 6.2L6.5 13h11l-2.7-3.3L14 3.5M12 13v7.5")
+    val PinOn = build("pin_on", true, "M9 2.6h6a.9.9 0 010 1.8h-.2l.8 5 3 3.6V14H5.4v-1L8.4 9.4l.8-5H9a.9.9 0 010-1.8z", "M11.2 14h1.6l-.3 6.8h-1z")
     val Heart = build("heart", true, "M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0112 7.2 4.2 4.2 0 0119.5 10c0 5.4-7.5 10-7.5 10z")
     val Crosshair = build("crosshair", false, "M12 4v16M4 12h16")
     val Music = build("music", false, "M9 18V5.5l10-2V16", circle(6.5f, 18f, 2.5f), circle(16.5f, 16f, 2.5f))

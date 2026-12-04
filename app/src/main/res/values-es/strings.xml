@@ -272,6 +272,7 @@
     <string name="perk_rooms_free">Partidas gratis con amigos (en línea)</string>
     <string name="perk_stats">Estadísticas de victorias / derrotas / empates por juego</string>
     <string name="perk_unlimited">Sin diamantes: juego ilimitado, sin registro diario</string>
+    <string name="pin">Fijar</string>
     <string name="plan_active">Activo</string>
     <string name="plan_monthly">Plus (mensual)</string>
     <string name="plan_yearly">Pro (anual)</string>
@@ -349,7 +350,7 @@
     <string name="side_x">X</string>
     <string name="side_yellow">Amarillo</string>
     <string name="solo_play">Un jugador</string>
-    <string name="sorted_hint">Ordenado por popularidad: primero los juegos más originales. Elige una etiqueta para subir los juegos que coinciden.</string>
+    <string name="sorted_hint">Ordenado por popularidad: primero los juegos más originales. Elige una etiqueta para subir los juegos que coinciden. Toca la chincheta para dejar un juego arriba.</string>
     <string name="sound">Sonido</string>
     <string name="st_captured">Capturas %d</string>
     <string name="st_cells">%d casillas</string>
@@ -415,6 +416,7 @@
     <string name="topic_mind">Intelecto</string>
     <string name="topic_puzzle">Acertijos</string>
     <string name="turn_of">Turno de %s</string>
+    <string name="unpin">Desfijar</string>
     <string name="update_ready">Se descargó una actualización.</string>
     <string name="verifying">Verificando el resultado con tu rival…</string>
     <string name="view_guide">Ver cómo se juega</string>

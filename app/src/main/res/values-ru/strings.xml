@@ -272,6 +272,7 @@
     <string name="perk_rooms_free">Бесплатные игры с друзьями по сети</string>
     <string name="perk_stats">Статистика побед / поражений / ничьих по каждой игре</string>
     <string name="perk_unlimited">Без алмазов: игра без ограничений, отметка не нужна</string>
+    <string name="pin">Закрепить</string>
     <string name="plan_active">Активно</string>
     <string name="plan_monthly">Plus (месяц)</string>
     <string name="plan_yearly">Pro (год)</string>
@@ -349,7 +350,7 @@
     <string name="side_x">X</string>
     <string name="side_yellow">Жёлтые</string>
     <string name="solo_play">Одиночная игра</string>
-    <string name="sorted_hint">По популярности: необычные игры сначала. Выберите тег, чтобы поднять подходящие игры наверх.</string>
+    <string name="sorted_hint">По популярности: необычные игры сначала. Выберите тег, чтобы поднять подходящие игры наверх. Нажмите на булавку, чтобы закрепить игру наверху.</string>
     <string name="sound">Звук</string>
     <string name="st_captured">Взято: %d</string>
     <string name="st_cells">%d клеток</string>
@@ -415,6 +416,7 @@
     <string name="topic_mind">Интеллект</string>
     <string name="topic_puzzle">Головоломки</string>
     <string name="turn_of">Ходит %s</string>
+    <string name="unpin">Открепить</string>
     <string name="update_ready">Обновление загружено.</string>
     <string name="verifying">Сверяем результат с соперником…</string>
     <string name="view_guide">Смотреть правила игры</string>

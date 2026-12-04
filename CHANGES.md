@@ -5,6 +5,7 @@
 * Bỏ "Chơi chung một máy" ở mọi game; cờ vây luôn 19x19 và bỏ nút Bỏ lượt (chỉ còn "Kết thúc ván" khi đối thủ bỏ lượt); Sudoku một chế độ, bỏ tim, hoàn tác, gợi ý, ghi chú màu đỏ.
 * Làm lại khối "Chơi với máy" / "Chơi với bạn bè".
 * Bỏ chế độ "Gần nhau" (Bluetooth / Wi-Fi): chơi với bạn bè chỉ còn qua internet bằng mã QR. App không còn xin quyền vị trí, Bluetooth hay "Thiết bị ở gần" (chính sách Minimum Scope Location của Google Play).
+* Trang "Xem thêm" của các mục Trí tuệ, Tính toán, Giải đố, Ghi nhớ: nút ghim ở mỗi game. Game đã ghim (bao nhiêu cũng được, miễn phí) lên đầu danh sách và đầu hàng thẻ của mục đó ở trang chủ.
 * Cửa hàng: luôn hiện giá (giá tham chiếu khi Play chưa trả giá), bỏ "Khôi phục giao dịch", gói tháng không còn quảng cáo.
 * Kinh tế: 1 ván miễn phí/game/ngày; thưởng điểm danh 30 ngày liên tục.
 * Bàn cờ và quân cờ tướng làm lại bằng gỗ theo ảnh tham khảo.

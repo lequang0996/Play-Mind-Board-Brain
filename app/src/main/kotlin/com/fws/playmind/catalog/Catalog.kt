@@ -168,8 +168,10 @@ object Catalog {
     /** Game của một chủ đề, xếp theo độ phổ biến tăng dần: game độc lạ lên trước. */
     fun byTopic(t: Topic) = games.filter { it.topic == t }.sortedWith(compareBy({ it.popularity }, { it.order }))
 
-    /** Như [byTopic], nhưng game có thẻ [tag] lên đầu (giữ thứ tự độ phổ biến trong mỗi nhóm). */
-    fun byTopicTagFirst(t: Topic, tag: Tag?) = byTopic(t).sortedBy { if (tag == null || tag in it.tags) 0 else 1 }
+    /** Đưa game đã ghim ([pins], theo thứ tự ghim) lên đầu, phần còn lại giữ nguyên thứ tự. Khi có [tag], game hợp thẻ vẫn đứng trước. */
+    fun pinnedFirst(list: List<GameInfo>, pins: List<String>, tag: Tag? = null) = list.sortedWith(
+        compareBy({ if (tag == null || tag in it.tags) 0 else 1 }, { pins.indexOf(it.id).let { i -> if (i < 0) Int.MAX_VALUE else i } }),
+    )
 
     /** Các thẻ có mặt trong chủ đề, theo thứ tự khai báo của [Tag]. */
     fun tagsOf(t: Topic): List<Tag> = byTopic(t).flatMap { it.tags }.toSet().sortedBy { it.ordinal }

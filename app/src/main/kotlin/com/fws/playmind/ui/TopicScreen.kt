@@ -24,6 +24,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -33,6 +35,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -47,6 +52,7 @@ import com.fws.playmind.catalog.Topic
  * Màn "Xem thêm" của một chủ đề: chỉ hiển thị game của chủ đề đó, xếp theo độ phổ biến tăng dần (game độc lạ lên trước,
  * [GameInfo.popularity]). Hàng thẻ ở trên (nội dung + thời lượng): chọn một thẻ thì game có thẻ đó lên đầu,
  * game còn lại mờ đi ở phía dưới; chạm lại thẻ đang chọn để bỏ chọn.
+ * Nút ghim ở mỗi hàng: game đã ghim lên đầu danh sách này và đầu hàng thẻ của chủ đề ở trang chủ (ghim bao nhiêu game cũng được).
  */
 @Composable
 fun TopicScreen(app: PlayMindApp, topic: Topic, onBack: () -> Unit, onOpenGame: (GameInfo) -> Unit) {
@@ -54,7 +60,8 @@ fun TopicScreen(app: PlayMindApp, topic: Topic, onBack: () -> Unit, onOpenGame: 
     @Suppress("UNUSED_VARIABLE") val keepRecomposing = wallet.diamonds
     var tagName by rememberSaveable(topic) { mutableStateOf<String?>(null) }
     val tag = tagName?.let { n -> Tag.entries.firstOrNull { it.name == n } }
-    val games = Catalog.byTopicTagFirst(topic, tag)
+    var pins by remember { mutableStateOf(app.prefs.pinned) }
+    val games = Catalog.pinnedFirst(Catalog.byTopic(topic), pins, tag)
 
     Column(Modifier.fillMaxSize()) {
         TopBar(stringResource(topic.title), onBack) { if (!app.wallet.noDiamonds()) DiamondChip(wallet.diamonds) }
@@ -70,7 +77,11 @@ fun TopicScreen(app: PlayMindApp, topic: Topic, onBack: () -> Unit, onOpenGame: 
                 TagChip(stringResource(R.string.tag_all), tag == null, topic) { tagName = null }
                 for (t in Catalog.tagsOf(topic)) TagChip(stringResource(t.label), tag == t, topic) { tagName = if (tag == t) null else t.name }
             }
-            games.forEachIndexed { i, g -> TopicRow(app, g, topic, i + 1, tag, onOpenGame) }
+            games.forEachIndexed { i, g ->
+                key(g.id) {
+                    TopicRow(app, g, topic, i + 1, tag, g.id in pins, { app.prefs.togglePin(g.id); pins = app.prefs.pinned }, onOpenGame)
+                }
+            }
             Spacer(Modifier.height(20.dp))
         }
     }
@@ -84,12 +95,12 @@ private fun TagChip(label: String, selected: Boolean, t: Topic, onClick: () -> U
         Modifier.clip(shape).background(if (selected) t.color.copy(alpha = .9f) else pm.surface)
             .border(1.dp, if (selected) t.color else t.color.copy(alpha = .35f), shape)
             .clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 7.dp),
-        style = MaterialTheme.typography.labelLarge, color = if (selected) androidx.compose.ui.graphics.Color.White else pm.ink,
+        style = MaterialTheme.typography.labelLarge, color = if (selected) Color.White else pm.ink,
     )
 }
 
 @Composable
-private fun TopicRow(app: PlayMindApp, g: GameInfo, t: Topic, rank: Int, tag: Tag?, onOpen: (GameInfo) -> Unit) {
+private fun TopicRow(app: PlayMindApp, g: GameInfo, t: Topic, rank: Int, tag: Tag?, pinned: Boolean, onPin: () -> Unit, onOpen: (GameInfo) -> Unit) {
     val shape = RoundedCornerShape(22.dp)
     val src = rememberPress()
     val free = app.wallet.freeLeft(g.id)
@@ -103,11 +114,14 @@ private fun TopicRow(app: PlayMindApp, g: GameInfo, t: Topic, rank: Int, tag: Ta
             contentAlignment = Alignment.Center,
         ) {
             GameArt(g.id, Modifier.size(84.dp))
-            // Số thứ tự: thứ hạng từ độc lạ đến phổ biến
+            // Số thứ tự trong danh sách (game đã ghim hiện biểu tượng ghim)
             Box(
-                Modifier.align(Alignment.TopStart).padding(8.dp).size(24.dp).clip(CircleShape).background(pm.surface).border(1.dp, t.color.copy(alpha = .6f), CircleShape),
+                Modifier.align(Alignment.TopStart).padding(8.dp).size(24.dp).clip(CircleShape).background(if (pinned) t.color else pm.surface).border(1.dp, t.color.copy(alpha = .6f), CircleShape),
                 contentAlignment = Alignment.Center,
-            ) { Text(rank.toString(), style = MaterialTheme.typography.labelMedium, color = t.tint()) }
+            ) {
+                if (pinned) Icon(Ic.PinOn, null, Modifier.size(14.dp), tint = Color.White)
+                else Text(rank.toString(), style = MaterialTheme.typography.labelMedium, color = t.tint())
+            }
         }
         Column(Modifier.weight(1f).padding(horizontal = 14.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(stringResource(g.name), style = MaterialTheme.typography.titleLarge, color = pm.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -124,6 +138,13 @@ private fun TopicRow(app: PlayMindApp, g: GameInfo, t: Topic, rank: Int, tag: Ta
                 else Pill(stringResource(R.string.cost_one_gem), color = pm.goldBright)
             }
         }
-        Icon(Ic.Chevron, null, Modifier.padding(end = 12.dp).size(18.dp), tint = pm.inkSoft)
+        // Nút ghim / bỏ ghim (chạm phần còn lại của hàng để mở game)
+        val desc = stringResource(if (pinned) R.string.unpin else R.string.pin)
+        Box(
+            Modifier.padding(end = 8.dp).size(44.dp).clip(CircleShape)
+                .background(if (pinned) t.color.copy(alpha = .16f) else Color.Transparent)
+                .clickable(onClickLabel = desc, onClick = onPin).semantics { contentDescription = desc },
+            contentAlignment = Alignment.Center,
+        ) { Icon(if (pinned) Ic.PinOn else Ic.Pin, null, Modifier.size(20.dp), tint = if (pinned) t.tint() else pm.inkSoft) }
     }
 }

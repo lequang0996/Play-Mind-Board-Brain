@@ -272,6 +272,7 @@
     <string name="perk_rooms_free">Chơi với bạn bè qua internet miễn phí</string>
     <string name="perk_stats">Thống kê thắng / thua / hòa từng game</string>
     <string name="perk_unlimited">Bỏ hẳn kim cương: chơi không giới hạn, không cần điểm danh</string>
+    <string name="pin">Ghim</string>
     <string name="plan_active">Đang dùng</string>
     <string name="plan_monthly">Plus (theo tháng)</string>
     <string name="plan_yearly">Pro (theo năm)</string>
@@ -349,7 +350,7 @@
     <string name="side_x">X</string>
     <string name="side_yellow">Vàng</string>
     <string name="solo_play">Chơi một mình</string>
-    <string name="sorted_hint">Xếp theo độ phổ biến: game độc lạ lên trước. Chọn thẻ để đưa game phù hợp lên đầu.</string>
+    <string name="sorted_hint">Xếp theo độ phổ biến: game độc lạ lên trước. Chọn thẻ để đưa game phù hợp lên đầu. Chạm biểu tượng ghim để giữ game ở đầu mục.</string>
     <string name="sound">Âm thanh</string>
     <string name="st_captured">Bắt %d quân</string>
     <string name="st_cells">%d ô</string>
@@ -415,6 +416,7 @@
     <string name="topic_mind">Trí tuệ</string>
     <string name="topic_puzzle">Giải đố</string>
     <string name="turn_of">Lượt của %s</string>
+    <string name="unpin">Bỏ ghim</string>
     <string name="update_ready">Đã tải xong bản cập nhật.</string>
     <string name="verifying">Đang đối chiếu kết quả với đối thủ…</string>
     <string name="view_guide">Xem hướng dẫn chơi</string>

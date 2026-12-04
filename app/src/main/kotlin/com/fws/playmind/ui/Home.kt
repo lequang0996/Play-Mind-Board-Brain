@@ -430,7 +430,8 @@ private fun FeaturedCard(t: Topic, game: GameInfo?, remaining: Int, onOpen: (Gam
 
 @Composable
 private fun TopicSection(app: PlayMindApp, t: Topic, onOpen: (GameInfo) -> Unit, onTopic: (Topic) -> Unit) {
-    val games = Catalog.byTopic(t)
+    val pins = app.prefs.pinned
+    val games = Catalog.pinnedFirst(Catalog.byTopic(t), pins)
     TopicFrame(t) {
         Row(Modifier.padding(start = 16.dp, end = 10.dp, top = 16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             val tile = RoundedCornerShape(13.dp)
@@ -464,7 +465,7 @@ private fun TopicSection(app: PlayMindApp, t: Topic, onOpen: (GameInfo) -> Unit,
                 Modifier.horizontalScroll(rememberScrollState()).padding(start = 14.dp, end = 14.dp, top = 14.dp, bottom = 18.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                for (g in games) GameTile(app, g, t, onOpen)
+                for (g in games) GameTile(app, g, t, onOpen, pinned = g.id in pins)
             }
         }
     }
@@ -612,7 +613,7 @@ internal fun gameTag(g: GameInfo): String? {
 }
 
 @Composable
-private fun GameTile(app: PlayMindApp, g: GameInfo, t: Topic, onOpen: (GameInfo) -> Unit) {
+private fun GameTile(app: PlayMindApp, g: GameInfo, t: Topic, onOpen: (GameInfo) -> Unit, pinned: Boolean = false) {
     val shape = RoundedCornerShape(22.dp)
     val free = app.wallet.freeLeft(g.id)
     val src = rememberPress()
@@ -628,6 +629,11 @@ private fun GameTile(app: PlayMindApp, g: GameInfo, t: Topic, onOpen: (GameInfo)
             if (g.optionKind == OptionKind.PLAYERS) Box(Modifier.align(Alignment.TopStart).padding(8.dp).clip(RoundedCornerShape(50)).background(pm.surface.copy(alpha = .92f))) {
                 MetaChip("${g.options.min()}–${g.options.max()}", pm.royal) { Icon(Ic.Users, null, Modifier.size(13.dp), tint = pm.royal.onLight(.2f)) }
             }
+            // game đã ghim ở trang "Xem thêm"
+            if (pinned) Box(
+                Modifier.align(Alignment.TopEnd).padding(8.dp).size(24.dp).clip(CircleShape).background(t.color).border(1.dp, Color.White.copy(alpha = .7f), CircleShape),
+                contentAlignment = Alignment.Center,
+            ) { Icon(Ic.PinOn, null, Modifier.size(14.dp), tint = Color.White) }
         }
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(stringResource(g.name), style = MaterialTheme.typography.titleLarge.copy(fontSize = 15.sp), color = pm.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)

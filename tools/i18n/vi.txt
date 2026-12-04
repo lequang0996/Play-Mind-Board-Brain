@@ -199,7 +199,7 @@ winner_is|%s thắng!
 menu|Menu
 other_apps|Ứng dụng khác của FWs Studio
 see_more_n|Xem thêm (%d)
-sorted_hint|Xếp theo độ phổ biến: game độc lạ lên trước. Chọn thẻ để đưa game phù hợp lên đầu.
+sorted_hint|Xếp theo độ phổ biến: game độc lạ lên trước. Chọn thẻ để đưa game phù hợp lên đầu. Chạm biểu tượng ghim để giữ game ở đầu mục.
 minutes_n|~%d phút
 internet_card_desc|Trao đổi mã phòng hoặc QR với bạn
 continue_label|Tiếp tục
@@ -363,6 +363,8 @@ search_results_n|%d kết quả
 search_none|Không tìm thấy game nào.
 favorite|Yêu thích
 favorites|Yêu thích
+pin|Ghim
+unpin|Bỏ ghim
 notice_fav_locked|Tính năng yêu thích mở khi có gói tháng hoặc gói năm.
 win_reward_n|Thắng cấp này: +%d kim cương
 bc_reveal|Xem X/O

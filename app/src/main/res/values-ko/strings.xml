@@ -272,6 +272,7 @@
     <string name="perk_rooms_free">친구와 온라인 대전 무료</string>
     <string name="perk_stats">게임별 승 / 패 / 무 통계</string>
     <string name="perk_unlimited">다이아몬드 없음: 무제한 플레이, 출석 불필요</string>
+    <string name="pin">고정</string>
     <string name="plan_active">이용 중</string>
     <string name="plan_monthly">Plus (월간)</string>
     <string name="plan_yearly">Pro (연간)</string>
@@ -349,7 +350,7 @@
     <string name="side_x">X</string>
     <string name="side_yellow">노랑</string>
     <string name="solo_play">혼자 하기</string>
-    <string name="sorted_hint">인기순: 독특한 게임이 먼저. 태그를 고르면 해당 게임이 위로 올라옵니다.</string>
+    <string name="sorted_hint">인기순: 독특한 게임이 먼저. 태그를 고르면 해당 게임이 위로 올라옵니다. 핀을 누르면 게임이 맨 위에 고정됩니다.</string>
     <string name="sound">사운드</string>
     <string name="st_captured">따낸 돌 %d</string>
     <string name="st_cells">%d칸</string>
@@ -415,6 +416,7 @@
     <string name="topic_mind">지력</string>
     <string name="topic_puzzle">퍼즐</string>
     <string name="turn_of">%s 차례</string>
+    <string name="unpin">고정 해제</string>
     <string name="update_ready">업데이트를 다운로드했습니다.</string>
     <string name="verifying">상대와 결과를 확인하는 중…</string>
     <string name="view_guide">게임 방법 보기</string>

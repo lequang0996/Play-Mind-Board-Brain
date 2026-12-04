@@ -71,6 +71,13 @@ class Prefs(ctx: Context) {
         set(v) = sp.edit().putString("favs", v.joinToString(",")).apply()
     fun toggleFavorite(id: String): Boolean { val f = favorites; favorites = if (id in f) f - id else f + id; return id !in f }
 
+    /** Game đã ghim lên đầu mục (trang "Xem thêm" và hàng thẻ của chủ đề ở trang chủ), theo thứ tự ghim; miễn phí, không giới hạn. */
+    var pinned: List<String>
+        get() = sp.getString("pins", "")!!.split(',').filter { it.isNotBlank() }.distinct()
+        set(v) = sp.edit().putString("pins", v.distinct().joinToString(",")).apply()
+    /** Ghim / bỏ ghim [id]; trả về true nếu sau đó game đang được ghim. */
+    fun togglePin(id: String): Boolean { val p = pinned; pinned = if (id in p) p - id else p + id; return id !in p }
+
     /** Đã xem hướng dẫn nhanh của Khối gỗ ghép chữ (tự mở ở lượt đầu tiên). */
     var wordsIntroSeen: Boolean
         get() = sp.getBoolean("wb_intro", false)

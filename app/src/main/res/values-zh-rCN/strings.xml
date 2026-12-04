@@ -272,6 +272,7 @@
     <string name="perk_rooms_free">与好友联网对战免费</string>
     <string name="perk_stats">每个游戏的胜 / 负 / 和统计</string>
     <string name="perk_unlimited">彻底取消钻石：无限畅玩，无需签到</string>
+    <string name="pin">置顶</string>
     <string name="plan_active">使用中</string>
     <string name="plan_monthly">Plus（月度）</string>
     <string name="plan_yearly">Pro（年度）</string>
@@ -349,7 +350,7 @@
     <string name="side_x">X</string>
     <string name="side_yellow">黄</string>
     <string name="solo_play">单人游戏</string>
-    <string name="sorted_hint">按热门程度排序：小众游戏在前。选择标签可把相关游戏排到最前。</string>
+    <string name="sorted_hint">按热门程度排序：小众游戏在前。选择标签可把相关游戏排到最前。点击图钉可将游戏固定在最前。</string>
     <string name="sound">声音</string>
     <string name="st_captured">提子 %d</string>
     <string name="st_cells">%d 格</string>
@@ -415,6 +416,7 @@
     <string name="topic_mind">智力</string>
     <string name="topic_puzzle">解谜</string>
     <string name="turn_of">轮到 %s</string>
+    <string name="unpin">取消置顶</string>
     <string name="update_ready">更新已下载。</string>
     <string name="verifying">正在与对手核对结果…</string>
     <string name="view_guide">查看玩法说明</string>

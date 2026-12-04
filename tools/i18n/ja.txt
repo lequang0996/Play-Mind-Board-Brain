@@ -199,7 +199,7 @@ winner_is|%sの勝ち！
 menu|メニュー
 other_apps|FWs Studio の他のアプリ
 see_more_n|もっと見る（%d）
-sorted_hint|人気順：珍しいゲームが先頭。タグを選ぶと該当ゲームが上に来ます。
+sorted_hint|人気順：珍しいゲームが先頭。タグを選ぶと該当ゲームが上に来ます。ピンをタップするとゲームを先頭に固定できます。
 minutes_n|約%d分
 internet_card_desc|ルームコードまたはQRを友達と交換
 continue_label|続ける
@@ -363,6 +363,8 @@ search_results_n|%d 件
 search_none|ゲームが見つかりません。
 favorite|お気に入り
 favorites|お気に入り
+pin|ピン留め
+unpin|ピン留めを外す
 notice_fav_locked|お気に入りは月額または年額プランで使えます。
 win_reward_n|このレベルに勝つと +%d ダイヤ
 bc_reveal|X/O を見る
