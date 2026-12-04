@@ -33,6 +33,10 @@
 #   A: nhận mạng theo gauge trước Pikafish 400 ván (không theo A/B nội bộ); B: engine "thầy" chấm điểm (label=fsf|pikafish, CHỜ người dùng quyết giấy phép);
 #   C: buckets=9 (đặc trưng theo ô tướng, kiểu HalfKP, huấn luyện phân rã); D: khai cuộc 2-15 nước ngẫu nhiên + 8% nước ngẫu nhiên trong 50 nửa nước đầu (eps).
 # Vòng 13c: chỉ C, cùng dữ liệu vòng 9 + 11 + 12, điểm do engine ta chấm (tách riêng tác dụng của C).
-train tag=xqnn-13c game=xiangqi games=0 nodes=0 shards=0 hidden=64 epochs=20 buckets=9 reuse=46948967194:xqnn-9,47038299270:xqnn-11,47121030161:xqnn-12
+# train tag=xqnn-13c game=xiangqi games=0 nodes=0 shards=0 hidden=64 epochs=20 buckets=9 reuse=46948967194:xqnn-9,47038299270:xqnn-11,47121030161:xqnn-12
+# xqnn-12 (4/12): val 0,0140; xqnn-13c: val 0,0135. g49 trước Pikafish 50k (408 ván): 7s 29,2%, 12 30,8%, 13c 27,0% -> không có ý nghĩa, giữ 7s.
 # Vòng 13b (khi người dùng đồng ý thầy): thêm 40 máy dữ liệu mới (D) + chấm lại toàn bộ bằng thầy, ví dụ:
 # train tag=xqnn-13b game=xiangqi games=700 nodes=8000 shards=40 hidden=64 epochs=20 buckets=9 selfnet=1 label=fsf lnodes=50000 lsample=0.6 reuse=46948967194:xqnn-9,47038299270:xqnn-11,47121030161:xqnn-12
+# 4/12 người dùng đồng ý dùng Fairy-Stockfish làm thầy, chạy vài vòng xem có tăng không. FSF 50k nút: 38% trước Pikafish 50k, thắng Siêu việt ta ~+100 Elo.
+# Vòng 14 (B riêng, phản hồi nhanh): không sinh mới; FSF chấm lại 50% thế của dữ liệu vòng 9 + 11 + 12 ở 50k nút; mạng 64 như 7s (buckets=1) để so thẳng.
+train tag=xqnn-14 game=xiangqi games=0 nodes=0 shards=0 hidden=64 epochs=20 buckets=1 label=fsf lnodes=50000 lsample=0.5 reuse=46948967194:xqnn-9,47038299270:xqnn-11,47121030161:xqnn-12
