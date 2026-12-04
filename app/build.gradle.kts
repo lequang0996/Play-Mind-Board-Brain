@@ -16,7 +16,7 @@ val ADMOB_TEST_PUBLISHER = "ca-app-pub-3940256099942544"
 
 android {
     namespace = "com.fws.playmind"
-    compileSdk = 36
+    compileSdk = 37   // Filament 1.81 yêu cầu biên dịch với API 37 (targetSdk vẫn 36)
     // NDK dùng để trích biểu tượng gỡ lỗi và strip thư viện native khi đóng gói (CI đặt ANDROID_NDK_VERSION theo NDK có sẵn trên máy)
     (System.getenv("ANDROID_NDK_VERSION") ?: findProperty("ndkVersion") as String?)?.let { ndkVersion = it }
 
