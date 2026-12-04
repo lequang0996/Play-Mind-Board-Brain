@@ -201,3 +201,8 @@ abstract class Board3DLogic : Camera3D() {
         const val TARGET_Y = -0.2f
     }
 }
+
+/** Ghi lỗi bàn 3D. Bản release xoá mọi Log.v/d/i/w/e (proguard), nên dùng Log.println để lỗi vẫn hiện trong logcat. */
+internal fun log3dError(msg: String, t: Throwable) {
+    android.util.Log.println(android.util.Log.ERROR, "PlayMind3D", msg + ": " + android.util.Log.getStackTraceString(t))
+}

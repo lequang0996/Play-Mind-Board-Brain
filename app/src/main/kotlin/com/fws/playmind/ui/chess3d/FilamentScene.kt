@@ -4,7 +4,6 @@ import android.annotation.SuppressLint
 import android.app.ActivityManager
 import android.content.Context
 import android.opengl.Matrix
-import android.util.Log
 import android.view.Choreographer
 import android.view.Surface
 import com.google.android.filament.Box
@@ -107,6 +106,7 @@ internal abstract class FilamentSceneView(ctx: Context, private val cam: Camera3
         val w = bmp.width; val h = bmp.height
         val levels = 32 - Integer.numberOfLeadingZeros(max(w, h))
         val tex = Texture.Builder().width(w).height(h).levels(levels).sampler(Texture.Sampler.SAMPLER_2D)
+            .usage(Texture.Usage.DEFAULT or Texture.Usage.GEN_MIPMAPPABLE)   // thiếu cờ này generateMipmaps lỗi
             .format(if (srgb) Texture.InternalFormat.SRGB8_A8 else Texture.InternalFormat.RGBA8).build(engine)
         val buf = ByteBuffer.allocateDirect(w * h * 4).order(ByteOrder.nativeOrder())
         bmp.copyPixelsToBuffer(buf); buf.flip()
@@ -192,9 +192,9 @@ internal abstract class FilamentSceneView(ctx: Context, private val cam: Camera3
                 val sm = buildMeshes()
                 val statics = sm.statics.map { it to convert(it.data, it.idOffset) }
                 val dyn = sm.dynamic.map { s -> s?.let { it to convert(it.data, it.idOffset) } }
-                post { if (res === r) runCatching { uploadMeshes(r, statics, dyn) }.onFailure { Log.e(TAG, "đưa lưới lên GPU lỗi", it) } }
+                post { if (res === r) runCatching { uploadMeshes(r, statics, dyn) }.onFailure { log3dError("đưa lưới lên GPU lỗi", it) } }
             } catch (t: Throwable) {
-                Log.e(TAG, "dựng lưới lỗi", t)
+                log3dError("dựng lưới lỗi", t)
             }
         }, "PlayMind3D-mesh").start()
     }
@@ -215,7 +215,7 @@ internal abstract class FilamentSceneView(ctx: Context, private val cam: Camera3
             r.swapChain?.let { e.destroySwapChain(it) }
             e.destroyRenderer(r.renderer); e.destroyView(r.view); e.destroyScene(r.scene)
             e.destroyCameraComponent(r.camEntity); EntityManager.get().destroy(r.camEntity)
-        }.onFailure { Log.e(TAG, "dọn Filament lỗi", it) }
+        }.onFailure { log3dError("dọn Filament lỗi", it) }
         runCatching { e.destroy() }
     }
 
@@ -415,7 +415,7 @@ internal abstract class FilamentSceneView(ctx: Context, private val cam: Camera3
                 dirty = false
             }
         } catch (t: Throwable) {
-            Log.e(TAG, "khung Filament lỗi", t)
+            log3dError("khung Filament lỗi", t)
             running = false
         }
     }

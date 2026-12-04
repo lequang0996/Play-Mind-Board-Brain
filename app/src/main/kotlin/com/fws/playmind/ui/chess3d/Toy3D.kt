@@ -3,7 +3,6 @@ package com.fws.playmind.ui.chess3d
 import android.annotation.SuppressLint
 import android.content.Context
 import android.os.SystemClock
-import android.util.Log
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -314,7 +313,7 @@ internal fun <V : FilamentSceneView> Toy3DHost(
     val ctx = LocalContext.current
     val view = remember {
         if (!supported(ctx)) null
-        else runCatching { make(ctx).also { it.setup() } }.onFailure { Log.e("PlayMind3D", "Filament lỗi", it) }.getOrNull()
+        else runCatching { make(ctx).also { it.setup() } }.onFailure { log3dError("Filament lỗi", it) }.getOrNull()
     }
     if (view == null) { fallback(); return }
     AndroidView(factory = { view }, modifier = modifier, update = {
