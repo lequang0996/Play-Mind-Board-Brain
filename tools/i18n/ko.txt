@@ -472,4 +472,5 @@ sd_hint|힌트
 sd_hints_plan|힌트: 월간 플랜은 매일 문제당 5회, 연간 플랜은 10회.
 notice_sd_hints_locked|스도쿠 힌트는 플랜 혜택입니다: 월간 플랜 문제당 5회, 연간 플랜 10회.
 notice_sd_no_hints|오늘 문제의 힌트를 모두 사용했습니다.
-perk_sd_hints|스도쿠: 매일 문제당 힌트 %d회
+perk_hints_monthly|퍼즐 게임 힌트 제공
+perk_hints_yearly|퍼즐 게임 힌트가 월간 플랜보다 많음

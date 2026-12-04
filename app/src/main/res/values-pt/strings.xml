@@ -270,9 +270,10 @@
     <string name="perk_checkin4">Mais de 30 dias de check-in seguido: +4 diamantes cada vez (normalmente +2)</string>
     <string name="perk_favorites">Fixe seus jogos favoritos na tela inicial</string>
     <string name="perk_free3">3 partidas grátis por jogo por dia</string>
+    <string name="perk_hints_monthly">Dicas nos jogos de quebra-cabeça</string>
+    <string name="perk_hints_yearly">Mais dicas que o plano mensal nos jogos de quebra-cabeça</string>
     <string name="perk_no_ads">Sem nenhum anúncio</string>
     <string name="perk_rooms_free">Partidas grátis com amigos (online)</string>
-    <string name="perk_sd_hints">Sudoku: %d dicas por sudoku diário</string>
     <string name="perk_stats">Estatísticas de vitórias / derrotas / empates por jogo</string>
     <string name="perk_unlimited">Sem diamantes: jogo ilimitado, sem check-in</string>
     <string name="pin">Fixar</string>

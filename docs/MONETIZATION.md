@@ -15,8 +15,10 @@
 | Yêu thích (ghim game lên trang chủ, mục Yêu thích trong menu) | khóa | **có** | **có** |
 | Thống kê (thắng / thua / hòa, tỉ lệ thắng, chuỗi thắng, cấp đã mở từng game; mục Thống kê trong menu) | khóa | **có** | **có** |
 | Gợi ý Sudoku (mỗi đề hằng ngày; nút Gợi ý trong màn chơi, `Catalog.SUDOKU_HINTS_*`) | khóa (bấm thì mời mua gói) | **5** | **10** |
+| Gợi ý Ma phương 7×7 (mỗi ngày, `Catalog.MAGIC_HINTS_*`) | khóa | **10** | **20** |
+| Gợi ý Khối gỗ ghép chữ (mỗi lượt, `WordBlocks.HINTS_YEARLY`) | không | không | **2** |
 
-Cửa hàng liệt kê đủ các quyền lợi trên ở thẻ từng gói (3/12/2026). Gói miễn phí bấm Yêu thích / Thống kê thì hiện lời mời mua gói.
+Cửa hàng liệt kê đủ các quyền lợi trên ở thẻ từng gói (3/12/2026). Gợi ý ghi chung một dòng cho mọi game giải đố (gói tháng "Có gợi ý…", gói năm "Nhiều gợi ý hơn gói tháng…", 4/12/2026), không liệt kê từng game. Gói miễn phí bấm Yêu thích / Thống kê thì hiện lời mời mua gói.
 
 App có 3 loại quảng cáo: biểu ngữ (`ADMOB_BANNER`), mở app (`ADMOB_APP_OPEN`) và có thưởng (`ADMOB_REWARDED`, thêm 2/12/2026). Quảng cáo có thưởng do người dùng tự bấm ở trang chủ: mỗi lần xem xong +1 kim cương, tối đa 5 lần mỗi ngày, sang ngày mới lúc 0 giờ theo giờ máy (`WalletRepo.adsLeftToday`, `rewardAd`; dùng thời gian tin cậy như điểm danh). Không có quảng cáo xen kẽ.
 

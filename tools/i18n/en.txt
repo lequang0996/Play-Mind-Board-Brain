@@ -472,4 +472,5 @@ sd_hint|Hint
 sd_hints_plan|Hints: 5 per daily puzzle with the monthly plan, 10 with the yearly plan.
 notice_sd_hints_locked|Sudoku hints come with a plan: 5 per daily puzzle with the monthly plan, 10 with the yearly plan.
 notice_sd_no_hints|You have used all hints for today's puzzle.
-perk_sd_hints|Sudoku: %d hints per daily puzzle
+perk_hints_monthly|Hints in puzzle games
+perk_hints_yearly|More hints than the monthly plan in puzzle games

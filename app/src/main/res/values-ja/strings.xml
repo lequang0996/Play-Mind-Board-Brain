@@ -270,9 +270,10 @@
     <string name="perk_checkin4">30日超の連続チェックイン: 毎回+4ダイヤ（通常+2）</string>
     <string name="perk_favorites">お気に入りのゲームをホームに固定</string>
     <string name="perk_free3">各ゲーム1日3回まで無料</string>
+    <string name="perk_hints_monthly">パズルゲームでヒントが使える</string>
+    <string name="perk_hints_yearly">パズルゲームのヒントが月額プランより多い</string>
     <string name="perk_no_ads">広告なし</string>
     <string name="perk_rooms_free">友だちとのオンライン対戦が無料</string>
-    <string name="perk_sd_hints">数独：毎日の問題ごとにヒント%d回</string>
     <string name="perk_stats">ゲームごとの勝ち・負け・引き分け統計</string>
     <string name="perk_unlimited">ダイヤ廃止：無制限にプレイ、チェックイン不要</string>
     <string name="pin">ピン留め</string>

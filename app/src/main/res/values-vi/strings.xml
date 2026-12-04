@@ -270,9 +270,10 @@
     <string name="perk_checkin4">Điểm danh liên tục trên 30 ngày: +4 kim cương mỗi lần (thường +2)</string>
     <string name="perk_favorites">Ghim game yêu thích lên trang chủ</string>
     <string name="perk_free3">3 ván miễn phí mỗi game mỗi ngày</string>
+    <string name="perk_hints_monthly">Có gợi ý trong các game giải đố</string>
+    <string name="perk_hints_yearly">Nhiều gợi ý hơn gói tháng trong các game giải đố</string>
     <string name="perk_no_ads">Không còn quảng cáo</string>
     <string name="perk_rooms_free">Chơi với bạn bè qua internet miễn phí</string>
-    <string name="perk_sd_hints">Sudoku: %d gợi ý mỗi đề hằng ngày</string>
     <string name="perk_stats">Thống kê thắng / thua / hòa từng game</string>
     <string name="perk_unlimited">Bỏ hẳn kim cương: chơi không giới hạn, không cần điểm danh</string>
     <string name="pin">Ghim</string>

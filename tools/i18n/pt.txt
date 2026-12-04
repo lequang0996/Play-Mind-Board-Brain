@@ -472,4 +472,5 @@ sd_hint|Dica
 sd_hints_plan|Dicas: 5 por sudoku diário no plano mensal, 10 no anual.
 notice_sd_hints_locked|As dicas de Sudoku vêm com um plano: 5 por sudoku diário no plano mensal, 10 no anual.
 notice_sd_no_hints|Você já usou todas as dicas do sudoku de hoje.
-perk_sd_hints|Sudoku: %d dicas por sudoku diário
+perk_hints_monthly|Dicas nos jogos de quebra-cabeça
+perk_hints_yearly|Mais dicas que o plano mensal nos jogos de quebra-cabeça

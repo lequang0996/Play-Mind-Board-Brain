@@ -472,4 +472,5 @@ sd_hint|提示
 sd_hints_plan|提示：月度套餐每道每日题 5 次，年度套餐 10 次。
 notice_sd_hints_locked|数独提示为订阅权益：月度套餐每题 5 次，年度套餐 10 次。
 notice_sd_no_hints|今天这道题的提示已用完。
-perk_sd_hints|数独：每道每日题 %d 次提示
+perk_hints_monthly|益智解谜游戏可用提示
+perk_hints_yearly|益智解谜游戏提示比月度套餐更多

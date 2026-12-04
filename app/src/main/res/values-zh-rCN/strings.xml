@@ -270,9 +270,10 @@
     <string name="perk_checkin4">连续签到超过 30 天：每次 +4 钻石（普通 +2）</string>
     <string name="perk_favorites">将收藏的游戏固定在首页</string>
     <string name="perk_free3">每个游戏每天 3 次免费游戏</string>
+    <string name="perk_hints_monthly">益智解谜游戏可用提示</string>
+    <string name="perk_hints_yearly">益智解谜游戏提示比月度套餐更多</string>
     <string name="perk_no_ads">完全无广告</string>
     <string name="perk_rooms_free">与好友联网对战免费</string>
-    <string name="perk_sd_hints">数独：每道每日题 %d 次提示</string>
     <string name="perk_stats">每个游戏的胜 / 负 / 和统计</string>
     <string name="perk_unlimited">彻底取消钻石：无限畅玩，无需签到</string>
     <string name="pin">置顶</string>

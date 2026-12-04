@@ -271,9 +271,10 @@
     <string name="perk_checkin4">Check-in streak over 30 days: +4 diamonds each time (normally +2)</string>
     <string name="perk_favorites">Pin favourite games to the home screen</string>
     <string name="perk_free3">3 free plays per game every day</string>
+    <string name="perk_hints_monthly">Hints in puzzle games</string>
+    <string name="perk_hints_yearly">More hints than the monthly plan in puzzle games</string>
     <string name="perk_no_ads">No ads at all</string>
     <string name="perk_rooms_free">Free games with friends (online)</string>
-    <string name="perk_sd_hints">Sudoku: %d hints per daily puzzle</string>
     <string name="perk_stats">Win / loss / draw statistics for every game</string>
     <string name="perk_unlimited">No more diamonds: unlimited play, no check-in needed</string>
     <string name="pin">Pin</string>

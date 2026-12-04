@@ -472,4 +472,5 @@ sd_hint|Gợi ý
 sd_hints_plan|Gợi ý: gói tháng 5 lần mỗi đề, gói năm 10 lần mỗi đề.
 notice_sd_hints_locked|Gợi ý Sudoku dành cho gói đăng ký: gói tháng 5 gợi ý mỗi đề, gói năm 10 gợi ý mỗi đề.
 notice_sd_no_hints|Bạn đã dùng hết gợi ý của đề hôm nay.
-perk_sd_hints|Sudoku: %d gợi ý mỗi đề hằng ngày
+perk_hints_monthly|Có gợi ý trong các game giải đố
+perk_hints_yearly|Nhiều gợi ý hơn gói tháng trong các game giải đố

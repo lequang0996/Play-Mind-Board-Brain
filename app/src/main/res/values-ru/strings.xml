@@ -270,9 +270,10 @@
     <string name="perk_checkin4">Отметки подряд дольше 30 дней: +4 алмаза за раз (обычно +2)</string>
     <string name="perk_favorites">Избранные игры на главном экране</string>
     <string name="perk_free3">3 бесплатные партии в день в каждой игре</string>
+    <string name="perk_hints_monthly">Подсказки в играх-головоломках</string>
+    <string name="perk_hints_yearly">Больше подсказок в головоломках, чем в месячном плане</string>
     <string name="perk_no_ads">Никакой рекламы</string>
     <string name="perk_rooms_free">Бесплатные игры с друзьями по сети</string>
-    <string name="perk_sd_hints">Судоку: %d подсказок на ежедневную задачу</string>
     <string name="perk_stats">Статистика побед / поражений / ничьих по каждой игре</string>
     <string name="perk_unlimited">Без алмазов: игра без ограничений, отметка не нужна</string>
     <string name="pin">Закрепить</string>

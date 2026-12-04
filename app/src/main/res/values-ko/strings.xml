@@ -270,9 +270,10 @@
     <string name="perk_checkin4">30일 넘게 연속 출석: 매번 다이아 +4 (기본 +2)</string>
     <string name="perk_favorites">좋아하는 게임을 홈에 고정</string>
     <string name="perk_free3">게임마다 하루 3회 무료</string>
+    <string name="perk_hints_monthly">퍼즐 게임 힌트 제공</string>
+    <string name="perk_hints_yearly">퍼즐 게임 힌트가 월간 플랜보다 많음</string>
     <string name="perk_no_ads">광고 없음</string>
     <string name="perk_rooms_free">친구와 온라인 대전 무료</string>
-    <string name="perk_sd_hints">스도쿠: 매일 문제당 힌트 %d회</string>
     <string name="perk_stats">게임별 승 / 패 / 무 통계</string>
     <string name="perk_unlimited">다이아몬드 없음: 무제한 플레이, 출석 불필요</string>
     <string name="pin">고정</string>

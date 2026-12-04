@@ -131,7 +131,7 @@ fun ShopScreen(app: PlayMindApp, onBack: () -> Unit) {
                 listOf(
                     stringResource(R.string.perk_no_ads), stringResource(R.string.perk_free3), stringResource(R.string.perk_rooms_free),
                     stringResource(R.string.perk_checkin4), stringResource(R.string.perk_favorites), stringResource(R.string.perk_stats),
-                    stringResource(R.string.perk_sd_hints, com.fws.playmind.catalog.Catalog.SUDOKU_HINTS_MONTHLY),
+                    stringResource(R.string.perk_hints_monthly),
                 ),
                 plan == Plan.MONTHLY, false, ready(BillingManager.SUB_MONTHLY),
             ) { billing.buy(activity, BillingManager.SUB_MONTHLY) }
@@ -140,7 +140,7 @@ fun ShopScreen(app: PlayMindApp, onBack: () -> Unit) {
                 listOf(
                     stringResource(R.string.perk_no_ads), stringResource(R.string.perk_unlimited), stringResource(R.string.perk_all_levels),
                     stringResource(R.string.perk_rooms_free), stringResource(R.string.perk_favorites), stringResource(R.string.perk_stats),
-                    stringResource(R.string.perk_sd_hints, com.fws.playmind.catalog.Catalog.SUDOKU_HINTS_YEARLY),
+                    stringResource(R.string.perk_hints_yearly),
                 ),
                 plan == Plan.YEARLY, true, ready(BillingManager.SUB_YEARLY),
             ) { billing.buy(activity, BillingManager.SUB_YEARLY) }

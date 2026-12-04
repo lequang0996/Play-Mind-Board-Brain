@@ -472,4 +472,5 @@ sd_hint|Pista
 sd_hints_plan|Pistas: 5 por sudoku diario con el plan mensual, 10 con el anual.
 notice_sd_hints_locked|Las pistas de Sudoku vienen con un plan: 5 por sudoku diario con el plan mensual, 10 con el anual.
 notice_sd_no_hints|Ya usaste todas las pistas del sudoku de hoy.
-perk_sd_hints|Sudoku: %d pistas por sudoku diario
+perk_hints_monthly|Pistas en los juegos de puzle
+perk_hints_yearly|Más pistas que el plan mensual en los juegos de puzle
