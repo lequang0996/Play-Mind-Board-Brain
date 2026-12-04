@@ -9,6 +9,7 @@
 * Khối gỗ ghép chữ chuyển từ mục Trí tuệ sang mục Giải đố.
 * Sudoku có nút Gợi ý: gói tháng 5 gợi ý, gói năm 10 gợi ý cho mỗi đề hằng ngày; chưa có gói thì nút hiện khóa.
 * Trang "Xem thêm" sắp lại thứ tự game độc lạ lên trước. Mục Trí tuệ: Cờ cối xay, Wall Go, Quoridor, Lãnh địa đồng cỏ, Cờ caro, Cờ tướng, Cờ vua, Cờ vây. Cờ cối xay ghi ~5 phút.
+* Cờ vua có **bàn 3D** cho gói Plus và Pro: quân ngọc trai và sơn mài đen viền vàng, bàn sơn mài đen viền vàng, ô cẩm thạch, ánh nến; kéo để xoay bàn, quân trượt / nhảy khi đi. Bật ở sảnh cờ vua (có xem trước) hoặc nút khối lập phương trong ván.
 * Luật độ tuổi trên cửa hàng ứng dụng (California, Brazil, Texas...): app hỏi Google Play khoảng tuổi người dùng (Play Age Signals). Dưới 13 tuổi chỉ hiện quảng cáo mức G dành cho trẻ em, 13-17 tuổi mức PG, còn lại tối đa mức T. Không có tín hiệu thì app chạy như cũ.
 * Cửa hàng: luôn hiện giá (giá tham chiếu khi Play chưa trả giá), bỏ "Khôi phục giao dịch", gói tháng không còn quảng cáo.
 * Kinh tế: 1 ván miễn phí/game/ngày; thưởng điểm danh 30 ngày liên tục.

@@ -25,6 +25,9 @@
     <string name="bill_ok_plan">プランが有効になりました。ご支援ありがとうございます！</string>
     <string name="bill_ok_title">購入完了</string>
     <string name="bill_pending">お支払いは保留中です。確認され次第、特典が反映されます。</string>
+    <string name="board_3d">3Dボード</string>
+    <string name="board_3d_desc">真珠色と黒漆に金の縁取りの駒。ドラッグで回転。</string>
+    <string name="board_3d_plan">PlusとProで利用できます。上でプレビュー。</string>
     <string name="bot_level">コンピューターのレベル</string>
     <string name="cancel">キャンセル</string>
     <string name="caro_hint">ドラッグで移動 · ピンチで拡大縮小</string>
@@ -241,6 +244,7 @@
     <string name="music">BGM</string>
     <string name="n_players">%d人</string>
     <string name="nickname">ニックネーム</string>
+    <string name="notice_3d_locked">3Dボードは月額または年額プランで使えます。</string>
     <string name="notice_bad_code">このコードは無効です。確認してもう一度お試しください。</string>
     <string name="notice_conn_failed">接続できませんでした。ネットワークを確認して再試行してください。</string>
     <string name="notice_conn_lost">接続が切れました。ゲームは終了しました。</string>
@@ -267,6 +271,7 @@
     <string name="per_month">/ 月</string>
     <string name="per_year">/ 年</string>
     <string name="perk_all_levels">コンピューターの全レベルを解放</string>
+    <string name="perk_board3d">3Dチェス盤</string>
     <string name="perk_checkin4">30日超の連続チェックイン: 毎回+4ダイヤ（通常+2）</string>
     <string name="perk_favorites">お気に入りのゲームをホームに固定</string>
     <string name="perk_free3">各ゲーム1日3回まで無料</string>

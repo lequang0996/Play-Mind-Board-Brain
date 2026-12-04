@@ -474,3 +474,8 @@ notice_sd_hints_locked|数独提示为订阅权益：月度套餐每题 5 次，
 notice_sd_no_hints|今天这道题的提示已用完。
 perk_hints_monthly|益智解谜游戏可用提示
 perk_hints_yearly|益智解谜游戏提示比月度套餐更多
+board_3d|3D 棋盘
+board_3d_desc|珍珠白与黑漆金边棋子。拖动旋转。
+board_3d_plan|包含在 Plus 和 Pro 中。上方可预览。
+notice_3d_locked|3D 棋盘需要月度或年度方案。
+perk_board3d|3D 国际象棋棋盘

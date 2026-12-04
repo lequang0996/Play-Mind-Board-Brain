@@ -61,6 +61,7 @@ import com.fws.playmind.core.MorrisGame
 import com.fws.playmind.match.Mode
 import com.fws.playmind.match.Opp
 import com.fws.playmind.match.Phase
+import com.fws.playmind.match.Notice
 import com.fws.playmind.match.SessionViewModel
 
 /** Tên màu/phe của ghế [seat] (0 và 1 lấy từ danh mục game, 2 và 3 là xanh lá / vàng). */
@@ -223,9 +224,15 @@ fun GameScreen(app: PlayMindApp, vm: SessionViewModel, info: GameInfo, onExit: (
     val myTurn = !over && g.turn == bottomSeat
     val oppTurn = !over && g.turn == topSeat
     val inCheck = !over && g.inCheck()
+    var board3d by remember { mutableStateOf(app.prefs.chess3d) }
 
     Column(Modifier.fillMaxSize()) {
         TopBar(stringResource(info.name), { if (over) onExit() else confirmLeave = true }) {
+            // cờ vua: đổi bàn 2D / 3D ngay trong ván (3D cần gói tháng / năm)
+            if (info.id == "chess") PmIconButton(Ic.Cube, stringResource(R.string.board_3d), {
+                if (app.wallet.currentPlan() == com.fws.playmind.data.Plan.NONE) vm.notice = Notice.BOARD3D_LOCKED
+                else { app.prefs.chess3d = !board3d; board3d = !board3d }
+            }, tint = if (board3d && app.wallet.currentPlan() != com.fws.playmind.data.Plan.NONE) pm.gold else pm.inkSoft)
             if (!over) PmIconButton(Ic.Flag, stringResource(R.string.resign), { confirmResign = true })
         }
         val table = info.id == "hilo"     // Công thức cao thấp tự vẽ cả bàn (ghế, bài, pot, đồng hồ)
@@ -239,7 +246,7 @@ fun GameScreen(app: PlayMindApp, vm: SessionViewModel, info: GameInfo, onExit: (
         )
         Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), contentAlignment = Alignment.Center) {
             when (info.id) {
-                "chess" -> ChessBoardView(vm)
+                "chess" -> if (board3d && chess3dOn(app)) Chess3DGameView(vm) else ChessBoardView(vm)
                 "xiangqi" -> XiangqiBoardView(vm)
                 "go" -> GoBoardView(vm)
                 "quoridor" -> QuoridorBoardView(vm)

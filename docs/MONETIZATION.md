@@ -14,6 +14,7 @@
 | Điểm danh liên tục > 30 ngày | +2 mỗi lần | **+4** mỗi lần | (không điểm danh) |
 | Yêu thích (ghim game lên trang chủ, mục Yêu thích trong menu) | khóa | **có** | **có** |
 | Thống kê (thắng / thua / hòa, tỉ lệ thắng, chuỗi thắng, cấp đã mở từng game; mục Thống kê trong menu) | khóa | **có** | **có** |
+| Bàn cờ vua 3D (xem trước ở sảnh cờ vua; bật ở sảnh hoặc nút trong ván) | khóa | **có** | **có** |
 | Gợi ý Sudoku (mỗi đề hằng ngày; nút Gợi ý trong màn chơi, `Catalog.SUDOKU_HINTS_*`) | khóa (bấm thì mời mua gói) | **5** | **10** |
 | Gợi ý Ma phương 7×7 (mỗi ngày, `Catalog.MAGIC_HINTS_*`) | khóa | **10** | **20** |
 | Gợi ý Khối gỗ ghép chữ (mỗi lượt, `WordBlocks.HINTS_YEARLY`) | không | không | **2** |

@@ -108,6 +108,11 @@ class Prefs(ctx: Context) {
         get() = sp.getLong("last_ad_at", 0L)
         set(v) = sp.edit().putLong("last_ad_at", v).apply()
 
+    /** Bàn cờ vua 3D (chỉ có tác dụng khi có gói tháng / năm). */
+    var chess3d: Boolean
+        get() = sp.getBoolean("chess3d", true)
+        set(v) = sp.edit().putBoolean("chess3d", v).apply()
+
     /** Nhóm tuổi lần gần nhất Play Age Signals trả về (lưu lại để cấu hình quảng cáo ngay khi mở app). */
     var ageBand: com.fws.playmind.ads.AgeBand
         get() = runCatching { com.fws.playmind.ads.AgeBand.valueOf(sp.getString("age_band", "UNKNOWN")!!) }.getOrDefault(com.fws.playmind.ads.AgeBand.UNKNOWN)

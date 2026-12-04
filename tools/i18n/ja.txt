@@ -474,3 +474,8 @@ notice_sd_hints_locked|数独のヒントはプラン特典です：月額プラ
 notice_sd_no_hints|今日の問題のヒントをすべて使いました。
 perk_hints_monthly|パズルゲームでヒントが使える
 perk_hints_yearly|パズルゲームのヒントが月額プランより多い
+board_3d|3Dボード
+board_3d_desc|真珠色と黒漆に金の縁取りの駒。ドラッグで回転。
+board_3d_plan|PlusとProで利用できます。上でプレビュー。
+notice_3d_locked|3Dボードは月額または年額プランで使えます。
+perk_board3d|3Dチェス盤

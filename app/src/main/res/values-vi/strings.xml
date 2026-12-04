@@ -25,6 +25,9 @@
     <string name="bill_ok_plan">Gói của bạn đã được kích hoạt. Cảm ơn bạn đã ủng hộ!</string>
     <string name="bill_ok_title">Giao dịch thành công</string>
     <string name="bill_pending">Thanh toán của bạn đang chờ xử lý. Quyền lợi sẽ được cộng ngay khi được xác nhận.</string>
+    <string name="board_3d">Bàn cờ 3D</string>
+    <string name="board_3d_desc">Quân ngọc trai và sơn mài viền vàng. Kéo để xoay bàn.</string>
+    <string name="board_3d_plan">Có trong gói Plus và Pro. Xem trước ở trên.</string>
     <string name="bot_level">Cấp độ máy</string>
     <string name="cancel">Hủy</string>
     <string name="caro_hint">Kéo để di chuyển · chụm để thu phóng</string>
@@ -241,6 +244,7 @@
     <string name="music">Nhạc nền</string>
     <string name="n_players">%d người</string>
     <string name="nickname">Biệt danh</string>
+    <string name="notice_3d_locked">Bàn cờ 3D dành cho gói tháng hoặc gói năm.</string>
     <string name="notice_bad_code">Mã không hợp lệ. Hãy kiểm tra rồi thử lại.</string>
     <string name="notice_conn_failed">Không thể kết nối. Hãy kiểm tra mạng rồi thử lại.</string>
     <string name="notice_conn_lost">Mất kết nối. Ván đấu đã kết thúc.</string>
@@ -267,6 +271,7 @@
     <string name="per_month">/ tháng</string>
     <string name="per_year">/ năm</string>
     <string name="perk_all_levels">Mở khóa ngay mọi cấp độ máy</string>
+    <string name="perk_board3d">Bàn cờ vua 3D</string>
     <string name="perk_checkin4">Điểm danh liên tục trên 30 ngày: +4 kim cương mỗi lần (thường +2)</string>
     <string name="perk_favorites">Ghim game yêu thích lên trang chủ</string>
     <string name="perk_free3">3 ván miễn phí mỗi game mỗi ngày</string>

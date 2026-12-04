@@ -25,6 +25,9 @@
     <string name="bill_ok_plan">Tu plan ya está activo. ¡Gracias por tu apoyo!</string>
     <string name="bill_ok_title">Compra completada</string>
     <string name="bill_pending">Tu pago está pendiente. Recibirás la recompensa en cuanto se confirme.</string>
+    <string name="board_3d">Tablero 3D</string>
+    <string name="board_3d_desc">Piezas de nácar y laca negra con ribetes dorados. Arrastra para girar.</string>
+    <string name="board_3d_plan">Incluido en Plus y Pro. Vista previa arriba.</string>
     <string name="bot_level">Nivel de la máquina</string>
     <string name="cancel">Cancelar</string>
     <string name="caro_hint">Arrastra para mover · pellizca para zoom</string>
@@ -241,6 +244,7 @@
     <string name="music">Música de fondo</string>
     <string name="n_players">%d jugadores</string>
     <string name="nickname">Apodo</string>
+    <string name="notice_3d_locked">El tablero 3D viene con el plan mensual o anual.</string>
     <string name="notice_bad_code">Ese código no es válido. Compruébalo e inténtalo de nuevo.</string>
     <string name="notice_conn_failed">No se pudo conectar. Revisa tu red e inténtalo de nuevo.</string>
     <string name="notice_conn_lost">Se perdió la conexión. La partida terminó.</string>
@@ -267,6 +271,7 @@
     <string name="per_month">/ mes</string>
     <string name="per_year">/ año</string>
     <string name="perk_all_levels">Todos los niveles de la máquina desbloqueados</string>
+    <string name="perk_board3d">Tablero de ajedrez 3D</string>
     <string name="perk_checkin4">Racha de más de 30 días: +4 diamantes cada vez (normalmente +2)</string>
     <string name="perk_favorites">Fija tus juegos favoritos en la pantalla de inicio</string>
     <string name="perk_free3">3 partidas gratis por juego al día</string>

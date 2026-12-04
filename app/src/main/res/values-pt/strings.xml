@@ -25,6 +25,9 @@
     <string name="bill_ok_plan">Seu plano já está ativo. Obrigado pelo apoio!</string>
     <string name="bill_ok_title">Compra concluída</string>
     <string name="bill_pending">Seu pagamento está pendente. O benefício chegará assim que for confirmado.</string>
+    <string name="board_3d">Tabuleiro 3D</string>
+    <string name="board_3d_desc">Peças de pérola e laca preta com detalhes dourados. Arraste para girar.</string>
+    <string name="board_3d_plan">Incluído no Plus e no Pro. Prévia acima.</string>
     <string name="bot_level">Nível da máquina</string>
     <string name="cancel">Cancelar</string>
     <string name="caro_hint">Arraste para mover · pinça para zoom</string>
@@ -241,6 +244,7 @@
     <string name="music">Música de fundo</string>
     <string name="n_players">%d jogadores</string>
     <string name="nickname">Apelido</string>
+    <string name="notice_3d_locked">O tabuleiro 3D vem com o plano mensal ou anual.</string>
     <string name="notice_bad_code">Esse código não é válido. Confira e tente novamente.</string>
     <string name="notice_conn_failed">Não foi possível conectar. Verifique sua rede e tente novamente.</string>
     <string name="notice_conn_lost">A conexão foi perdida. A partida terminou.</string>
@@ -267,6 +271,7 @@
     <string name="per_month">/ mês</string>
     <string name="per_year">/ ano</string>
     <string name="perk_all_levels">Todos os níveis da máquina desbloqueados</string>
+    <string name="perk_board3d">Tabuleiro de xadrez 3D</string>
     <string name="perk_checkin4">Mais de 30 dias de check-in seguido: +4 diamantes cada vez (normalmente +2)</string>
     <string name="perk_favorites">Fixe seus jogos favoritos na tela inicial</string>
     <string name="perk_free3">3 partidas grátis por jogo por dia</string>

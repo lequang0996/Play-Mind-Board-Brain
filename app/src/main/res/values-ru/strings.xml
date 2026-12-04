@@ -25,6 +25,9 @@
     <string name="bill_ok_plan">План активирован. Спасибо за поддержку!</string>
     <string name="bill_ok_title">Покупка завершена</string>
     <string name="bill_pending">Платёж в обработке. Награда придёт сразу после подтверждения.</string>
+    <string name="board_3d">3D-доска</string>
+    <string name="board_3d_desc">Фигуры из перламутра и чёрного лака с золотой отделкой. Проведите, чтобы повернуть.</string>
+    <string name="board_3d_plan">Входит в Plus и Pro. Предпросмотр выше.</string>
     <string name="bot_level">Уровень компьютера</string>
     <string name="cancel">Отмена</string>
     <string name="caro_hint">Тяните — перемещение · щипок — масштаб</string>
@@ -241,6 +244,7 @@
     <string name="music">Фоновая музыка</string>
     <string name="n_players">%d игрока</string>
     <string name="nickname">Ник</string>
+    <string name="notice_3d_locked">3D-доска доступна с месячным или годовым планом.</string>
     <string name="notice_bad_code">Этот код недействителен. Проверьте его и повторите попытку.</string>
     <string name="notice_conn_failed">Не удалось подключиться. Проверьте сеть и повторите попытку.</string>
     <string name="notice_conn_lost">Соединение потеряно. Партия завершена.</string>
@@ -267,6 +271,7 @@
     <string name="per_month">/ мес.</string>
     <string name="per_year">/ год</string>
     <string name="perk_all_levels">Все уровни компьютера открыты</string>
+    <string name="perk_board3d">3D-доска для шахмат</string>
     <string name="perk_checkin4">Отметки подряд дольше 30 дней: +4 алмаза за раз (обычно +2)</string>
     <string name="perk_favorites">Избранные игры на главном экране</string>
     <string name="perk_free3">3 бесплатные партии в день в каждой игре</string>

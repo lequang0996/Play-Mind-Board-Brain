@@ -474,3 +474,8 @@ notice_sd_hints_locked|Sudoku hints come with a plan: 5 per daily puzzle with th
 notice_sd_no_hints|You have used all hints for today's puzzle.
 perk_hints_monthly|Hints in puzzle games
 perk_hints_yearly|More hints than the monthly plan in puzzle games
+board_3d|3D board
+board_3d_desc|Pearl and black lacquer pieces with gold trim. Drag to rotate.
+board_3d_plan|Included with Plus and Pro. Preview above.
+notice_3d_locked|The 3D board comes with the monthly or yearly plan.
+perk_board3d|3D chess board

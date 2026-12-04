@@ -25,6 +25,9 @@
     <string name="bill_ok_plan">你的套餐已生效，感谢支持！</string>
     <string name="bill_ok_title">购买成功</string>
     <string name="bill_pending">你的付款正在处理中，确认后将立即发放。</string>
+    <string name="board_3d">3D 棋盘</string>
+    <string name="board_3d_desc">珍珠白与黑漆金边棋子。拖动旋转。</string>
+    <string name="board_3d_plan">包含在 Plus 和 Pro 中。上方可预览。</string>
     <string name="bot_level">电脑难度</string>
     <string name="cancel">取消</string>
     <string name="caro_hint">拖动移动 · 双指缩放</string>
@@ -241,6 +244,7 @@
     <string name="music">背景音乐</string>
     <string name="n_players">%d 人</string>
     <string name="nickname">昵称</string>
+    <string name="notice_3d_locked">3D 棋盘需要月度或年度方案。</string>
     <string name="notice_bad_code">该代码无效，请检查后重试。</string>
     <string name="notice_conn_failed">无法连接，请检查网络后重试。</string>
     <string name="notice_conn_lost">连接已断开，对局结束。</string>
@@ -267,6 +271,7 @@
     <string name="per_month">/ 月</string>
     <string name="per_year">/ 年</string>
     <string name="perk_all_levels">立即解锁所有电脑难度</string>
+    <string name="perk_board3d">3D 国际象棋棋盘</string>
     <string name="perk_checkin4">连续签到超过 30 天：每次 +4 钻石（普通 +2）</string>
     <string name="perk_favorites">将收藏的游戏固定在首页</string>
     <string name="perk_free3">每个游戏每天 3 次免费游戏</string>

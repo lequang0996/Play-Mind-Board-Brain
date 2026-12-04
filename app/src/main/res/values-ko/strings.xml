@@ -25,6 +25,9 @@
     <string name="bill_ok_plan">플랜이 활성화되었습니다. 응원해 주셔서 감사합니다!</string>
     <string name="bill_ok_title">구매 완료</string>
     <string name="bill_pending">결제가 보류 중입니다. 확인되는 즉시 혜택이 지급됩니다.</string>
+    <string name="board_3d">3D 보드</string>
+    <string name="board_3d_desc">진주색과 검은 옻칠에 금테를 두른 말. 드래그해 회전.</string>
+    <string name="board_3d_plan">Plus와 Pro에 포함. 위에서 미리 보기.</string>
     <string name="bot_level">컴퓨터 레벨</string>
     <string name="cancel">취소</string>
     <string name="caro_hint">끌어서 이동 · 핀치로 확대/축소</string>
@@ -241,6 +244,7 @@
     <string name="music">배경 음악</string>
     <string name="n_players">%d명</string>
     <string name="nickname">닉네임</string>
+    <string name="notice_3d_locked">3D 보드는 월간 또는 연간 이용권으로 사용할 수 있습니다.</string>
     <string name="notice_bad_code">유효하지 않은 코드입니다. 확인 후 다시 시도하세요.</string>
     <string name="notice_conn_failed">연결할 수 없습니다. 네트워크를 확인하고 다시 시도하세요.</string>
     <string name="notice_conn_lost">연결이 끊어져 게임이 종료되었습니다.</string>
@@ -267,6 +271,7 @@
     <string name="per_month">/ 월</string>
     <string name="per_year">/ 년</string>
     <string name="perk_all_levels">모든 컴퓨터 레벨 즉시 해제</string>
+    <string name="perk_board3d">3D 체스판</string>
     <string name="perk_checkin4">30일 넘게 연속 출석: 매번 다이아 +4 (기본 +2)</string>
     <string name="perk_favorites">좋아하는 게임을 홈에 고정</string>
     <string name="perk_free3">게임마다 하루 3회 무료</string>

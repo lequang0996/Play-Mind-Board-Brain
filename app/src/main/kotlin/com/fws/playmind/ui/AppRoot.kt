@@ -161,12 +161,13 @@ fun AppRoot(app: PlayMindApp, vm: SessionViewModel, update: UpdateManager) {
             Notice.SUDOKU_DONE -> R.string.notice_sudoku_done
             Notice.NO_HINTS -> R.string.notice_no_hints
             Notice.FAV_LOCKED -> R.string.notice_fav_locked
+            Notice.BOARD3D_LOCKED -> R.string.notice_3d_locked
             Notice.STATS_LOCKED -> R.string.notice_stats_locked
             Notice.SD_HINTS_LOCKED -> R.string.notice_sd_hints_locked
             Notice.SD_NO_HINTS -> R.string.notice_sd_no_hints
             Notice.NONE -> R.string.empty
         }
-        if (n == Notice.NOT_ENOUGH || n == Notice.FAV_LOCKED || n == Notice.STATS_LOCKED || n == Notice.SD_HINTS_LOCKED) {
+        if (n == Notice.NOT_ENOUGH || n == Notice.FAV_LOCKED || n == Notice.STATS_LOCKED || n == Notice.SD_HINTS_LOCKED || n == Notice.BOARD3D_LOCKED) {
             SimpleDialog(
                 stringResource(R.string.notice_title), stringResource(msg),
                 stringResource(R.string.shop), { vm.notice = Notice.NONE; if (stack.last() !is Screen.Shop) push(Screen.Shop) },

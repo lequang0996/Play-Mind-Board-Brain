@@ -59,7 +59,7 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 
 @Composable
-private fun PieceChoice(type: Int, white: Boolean, onClick: () -> Unit) {
+internal fun PieceChoice(type: Int, white: Boolean, onClick: () -> Unit) {
     val shape = RoundedCornerShape(16.dp)
     Canvas(Modifier.size(62.dp).clip(shape).background(pm.surfaceHigh).border(1.dp, pm.outline, shape).clickable(onClick = onClick)) {
         drawChessPiece(type, white, Offset.Zero, size.width)
