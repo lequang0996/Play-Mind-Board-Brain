@@ -43,9 +43,9 @@ fragment {
         } else if (id < 2.5) {
             // bạc xước vòng (tiếp tuyến chạy vòng quanh trục quân): vệt sáng dọc như ảnh mẫu
             float ring = sin(yi.x * 900.0 + hash21(float2(floor(yi.x * 300.0), 1.0)) * 6.0);
-            base = float3(0.93, 0.93, 0.94) * (0.97 + 0.03 * ring);
+            base = float3(0.86, 0.86, 0.88) * (0.96 + 0.04 * ring);
             metal = 1.0;
-            rough = 0.30 + 0.03 * ring;
+            rough = 0.34 + 0.03 * ring;
             aniso = -0.65;
         } else if (id < 3.5) {
             // sơn mài đen: nền đen + lớp phủ bóng

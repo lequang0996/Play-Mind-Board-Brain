@@ -455,7 +455,7 @@ internal object Models {
     fun board(withFloor: Boolean = true): FloatArray {
         val b = Builder()
         val top = 0.0f
-        val frameTop = 0.03f
+        val frameTop = 0.02f      // thấp hơn mặt ô (0.027) để khung không che ô
         val outer = 4.55f
         val depth = BOARD_DEPTH
         if (withFloor) b.quadY(-40f, -40f, 40f, 40f, -depth, FLOOR, M_FLOOR)

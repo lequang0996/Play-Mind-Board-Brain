@@ -227,7 +227,8 @@ internal class FilamentBoardView(ctx: Context, private val sc: FilamentLogic) : 
     /** Dữ liệu đỉnh cho Filament: vị trí, khung tiếp tuyến (quaternion), uv0 = (x, z) gốc, uv1 = (y gốc, mã vật liệu). */
     private class MeshData(val bytes: ByteBuffer, val count: Int, val min: FloatArray, val max: FloatArray)
 
-    private fun convert(d: FloatArray, idOffset: Float): MeshData {
+    private fun convert(src: FloatArray, idOffset: Float): MeshData {
+        val d = fixWinding(src)
         val n = d.size / Models.STRIDE
         val out = ByteBuffer.allocateDirect(n * VSTRIDE).order(ByteOrder.nativeOrder())
         val f = out.asFloatBuffer()
@@ -242,6 +243,25 @@ internal class FilamentBoardView(ctx: Context, private val sc: FilamentLogic) : 
             mx[0] = maxOf(mx[0], x); mx[1] = maxOf(mx[1], y); mx[2] = maxOf(mx[2], z)
         }
         return MeshData(out, n, mn, mx)
+    }
+
+    /**
+     * Filament bỏ mặt sau: đảo thứ tự đỉnh của tam giác nào có pháp tuyến hình học ngược với pháp tuyến đỉnh
+     * (một số mặt tham số dựng theo chiều ngược). Trả về bản sao đã sửa.
+     */
+    private fun fixWinding(src: FloatArray): FloatArray {
+        val d = src.copyOf(); val st = Models.STRIDE
+        var t = 0
+        while (t + 3 * st <= d.size) {
+            val a = t; val b = t + st; val c = t + 2 * st
+            val ux = d[b] - d[a]; val uy = d[b + 1] - d[a + 1]; val uz = d[b + 2] - d[a + 2]
+            val vx = d[c] - d[a]; val vy = d[c + 1] - d[a + 1]; val vz = d[c + 2] - d[a + 2]
+            val gx = uy * vz - uz * vy; val gy = uz * vx - ux * vz; val gz = ux * vy - uy * vx
+            val nx = d[a + 3] + d[b + 3] + d[c + 3]; val ny = d[a + 4] + d[b + 4] + d[c + 4]; val nz = d[a + 5] + d[b + 5] + d[c + 5]
+            if (gx * nx + gy * ny + gz * nz < 0) for (k in 0 until st) { val tmp = d[b + k]; d[b + k] = d[c + k]; d[c + k] = tmp }
+            t += 3 * st
+        }
+        return d
     }
 
     /**
@@ -455,7 +475,7 @@ private object Studio {
         Softbox(-0.5f, 0.75f, 0.45f, 0.34f, 7.0f, 7.0f, 7.0f),      // đèn chính phía trước-trái
         Softbox(0.75f, 0.45f, -0.25f, 0.28f, 3.6f, 3.45f, 3.2f),     // đèn phụ ấm bên phải
         Softbox(0.15f, 0.55f, -0.85f, 0.24f, 2.8f, 2.8f, 2.9f),      // đèn viền phía sau
-        Softbox(0f, 1f, 0f, 0.42f, 2.2f, 2.2f, 2.3f),               // trần sáng
+        Softbox(0f, 1f, 0f, 0.42f, 1.6f, 1.6f, 1.7f),               // trần sáng
     )
 
     private fun ss(a: Float, b: Float, x: Float): Float { val t = ((x - a) / (b - a)).coerceIn(0f, 1f); return t * t * (3 - 2 * t) }
@@ -465,9 +485,9 @@ private object Studio {
         val wb = blur * 0.6f
         // sàn xám tối -> tường sáng -> trần hơi xanh xám
         val a = ss(-0.30f - wb, 0.08f + wb, y)
-        var r = 0.20f + (0.92f - 0.20f) * a; var g = 0.20f + (0.92f - 0.20f) * a; var b = 0.21f + (0.93f - 0.21f) * a
+        var r = 0.12f + (0.62f - 0.12f) * a; var g = 0.12f + (0.62f - 0.12f) * a; var b = 0.13f + (0.64f - 0.13f) * a
         val c = ss(0.50f - wb, 0.95f + wb, y)
-        r += (0.78f - r) * c; g += (0.80f - g) * c; b += (0.84f - b) * c
+        r += (0.55f - r) * c; g += (0.57f - g) * c; b += (0.60f - b) * c
         for (bx in boxes) {
             val d = (x * bx.dx + y * bx.dy + z * bx.dz).coerceIn(-1f, 1f)
             val th = acos(d)
