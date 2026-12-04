@@ -22,20 +22,59 @@ import androidx.compose.ui.viewinterop.AndroidView
 import kotlin.math.hypot
 
 /**
- * TextureView vẽ bàn cờ 3D bằng luồng OpenGL ES 2.0 riêng. Dùng TextureView (không dùng GLSurfaceView) để bàn 3D
- * là một lớp bình thường trong giao diện: bo góc, cuộn, hiệu ứng đều đúng, không phải "đục lỗ" như SurfaceView
- * (trên BlueStacks và một số máy cũ việc đục lỗ trong khung bo góc làm app crash / vẽ sai).
- *
- * Chạm nhẹ = chọn ô ([onTap] nhận ô 0..63), kéo = xoay bàn (giới hạn góc), chạm hai lần ở chế độ xem = về góc mặc định.
- * Chỉ vẽ khi cần (đổi trạng thái / đang có hiệu ứng / đang xoay) để đỡ tốn pin.
+ * TextureView có xử lý chạm chung cho hai bộ vẽ bàn 3D: chạm nhẹ = chọn ô ([onTap] nhận ô 0..63), kéo = xoay bàn
+ * (giới hạn góc), chạm hai lần ở chế độ xem = về góc mặc định. Dùng TextureView (không dùng SurfaceView) để bàn 3D là một
+ * lớp bình thường trong giao diện: bo góc, cuộn, hiệu ứng đều đúng (SurfaceView trong khung bo góc làm BlueStacks crash).
  */
 @SuppressLint("ViewConstructor")
-internal class Chess3DSurface(ctx: Context, val renderer: ChessRenderer) : TextureView(ctx), TextureView.SurfaceTextureListener {
+internal abstract class Board3DTouchView(ctx: Context, val logic: Board3DLogic) : TextureView(ctx) {
     var onTap: ((Int) -> Unit)? = null
     private val slop = ViewConfiguration.get(ctx).scaledTouchSlop.toFloat()
     private var downX = 0f; private var downY = 0f; private var lastX = 0f; private var lastY = 0f
     private var dragging = false
     private var lastTapAt = 0L
+
+    /** Yêu cầu vẽ lại khung mới. */
+    abstract fun redraw()
+
+    @SuppressLint("ClickableViewAccessibility")
+    override fun onTouchEvent(e: MotionEvent): Boolean {
+        when (e.actionMasked) {
+            MotionEvent.ACTION_DOWN -> { downX = e.x; downY = e.y; lastX = e.x; lastY = e.y; dragging = false; parent?.requestDisallowInterceptTouchEvent(true) }
+            MotionEvent.ACTION_MOVE -> {
+                if (!dragging && hypot(e.x - downX, e.y - downY) > slop) dragging = true
+                if (dragging) {
+                    val k = 180f / width.coerceAtLeast(1)
+                    logic.yaw = (logic.yaw + (e.x - lastX) * k).coerceIn(-Board3DLogic.MAX_YAW, Board3DLogic.MAX_YAW)
+                    logic.pitch = (logic.pitch + (e.y - lastY) * k * 0.7f).coerceIn(Board3DLogic.MIN_PITCH, Board3DLogic.MAX_PITCH)
+                    lastX = e.x; lastY = e.y
+                    redraw()
+                }
+            }
+            MotionEvent.ACTION_UP -> {
+                parent?.requestDisallowInterceptTouchEvent(false)
+                if (!dragging) {
+                    val now = System.currentTimeMillis()
+                    val tap = onTap
+                    if (tap != null) {
+                        val sq = logic.pick(e.x, e.y, logic.state.board)
+                        if (sq >= 0) tap(sq)
+                    } else if (now - lastTapAt < 320) { logic.yaw = 0f; logic.pitch = Board3DLogic.DEFAULT_PITCH; redraw() }
+                    lastTapAt = now
+                    performClick()
+                }
+            }
+            MotionEvent.ACTION_CANCEL -> parent?.requestDisallowInterceptTouchEvent(false)
+        }
+        return true
+    }
+
+    override fun performClick(): Boolean { super.performClick(); return true }
+}
+
+/** Bộ vẽ dự phòng: OpenGL ES 2.0 trên luồng EGL riêng (máy không có OpenGL ES 3 hoặc Filament lỗi). */
+@SuppressLint("ViewConstructor")
+internal class Chess3DSurface(ctx: Context, val renderer: ChessRenderer) : Board3DTouchView(ctx, renderer), TextureView.SurfaceTextureListener {
     private var thread: GlThread? = null
 
     init {
@@ -45,7 +84,7 @@ internal class Chess3DSurface(ctx: Context, val renderer: ChessRenderer) : Textu
         isOpaque = false
     }
 
-    fun redraw() { thread?.request() }
+    override fun redraw() { thread?.request() }
 
     override fun onSurfaceTextureAvailable(st: SurfaceTexture, w: Int, h: Int) {
         thread = GlThread(st, renderer, w, h).also { it.start() }
@@ -59,40 +98,6 @@ internal class Chess3DSurface(ctx: Context, val renderer: ChessRenderer) : Textu
     }
 
     override fun onSurfaceTextureUpdated(st: SurfaceTexture) {}
-
-    @SuppressLint("ClickableViewAccessibility")
-    override fun onTouchEvent(e: MotionEvent): Boolean {
-        when (e.actionMasked) {
-            MotionEvent.ACTION_DOWN -> { downX = e.x; downY = e.y; lastX = e.x; lastY = e.y; dragging = false; parent?.requestDisallowInterceptTouchEvent(true) }
-            MotionEvent.ACTION_MOVE -> {
-                if (!dragging && hypot(e.x - downX, e.y - downY) > slop) dragging = true
-                if (dragging) {
-                    val k = 180f / width.coerceAtLeast(1)
-                    renderer.yaw = (renderer.yaw + (e.x - lastX) * k).coerceIn(-ChessRenderer.MAX_YAW, ChessRenderer.MAX_YAW)
-                    renderer.pitch = (renderer.pitch + (e.y - lastY) * k * 0.7f).coerceIn(ChessRenderer.MIN_PITCH, ChessRenderer.MAX_PITCH)
-                    lastX = e.x; lastY = e.y
-                    redraw()
-                }
-            }
-            MotionEvent.ACTION_UP -> {
-                parent?.requestDisallowInterceptTouchEvent(false)
-                if (!dragging) {
-                    val now = System.currentTimeMillis()
-                    val tap = onTap
-                    if (tap != null) {
-                        val sq = renderer.pick(e.x, e.y, renderer.state.board)
-                        if (sq >= 0) tap(sq)
-                    } else if (now - lastTapAt < 320) { renderer.yaw = 0f; renderer.pitch = ChessRenderer.DEFAULT_PITCH; redraw() }
-                    lastTapAt = now
-                    performClick()
-                }
-            }
-            MotionEvent.ACTION_CANCEL -> parent?.requestDisallowInterceptTouchEvent(false)
-        }
-        return true
-    }
-
-    override fun performClick(): Boolean { super.performClick(); return true }
 }
 
 /** Luồng OpenGL: tạo EGL trên SurfaceTexture, vẽ khi được yêu cầu hoặc khi renderer còn hiệu ứng (tối đa ~60 khung/giây). */
@@ -110,12 +115,10 @@ private class GlThread(private val st: SurfaceTexture, private val renderer: Che
 
     /**
      * Cờ gỡ lỗi (adb shell setprop debug.playmind.gl3d N, chỉ để thử cấu hình trên máy ảo; mặc định 0):
-     * 1 = tắt MSAA, 2 = context ES 3, 4 = không tạo GL (bàn trống, để đối chứng), 8 = không trộn màu (glBlend) trong renderer.
+     * 1 = tắt MSAA, 2 = context ES 3, 4 = không tạo GL (bàn trống, để đối chứng), 8 = không trộn màu (glBlend) trong renderer,
+     * 16 = không dùng Filament (ép bộ vẽ OpenGL ES 2.0 này).
      */
-    private val dbg: Int = runCatching {
-        Class.forName("android.os.SystemProperties").getMethod("get", String::class.java, String::class.java)
-            .invoke(null, "debug.playmind.gl3d", "0") as String
-    }.getOrNull()?.toIntOrNull() ?: 0
+    private val dbg: Int = gl3dDebugFlags()
 
     override fun run() {
         Log.w(TAG, "gl3d flags=$dbg")
@@ -183,17 +186,26 @@ private class GlThread(private val st: SurfaceTexture, private val renderer: Che
     companion object { const val TAG = "PlayMind3D" }
 }
 
+/** Cờ gỡ lỗi debug.playmind.gl3d (adb shell setprop; mặc định 0). Xem [GlThread] và [FilamentBoardView]. */
+internal fun gl3dDebugFlags(): Int = runCatching {
+    Class.forName("android.os.SystemProperties").getMethod("get", String::class.java, String::class.java)
+        .invoke(null, "debug.playmind.gl3d", "0") as String
+}.getOrNull()?.toIntOrNull() ?: 0
+
 /**
  * Bàn cờ 3D trong Compose. [state] đổi thì vẽ lại; [onTap] null = chỉ xem (bàn tự quay khi [autoRotate]).
+ * Dùng Filament (vật liệu PBR, phản chiếu môi trường, bóng đổ thật) khi máy hỗ trợ, nếu không thì bộ vẽ OpenGL ES 2.0.
  */
 @Composable
 fun Chess3DBoard(state: Chess3DState, onTap: ((Int) -> Unit)?, modifier: Modifier = Modifier, autoRotate: Boolean = false) {
     val ctx = androidx.compose.ui.platform.LocalContext.current
-    val renderer = remember { ChessRenderer() }
-    val view = remember { Chess3DSurface(ctx, renderer) }
+    val view = remember {
+        (if (FilamentBoardView.supported(ctx)) runCatching { FilamentBoardView(ctx, FilamentLogic()) }.onFailure { Log.w("PlayMind3D", "Filament lỗi, dùng OpenGL ES 2", it) }.getOrNull() else null)
+            ?: Chess3DSurface(ctx, ChessRenderer())
+    }
     AndroidView(factory = { view }, modifier = modifier, update = {
-        renderer.autoRotate = autoRotate
-        renderer.state = state
+        it.logic.autoRotate = autoRotate
+        it.logic.state = state
         it.onTap = onTap
         it.redraw()
     })

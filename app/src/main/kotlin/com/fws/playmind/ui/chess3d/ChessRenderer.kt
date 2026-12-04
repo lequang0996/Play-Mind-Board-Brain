@@ -3,56 +3,20 @@ package com.fws.playmind.ui.chess3d
 import android.opengl.GLES20
 import android.opengl.GLSurfaceView
 import android.opengl.Matrix
-import android.os.SystemClock
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import javax.microedition.khronos.egl.EGLConfig
 import javax.microedition.khronos.opengles.GL10
 import kotlin.math.abs
-import kotlin.math.cos
-import kotlin.math.max
-import kotlin.math.min
-import kotlin.math.sin
-import kotlin.math.sqrt
-
-/** Trạng thái bàn cờ để vẽ (tạo trên luồng giao diện, đọc trên luồng GL). */
-class Chess3DState(
-    val board: IntArray,
-    val flip: Boolean,
-    val selected: Int = -1,
-    val targets: IntArray = IntArray(0),
-    val captures: IntArray = IntArray(0),
-    val lastFrom: Int = -1,
-    val lastTo: Int = -1,
-    val checkSq: Int = -1,
-    /** Tăng mỗi khi có nước đi mới (để chạy hiệu ứng quân di chuyển từ lastFrom tới lastTo). */
-    val moveSeq: Int = 0,
-)
 
 /**
  * Vẽ bàn cờ vua 3D bằng OpenGL ES 2.0: bàn sơn mài đen viền vàng, ô cẩm thạch, quân ngọc trai / sơn mài đen viền vàng,
- * mặt bàn gỗ ấm, bóng mềm dưới quân, ánh nến. Phản chiếu kim loại dùng môi trường giả (hàm env trong shader).
+ * sàn xám, bóng mềm dưới quân. Phản chiếu kim loại dùng môi trường giả (hàm env trong shader).
+ * Bộ vẽ dự phòng cho máy không có OpenGL ES 3 (bộ chính là [FilamentBoardView]).
  */
-class ChessRenderer : GLSurfaceView.Renderer {
-    @Volatile var state: Chess3DState = Chess3DState(IntArray(64), false)
-        set(v) {
-            val old = field; field = v
-            if (v.moveSeq != old.moveSeq && v.lastFrom >= 0 && v.lastTo >= 0 && v.board[v.lastTo] != 0) {
-                animTo = v.lastTo; animFrom = v.lastFrom; animStart = SystemClock.uptimeMillis()
-            }
-        }
-
-    /** Góc xoay ngang (độ) và góc nhìn xuống (độ), người dùng kéo để đổi. */
-    @Volatile var yaw = 0f
-    @Volatile var pitch = DEFAULT_PITCH
-    /** Chế độ xem trước: bàn tự quay chậm. */
-    @Volatile var autoRotate = false
+class ChessRenderer : Board3DLogic(), GLSurfaceView.Renderer {
     /** Gỡ lỗi máy ảo: không bật glBlend. */
     @Volatile var noBlend = false
-
-    @Volatile private var animFrom = -1
-    @Volatile private var animTo = -1
-    @Volatile private var animStart = 0L
 
     private var meshProg = 0
     private var overProg = 0
@@ -60,22 +24,10 @@ class ChessRenderer : GLSurfaceView.Renderer {
     private val pieceVbo = IntArray(13); private val pieceCount = IntArray(13)
     private var quadVbo = 0
 
-    private val proj = FloatArray(16)
-    private val view = FloatArray(16)
-    private val vp = FloatArray(16)
     private val model = FloatArray(16)
-    private val eye = FloatArray(3)
-    /** Bản sao ma trận VP nghịch đảo cho luồng giao diện (chọn ô bằng tia). */
-    @Volatile private var invVpUi: FloatArray? = null
-    @Volatile private var eyeUi: FloatArray? = null
-    private var width = 1; private var height = 1
-    private val startTime = SystemClock.uptimeMillis()
-
-    /** Còn cần vẽ tiếp (hiệu ứng đang chạy / tự quay). */
-    fun animating(): Boolean = autoRotate || (animTo >= 0 && SystemClock.uptimeMillis() - animStart < ANIM_MS + 40)
 
     override fun onSurfaceCreated(gl: GL10?, config: EGLConfig?) {
-        GLES20.glClearColor(0.07f, 0.045f, 0.03f, 1f)
+        GLES20.glClearColor(0.80f, 0.80f, 0.81f, 1f)
         GLES20.glEnable(GLES20.GL_DEPTH_TEST)
         GLES20.glDisable(GLES20.GL_CULL_FACE)
         meshProg = program(MESH_VS, MESH_FS)
@@ -91,29 +43,8 @@ class ChessRenderer : GLSurfaceView.Renderer {
     private fun pieceIndex(type: Int, white: Boolean) = type * 2 + (if (white) 0 else 1) - 1
 
     override fun onSurfaceChanged(gl: GL10?, w: Int, h: Int) {
-        width = max(1, w); height = max(1, h)
+        resize(w, h)
         GLES20.glViewport(0, 0, width, height)
-    }
-
-    private fun setupCamera() {
-        val aspect = width.toFloat() / height
-        val fov = if (aspect < 0.8f) 44f else 36f
-        Matrix.perspectiveM(proj, 0, fov, aspect, 1f, 80f)
-        var y = yaw
-        if (autoRotate) y += ((SystemClock.uptimeMillis() - startTime) / 1000f * 9f) % 360f
-        val base = if (state.flip) 180f else 0f
-        val yr = Math.toRadians((base + y).toDouble()); val pr = Math.toRadians((if (autoRotate) 34f else pitch).toDouble())
-        // khoảng cách để bàn (rộng ~9.3) vừa khung theo chiều hẹp hơn
-        val fit = if (aspect < 1f) 1f / aspect else 1f
-        var dist = (14.2f * min(fit, 1.6f)).coerceAtLeast(13.2f)
-        if (autoRotate) dist = 11.5f
-        eye[0] = (dist * cos(pr) * sin(yr)).toFloat()
-        eye[1] = (dist * sin(pr)).toFloat()
-        eye[2] = (dist * cos(pr) * cos(yr)).toFloat()
-        Matrix.setLookAtM(view, 0, eye[0], eye[1], eye[2], 0f, -0.6f, 0f, 0f, 1f, 0f)
-        Matrix.multiplyMM(vp, 0, proj, 0, view, 0)
-        val inv = FloatArray(16)
-        if (Matrix.invertM(inv, 0, vp, 0)) { invVpUi = inv; eyeUi = eye.copyOf() }
     }
 
     override fun onDrawFrame(gl: GL10?) {
@@ -173,25 +104,6 @@ class ChessRenderer : GLSurfaceView.Renderer {
         GLES20.glDisable(GLES20.GL_BLEND)
     }
 
-    /** 0..1 tiến độ hiệu ứng nước đi; 1 = xong. */
-    private fun animProgress(): Float {
-        if (animTo < 0) return 1f
-        val t = (SystemClock.uptimeMillis() - animStart).toFloat() / ANIM_MS
-        return t.coerceIn(0f, 1f)
-    }
-
-    /** Vị trí (x, nâng, z) của quân ở ô [sq], tính cả hiệu ứng trượt / nhảy. */
-    private fun piecePos(sq: Int, anim: Float): FloatArray {
-        val x = (sq and 7) - 3.5f; val z = 3.5f - (sq shr 3)
-        if (sq != animTo || anim >= 1f) return floatArrayOf(x, 0f, z)
-        val fx = (animFrom and 7) - 3.5f; val fz = 3.5f - (animFrom shr 3)
-        val e = anim * anim * (3 - 2 * anim)
-        val dist = sqrt((x - fx) * (x - fx) + (z - fz) * (z - fz))
-        val knight = abs(state.board[sq]) == 2
-        val lift = (if (knight) 0.9f else 0.12f + dist * 0.04f) * 4f * anim * (1f - anim)
-        return floatArrayOf(fx + (x - fx) * e, lift, fz + (z - fz) * e)
-    }
-
     private fun overlay(sq: Int, half: Float, shape: Float, r: Float, g: Float, b: Float, a: Float) {
         val x = (sq and 7) - 3.5f; val z = 3.5f - (sq shr 3)
         drawQuad(x, z, half, shape, r, g, b, a)
@@ -228,44 +140,6 @@ class ChessRenderer : GLSurfaceView.Renderer {
         for (l in locs) GLES20.glDisableVertexAttribArray(l)
     }
 
-    /**
-     * Ô cờ dưới điểm chạm (x, y theo pixel của view). Ưu tiên quân cờ bị tia chạm trúng (coi quân là trụ đứng),
-     * nếu không thì lấy giao điểm với mặt bàn. -1 nếu ngoài bàn.
-     */
-    fun pick(px: Float, py: Float, board: IntArray): Int {
-        val inv = invVpUi ?: return -1
-        val nx = 2f * px / width - 1f; val ny = 1f - 2f * py / height
-        val near = unproject(inv, nx, ny, -1f); val far = unproject(inv, nx, ny, 1f)
-        val d = floatArrayOf(far[0] - near[0], far[1] - near[1], far[2] - near[2])
-        val o = near
-        var best = -1; var bestT = Float.MAX_VALUE
-        for (sq in 0 until 64) {
-            val v = board[sq]; if (v == 0) continue
-            val cx = (sq and 7) - 3.5f; val cz = 3.5f - (sq shr 3)
-            val h = Models.HEIGHT[abs(v)] + TOP; val r = 0.34f
-            // giao tia với trụ đứng bán kính r: giải theo mặt phẳng xz
-            val ox = o[0] - cx; val oz = o[2] - cz
-            val a = d[0] * d[0] + d[2] * d[2]; val bq = 2 * (ox * d[0] + oz * d[2]); val c = ox * ox + oz * oz - r * r
-            val disc = bq * bq - 4 * a * c
-            if (a < 1e-9f || disc < 0) continue
-            val t = (-bq - sqrt(disc)) / (2 * a)
-            val y = o[1] + d[1] * t
-            if (t > 0 && y in 0f..h && t < bestT) { bestT = t; best = sq }
-        }
-        if (best >= 0) return best
-        if (abs(d[1]) < 1e-6f) return -1
-        val t = (TOP - o[1]) / d[1]
-        val x = o[0] + d[0] * t; val z = o[2] + d[2] * t
-        val f = kotlin.math.floor(x + 4f).toInt(); val r = kotlin.math.floor(4f - z).toInt()
-        return if (f in 0..7 && r in 0..7) r * 8 + f else -1
-    }
-
-    private fun unproject(inv: FloatArray, x: Float, y: Float, z: Float): FloatArray {
-        val v = floatArrayOf(x, y, z, 1f); val out = FloatArray(4)
-        Matrix.multiplyMV(out, 0, inv, 0, v, 0)
-        return floatArrayOf(out[0] / out[3], out[1] / out[3], out[2] / out[3])
-    }
-
     private fun upload(data: FloatArray): Int {
         val buf = ByteBuffer.allocateDirect(data.size * 4).order(ByteOrder.nativeOrder()).asFloatBuffer()
         buf.put(data).position(0)
@@ -294,14 +168,6 @@ class ChessRenderer : GLSurfaceView.Renderer {
     }
 
     companion object {
-        const val DEFAULT_PITCH = 54f
-        const val MIN_PITCH = 30f
-        const val MAX_PITCH = 82f
-        const val MAX_YAW = 50f
-        private const val ANIM_MS = 320L
-        /** Mặt trên của ô cờ (quân đứng ở độ cao này). */
-        private const val TOP = 0.027f
-
         private const val MESH_VS = """
 uniform mat4 uVP; uniform mat4 uModel;
 attribute vec3 aPos; attribute vec3 aNor; attribute vec3 aCol; attribute float aMat;
@@ -361,11 +227,8 @@ void main() {
     vec3 e = env(R);
     col = base * (0.36 + 0.68 * ndl) + e * (0.04 + 0.45 * fres) + vec3(1.0) * pow(ndh, 90.0) * 0.6;
   } else {
-    float g = sin((vW.x * 0.55 + sin(vW.z * 0.13) * 3.0) * 5.0) * 0.5 + 0.5;
-    g = mix(g, sin(vW.x * 21.0 + vW.z * 0.4) * 0.5 + 0.5, 0.25);
-    vec3 base = mix(vec3(0.26, 0.13, 0.06), vec3(0.42, 0.23, 0.11), g);
-    float pool = exp(-dot(vW.xz, vW.xz) * 0.010);
-    col = base * (0.18 + 0.85 * ndl * pool) + vec3(1.0, 0.8, 0.6) * pow(ndh, 18.0) * 0.12 * pool;
+    // sàn xám sáng của phòng chụp
+    col = vC * (0.55 + 0.45 * ndl);
   }
   col += vC * 0.07 * max(dot(N, normalize(vec3(0.6, 0.3, 0.7))), 0.0);
   // quân: tối dần sát chân (che sáng giả) và viền sáng nhẹ phía sau cho nổi khối
@@ -374,8 +237,8 @@ void main() {
     col += vec3(1.0, 0.85, 0.6) * pow(1.0 - ndv, 3.0) * 0.10;
   }
   float d = length(uEye - vW);
-  float f = clamp((d - 16.0) / 22.0, 0.0, 1.0);
-  col = mix(col, vec3(0.07, 0.045, 0.03), f);
+  float f = clamp((d - 18.0) / 30.0, 0.0, 1.0);
+  col = mix(col, vec3(0.80, 0.80, 0.81), f);
   col = vec3(1.0) - exp(-col * 1.35);
   gl_FragColor = vec4(col, 1.0);
 }"""

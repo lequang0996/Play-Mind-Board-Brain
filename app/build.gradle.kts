@@ -130,4 +130,5 @@ dependencies {
     implementation(libs.play.billing)
     implementation(libs.play.services.blockstore)
     implementation(libs.play.age.signals)
+    implementation(libs.filament.android)   // bàn cờ vua 3D (Apache 2.0)
 }

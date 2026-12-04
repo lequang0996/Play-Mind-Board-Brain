@@ -13,6 +13,7 @@ Play Mind chỉ đóng gói mã và dữ liệu có giấy phép **cho phép dù
 | Mạng g170e-b10c128-s1141046784-d204142634 | Cờ vây cấp Giỏi đến Siêu việt | g170 | CC0 | [KataGo-g170-networks-CC0.txt](KataGo-g170-networks-CC0.txt) |
 | ghc::filesystem, half, TCLAP, nlohmann/json, sha2.cpp | Biên dịch kèm trong KataGo | theo KataGo v1.18.2 | MIT / BSD-style | [KataGo-third-party.txt](KataGo-third-party.txt) |
 | Eigen | Phép tính mạng nơ-ron trên CPU của KataGo (chỉ dùng header, không sửa đổi) | 3.4.0 | MPL-2.0 | [Eigen-MPL2.txt](Eigen-MPL2.txt) |
+| Filament (Google) | Bàn cờ vua 3D (vẽ PBR, gói trả phí) | 1.81.0 | Apache-2.0 | [Filament-LICENSE.txt](Filament-LICENSE.txt) |
 | Manrope, Unbounded | Phông chữ giao diện | | SIL OFL 1.1 | [OFL-Manrope.txt](OFL-Manrope.txt), [OFL-Unbounded.txt](OFL-Unbounded.txt) |
 
 Ghi chú:

@@ -1,0 +1,30 @@
+// Lớp phủ ô cờ (ô chọn, nước vừa đi, ô đích, chiếu tướng). Hình dạng: 0 phủ kín, 1 chấm tròn, 2 vòng, 3 quầng mờ, 4 viền vuông.
+material {
+    name : overlay,
+    shadingModel : unlit,
+    blending : transparent,
+    depthWrite : false,
+    doubleSided : true,
+    requires : [ uv0 ],
+    parameters : [
+        { type : float4, name : tint },
+        { type : float, name : shape }
+    ]
+}
+
+fragment {
+    void material(inout MaterialInputs material) {
+        prepareMaterial(material);
+        float2 uv = getUV0();
+        float r = length(uv);
+        float s = materialParams.shape;
+        float a;
+        if (s < 0.5) a = 1.0;
+        else if (s < 1.5) a = 1.0 - smoothstep(0.24, 0.30, r);
+        else if (s < 2.5) a = smoothstep(0.70, 0.76, r) * (1.0 - smoothstep(0.88, 0.94, r));
+        else if (s < 3.5) a = pow(max(1.0 - r, 0.0), 1.6);
+        else { float m = max(abs(uv.x), abs(uv.y)); a = smoothstep(0.86, 0.90, m); }
+        a *= materialParams.tint.a;
+        material.baseColor = float4(materialParams.tint.rgb * a, a);
+    }
+}

@@ -93,6 +93,32 @@ jobs:
           for abi in arm64-v8a armeabi-v7a x86_64; do test -s app/src/main/jniLibs/$abi/libkatago.so || { echo "::error::Thiếu libkatago.so ($abi)"; exit 1; }; done
           test -s app/src/main/assets/katago/b6.bin.gz && test -s app/src/main/assets/katago/b10.bin.gz
 
+      # 4b) Vật liệu Filament cho bàn cờ 3D: biên dịch .mat -> .filamat bằng matc cùng phiên bản thư viện (gradle/libs.versions.toml)
+      - name: Cache Filament matc
+        id: matc-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/filament-matc
+          key: filament-matc-${{ hashFiles('gradle/libs.versions.toml') }}
+
+      - name: Compile Filament materials
+        run: |
+          set -e
+          V=$(grep -E '^filament *=' gradle/libs.versions.toml | sed -E 's/.*"([^"]+)".*/\1/' | tr -d '\r')
+          echo "Filament $V"
+          if [ ! -x ~/filament-matc/matc ]; then
+            mkdir -p ~/filament-matc
+            curl -sSL -o /tmp/filament.tgz "https://github.com/google/filament/releases/download/v$V/filament-v$V-linux.tgz"
+            tar -xzf /tmp/filament.tgz -C /tmp filament/bin/matc
+            mv /tmp/filament/bin/matc ~/filament-matc/matc
+          fi
+          mkdir -p app/src/main/assets/materials
+          for m in app/src/main/materials/*.mat; do
+            n=$(basename "$m" .mat)
+            ~/filament-matc/matc -p mobile -a opengl -o "app/src/main/assets/materials/$n.filamat" "$m"
+          done
+          ls -la app/src/main/assets/materials
+
       # 5) Build release (AAB + APK, R8 bật)
       # 5a) Chống sửa app rồi ký lại (data/Integrity.kt): chỉ bật khi đã có biến PLAY_CERT_SHA256 (khóa ký của Google Play,
       #     Play Console > Kiểm tra và phát hành > Thiết lập > Tính toàn vẹn của ứng dụng). Ghép thêm khóa tải lên lấy từ keystore.
