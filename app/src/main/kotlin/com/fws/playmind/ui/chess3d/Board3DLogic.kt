@@ -73,7 +73,7 @@ abstract class Board3DLogic {
         // khoảng cách để bàn (rộng ~9.1) vừa khung theo chiều hẹp hơn
         val fit = if (aspect < 1f) 1f / aspect else 1f
         var dist = (14.6f * min(fit, 1.6f)).coerceAtLeast(13.6f)
-        if (autoRotate) dist = 12.4f
+        if (autoRotate) dist = 14.5f
         eye[0] = (dist * cos(pr) * sin(yr)).toFloat()
         eye[1] = (dist * sin(pr)).toFloat()
         eye[2] = (dist * cos(pr) * cos(yr)).toFloat()

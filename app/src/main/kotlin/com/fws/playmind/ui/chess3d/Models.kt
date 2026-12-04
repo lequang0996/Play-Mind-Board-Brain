@@ -389,13 +389,15 @@ internal object Models {
                 pillow(b, KNIGHT_HEAD, listOf(1f to 0.09f, 0.975f to 0.125f, 0.94f to 0.15f, 0.89f to 0.168f, 0.82f to 0.18f), main, mat, 0.52f)
                 // bờm: các ngọn lửa nhọn dọc gáy (vàng ở quân đen, cùng màu ở quân trắng như ảnh mẫu)
                 val mc = if (white) main else GOLD; val mm = if (white) mat else M_GOLD
-                for (i in 0 until 8) {
-                    val t = i / 7f
-                    val px = -0.285f + 0.03f * t + 0.24f * t * t; val py = 0.62f + 0.78f * t - 0.08f * t * t
-                    val ang = (2.55 - 1.2 * t).toFloat()
-                    val dir = floatArrayOf(cos(ang), sin(ang), 0f)
-                    val side = floatArrayOf(-dir[1], dir[0], 0f)
-                    placed(b, leafPoly(0.10f, 0.05f), 0.12f, floatArrayOf(px + 0.03f, py, 0f), side, dir, floatArrayOf(0f, 0f, 1f), mc, mm)
+                // các ngọn bờm mọc ra từ cạnh gáy (đoạn 15..22 của đa giác đầu ngựa), hướng ra ngoài và hơi lên
+                val k = KNIGHT_HEAD
+                for (i in 15 until 22) {
+                    val p0 = k[i]; val p1 = k[i + 1]
+                    val ex = p1[0] - p0[0]; val ey = p1[1] - p0[1]; val el = sqrt(ex * ex + ey * ey)
+                    var nx = ey / el; var ny = -ex / el            // pháp tuyến ngoài (đa giác ngược chiều kim đồng hồ)
+                    nx += 0.15f; ny += 0.35f; val nl = sqrt(nx * nx + ny * ny); nx /= nl; ny /= nl
+                    val mx = (p0[0] + p1[0]) / 2 - nx * 0.05f; val my = (p0[1] + p1[1]) / 2 - ny * 0.05f
+                    placed(b, leafPoly(0.17f, 0.06f), 0.11f, floatArrayOf(mx, my, 0f), floatArrayOf(-ny, nx, 0f), floatArrayOf(nx, ny, 0f), floatArrayOf(0f, 0f, 1f), mc, mm)
                 }
                 // tai vàng nhọn
                 for (z in floatArrayOf(0.06f, -0.06f))

@@ -5,6 +5,7 @@ material {
     name : chess,
     shadingModel : lit,
     requires : [ uv0, uv1, tangents ],
+    flipUV : false,
     specularAntiAliasing : true,
     specularAntiAliasingVariance : 0.15,
     specularAntiAliasingThreshold : 0.2
