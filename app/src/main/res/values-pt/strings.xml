@@ -356,7 +356,7 @@
     <string name="side_x">X</string>
     <string name="side_yellow">Amarelo</string>
     <string name="solo_play">Um jogador</string>
-    <string name="sorted_hint">Jogos menos conhecidos primeiro (menos idiomas da Wikipédia falam deles). Escolha uma etiqueta para trazer os jogos correspondentes ao topo. Toque no alfinete para manter um jogo no topo.</string>
+    <string name="sorted_hint">Jogos mais originais primeiro. Escolha uma etiqueta para trazer os jogos correspondentes ao topo. Toque no alfinete para manter um jogo no topo.</string>
     <string name="sound">Som</string>
     <string name="st_captured">Capturas %d</string>
     <string name="st_cells">%d casas</string>

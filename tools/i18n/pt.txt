@@ -199,7 +199,7 @@ winner_is|%s venceu!
 menu|Menu
 other_apps|Mais apps da FWs Studio
 see_more_n|Ver mais (%d)
-sorted_hint|Jogos menos conhecidos primeiro (menos idiomas da Wikipédia falam deles). Escolha uma etiqueta para trazer os jogos correspondentes ao topo. Toque no alfinete para manter um jogo no topo.
+sorted_hint|Jogos mais originais primeiro. Escolha uma etiqueta para trazer os jogos correspondentes ao topo. Toque no alfinete para manter um jogo no topo.
 minutes_n|~%d min
 internet_card_desc|Compartilhe um código de sala ou QR com seu amigo
 continue_label|Continuar

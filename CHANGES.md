@@ -8,7 +8,7 @@
 * Trang "Xem thêm" của các mục Trí tuệ, Tính toán, Giải đố, Ghi nhớ: nút ghim ở mỗi game. Game đã ghim (bao nhiêu cũng được, miễn phí) lên đầu danh sách và đầu hàng thẻ của mục đó ở trang chủ.
 * Khối gỗ ghép chữ chuyển từ mục Trí tuệ sang mục Giải đố.
 * Sudoku có nút Gợi ý: gói tháng 5 gợi ý, gói năm 10 gợi ý cho mỗi đề hằng ngày; chưa có gói thì nút hiện khóa.
-* Trang "Xem thêm": thứ tự "game ít người biết lên trước" nay dựa trên số ngôn ngữ Wikipedia có bài viết về game, thay vì ước lượng.
+* Trang "Xem thêm" sắp lại thứ tự game độc lạ lên trước. Mục Trí tuệ: Cờ cối xay, Wall Go, Quoridor, Lãnh địa đồng cỏ, Cờ caro, Cờ tướng, Cờ vua, Cờ vây. Cờ cối xay ghi ~5 phút.
 * Cửa hàng: luôn hiện giá (giá tham chiếu khi Play chưa trả giá), bỏ "Khôi phục giao dịch", gói tháng không còn quảng cáo.
 * Kinh tế: 1 ván miễn phí/game/ngày; thưởng điểm danh 30 ngày liên tục.
 * Bàn cờ và quân cờ tướng làm lại bằng gỗ theo ảnh tham khảo.

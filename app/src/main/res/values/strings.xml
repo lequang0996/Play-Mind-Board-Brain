@@ -357,7 +357,7 @@
     <string name="side_x">X</string>
     <string name="side_yellow">Yellow</string>
     <string name="solo_play">Solo</string>
-    <string name="sorted_hint">Lesser-known games first (fewer Wikipedia languages cover them). Pick a tag to bring matching games to the top. Tap the pin to keep a game at the top.</string>
+    <string name="sorted_hint">Unusual games first. Pick a tag to bring matching games to the top. Tap the pin to keep a game at the top.</string>
     <string name="sound">Sound</string>
     <string name="st_captured">Captured %d</string>
     <string name="st_cells">%d cells</string>

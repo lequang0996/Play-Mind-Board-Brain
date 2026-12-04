@@ -199,7 +199,7 @@ winner_is|%s wins!
 menu|Menu
 other_apps|More apps from FWs Studio
 see_more_n|See more (%d)
-sorted_hint|Lesser-known games first (fewer Wikipedia languages cover them). Pick a tag to bring matching games to the top. Tap the pin to keep a game at the top.
+sorted_hint|Unusual games first. Pick a tag to bring matching games to the top. Tap the pin to keep a game at the top.
 minutes_n|~%d min
 internet_card_desc|Share a room code or QR with your friend
 continue_label|Continue

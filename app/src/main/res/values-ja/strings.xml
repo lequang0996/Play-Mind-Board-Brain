@@ -356,7 +356,7 @@
     <string name="side_x">X</string>
     <string name="side_yellow">黄</string>
     <string name="solo_play">ひとりで遊ぶ</string>
-    <string name="sorted_hint">知られていないゲームが先頭（Wikipediaの記事がある言語数が少ない順）。タグを選ぶと該当ゲームが上に来ます。ピンをタップするとゲームを先頭に固定できます。</string>
+    <string name="sorted_hint">珍しいゲームが先頭。タグを選ぶと該当ゲームが上に来ます。ピンをタップするとゲームを先頭に固定できます。</string>
     <string name="sound">サウンド</string>
     <string name="st_captured">取り石 %d</string>
     <string name="st_cells">%dマス</string>

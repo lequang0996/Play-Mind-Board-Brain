@@ -199,7 +199,7 @@ winner_is|%s thắng!
 menu|Menu
 other_apps|Ứng dụng khác của FWs Studio
 see_more_n|Xem thêm (%d)
-sorted_hint|Game ít người biết lên trước (ít ngôn ngữ Wikipedia viết về game). Chọn thẻ để đưa game phù hợp lên đầu. Chạm biểu tượng ghim để giữ game ở đầu mục.
+sorted_hint|Game độc lạ lên trước. Chọn thẻ để đưa game phù hợp lên đầu. Chạm biểu tượng ghim để giữ game ở đầu mục.
 minutes_n|~%d phút
 internet_card_desc|Trao đổi mã phòng hoặc QR với bạn
 continue_label|Tiếp tục

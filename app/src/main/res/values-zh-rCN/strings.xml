@@ -356,7 +356,7 @@
     <string name="side_x">X</string>
     <string name="side_yellow">黄</string>
     <string name="solo_play">单人游戏</string>
-    <string name="sorted_hint">冷门游戏在前（有维基百科条目的语言越少越靠前）。选择标签可把相关游戏排到最前。点击图钉可将游戏固定在最前。</string>
+    <string name="sorted_hint">小众游戏在前。选择标签可把相关游戏排到最前。点击图钉可将游戏固定在最前。</string>
     <string name="sound">声音</string>
     <string name="st_captured">提子 %d</string>
     <string name="st_cells">%d 格</string>

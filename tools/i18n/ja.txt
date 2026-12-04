@@ -199,7 +199,7 @@ winner_is|%sの勝ち！
 menu|メニュー
 other_apps|FWs Studio の他のアプリ
 see_more_n|もっと見る（%d）
-sorted_hint|知られていないゲームが先頭（Wikipediaの記事がある言語数が少ない順）。タグを選ぶと該当ゲームが上に来ます。ピンをタップするとゲームを先頭に固定できます。
+sorted_hint|珍しいゲームが先頭。タグを選ぶと該当ゲームが上に来ます。ピンをタップするとゲームを先頭に固定できます。
 minutes_n|約%d分
 internet_card_desc|ルームコードまたはQRを友達と交換
 continue_label|続ける

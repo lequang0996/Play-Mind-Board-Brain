@@ -356,7 +356,7 @@
     <string name="side_x">X</string>
     <string name="side_yellow">Vàng</string>
     <string name="solo_play">Chơi một mình</string>
-    <string name="sorted_hint">Game ít người biết lên trước (ít ngôn ngữ Wikipedia viết về game). Chọn thẻ để đưa game phù hợp lên đầu. Chạm biểu tượng ghim để giữ game ở đầu mục.</string>
+    <string name="sorted_hint">Game độc lạ lên trước. Chọn thẻ để đưa game phù hợp lên đầu. Chạm biểu tượng ghim để giữ game ở đầu mục.</string>
     <string name="sound">Âm thanh</string>
     <string name="st_captured">Bắt %d quân</string>
     <string name="st_cells">%d ô</string>
