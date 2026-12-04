@@ -14,6 +14,7 @@
 | Điểm danh liên tục > 30 ngày | +2 mỗi lần | **+4** mỗi lần | (không điểm danh) |
 | Yêu thích (ghim game lên trang chủ, mục Yêu thích trong menu) | khóa | **có** | **có** |
 | Thống kê (thắng / thua / hòa, tỉ lệ thắng, chuỗi thắng, cấp đã mở từng game; mục Thống kê trong menu) | khóa | **có** | **có** |
+| Gợi ý Sudoku (mỗi đề hằng ngày; nút Gợi ý trong màn chơi, `Catalog.SUDOKU_HINTS_*`) | khóa (bấm thì mời mua gói) | **5** | **10** |
 
 Cửa hàng liệt kê đủ các quyền lợi trên ở thẻ từng gói (3/12/2026). Gói miễn phí bấm Yêu thích / Thống kê thì hiện lời mời mua gói.
 

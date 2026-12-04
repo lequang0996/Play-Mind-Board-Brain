@@ -252,6 +252,8 @@
     <string name="notice_not_enough">Bạn cần 1 kim cương để chơi. Hãy điểm danh mỗi ngày, thắng ván hoặc mua thêm trong cửa hàng.</string>
     <string name="notice_opp_left">Đối thủ đã rời phòng.</string>
     <string name="notice_room_taken">Phòng đã có người vào trước hoặc đã đóng.</string>
+    <string name="notice_sd_hints_locked">Gợi ý Sudoku dành cho gói đăng ký: gói tháng 5 gợi ý mỗi đề, gói năm 10 gợi ý mỗi đề.</string>
+    <string name="notice_sd_no_hints">Bạn đã dùng hết gợi ý của đề hôm nay.</string>
     <string name="notice_stats_locked">Tính năng thống kê mở khi có gói tháng hoặc gói năm.</string>
     <string name="notice_sudoku_done">Bạn đã chơi xong Sudoku hôm nay. Đề mới có lúc 0 giờ ngày mai.</string>
     <string name="notice_title">Thông báo</string>
@@ -270,6 +272,7 @@
     <string name="perk_free3">3 ván miễn phí mỗi game mỗi ngày</string>
     <string name="perk_no_ads">Không còn quảng cáo</string>
     <string name="perk_rooms_free">Chơi với bạn bè qua internet miễn phí</string>
+    <string name="perk_sd_hints">Sudoku: %d gợi ý mỗi đề hằng ngày</string>
     <string name="perk_stats">Thống kê thắng / thua / hòa từng game</string>
     <string name="perk_unlimited">Bỏ hẳn kim cương: chơi không giới hạn, không cần điểm danh</string>
     <string name="pin">Ghim</string>
@@ -322,6 +325,8 @@
     <string name="scan_qr">Quét QR</string>
     <string name="sd_erase">Xóa</string>
     <string name="sd_generating">Đang chuẩn bị đề…</string>
+    <string name="sd_hint">Gợi ý</string>
+    <string name="sd_hints_plan">Gợi ý: gói tháng 5 lần mỗi đề, gói năm 10 lần mỗi đề.</string>
     <string name="sd_lost">Thua rồi</string>
     <string name="sd_lost_text">Hết thời gian: bạn không thao tác kịp trong thời gian cho phép.</string>
     <string name="sd_notes">Ghi chú</string>

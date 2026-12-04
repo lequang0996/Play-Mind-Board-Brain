@@ -108,8 +108,10 @@ fun SudokuScreen(app: PlayMindApp, vm: SessionViewModel, info: GameInfo, onExit:
                     SudokuBoard(g, sel, vm.sudokuTick, boardSide) { sel = it }
                     SudokuTools(
                         notes = notes,
+                        hintsLeft = vm.sudokuHintsLeft(), hintsLocked = vm.sudokuHintAllowance() == 0, over = over,
                         onErase = { if (sel >= 0) vm.sudokuEdit { it.erase(sel) } },
                         onNotes = { notes = !notes },
+                        onHint = { val c = vm.sudokuHint(sel); if (c >= 0) sel = c },
                     )
                     SudokuPad(g) { d ->
                         if (sel >= 0 && !over) vm.sudokuEdit { if (notes) it.toggleNote(sel, d) else it.place(sel, d) }
@@ -221,10 +223,19 @@ internal fun ToolButton(icon: ImageVector, label: String, onClick: () -> Unit, m
 }
 
 @Composable
-private fun SudokuTools(notes: Boolean, onErase: () -> Unit, onNotes: () -> Unit) {
+private fun SudokuTools(
+    notes: Boolean, hintsLeft: Int, hintsLocked: Boolean, over: Boolean,
+    onErase: () -> Unit, onNotes: () -> Unit, onHint: () -> Unit,
+) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         ToolButton(Ic.Eraser, stringResource(R.string.sd_erase), onErase, Modifier.weight(1f))
         ToolButton(Ic.Pencil, stringResource(R.string.sd_notes), onNotes, Modifier.weight(1f), active = notes)
+        // gợi ý theo gói (tháng 5, năm 10 mỗi đề); chưa có gói thì hiện khóa, chạm vào mở lời mời gói
+        ToolButton(
+            if (hintsLocked) Ic.Lock else Ic.Bulb,
+            if (hintsLocked) stringResource(R.string.sd_hint) else stringResource(R.string.mg_hint_n, hintsLeft),
+            onHint, Modifier.weight(1f), enabled = !over,
+        )
     }
 }
 

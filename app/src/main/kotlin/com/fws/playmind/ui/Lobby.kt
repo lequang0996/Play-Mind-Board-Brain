@@ -262,6 +262,11 @@ fun LobbyScreen(app: PlayMindApp, vm: SessionViewModel, info: GameInfo, onBack: 
                         else -> stringResource(R.string.mg_daily_note)
                     }
                     Text(text, style = MaterialTheme.typography.bodySmall, color = if (magicDone) pm.good else pm.inkSoft)
+                    val allowance = vm.sudokuHintAllowance()
+                    Text(
+                        if (allowance == 0) stringResource(R.string.sd_hints_plan) else stringResource(R.string.mg_hints_left, vm.sudokuHintsLeft(), allowance),
+                        style = MaterialTheme.typography.bodySmall, color = pm.gold,
+                    )
                 }
                 if (magic) {
                     // mỗi ngày một đề: trạng thái hôm nay và số gợi ý theo gói

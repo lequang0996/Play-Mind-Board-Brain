@@ -252,6 +252,8 @@
     <string name="notice_not_enough">Для игры нужен 1 алмаз. Получите его ежедневной отметкой, победой или в магазине.</string>
     <string name="notice_opp_left">Соперник покинул комнату.</string>
     <string name="notice_room_taken">Кто-то другой уже вошёл в эту комнату первым, или она закрыта.</string>
+    <string name="notice_sd_hints_locked">Подсказки в судоку доступны с планом: 5 на задачу с месячным, 10 с годовым.</string>
+    <string name="notice_sd_no_hints">Вы использовали все подсказки для сегодняшней задачи.</string>
     <string name="notice_stats_locked">Статистика доступна с месячным или годовым планом.</string>
     <string name="notice_sudoku_done">Вы уже сыграли сегодняшнее судоку. Новое появится в полночь.</string>
     <string name="notice_title">Уведомление</string>
@@ -270,6 +272,7 @@
     <string name="perk_free3">3 бесплатные партии в день в каждой игре</string>
     <string name="perk_no_ads">Никакой рекламы</string>
     <string name="perk_rooms_free">Бесплатные игры с друзьями по сети</string>
+    <string name="perk_sd_hints">Судоку: %d подсказок на ежедневную задачу</string>
     <string name="perk_stats">Статистика побед / поражений / ничьих по каждой игре</string>
     <string name="perk_unlimited">Без алмазов: игра без ограничений, отметка не нужна</string>
     <string name="pin">Закрепить</string>
@@ -322,6 +325,8 @@
     <string name="scan_qr">Сканировать QR</string>
     <string name="sd_erase">Стереть</string>
     <string name="sd_generating">Готовим головоломку…</string>
+    <string name="sd_hint">Подсказка</string>
+    <string name="sd_hints_plan">Подсказки: 5 на ежедневную задачу с месячным планом, 10 с годовым.</string>
     <string name="sd_lost">Игра окончена</string>
     <string name="sd_lost_text">Время истекло: ход не был сделан вовремя.</string>
     <string name="sd_notes">Заметки</string>

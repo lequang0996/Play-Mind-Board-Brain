@@ -252,6 +252,8 @@
     <string name="notice_not_enough">需要 1 颗钻石才能游戏。每天签到、获胜或在商店获取钻石。</string>
     <string name="notice_opp_left">对手已离开房间。</string>
     <string name="notice_room_taken">已有其他人先加入该房间，或房间已关闭。</string>
+    <string name="notice_sd_hints_locked">数独提示为订阅权益：月度套餐每题 5 次，年度套餐 10 次。</string>
+    <string name="notice_sd_no_hints">今天这道题的提示已用完。</string>
     <string name="notice_stats_locked">统计功能需开通月度或年度套餐。</string>
     <string name="notice_sudoku_done">你已完成今天的数独，新题将在午夜 0 点开放。</string>
     <string name="notice_title">提示</string>
@@ -270,6 +272,7 @@
     <string name="perk_free3">每个游戏每天 3 次免费游戏</string>
     <string name="perk_no_ads">完全无广告</string>
     <string name="perk_rooms_free">与好友联网对战免费</string>
+    <string name="perk_sd_hints">数独：每道每日题 %d 次提示</string>
     <string name="perk_stats">每个游戏的胜 / 负 / 和统计</string>
     <string name="perk_unlimited">彻底取消钻石：无限畅玩，无需签到</string>
     <string name="pin">置顶</string>
@@ -322,6 +325,8 @@
     <string name="scan_qr">扫描二维码</string>
     <string name="sd_erase">擦除</string>
     <string name="sd_generating">正在准备题目…</string>
+    <string name="sd_hint">提示</string>
+    <string name="sd_hints_plan">提示：月度套餐每道每日题 5 次，年度套餐 10 次。</string>
     <string name="sd_lost">挑战失败</string>
     <string name="sd_lost_text">超时：未在规定时间内操作。</string>
     <string name="sd_notes">笔记</string>

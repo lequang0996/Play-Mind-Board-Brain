@@ -252,6 +252,8 @@
     <string name="notice_not_enough">Necesitas 1 diamante para jugar. Consíguelo con la asistencia diaria, ganando partidas o en la tienda.</string>
     <string name="notice_opp_left">Tu rival salió de la sala.</string>
     <string name="notice_room_taken">Otra persona entró primero en esta sala o ya se cerró.</string>
+    <string name="notice_sd_hints_locked">Las pistas de Sudoku vienen con un plan: 5 por sudoku diario con el plan mensual, 10 con el anual.</string>
+    <string name="notice_sd_no_hints">Ya usaste todas las pistas del sudoku de hoy.</string>
     <string name="notice_stats_locked">Las estadísticas se desbloquean con el plan mensual o anual.</string>
     <string name="notice_sudoku_done">Ya terminaste el Sudoku de hoy. Habrá uno nuevo a medianoche.</string>
     <string name="notice_title">Aviso</string>
@@ -270,6 +272,7 @@
     <string name="perk_free3">3 partidas gratis por juego al día</string>
     <string name="perk_no_ads">Sin anuncios</string>
     <string name="perk_rooms_free">Partidas gratis con amigos (en línea)</string>
+    <string name="perk_sd_hints">Sudoku: %d pistas por sudoku diario</string>
     <string name="perk_stats">Estadísticas de victorias / derrotas / empates por juego</string>
     <string name="perk_unlimited">Sin diamantes: juego ilimitado, sin registro diario</string>
     <string name="pin">Fijar</string>
@@ -322,6 +325,8 @@
     <string name="scan_qr">Escanear QR</string>
     <string name="sd_erase">Borrar</string>
     <string name="sd_generating">Preparando tu puzle…</string>
+    <string name="sd_hint">Pista</string>
+    <string name="sd_hints_plan">Pistas: 5 por sudoku diario con el plan mensual, 10 con el anual.</string>
     <string name="sd_lost">Fin de la partida</string>
     <string name="sd_lost_text">Se agotó el tiempo: no hiciste ningún movimiento a tiempo.</string>
     <string name="sd_notes">Notas</string>

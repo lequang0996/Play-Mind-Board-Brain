@@ -468,3 +468,8 @@ dur_hm|%1$d時間%2$d分
 dur_m|%d分
 dur_s|%d秒
 rate_app|アプリを評価
+sd_hint|ヒント
+sd_hints_plan|ヒント：月額プランは毎日の問題ごとに5回、年額プランは10回。
+notice_sd_hints_locked|数独のヒントはプラン特典です：月額プランは問題ごとに5回、年額プランは10回。
+notice_sd_no_hints|今日の問題のヒントをすべて使いました。
+perk_sd_hints|数独：毎日の問題ごとにヒント%d回

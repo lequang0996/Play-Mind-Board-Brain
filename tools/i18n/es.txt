@@ -468,3 +468,8 @@ dur_hm|%1$d h %2$d min
 dur_m|%d min
 dur_s|%d s
 rate_app|Valorar la app
+sd_hint|Pista
+sd_hints_plan|Pistas: 5 por sudoku diario con el plan mensual, 10 con el anual.
+notice_sd_hints_locked|Las pistas de Sudoku vienen con un plan: 5 por sudoku diario con el plan mensual, 10 con el anual.
+notice_sd_no_hints|Ya usaste todas las pistas del sudoku de hoy.
+perk_sd_hints|Sudoku: %d pistas por sudoku diario

@@ -247,6 +247,11 @@ fun main() {
     val lastFree = (0 until 81).last { !dz.isGiven(it) }
     for (i in 0 until 81) if (!dz.isGiven(i) && i != lastFree) dz.place(i, dz.solution[i])
     expect("sudoku: o hien tai hop le khi dien theo loi giai", (0 until 81).none { dz.isWrong(it) } && dz.hint() >= 0 && dz.status == SudokuStatus.WON)
+    // gợi ý theo gói: giới hạn max do app truyền (tháng 5, năm 10); lưu/khôi phục giữ số gợi ý đã dùng
+    val dh = SudokuGame.create(SudokuLevel.MEDIUM, kotlin.random.Random(11))
+    val hs = (1..5).map { dh.hint(-1, 5) }
+    val dh2 = SudokuGame.create(SudokuLevel.MEDIUM, kotlin.random.Random(11)).also { it.restore(dh.encode()) }
+    expect("sudoku: goi y toi da theo goi", hs.all { it >= 0 } && dh.hint(-1, 5) == -1 && dh.hintsUsed == 5 && dh.hint(-1, 10) >= 0 && dh2.hintsUsed == 5 && (0 until 81).none { dh.isWrong(it) })
     expect("sudoku: sai nhieu loi van khong thua, chi dem loi", sl.status == SudokuStatus.PLAYING && sl.mistakes == 3)
 
     // ── Xếp hình 7 mảnh (tangram) ──

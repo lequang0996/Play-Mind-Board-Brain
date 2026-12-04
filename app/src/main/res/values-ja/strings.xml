@@ -252,6 +252,8 @@
     <string name="notice_not_enough">プレイにはダイヤが 1 個必要です。毎日のチェックイン、勝利、またはショップで入手できます。</string>
     <string name="notice_opp_left">相手がルームを退出しました。</string>
     <string name="notice_room_taken">ほかの人が先にこのルームに参加したか、ルームが閉じられました。</string>
+    <string name="notice_sd_hints_locked">数独のヒントはプラン特典です：月額プランは問題ごとに5回、年額プランは10回。</string>
+    <string name="notice_sd_no_hints">今日の問題のヒントをすべて使いました。</string>
     <string name="notice_stats_locked">統計は月額または年額プランで使えます。</string>
     <string name="notice_sudoku_done">今日の数独は終了しました。新しい問題は午前 0 時に出ます。</string>
     <string name="notice_title">お知らせ</string>
@@ -270,6 +272,7 @@
     <string name="perk_free3">各ゲーム1日3回まで無料</string>
     <string name="perk_no_ads">広告なし</string>
     <string name="perk_rooms_free">友だちとのオンライン対戦が無料</string>
+    <string name="perk_sd_hints">数独：毎日の問題ごとにヒント%d回</string>
     <string name="perk_stats">ゲームごとの勝ち・負け・引き分け統計</string>
     <string name="perk_unlimited">ダイヤ廃止：無制限にプレイ、チェックイン不要</string>
     <string name="pin">ピン留め</string>
@@ -322,6 +325,8 @@
     <string name="scan_qr">QR をスキャン</string>
     <string name="sd_erase">消す</string>
     <string name="sd_generating">問題を準備中…</string>
+    <string name="sd_hint">ヒント</string>
+    <string name="sd_hints_plan">ヒント：月額プランは毎日の問題ごとに5回、年額プランは10回。</string>
     <string name="sd_lost">ゲームオーバー</string>
     <string name="sd_lost_text">時間切れ：制限時間内に操作がありませんでした。</string>
     <string name="sd_notes">メモ</string>

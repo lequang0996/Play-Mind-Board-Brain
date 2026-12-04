@@ -468,3 +468,8 @@ dur_hm|%1$d시간 %2$d분
 dur_m|%d분
 dur_s|%d초
 rate_app|앱 평가하기
+sd_hint|힌트
+sd_hints_plan|힌트: 월간 플랜은 매일 문제당 5회, 연간 플랜은 10회.
+notice_sd_hints_locked|스도쿠 힌트는 플랜 혜택입니다: 월간 플랜 문제당 5회, 연간 플랜 10회.
+notice_sd_no_hints|오늘 문제의 힌트를 모두 사용했습니다.
+perk_sd_hints|스도쿠: 매일 문제당 힌트 %d회

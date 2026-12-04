@@ -162,9 +162,11 @@ fun AppRoot(app: PlayMindApp, vm: SessionViewModel, update: UpdateManager) {
             Notice.NO_HINTS -> R.string.notice_no_hints
             Notice.FAV_LOCKED -> R.string.notice_fav_locked
             Notice.STATS_LOCKED -> R.string.notice_stats_locked
+            Notice.SD_HINTS_LOCKED -> R.string.notice_sd_hints_locked
+            Notice.SD_NO_HINTS -> R.string.notice_sd_no_hints
             Notice.NONE -> R.string.empty
         }
-        if (n == Notice.NOT_ENOUGH || n == Notice.FAV_LOCKED || n == Notice.STATS_LOCKED) {
+        if (n == Notice.NOT_ENOUGH || n == Notice.FAV_LOCKED || n == Notice.STATS_LOCKED || n == Notice.SD_HINTS_LOCKED) {
             SimpleDialog(
                 stringResource(R.string.notice_title), stringResource(msg),
                 stringResource(R.string.shop), { vm.notice = Notice.NONE; if (stack.last() !is Screen.Shop) push(Screen.Shop) },

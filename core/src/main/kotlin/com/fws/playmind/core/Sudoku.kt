@@ -319,9 +319,12 @@ class SudokuGame(val level: SudokuLevel, puzzle: IntArray, val solution: IntArra
         return true
     }
 
-    /** Điền đúng một ô theo một lời giải khớp các ô hợp lệ hiện có: ưu tiên ô đang chọn [preferred], nếu không thì ô trống/sai đầu tiên. */
-    fun hint(preferred: Int = -1): Int {
-        if (status != SudokuStatus.PLAYING || hintsUsed >= MAX_HINTS) return -1
+    /**
+     * Điền đúng một ô theo một lời giải khớp các ô hợp lệ hiện có: ưu tiên ô đang chọn [preferred], nếu không thì ô trống/sai đầu tiên.
+     * [max] = số gợi ý tối đa của đề (app truyền theo gói: tháng 5, năm 10). Trả về ô được gợi ý hoặc -1.
+     */
+    fun hint(preferred: Int = -1, max: Int = MAX_HINTS): Int {
+        if (status != SudokuStatus.PLAYING || hintsUsed >= max) return -1
         val sol = IntArray(81)
         if (solver.count(cleanGrid(), 1, sol, null, SOLVE_NODES) == 0 || solver.aborted) return -1
         var target = -1

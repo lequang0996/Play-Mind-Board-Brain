@@ -252,6 +252,8 @@
     <string name="notice_not_enough">플레이하려면 다이아몬드 1개가 필요합니다. 매일 출석하거나, 승리하거나, 상점에서 얻을 수 있습니다.</string>
     <string name="notice_opp_left">상대가 방을 나갔습니다.</string>
     <string name="notice_room_taken">다른 사람이 먼저 이 방에 들어왔거나 방이 닫혔습니다.</string>
+    <string name="notice_sd_hints_locked">스도쿠 힌트는 플랜 혜택입니다: 월간 플랜 문제당 5회, 연간 플랜 10회.</string>
+    <string name="notice_sd_no_hints">오늘 문제의 힌트를 모두 사용했습니다.</string>
     <string name="notice_stats_locked">통계는 월간 또는 연간 이용권이 있으면 열립니다.</string>
     <string name="notice_sudoku_done">오늘의 스도쿠를 이미 마쳤습니다. 새 문제는 자정에 나옵니다.</string>
     <string name="notice_title">알림</string>
@@ -270,6 +272,7 @@
     <string name="perk_free3">게임마다 하루 3회 무료</string>
     <string name="perk_no_ads">광고 없음</string>
     <string name="perk_rooms_free">친구와 온라인 대전 무료</string>
+    <string name="perk_sd_hints">스도쿠: 매일 문제당 힌트 %d회</string>
     <string name="perk_stats">게임별 승 / 패 / 무 통계</string>
     <string name="perk_unlimited">다이아몬드 없음: 무제한 플레이, 출석 불필요</string>
     <string name="pin">고정</string>
@@ -322,6 +325,8 @@
     <string name="scan_qr">QR 스캔</string>
     <string name="sd_erase">지우기</string>
     <string name="sd_generating">퍼즐을 준비하는 중…</string>
+    <string name="sd_hint">힌트</string>
+    <string name="sd_hints_plan">힌트: 월간 플랜은 매일 문제당 5회, 연간 플랜은 10회.</string>
     <string name="sd_lost">게임 오버</string>
     <string name="sd_lost_text">시간 초과: 제한 시간 안에 두지 않았습니다.</string>
     <string name="sd_notes">메모</string>

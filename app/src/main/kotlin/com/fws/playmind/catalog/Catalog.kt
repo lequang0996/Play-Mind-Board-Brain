@@ -95,6 +95,9 @@ object Catalog {
     const val HEXAGON_ID = "hexagon"
     const val MAGIC_HINTS_MONTHLY = 10
     const val MAGIC_HINTS_YEARLY = 20
+    /** Gợi ý Sudoku mỗi đề (mỗi ngày một đề) theo gói: không gói 0, gói tháng 5, gói năm 10. */
+    const val SUDOKU_HINTS_MONTHLY = 5
+    const val SUDOKU_HINTS_YEARLY = 10
 
     /**
      * 7 mức thời gian tối đa mỗi nước (giây), dùng chung cho MỌI game: chơi với máy theo cấp bot Dễ → Siêu việt,

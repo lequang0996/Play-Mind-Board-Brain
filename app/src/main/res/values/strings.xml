@@ -253,6 +253,8 @@
     <string name="notice_not_enough">You need 1 diamond to play. Check in daily, win games or get more in the shop.</string>
     <string name="notice_opp_left">Your opponent left the room.</string>
     <string name="notice_room_taken">Someone else joined this room first, or it has closed.</string>
+    <string name="notice_sd_hints_locked">Sudoku hints come with a plan: 5 per daily puzzle with the monthly plan, 10 with the yearly plan.</string>
+    <string name="notice_sd_no_hints">You have used all hints for today\'s puzzle.</string>
     <string name="notice_stats_locked">Statistics unlock with the monthly or yearly plan.</string>
     <string name="notice_sudoku_done">You have finished today\'s Sudoku. A new puzzle arrives at midnight.</string>
     <string name="notice_title">Notice</string>
@@ -271,6 +273,7 @@
     <string name="perk_free3">3 free plays per game every day</string>
     <string name="perk_no_ads">No ads at all</string>
     <string name="perk_rooms_free">Free games with friends (online)</string>
+    <string name="perk_sd_hints">Sudoku: %d hints per daily puzzle</string>
     <string name="perk_stats">Win / loss / draw statistics for every game</string>
     <string name="perk_unlimited">No more diamonds: unlimited play, no check-in needed</string>
     <string name="pin">Pin</string>
@@ -323,6 +326,8 @@
     <string name="scan_qr">Scan QR</string>
     <string name="sd_erase">Erase</string>
     <string name="sd_generating">Preparing your puzzle…</string>
+    <string name="sd_hint">Hint</string>
+    <string name="sd_hints_plan">Hints: 5 per daily puzzle with the monthly plan, 10 with the yearly plan.</string>
     <string name="sd_lost">Game over</string>
     <string name="sd_lost_text">Time ran out: no move was made in time.</string>
     <string name="sd_notes">Notes</string>

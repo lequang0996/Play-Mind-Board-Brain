@@ -468,3 +468,8 @@ dur_hm|%1$d h %2$d min
 dur_m|%d min
 dur_s|%d s
 rate_app|Rate the app
+sd_hint|Hint
+sd_hints_plan|Hints: 5 per daily puzzle with the monthly plan, 10 with the yearly plan.
+notice_sd_hints_locked|Sudoku hints come with a plan: 5 per daily puzzle with the monthly plan, 10 with the yearly plan.
+notice_sd_no_hints|You have used all hints for today's puzzle.
+perk_sd_hints|Sudoku: %d hints per daily puzzle

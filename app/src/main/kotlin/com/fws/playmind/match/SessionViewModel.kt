@@ -61,7 +61,7 @@ import kotlin.random.Random
 enum class Mode { NONE, BOT, LOCAL, SOLO, HOST_NET, JOIN_NET }
 enum class Phase { IDLE, ROOM, PLAYING, OVER }
 enum class Opp { NONE, HUMAN, COMPUTER, HIDDEN_BOT }
-enum class Notice { NONE, NOT_ENOUGH, CONN_LOST, OPP_LEFT, KICKED, BAD_CODE, CONN_FAILED, UNVERIFIED, HOST_LEFT, ROOM_TAKEN, MAGIC_DONE, NO_HINTS, FAV_LOCKED, SUDOKU_DONE, STATS_LOCKED }
+enum class Notice { NONE, NOT_ENOUGH, CONN_LOST, OPP_LEFT, KICKED, BAD_CODE, CONN_FAILED, UNVERIFIED, HOST_LEFT, ROOM_TAKEN, MAGIC_DONE, NO_HINTS, FAV_LOCKED, SUDOKU_DONE, STATS_LOCKED, SD_HINTS_LOCKED, SD_NO_HINTS }
 
 /**
  * Điều phối toàn bộ một phiên chơi: phòng chờ → ván đấu → kết quả. Dùng chung cho 3 chế độ:
@@ -614,6 +614,27 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
             phase = Phase.OVER
             settle(if (g.status == SudokuStatus.WON) MatchOutcome.WIN else MatchOutcome.LOSS, true)
         }
+    }
+
+    /** Số gợi ý Sudoku mỗi ngày (mỗi đề) theo gói: không gói 0, gói tháng 5, gói năm 10. */
+    fun sudokuHintAllowance(): Int = when (wallet.currentPlan()) {
+        Plan.MONTHLY -> Catalog.SUDOKU_HINTS_MONTHLY; Plan.YEARLY -> Catalog.SUDOKU_HINTS_YEARLY; else -> 0
+    }
+
+    /** Gợi ý đã dùng cho đề hôm nay (đề đang mở, hoặc bài đã lưu trong ngày). */
+    private fun sudokuHintsUsedToday(): Int = sudoku?.hintsUsed
+        ?: if (prefs.sudokuDay == wallet.today()) prefs.sudokuData?.split('|')?.getOrNull(4)?.toIntOrNull() ?: 0 else 0
+
+    fun sudokuHintsLeft(): Int = (sudokuHintAllowance() - sudokuHintsUsedToday()).coerceAtLeast(0)
+
+    /** Gợi ý một ô Sudoku (ưu tiên ô đang chọn). Trả về ô được gợi ý hoặc -1 (chưa có gói / hết lượt / không gợi ý được). */
+    fun sudokuHint(selected: Int): Int {
+        val max = sudokuHintAllowance()
+        if (max == 0) { notice = Notice.SD_HINTS_LOCKED; return -1 }
+        if (sudokuHintsLeft() <= 0) { notice = Notice.SD_NO_HINTS; return -1 }
+        var cell = -1
+        sudokuEdit { cell = it.hint(selected, max) }
+        return cell
     }
 
     // ───────────────────────── tạo phòng (chủ phòng) ─────────────────────────
