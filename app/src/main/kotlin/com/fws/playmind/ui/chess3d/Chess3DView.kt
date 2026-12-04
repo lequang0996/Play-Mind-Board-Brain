@@ -106,7 +106,19 @@ private class GlThread(private val st: SurfaceTexture, private val renderer: Che
     fun resize(w: Int, h: Int) = lock.withLock { width = w; height = h; sizeChanged = true; pending = true; cond.signalAll() }
     fun finish() { lock.withLock { running = false; cond.signalAll() }; runCatching { join(1500) } }
 
+    /**
+     * Cờ gỡ lỗi (adb shell setprop debug.playmind.gl3d N, chỉ để thử cấu hình trên máy ảo; mặc định 0):
+     * 1 = tắt MSAA, 2 = context ES 3, 4 = không tạo GL (bàn trống, để đối chứng), 8 = không trộn màu (glBlend) trong renderer.
+     */
+    private val dbg: Int = runCatching {
+        Class.forName("android.os.SystemProperties").getMethod("get", String::class.java, String::class.java)
+            .invoke(null, "debug.playmind.gl3d", "0") as String
+    }.getOrNull()?.toIntOrNull() ?: 0
+
     override fun run() {
+        Log.w(TAG, "gl3d flags=$dbg")
+        if (dbg and 4 != 0) return
+        renderer.noBlend = dbg and 8 != 0
         var dpy: EGLDisplay = EGL14.EGL_NO_DISPLAY
         var ctx: EGLContext = EGL14.EGL_NO_CONTEXT
         var surf: EGLSurface = EGL14.EGL_NO_SURFACE
@@ -115,7 +127,7 @@ private class GlThread(private val st: SurfaceTexture, private val renderer: Che
             val ver = IntArray(2)
             if (!EGL14.eglInitialize(dpy, ver, 0, ver, 1)) return
             val cfg = chooseConfig(dpy) ?: return
-            ctx = EGL14.eglCreateContext(dpy, cfg, EGL14.EGL_NO_CONTEXT, intArrayOf(EGL14.EGL_CONTEXT_CLIENT_VERSION, 2, EGL14.EGL_NONE), 0)
+            ctx = EGL14.eglCreateContext(dpy, cfg, EGL14.EGL_NO_CONTEXT, intArrayOf(EGL14.EGL_CONTEXT_CLIENT_VERSION, if (dbg and 2 != 0) 3 else 2, EGL14.EGL_NONE), 0)
             surf = EGL14.eglCreateWindowSurface(dpy, cfg, st, intArrayOf(EGL14.EGL_NONE), 0)
             if (ctx == EGL14.EGL_NO_CONTEXT || surf == EGL14.EGL_NO_SURFACE) return
             if (!EGL14.eglMakeCurrent(dpy, surf, surf, ctx)) return
@@ -153,10 +165,10 @@ private class GlThread(private val st: SurfaceTexture, private val renderer: Che
 
     /** Ưu tiên khử răng cưa 4x (MSAA), không có thì 2x, rồi cấu hình thường. */
     private fun chooseConfig(dpy: EGLDisplay): EGLConfig? {
-        for (samples in intArrayOf(4, 2, 0)) {
+        for (samples in if (dbg and 1 != 0) intArrayOf(0) else intArrayOf(4, 2, 0)) {
             val attrs = mutableListOf(
                 EGL14.EGL_RED_SIZE, 8, EGL14.EGL_GREEN_SIZE, 8, EGL14.EGL_BLUE_SIZE, 8, EGL14.EGL_ALPHA_SIZE, 8,
-                EGL14.EGL_DEPTH_SIZE, 16, EGL14.EGL_RENDERABLE_TYPE, EGL14.EGL_OPENGL_ES2_BIT,
+                EGL14.EGL_DEPTH_SIZE, 16, EGL14.EGL_RENDERABLE_TYPE, if (dbg and 2 != 0) 0x40 else EGL14.EGL_OPENGL_ES2_BIT,
             )
             if (samples > 0) attrs += listOf(EGL14.EGL_SAMPLE_BUFFERS, 1, EGL14.EGL_SAMPLES, samples)
             attrs += EGL14.EGL_NONE

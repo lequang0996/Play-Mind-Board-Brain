@@ -47,6 +47,8 @@ class ChessRenderer : GLSurfaceView.Renderer {
     @Volatile var pitch = DEFAULT_PITCH
     /** Chế độ xem trước: bàn tự quay chậm. */
     @Volatile var autoRotate = false
+    /** Gỡ lỗi máy ảo: không bật glBlend. */
+    @Volatile var noBlend = false
 
     @Volatile private var animFrom = -1
     @Volatile private var animTo = -1
@@ -125,8 +127,8 @@ class ChessRenderer : GLSurfaceView.Renderer {
         drawMesh(boardVbo, boardCount)
 
         // 2. lớp phủ trên ô (không ghi độ sâu): bóng mềm dưới quân, nước vừa đi, ô chọn, chiếu tướng, ô đích
-        GLES20.glEnable(GLES20.GL_BLEND)
-        GLES20.glBlendFunc(GLES20.GL_SRC_ALPHA, GLES20.GL_ONE_MINUS_SRC_ALPHA)
+        if (!noBlend) GLES20.glEnable(GLES20.GL_BLEND)
+        if (!noBlend) GLES20.glBlendFunc(GLES20.GL_SRC_ALPHA, GLES20.GL_ONE_MINUS_SRC_ALPHA)
         GLES20.glDepthMask(false)
         GLES20.glUseProgram(overProg)
         GLES20.glUniformMatrix4fv(GLES20.glGetUniformLocation(overProg, "uVP"), 1, false, vp, 0)
@@ -158,7 +160,7 @@ class ChessRenderer : GLSurfaceView.Renderer {
         }
 
         // 4. chấm / vòng ô đích vẽ sau cùng để thấy trên cả quân bị ăn
-        GLES20.glEnable(GLES20.GL_BLEND)
+        if (!noBlend) GLES20.glEnable(GLES20.GL_BLEND)
         GLES20.glDepthMask(false)
         GLES20.glUseProgram(overProg)
         for (t in s.targets) overlay(t, 0.5f, 1f, 1f, 0.80f, 0.32f, 0.95f)
