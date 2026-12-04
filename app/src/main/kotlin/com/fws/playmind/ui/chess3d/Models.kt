@@ -49,7 +49,7 @@ internal object Models {
         fun toArray(): FloatArray = data.copyOf(size)
 
         /** Khối tiện tròn quanh trục y tại (ox, oy, oz). Góc gãy > ~35° giữ cạnh sắc, còn lại pháp tuyến mượt. */
-        fun lathe(profile: List<P>, main: FloatArray, mainMat: Float, ox: Float = 0f, oy: Float = 0f, oz: Float = 0f, segs: Int = 48) {
+        fun lathe(profile: List<P>, main: FloatArray, mainMat: Float, ox: Float = 0f, oy: Float = 0f, oz: Float = 0f, segs: Int = 40) {
             val n = profile.size
             // pháp tuyến 2D (nr, ny) của từng đoạn
             val segN = Array(n - 1) { i ->
@@ -159,65 +159,152 @@ internal object Models {
         return out
     }
 
+    // ───────────── Chi tiết trang trí ─────────────
+
+    /**
+     * Thêm một tấm phẳng đùn từ đa giác (u, v) vào [b], đặt tại gốc [o] với hệ trục [t] (u), [u] (v), [n] (độ dày).
+     * Dùng cho lá vàng, bờm ngựa... (đa giác ngược chiều kim đồng hồ).
+     */
+    private fun placed(b: Builder, poly: List<FloatArray>, thick: Float, o: FloatArray, t: FloatArray, u: FloatArray, n: FloatArray, col: FloatArray, mat: Float) {
+        val tmp = Builder(); tmp.extrude(poly, thick, col, mat)
+        val d = tmp.toArray()
+        var i = 0
+        while (i < d.size) {
+            val x = d[i]; val y = d[i + 1]; val z = d[i + 2]; val nx = d[i + 3]; val ny = d[i + 4]; val nz = d[i + 5]
+            b.vertex(
+                o[0] + x * t[0] + y * u[0] + z * n[0], o[1] + x * t[1] + y * u[1] + z * n[1], o[2] + x * t[2] + y * u[2] + z * n[2],
+                nx * t[0] + ny * u[0] + nz * n[0], nx * t[1] + ny * u[1] + nz * n[1], nx * t[2] + ny * u[2] + nz * n[2], col, mat,
+            )
+            i += STRIDE
+        }
+    }
+
+    /** Lá nhọn (chiều cao h, nửa bề rộng w). */
+    private fun leafPoly(h: Float, w: Float) = listOf(
+        floatArrayOf(-w, 0f), floatArrayOf(w, 0f), floatArrayOf(w * 0.55f, h * 0.45f), floatArrayOf(0f, h), floatArrayOf(-w * 0.55f, h * 0.45f),
+    )
+
+    /** Vòng [n] lá vàng nhọn quanh thân ở độ cao [y], bán kính [r], ngả ra ngoài góc [tilt] (radian), như vương miện lá. */
+    private fun leafRing(b: Builder, y: Float, r: Float, n: Int, h: Float, w: Float, tilt: Float = 0.30f, phase: Float = 0f) {
+        val poly = leafPoly(h, w)
+        for (i in 0 until n) {
+            val a = (2 * PI * i / n).toFloat() + phase
+            val ca = cos(a); val sa = sin(a)
+            val tan = floatArrayOf(-sa, 0f, ca)
+            val out = floatArrayOf(ca, 0f, sa)
+            val ct = cos(tilt); val st = sin(tilt)
+            val up = floatArrayOf(out[0] * st, ct, out[2] * st)
+            val nn = floatArrayOf(out[0] * ct, -st, out[2] * ct)
+            placed(b, poly, 0.018f, floatArrayOf(r * ca, y, r * sa), tan, up, nn, GOLD, M_GOLD)
+        }
+    }
+
+    /** Đai vàng xoắn thừng: hình xuyến bán kính [R], ống [r], có 3 sợi xoắn. */
+    private fun rope(b: Builder, y: Float, R: Float, r: Float, segs: Int = 54, sides: Int = 7) {
+        fun p(th: Double, ph: Double): FloatArray {
+            val rr = r * (0.80 + 0.20 * cos(3 * ph - 14 * th))
+            val rad = R + rr * cos(ph)
+            return floatArrayOf((rad * cos(th)).toFloat(), (y + rr * sin(ph)).toFloat(), (rad * sin(th)).toFloat())
+        }
+        fun nrm(th: Double, ph: Double): FloatArray {
+            val e = 1e-3
+            val a = p(th, ph + e); val c = p(th, ph - e); val d = p(th + e, ph); val f = p(th - e, ph)
+            val dp = floatArrayOf(a[0] - c[0], a[1] - c[1], a[2] - c[2]); val dt = floatArrayOf(d[0] - f[0], d[1] - f[1], d[2] - f[2])
+            var nx = dp[1] * dt[2] - dp[2] * dt[1]; var ny = dp[2] * dt[0] - dp[0] * dt[2]; var nz = dp[0] * dt[1] - dp[1] * dt[0]
+            // hướng ra ngoài ống
+            val bx = cos(ph) * cos(th); val by = sin(ph); val bz = cos(ph) * sin(th)
+            if (nx * bx + ny * by + nz * bz < 0) { nx = -nx; ny = -ny; nz = -nz }
+            val l = sqrt(nx * nx + ny * ny + nz * nz).coerceAtLeast(1e-9f)
+            return floatArrayOf(nx / l, ny / l, nz / l)
+        }
+        for (i in 0 until segs) for (j in 0 until sides) {
+            val t0 = 2 * PI * i / segs; val t1 = 2 * PI * (i + 1) / segs
+            val p0 = 2 * PI * j / sides; val p1 = 2 * PI * (j + 1) / sides
+            val q = arrayOf(doubleArrayOf(t0, p0), doubleArrayOf(t1, p0), doubleArrayOf(t1, p1), doubleArrayOf(t0, p0), doubleArrayOf(t1, p1), doubleArrayOf(t0, p1))
+            for (k in q) { val v = p(k[0], k[1]); val nn = nrm(k[0], k[1]); b.vertex(v[0], v[1], v[2], nn[0], nn[1], nn[2], GOLD, M_GOLD) }
+        }
+    }
+
+    /** Vòng gai vương miện (nón nhỏ) có hạt vàng ở đỉnh. */
+    private fun spikes(b: Builder, y: Float, r: Float, n: Int, h: Float, rb: Float, main: FloatArray, mat: Float) {
+        for (i in 0 until n) {
+            val a = (2 * PI * i / n).toFloat()
+            val x = r * cos(a); val z = r * sin(a)
+            b.lathe(listOf(P(0f, 0f), P(rb, 0f), P(rb * 0.35f, h * 0.75f), P(0f, h)), main, mat, x, y, z, 12)
+            b.sphere(x, y + h + 0.012f, z, 0.022f, GOLD, M_GOLD, 10)
+        }
+    }
+
     // ───────────── Biên dạng quân cờ ─────────────
 
-    /** Đế chung: đĩa rộng, viền vàng, thắt lại. Trả về điểm cuối ở độ cao ~0.14. */
-    private fun base(r: Float = 0.36f): List<P> = listOf(
-        P(0f, 0f), P(r, 0f), P(r, 0.04f), P(r - 0.01f, 0.05f, true), P(r - 0.01f, 0.095f, true),
-        P(r - 0.04f, 0.105f), P(r - 0.07f, 0.13f, true), P(r - 0.11f, 0.155f, true),
+    /** Đế chung: đĩa rộng, mép vàng, thắt dần lên thân (đai xoắn thừng đặt riêng ở độ cao ~0.10). */
+    private fun base(r: Float): List<P> = listOf(
+        P(0f, 0f), P(r, 0f), P(r, 0.035f), P(r - 0.008f, 0.042f, true), P(r - 0.008f, 0.062f, true),
+        P(r - 0.02f, 0.068f), P(r - 0.035f, 0.10f), P(r - 0.06f, 0.125f), P(r - 0.10f, 0.145f), P(r - 0.14f, 0.165f),
     )
+
+    private fun baseRope(b: Builder, r: Float) = rope(b, 0.098f, r - 0.03f, 0.026f)
 
     private fun arc(cy: Float, rx: Float, ry: Float, from: Double, to: Double, steps: Int, gold: Boolean = false) =
         (0..steps).map { val a = from + (to - from) * it / steps; P((rx * cos(a)).toFloat().coerceAtLeast(0f), (cy + ry * sin(a)).toFloat(), gold) }
 
     private fun pawn(): List<P> = base(0.33f) + listOf(
-        P(0.18f, 0.22f), P(0.14f, 0.32f), P(0.13f, 0.40f),
-        P(0.22f, 0.42f, true), P(0.22f, 0.47f, true), P(0.14f, 0.49f, true),
-    ) + arc(0.60f, 0.145f, 0.145f, -PI / 2 + 0.55, -0.15, 6) + arc(0.60f, 0.145f, 0.145f, -0.15, 0.12, 2, gold = true) +
-        arc(0.60f, 0.145f, 0.145f, 0.12, PI / 2, 6) + listOf(P(0f, 0.745f))
+        P(0.17f, 0.22f), P(0.135f, 0.32f), P(0.13f, 0.40f), P(0.15f, 0.42f),
+        P(0.20f, 0.43f, true), P(0.20f, 0.455f, true), P(0.13f, 0.47f),
+    ) + arc(0.585f, 0.135f, 0.135f, -PI / 2 + 0.5, -0.1, 7) + arc(0.585f, 0.135f, 0.135f, -0.1, 0.1, 2, gold = true) +
+        arc(0.585f, 0.135f, 0.135f, 0.1, PI / 2 - 0.25, 6) + listOf(P(0.02f, 0.725f), P(0f, 0.745f))
 
     private fun rook(): List<P> = base(0.36f) + listOf(
-        P(0.21f, 0.24f), P(0.19f, 0.40f), P(0.19f, 0.58f), P(0.22f, 0.64f),
-        P(0.25f, 0.65f, true), P(0.25f, 0.71f, true), P(0.25f, 0.72f), P(0.27f, 0.79f),
-        P(0.27f, 0.84f, true), P(0.19f, 0.84f, true), P(0.19f, 0.79f), P(0f, 0.79f),
+        P(0.22f, 0.24f), P(0.20f, 0.38f), P(0.20f, 0.56f), P(0.22f, 0.60f),
+        P(0.25f, 0.62f, true), P(0.25f, 0.65f, true), P(0.24f, 0.66f), P(0.26f, 0.74f),
+        P(0.27f, 0.78f, true), P(0.27f, 0.82f, true), P(0.19f, 0.82f, true), P(0.19f, 0.77f), P(0f, 0.77f),
     )
 
     private fun bishop(): List<P> = base(0.34f) + listOf(
-        P(0.17f, 0.24f), P(0.13f, 0.38f), P(0.12f, 0.50f),
-        P(0.23f, 0.52f, true), P(0.23f, 0.575f, true), P(0.13f, 0.595f, true),
-    ) + arc(0.76f, 0.15f, 0.20f, -PI / 2 + 0.75, -0.75, 3, gold = true) + arc(0.76f, 0.15f, 0.20f, -0.75, PI / 2, 11) + listOf(P(0f, 0.96f)) +
-        arc(0.995f, 0.04f, 0.04f, -PI / 2 + 0.3, PI / 2, 6, gold = true)
+        P(0.17f, 0.24f), P(0.13f, 0.38f), P(0.12f, 0.48f),
+        P(0.21f, 0.50f, true), P(0.21f, 0.53f, true), P(0.13f, 0.545f),
+    ) + arc(0.72f, 0.15f, 0.20f, -PI / 2 + 0.7, PI / 2, 16) + listOf(P(0f, 0.92f)) +
+        arc(0.955f, 0.04f, 0.04f, -PI / 2 + 0.3, PI / 2, 6, gold = true)
 
     private fun queen(): List<P> = base(0.37f) + listOf(
-        P(0.19f, 0.26f), P(0.14f, 0.42f), P(0.13f, 0.58f),
-        P(0.24f, 0.61f, true), P(0.24f, 0.665f, true), P(0.14f, 0.685f, true),
-        P(0.16f, 0.78f), P(0.21f, 0.88f), P(0.25f, 0.92f, true), P(0.25f, 0.965f, true),
-        P(0.17f, 0.975f), P(0.11f, 0.95f), P(0f, 0.95f),
+        P(0.19f, 0.26f), P(0.14f, 0.40f), P(0.13f, 0.56f),
+        P(0.23f, 0.58f, true), P(0.23f, 0.615f, true), P(0.14f, 0.63f),
+        P(0.16f, 0.72f), P(0.21f, 0.84f), P(0.24f, 0.875f, true), P(0.24f, 0.915f, true),
+        P(0.17f, 0.925f), P(0.11f, 0.905f), P(0f, 0.905f),
     )
 
     private fun king(): List<P> = base(0.38f) + listOf(
-        P(0.20f, 0.27f), P(0.15f, 0.45f), P(0.14f, 0.64f),
-        P(0.25f, 0.67f, true), P(0.25f, 0.725f, true), P(0.15f, 0.745f, true),
-        P(0.17f, 0.86f), P(0.22f, 0.96f), P(0.25f, 0.99f, true), P(0.25f, 1.03f, true),
-        P(0.19f, 1.04f), P(0.12f, 1.08f), P(0f, 1.09f),
+        P(0.20f, 0.27f), P(0.15f, 0.43f), P(0.14f, 0.62f),
+        P(0.24f, 0.64f, true), P(0.24f, 0.68f, true), P(0.15f, 0.695f),
+        P(0.17f, 0.80f), P(0.22f, 0.92f), P(0.25f, 0.95f, true), P(0.25f, 0.99f, true),
+        P(0.19f, 1.0f), P(0.12f, 1.04f), P(0f, 1.05f),
     )
 
     private fun knightBase(): List<P> = base(0.35f) + listOf(
-        P(0.22f, 0.20f), P(0.20f, 0.24f), P(0.26f, 0.26f, true), P(0.26f, 0.31f, true), P(0.20f, 0.315f, true), P(0f, 0.315f),
+        P(0.22f, 0.20f), P(0.20f, 0.24f), P(0.25f, 0.255f, true), P(0.25f, 0.30f, true), P(0.20f, 0.31f), P(0f, 0.31f),
     )
 
     /** Đầu ngựa nhìn nghiêng, mõm hướng +x (ngược chiều kim đồng hồ). */
     private val KNIGHT_HEAD = listOf(
-        floatArrayOf(-0.24f, 0.29f), floatArrayOf(0.20f, 0.29f), floatArrayOf(0.18f, 0.40f), floatArrayOf(0.08f, 0.53f),
-        floatArrayOf(0.27f, 0.62f), floatArrayOf(0.37f, 0.69f), floatArrayOf(0.38f, 0.77f), floatArrayOf(0.30f, 0.83f),
-        floatArrayOf(0.17f, 0.90f), floatArrayOf(0.09f, 0.99f), floatArrayOf(0.03f, 1.06f), floatArrayOf(-0.03f, 0.97f),
-        floatArrayOf(-0.18f, 0.90f), floatArrayOf(-0.27f, 0.74f), floatArrayOf(-0.29f, 0.55f), floatArrayOf(-0.27f, 0.40f),
+        floatArrayOf(-0.22f, 0.29f), floatArrayOf(0.17f, 0.29f), floatArrayOf(0.16f, 0.36f), floatArrayOf(0.10f, 0.45f),
+        floatArrayOf(0.08f, 0.52f), floatArrayOf(0.16f, 0.57f), floatArrayOf(0.27f, 0.62f), floatArrayOf(0.35f, 0.66f),
+        floatArrayOf(0.39f, 0.71f), floatArrayOf(0.385f, 0.77f), floatArrayOf(0.34f, 0.81f), floatArrayOf(0.26f, 0.84f),
+        floatArrayOf(0.18f, 0.89f), floatArrayOf(0.12f, 0.95f), floatArrayOf(0.08f, 1.01f), floatArrayOf(0.05f, 1.07f),
+        floatArrayOf(0.01f, 1.02f), floatArrayOf(-0.04f, 0.99f), floatArrayOf(-0.12f, 0.95f), floatArrayOf(-0.19f, 0.88f),
+        floatArrayOf(-0.24f, 0.78f), floatArrayOf(-0.27f, 0.65f), floatArrayOf(-0.27f, 0.52f), floatArrayOf(-0.25f, 0.40f),
     )
 
-    /** Chiều cao quân (để chọn quân bằng tia chạm). Chỉ số = loại quân (1..6). */
+    /** Đa giác co lại quanh trọng tâm (để xếp lớp đầu ngựa cho tròn cạnh). */
+    private fun inset(poly: List<FloatArray>, s: Float): List<FloatArray> {
+        val cx = poly.map { it[0] }.average().toFloat(); val cy = poly.map { it[1] }.average().toFloat()
+        return poly.map { floatArrayOf(cx + (it[0] - cx) * s, maxOf(0.30f, cy + (it[1] - cy) * s)) }
+    }
+
     /** Hệ số kéo cao quân (ảnh mẫu: quân cao, thon). */
     const val PIECE_Y = 1.22f
-    val HEIGHT = floatArrayOf(0f, 0.75f, 1.06f, 1.04f, 0.93f, 1.10f, 1.28f).map { it * PIECE_Y }.toFloatArray()
+
+    /** Chiều cao quân (để chọn quân bằng tia chạm). Chỉ số = loại quân (1..6). */
+    val HEIGHT = floatArrayOf(0f, 0.75f, 1.08f, 0.98f, 0.91f, 1.04f, 1.25f).map { it * PIECE_Y }.toFloatArray()
 
     /** Mảng đỉnh của quân [type] (ChessGame.P..K), [white] = quân trắng (ngọc trai) / đen (sơn mài). */
     fun piece(type: Int, white: Boolean): FloatArray {
@@ -226,38 +313,66 @@ internal object Models {
         val b = Builder()
         b.yScale = PIECE_Y
         when (type) {
-            1 -> b.lathe(pawn(), main, mat)
-            2 -> {
-                b.lathe(knightBase(), main, mat)
-                b.extrude(KNIGHT_HEAD, 0.20f, main, mat)
-                // bờm vàng
-                b.extrude(listOf(floatArrayOf(-0.25f, 0.42f), floatArrayOf(-0.20f, 0.42f), floatArrayOf(-0.20f, 0.86f), floatArrayOf(-0.13f, 0.95f), floatArrayOf(-0.19f, 0.92f), floatArrayOf(-0.27f, 0.76f)), 0.22f, GOLD, M_GOLD)
-                // mắt
-                b.sphere(0.17f, 0.83f, 0.105f, 0.025f, GOLD, M_GOLD, 10)
-                b.sphere(0.17f, 0.83f, -0.105f, 0.025f, GOLD, M_GOLD, 10)
+            1 -> {
+                b.lathe(pawn(), main, mat); baseRope(b, 0.33f)
+                leafRing(b, 0.425f, 0.145f, 9, 0.13f, 0.045f, 0.35f)
             }
-            3 -> b.lathe(bishop(), main, mat)
+            2 -> {
+                b.lathe(knightBase(), main, mat); baseRope(b, 0.35f)
+                leafRing(b, 0.285f, 0.20f, 11, 0.11f, 0.05f, 0.40f)
+                // đầu ngựa: ba lớp dày dần vào giữa để cạnh tròn hơn
+                b.extrude(KNIGHT_HEAD, 0.17f, main, mat)
+                b.extrude(inset(KNIGHT_HEAD, 0.94f), 0.23f, main, mat)
+                b.extrude(inset(KNIGHT_HEAD, 0.85f), 0.27f, main, mat)
+                // bờm: hàng lá vàng dọc gáy, chĩa ra sau
+                val mane = listOf(floatArrayOf(-0.255f, 0.44f), floatArrayOf(-0.27f, 0.56f), floatArrayOf(-0.265f, 0.67f),
+                    floatArrayOf(-0.24f, 0.77f), floatArrayOf(-0.20f, 0.86f), floatArrayOf(-0.13f, 0.93f), floatArrayOf(-0.05f, 0.98f))
+                for ((i, m) in mane.withIndex()) {
+                    val ang = (2.35 + i * 0.13).toFloat()   // hướng ra sau-lên, xoay dần theo gáy
+                    val dir = floatArrayOf(cos(ang), sin(ang), 0f)
+                    val side = floatArrayOf(-dir[1], dir[0], 0f)
+                    placed(b, leafPoly(0.11f, 0.045f), 0.12f, floatArrayOf(m[0] + 0.03f, m[1], 0f), side, dir, floatArrayOf(0f, 0f, 1f), GOLD, M_GOLD)
+                }
+                // mắt, lỗ mũi
+                for (z in floatArrayOf(0.135f, -0.135f)) {
+                    b.sphere(0.20f, 0.80f, z, 0.026f, GOLD, M_GOLD, 10)
+                    b.sphere(0.355f, 0.725f, z * 0.62f, 0.016f, GOLD, M_GOLD, 8)
+                }
+            }
+            3 -> {
+                b.lathe(bishop(), main, mat); baseRope(b, 0.34f)
+                rope(b, 0.36f, 0.14f, 0.022f, 44, 6)
+                leafRing(b, 0.50f, 0.13f, 9, 0.15f, 0.045f, 0.28f)
+                // rãnh chéo trên mũ (vạch vàng)
+                placed(b, listOf(floatArrayOf(-0.012f, 0f), floatArrayOf(0.012f, 0f), floatArrayOf(0.012f, 0.16f), floatArrayOf(-0.012f, 0.16f)),
+                    0.04f, floatArrayOf(0.142f, 0.69f, 0f), floatArrayOf(0f, 0f, 1f), floatArrayOf(-0.45f, 0.89f, 0f), floatArrayOf(0.89f, 0.45f, 0f), GOLD, M_GOLD)
+            }
             4 -> {
-                b.lathe(rook(), main, mat)
+                b.lathe(rook(), main, mat); baseRope(b, 0.36f)
+                rope(b, 0.40f, 0.205f, 0.024f, 44, 6)
+                leafRing(b, 0.60f, 0.215f, 12, 0.12f, 0.05f, 0.30f)
                 for (i in 0 until 6) {
                     val a = (2 * PI * i / 6).toFloat()
-                    b.box(0.23f * cos(a), 0.885f, 0.23f * sin(a), 0.07f, 0.09f, 0.10f, main, mat, -a)
+                    b.box(0.23f * cos(a), 0.865f, 0.23f * sin(a), 0.075f, 0.09f, 0.105f, main, mat, -a)
                 }
             }
             5 -> {
-                b.lathe(queen(), main, mat)
-                for (i in 0 until 10) {
-                    val a = (2 * PI * i / 10).toFloat()
-                    b.sphere(0.225f * cos(a), 0.99f, 0.225f * sin(a), 0.035f, GOLD, M_GOLD, 10)
-                }
-                b.sphere(0f, 1.0f, 0f, 0.065f, main, mat, 16)
-                b.sphere(0f, 1.075f, 0f, 0.025f, GOLD, M_GOLD, 10)
+                b.lathe(queen(), main, mat); baseRope(b, 0.37f)
+                rope(b, 0.40f, 0.145f, 0.024f, 44, 6)
+                leafRing(b, 0.58f, 0.15f, 10, 0.17f, 0.05f, 0.33f)
+                spikes(b, 0.91f, 0.215f, 10, 0.075f, 0.03f, main, mat)
+                b.sphere(0f, 0.955f, 0f, 0.06f, main, mat, 16)
+                b.sphere(0f, 1.03f, 0f, 0.024f, GOLD, M_GOLD, 10)
             }
             else -> {
-                b.lathe(king(), main, mat)
-                b.box(0f, 1.18f, 0f, 0.055f, 0.20f, 0.055f, main, mat)
-                b.box(0f, 1.19f, 0f, 0.17f, 0.05f, 0.055f, main, mat)
-                b.box(0f, 1.105f, 0f, 0.09f, 0.03f, 0.09f, GOLD, M_GOLD)
+                b.lathe(king(), main, mat); baseRope(b, 0.38f)
+                rope(b, 0.44f, 0.155f, 0.024f, 44, 6)
+                leafRing(b, 0.64f, 0.16f, 10, 0.18f, 0.05f, 0.33f)
+                spikes(b, 0.99f, 0.22f, 8, 0.06f, 0.028f, main, mat)
+                b.box(0f, 1.14f, 0f, 0.055f, 0.19f, 0.055f, main, mat)
+                b.box(0f, 1.155f, 0f, 0.17f, 0.05f, 0.055f, main, mat)
+                b.sphere(0f, 1.155f, 0f, 0.035f, GOLD, M_GOLD, 12)
+                b.box(0f, 1.06f, 0f, 0.09f, 0.03f, 0.09f, GOLD, M_GOLD)
             }
         }
         return b.toArray()

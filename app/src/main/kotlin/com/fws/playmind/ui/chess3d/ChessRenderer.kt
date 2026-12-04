@@ -125,6 +125,7 @@ class ChessRenderer : GLSurfaceView.Renderer {
         GLES20.glUniformMatrix4fv(GLES20.glGetUniformLocation(meshProg, "uVP"), 1, false, vp, 0)
         GLES20.glUniform3f(GLES20.glGetUniformLocation(meshProg, "uEye"), eye[0], eye[1], eye[2])
         Matrix.setIdentityM(model, 0)
+        GLES20.glUniform1f(GLES20.glGetUniformLocation(meshProg, "uPiece"), 0f)
         drawMesh(boardVbo, boardCount)
 
         // 2. lớp phủ trên ô (không ghi độ sâu): bóng mềm dưới quân, nước vừa đi, ô chọn, chiếu tướng, ô đích
@@ -149,6 +150,7 @@ class ChessRenderer : GLSurfaceView.Renderer {
 
         // 3. quân cờ
         GLES20.glUseProgram(meshProg)
+        GLES20.glUniform1f(GLES20.glGetUniformLocation(meshProg, "uPiece"), 1f)
         for (sq in 0 until 64) {
             val v = s.board[sq]; if (v == 0) continue
             val t = abs(v); val white = v > 0
@@ -313,6 +315,7 @@ void main() {
         private const val MESH_FS = """
 precision mediump float;
 uniform vec3 uEye;
+uniform float uPiece;
 varying vec3 vW; varying vec3 vN; varying vec3 vC; varying float vM;
 const vec3 KEY = vec3(-0.45, 0.80, 0.40);
 const vec3 CANDLE = vec3(-0.62, 0.42, -0.66);
@@ -364,6 +367,11 @@ void main() {
     col = base * (0.18 + 0.85 * ndl * pool) + vec3(1.0, 0.8, 0.6) * pow(ndh, 18.0) * 0.12 * pool;
   }
   col += vC * 0.07 * max(dot(N, normalize(vec3(0.6, 0.3, 0.7))), 0.0);
+  // quân: tối dần sát chân (che sáng giả) và viền sáng nhẹ phía sau cho nổi khối
+  if (uPiece > 0.5) {
+    col *= mix(0.55, 1.0, smoothstep(0.02, 0.28, vW.y));
+    col += vec3(1.0, 0.85, 0.6) * pow(1.0 - ndv, 3.0) * 0.10;
+  }
   float d = length(uEye - vW);
   float f = clamp((d - 16.0) / 22.0, 0.0, 1.0);
   col = mix(col, vec3(0.07, 0.045, 0.03), f);
