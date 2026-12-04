@@ -1,8 +1,5 @@
 package com.fws.playmind.ui
 
-import android.content.pm.PackageManager
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -36,12 +33,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.core.content.ContextCompat
 import com.fws.playmind.PlayMindApp
 import com.fws.playmind.R
 import com.fws.playmind.catalog.Catalog
@@ -50,7 +45,6 @@ import com.fws.playmind.catalog.GameKind
 import com.fws.playmind.catalog.OptionKind
 import com.fws.playmind.match.Notice
 import com.fws.playmind.match.SessionViewModel
-import com.fws.playmind.net.NearbyTransport
 
 @Composable
 fun TopBar(title: String, onBack: () -> Unit, trailing: @Composable () -> Unit = {}) {
@@ -174,20 +168,8 @@ private fun TimePicker(selected: Int, onSelect: (Int) -> Unit) {
 
 @Composable
 fun LobbyScreen(app: PlayMindApp, vm: SessionViewModel, info: GameInfo, onBack: () -> Unit, onRoom: () -> Unit, onGuide: () -> Unit) {
-    val ctx = LocalContext.current
     val wallet by app.wallet.state.collectAsState()
     val free = app.wallet.freeLeft(info.id)
-    var pending by remember { mutableStateOf<(() -> Unit)?>(null) }
-    val perms = NearbyTransport.requiredPermissions()
-    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { res ->
-        if (res.values.all { it }) pending?.invoke() else vm.notice = Notice.PERMISSION
-        pending = null
-    }
-    var askNearby by remember { mutableStateOf(false) }
-    fun withNearby(action: () -> Unit) {
-        if (perms.all { ContextCompat.checkSelfPermission(ctx, it) == PackageManager.PERMISSION_GRANTED }) action()
-        else { pending = action; askNearby = true }
-    }
     val solo = info.kind == GameKind.SOLO
     val magic = info.id == Catalog.MAGIC_ID
     val sudokuDaily = solo && info.id !in setOf(Catalog.MAGIC_ID, Catalog.TANGRAM_ID, Catalog.WORDS_ID, Catalog.HEXAGON_ID)
@@ -203,7 +185,7 @@ fun LobbyScreen(app: PlayMindApp, vm: SessionViewModel, info: GameInfo, onBack: 
         TopBar(stringResource(info.name), onBack) {
             // yêu thích: mở khi có gói tháng / năm
             PmIconButton(Ic.Heart, stringResource(R.string.favorite), {
-                if (app.wallet.currentPlan() == com.fws.playmind.data.Plan.NONE) vm.notice = com.fws.playmind.match.Notice.FAV_LOCKED
+                if (app.wallet.currentPlan() == com.fws.playmind.data.Plan.NONE) vm.notice = Notice.FAV_LOCKED
                 else fav = app.prefs.toggleFavorite(info.id)
             }, tint = if (fav) androidx.compose.ui.graphics.Color(0xFFE5483D) else pm.inkSoft)
         }
@@ -302,7 +284,7 @@ fun LobbyScreen(app: PlayMindApp, vm: SessionViewModel, info: GameInfo, onBack: 
                 )
             }
 
-            // ── Chơi với bạn bè: gần nhau (Bluetooth / Wi-Fi) và qua internet ──
+            // ── Chơi với bạn bè: qua internet (mã QR) ──
             if (!solo) {
                 if (!onlineOk) {
                     ModeCard(Ic.Users, stringResource(R.string.play_friends), stringResource(R.string.online_two_only)) {}
@@ -315,15 +297,9 @@ fun LobbyScreen(app: PlayMindApp, vm: SessionViewModel, info: GameInfo, onBack: 
                         // ván với bạn bè: mỗi người -1 kim cương, thắng +1; gói tháng / năm không mất kim cương
                         Text(stringResource(if (vm.wallet.currentPlan() == com.fws.playmind.data.Plan.NONE) R.string.room_cost else R.string.room_cost_plan), style = MaterialTheme.typography.bodySmall, color = pm.gold)
                     }
-                    ModeCard(Ic.Nearby, stringResource(R.string.nearby), stringResource(R.string.nearby_card_desc)) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            OutlineButton(stringResource(R.string.create_room), { withNearby { if (vm.hostRoom(true)) onRoom() } }, Modifier.weight(1f))
-                            OutlineButton(stringResource(R.string.join_room), { withNearby { if (vm.joinNearby()) onRoom() } }, Modifier.weight(1f))
-                        }
-                    }
                     ModeCard(Ic.Internet, stringResource(R.string.internet), stringResource(R.string.internet_card_desc)) {
                         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            OutlineButton(stringResource(R.string.create_room), { if (vm.hostRoom(false)) onRoom() }, Modifier.weight(1f))
+                            OutlineButton(stringResource(R.string.create_room), { if (vm.hostRoom()) onRoom() }, Modifier.weight(1f))
                             OutlineButton(stringResource(R.string.join_room), { if (vm.joinNet()) onRoom() }, Modifier.weight(1f))
                         }
                     }
@@ -332,12 +308,4 @@ fun LobbyScreen(app: PlayMindApp, vm: SessionViewModel, info: GameInfo, onBack: 
             Spacer(Modifier.width(1.dp).height(24.dp))
         }
     }
-
-    // Giải thích vì sao cần quyền "thiết bị ở gần" trước khi hệ thống hỏi (chỉ để tìm bạn qua Bluetooth/Wi-Fi, không thu thập vị trí)
-    if (askNearby) PmDialog(
-        stringResource(R.string.nearby_why_title), stringResource(R.string.nearby_why_text),
-        stringResource(R.string.continue_label), { askNearby = false; launcher.launch(perms) },
-        stringResource(R.string.cancel), { askNearby = false; pending = null },
-        tone = DialogTone.INFO, icon = Ic.Radar,
-    )
 }

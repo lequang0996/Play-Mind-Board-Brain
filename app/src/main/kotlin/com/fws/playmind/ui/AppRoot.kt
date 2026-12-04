@@ -149,7 +149,6 @@ fun AppRoot(app: PlayMindApp, vm: SessionViewModel, update: UpdateManager) {
     if (n != Notice.NONE) {
         val msg = when (n) {
             Notice.NOT_ENOUGH -> R.string.notice_not_enough
-            Notice.PERMISSION -> R.string.notice_permission
             Notice.CONN_LOST -> R.string.notice_conn_lost
             Notice.OPP_LEFT -> R.string.notice_opp_left
             Notice.KICKED -> R.string.notice_kicked

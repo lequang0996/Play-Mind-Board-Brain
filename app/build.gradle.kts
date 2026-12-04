@@ -124,7 +124,6 @@ dependencies {
     implementation(libs.ump)
     implementation(libs.play.app.update)
     implementation(libs.play.review)
-    implementation(libs.play.services.nearby)
     implementation(libs.stream.webrtc)
     implementation(libs.play.services.code.scanner)
     implementation(libs.zxing.core)

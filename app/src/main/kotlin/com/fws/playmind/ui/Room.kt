@@ -50,7 +50,6 @@ import com.fws.playmind.R
 import com.fws.playmind.match.Mode
 import com.fws.playmind.match.Opp
 import com.fws.playmind.match.SessionViewModel
-import com.fws.playmind.net.FoundRoom
 import com.fws.playmind.net.LinkState
 import com.fws.playmind.net.Relay
 import com.fws.playmind.net.Signal
@@ -177,9 +176,6 @@ private fun CodeExchangeDialog(
 @Composable
 fun RoomScreen(vm: SessionViewModel, onLeave: () -> Unit) {
     val link by vm.linkState.collectAsState()
-    val rooms by vm.nearbyRooms.collectAsState()
-    val nearbyErr by vm.nearbyError.collectAsState()
-    val nearbyCode by vm.nearbyErrorCode.collectAsState()
     val ctx = LocalContext.current
     var showInvite by remember { mutableStateOf(false) }
     DisposableEffect(showInvite) { vm.inviteOpen = showInvite; onDispose { vm.inviteOpen = false } }
@@ -188,17 +184,14 @@ fun RoomScreen(vm: SessionViewModel, onLeave: () -> Unit) {
         TopBar(stringResource(R.string.room), onLeave)
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             when {
-                vm.multi && (vm.mode == Mode.HOST_NEARBY || vm.mode == Mode.HOST_NET) -> {
+                vm.multi && vm.mode == Mode.HOST_NET -> {
                     // Phòng 3-4 người: chủ phòng + khách đã vào + ghế trống (máy sẽ chơi khi bắt đầu)
                     Text(stringResource(R.string.n_players, vm.playerCount), style = MaterialTheme.typography.titleMedium, color = pm.ink)
                     Seat(vm.prefs.nickname, true, "")
                     vm.peers.filter { !it.gone }.forEach { pr -> Seat(pr.name.ifEmpty { null }, false, stringResource(R.string.connecting)) }
                     repeat(vm.freeSeats) { EmptySeat(stringResource(R.string.multi_seat_free)) }
-                    if (nearbyErr) Text(stringResource(R.string.nearby_unavailable) + " [$nearbyCode]", color = pm.danger, style = MaterialTheme.typography.bodyMedium)
-                    if (vm.mode == Mode.HOST_NET && vm.freeSeats > 0)
+                    if (vm.freeSeats > 0)
                         OutlineButton(stringResource(R.string.invite), { if (vm.inviteCode.isEmpty() && !vm.inviteBusy) vm.newNetInvite(); showInvite = true }, Modifier.fillMaxWidth(), Ic.Qr)
-                    if (vm.mode == Mode.HOST_NEARBY && vm.freeSeats > 0)
-                        Text(stringResource(R.string.nearby_host_hint), color = pm.inkSoft, style = MaterialTheme.typography.bodyMedium)
                     Text(stringResource(R.string.multi_bot_fill), color = pm.inkSoft, style = MaterialTheme.typography.bodySmall)
                     Gap(4)
                     GoldButton(stringResource(R.string.start_game), { vm.hostStart() }, Modifier.fillMaxWidth(), Ic.Play)
@@ -209,33 +202,16 @@ fun RoomScreen(vm: SessionViewModel, onLeave: () -> Unit) {
                     repeat((vm.playerCount - vm.roster.size).coerceAtLeast(0)) { EmptySeat(stringResource(R.string.multi_seat_free)) }
                     Text(stringResource(R.string.waiting_host_start), color = pm.inkSoft, style = MaterialTheme.typography.bodyMedium)
                 }
-                vm.mode == Mode.HOST_NEARBY || vm.mode == Mode.HOST_NET -> {
+                vm.mode == Mode.HOST_NET -> {
                     Seat(vm.prefs.nickname, true, "")
                     Seat(if (vm.opp == Opp.NONE) null else vm.oppName, false, stringResource(R.string.waiting_opponent))
-                    if (nearbyErr) Text(stringResource(R.string.nearby_unavailable) + " [$nearbyCode]", color = pm.danger, style = MaterialTheme.typography.bodyMedium)
-                    if (vm.mode == Mode.HOST_NET && vm.opp != Opp.HUMAN) {
+                    if (vm.opp != Opp.HUMAN) {
                         OutlineButton(stringResource(R.string.invite), { showInvite = true }, Modifier.fillMaxWidth(), Ic.Qr)
                         if (link == LinkState.CONNECTING) Text(stringResource(R.string.connecting), color = pm.inkSoft, style = MaterialTheme.typography.bodyMedium)
                     }
-                    if (vm.mode == Mode.HOST_NEARBY && vm.opp == Opp.NONE)
-                        Text(stringResource(R.string.nearby_host_hint), color = pm.inkSoft, style = MaterialTheme.typography.bodyMedium)
                     Gap(4)
                     GoldButton(stringResource(R.string.start_game), { vm.hostStart() }, Modifier.fillMaxWidth(), Ic.Play, enabled = vm.opp != Opp.NONE)
                     if (vm.opp != Opp.NONE) OutlineButton(stringResource(R.string.kick), { vm.kick() }, Modifier.fillMaxWidth())
-                }
-                vm.mode == Mode.JOIN_NEARBY -> {
-                    if (vm.guestConnected) {
-                        Seat(vm.oppName, false, "")
-                        Text(stringResource(R.string.waiting_host_start), color = pm.inkSoft, style = MaterialTheme.typography.bodyMedium)
-                    } else {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            CircularProgressIndicator(Modifier.size(18.dp), color = pm.gold, strokeWidth = 2.dp)
-                            Spacer(Modifier.width(10.dp))
-                            Text(stringResource(R.string.searching_rooms), color = pm.inkSoft, style = MaterialTheme.typography.bodyMedium)
-                        }
-                        if (nearbyErr) Text(stringResource(R.string.nearby_unavailable) + " [$nearbyCode]", color = pm.danger, style = MaterialTheme.typography.bodyMedium)
-                        rooms.forEach { r -> RoomRow(r, link == LinkState.CONNECTING) { vm.connectTo(r) } }
-                    }
                 }
                 vm.mode == Mode.JOIN_NET -> {
                     if (vm.guestConnected) {
@@ -287,13 +263,3 @@ fun RoomScreen(vm: SessionViewModel, onLeave: () -> Unit) {
     }
 }
 
-@Composable
-private fun RoomRow(r: FoundRoom, busy: Boolean, onClick: () -> Unit) {
-    SurfaceCard(Modifier.fillMaxWidth(), onClick = { if (!busy) onClick() }) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Avatar(r.host, 40); Spacer(Modifier.width(12.dp))
-            Text(r.host, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, color = pm.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Icon(Ic.Chevron, null, tint = pm.inkSoft)
-        }
-    }
-}

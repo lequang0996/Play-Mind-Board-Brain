@@ -543,7 +543,7 @@ index_body = f"""
 <li><b>Loyalty bonus:</b> after a 30-day check-in streak, each next check-in gives +2 diamonds (monthly plan: +4; the yearly plan has no diamonds).</li>
 <li><b>Computer levels:</b> seven levels per game, from Easy to Supreme. Only Easy is open at first; beating a level unlocks the next. Your time per move grows with the level, up to 1 hour at Supreme; against people the host picks one of the same seven times. The yearly plan unlocks every level and removes diamonds entirely.</li>
 <li><b>Repetition:</b> in Chess, Xiangqi and 2-player Quoridor, a move that recreates an earlier position loses.</li>
-<li><b>Play modes:</b> against the computer, with a friend nearby (Google Nearby Connections, no internet), or online (WebRTC) by exchanging a room code or QR.</li>
+<li><b>Play modes:</b> against the computer, or with a friend online (WebRTC) by scanning a room QR code.</li>
 <li><b>Rooms:</b> if nobody joins your room, an opponent is added automatically. Opponents in rooms may be computer-controlled.</li>
 <li>Diamonds are virtual, cannot be bought and have no cash value.</li></ul></div>''',
 '''<div class="card"><ul>
@@ -553,7 +553,7 @@ index_body = f"""
 <li><b>Thưởng gắn bó:</b> điểm danh liên tục 30 ngày thì mỗi lần điểm danh tiếp theo +2 kim cương (gói tháng: +4; gói năm không dùng kim cương).</li>
 <li><b>Cấp độ máy:</b> mỗi game có 7 cấp từ Dễ đến Siêu việt. Lúc đầu chỉ mở cấp Dễ; thắng một cấp sẽ mở cấp kế tiếp. Thời gian mỗi nước tăng theo cấp, tối đa 1 giờ ở cấp Siêu việt; chơi với người thì chủ phòng chọn một trong 7 mức đó. Gói năm mở mọi cấp và bỏ hẳn kim cương.</li>
 <li><b>Lặp thế:</b> ở Cờ vua, Cờ tướng và Quoridor 2 người, nước đi tạo lại một thế cờ đã có sẽ bị xử thua.</li>
-<li><b>Chế độ chơi:</b> với máy, với bạn ở gần (Google Nearby Connections, không cần internet) hoặc online (WebRTC) bằng cách trao đổi mã phòng/QR.</li>
+<li><b>Chế độ chơi:</b> với máy, hoặc với bạn bè online (WebRTC) bằng cách quét mã QR phòng.</li>
 <li><b>Phòng:</b> nếu không ai vào phòng, hệ thống tự thêm đối thủ. Đối thủ trong phòng có thể do máy điều khiển.</li>
 <li>Kim cương là vật phẩm ảo, không thể mua và không có giá trị quy đổi thành tiền.</li></ul></div>''')}
 <h2><span data-l="en">Legal</span><span data-l="vi">Pháp lý</span></h2>
@@ -577,7 +577,7 @@ pp_en = f"""
 <p>The App stores the following on your device only: your diamond balance, daily check-in and win-streak counters, per-game statistics, your chosen language and appearance, and a nickname you may set (a random one such as "Player1234" is used by default). The wallet data is encrypted with a key held in the Android Keystore and is excluded from cloud backup and device transfer. Uninstalling the App deletes this data. We cannot access it.</p>
 
 <h2>3. Information used by multiplayer features</h2>
-<ul><li><b>Nearby play (Google Nearby Connections):</b> uses Bluetooth and Wi-Fi to discover and connect to devices close to you. On Android 12 and above the App asks for the "Nearby devices" permissions (Bluetooth scan/advertise/connect, Nearby Wi-Fi devices). On Android 11 and below it asks for the location permission, which the Android system requires for Bluetooth discovery; the App does not read or store your location. During a game, your nickname and moves are exchanged directly with your opponent's device.</li>
+<ul><li><b>Location and nearby devices:</b> the App does not request location, Bluetooth or "Nearby devices" permissions and has no feature that uses them.</li>
 <li><b>Internet play (WebRTC):</b> the App creates a peer-to-peer connection with your opponent. You and your opponent exchange a connection code (text or QR) yourselves; no server of ours is involved. To find a connection path, the App contacts Google's public STUN servers (stun.l.google.com), which means your IP address is visible to Google's STUN service and, as part of the connection code, to your opponent. Your nickname and moves are then sent directly to your opponent, encrypted in transit by WebRTC (DTLS).</li>
 <li><b>QR scanning:</b> scanning a code uses Google's code scanner (ML Kit, delivered through Google Play services). The App itself does not request camera permission and does not store images.</li>
 <li><b>Opponents in rooms:</b> when you create a room and no human joins, an opponent controlled by the App (a computer player) may be added. Computer opponents do not collect or send any data.</li></ul>
@@ -590,7 +590,7 @@ pp_en = f"""
 <li>More information: <a href="https://policies.google.com/privacy">Google Privacy Policy</a> · <a href="https://policies.google.com/technologies/partner-sites">How Google uses data from sites or apps that use its services</a> · <a href="https://support.google.com/admob/answer/6128543">AdMob &amp; Firebase data disclosure</a>.</li></ul>
 
 <h2>5. Google Play services</h2>
-<p>The App uses Google Play services for in-app updates (Google Play delivers new versions in the background), Nearby Connections and the code scanner. These services are governed by Google's own privacy policy.</p>
+<p>The App uses Google Play services for in-app updates (Google Play delivers new versions in the background), the code scanner. These services are governed by Google's own privacy policy.</p>
 
 <h2>6. Children</h2>
 <p>The App is not directed to children under 13 (or the minimum age in your country) and we do not knowingly collect personal information from children. If you believe a child has provided information, contact us at {EMAIL}.</p>
@@ -622,7 +622,7 @@ pp_vi = f"""
 <p>Ứng dụng chỉ lưu trên thiết bị của bạn: số dư kim cương, bộ đếm điểm danh và chuỗi thắng, thống kê từng game, ngôn ngữ và giao diện bạn chọn, và biệt danh bạn đặt (mặc định là tên ngẫu nhiên như "Player1234"). Dữ liệu ví được mã hóa bằng khóa trong Android Keystore và bị loại khỏi sao lưu đám mây và chuyển thiết bị. Gỡ cài đặt Ứng dụng sẽ xóa dữ liệu này. Chúng tôi không thể truy cập dữ liệu đó.</p>
 
 <h2>3. Thông tin dùng cho tính năng nhiều người chơi</h2>
-<ul><li><b>Chơi gần nhau (Google Nearby Connections):</b> dùng Bluetooth và Wi-Fi để tìm và kết nối với thiết bị ở gần. Trên Android 12 trở lên, Ứng dụng xin quyền "Thiết bị ở gần" (quét/quảng bá/kết nối Bluetooth, thiết bị Wi-Fi ở gần). Trên Android 11 trở xuống, Ứng dụng xin quyền vị trí vì hệ điều hành Android yêu cầu cho việc dò tìm Bluetooth; Ứng dụng không đọc hay lưu vị trí của bạn. Trong ván đấu, biệt danh và nước đi được trao đổi trực tiếp với thiết bị đối thủ.</li>
+<ul><li><b>Vị trí và thiết bị ở gần:</b> Ứng dụng không xin quyền vị trí, Bluetooth hay "Thiết bị ở gần" và không có tính năng nào dùng các quyền này.</li>
 <li><b>Chơi qua internet (WebRTC):</b> Ứng dụng tạo kết nối ngang hàng với đối thủ. Bạn và đối thủ tự trao đổi mã kết nối (văn bản hoặc QR); không có máy chủ của chúng tôi tham gia. Để tìm đường kết nối, Ứng dụng liên hệ máy chủ STUN công cộng của Google (stun.l.google.com), nghĩa là địa chỉ IP của bạn hiển thị với dịch vụ STUN của Google và, như một phần của mã kết nối, với đối thủ. Sau đó biệt danh và nước đi được gửi trực tiếp tới đối thủ, được WebRTC (DTLS) mã hóa khi truyền.</li>
 <li><b>Quét QR:</b> việc quét mã dùng trình quét mã của Google (ML Kit, cung cấp qua Google Play services). Bản thân Ứng dụng không xin quyền camera và không lưu hình ảnh.</li>
 <li><b>Đối thủ trong phòng:</b> khi bạn tạo phòng mà không có người thật vào, một đối thủ do Ứng dụng điều khiển (người chơi máy) có thể được thêm vào. Đối thủ máy không thu thập hay gửi bất kỳ dữ liệu nào.</li></ul>
@@ -635,7 +635,7 @@ pp_vi = f"""
 <li>Thông tin thêm: <a href="https://policies.google.com/privacy?hl=vi">Chính sách quyền riêng tư của Google</a> · <a href="https://policies.google.com/technologies/partner-sites?hl=vi">Cách Google sử dụng dữ liệu từ trang web hoặc ứng dụng dùng dịch vụ của Google</a> · <a href="https://support.google.com/admob/answer/6128543">Thông tin về dữ liệu AdMob &amp; Firebase</a>.</li></ul>
 
 <h2>5. Google Play services</h2>
-<p>Ứng dụng dùng Google Play services cho cập nhật trong ứng dụng (Google Play tải phiên bản mới ngầm), Nearby Connections và trình quét mã. Các dịch vụ này tuân theo chính sách quyền riêng tư riêng của Google.</p>
+<p>Ứng dụng dùng Google Play services cho cập nhật trong ứng dụng (Google Play tải phiên bản mới ngầm), trình quét mã. Các dịch vụ này tuân theo chính sách quyền riêng tư riêng của Google.</p>
 
 <h2>6. Trẻ em</h2>
 <p>Ứng dụng không hướng tới trẻ em dưới 13 tuổi (hoặc độ tuổi tối thiểu ở quốc gia của bạn) và chúng tôi không cố ý thu thập thông tin cá nhân của trẻ em. Nếu bạn cho rằng một trẻ em đã cung cấp thông tin, hãy liên hệ {EMAIL}.</p>

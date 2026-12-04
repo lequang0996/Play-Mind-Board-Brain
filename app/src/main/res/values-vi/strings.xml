@@ -99,7 +99,7 @@
     <string name="go_place">Đặt quân</string>
     <string name="go_score">Đen %1$d – Trắng %2$d (+%3$s điểm komi)</string>
     <string name="guide">Hướng dẫn</string>
-    <string name="guide_app">• Trang chủ: chọn thẻ nổi bật (đổi mỗi 2 phút) hoặc bất kỳ game nào ở các hàng bên dưới.\n• Kim cương: điểm danh mỗi ngày +1 kim cương. Mỗi game được chơi miễn phí 1 ván/ngày (gói tháng: 3 ván, gói năm: không giới hạn), sau đó mỗi ván tốn 1 kim cương. Thắng máy: thắng ở cấp cao nhất bạn đã mở +2 kim cương (và mở cấp kế tiếp), thấp hơn 1 cấp +1, thấp hơn từ 2 cấp trở lên +0. Các ván khác thắng được +1.\n• Chơi với bạn bè: mỗi ván mỗi người -1 kim cương (không dùng lượt miễn phí), người thắng +1 kim cương. Gói tháng hoặc gói năm không mất kim cương.\n• Chuỗi thắng: thắng liên tiếp 3 ván ở một game được +2 kim cương, 5 ván được +3.\n• Thưởng gắn bó: điểm danh liên tục 30 ngày thì mỗi lần điểm danh tiếp theo +2 kim cương (gói tháng: +4 kim cương).\n• Chế độ: chơi với máy (bạn luôn đi trước), với bạn ở gần hoặc online bằng cách trao đổi mã phòng/QR. Một số game còn hỗ trợ 3-4 người chơi với máy.\n• Cấp độ máy: 7 cấp từ Dễ đến Siêu việt. Lúc đầu chỉ mở cấp Dễ; thắng một cấp sẽ mở cấp kế tiếp của game đó. Gói năm mở ngay mọi cấp và bỏ hẳn kim cương.\n• Thời gian mỗi nước (mọi game): 1 phút, 2 phút, 3 phút, 5 phút, 10 phút, 30 phút hoặc 1 giờ. Chơi với máy thì theo cấp (Dễ 1 phút ... Siêu việt 1 giờ); chơi với người thì chủ phòng chọn một trong 7 mức này. Hết giờ mà chưa đi thì người đang đến lượt bị xử thua.\n• Cửa hàng: bỏ quảng cáo, thêm lượt chơi miễn phí hoặc mua kim cương.\n• Đổi ngôn ngữ và biệt danh trong Cài đặt.\n• Xem quảng cáo có thưởng ở trang chủ: +1 kim cương mỗi lần, tối đa 5 lần mỗi ngày.</string>
+    <string name="guide_app">• Trang chủ: chọn thẻ nổi bật (đổi mỗi 2 phút) hoặc bất kỳ game nào ở các hàng bên dưới.\n• Kim cương: điểm danh mỗi ngày +1 kim cương. Mỗi game được chơi miễn phí 1 ván/ngày (gói tháng: 3 ván, gói năm: không giới hạn), sau đó mỗi ván tốn 1 kim cương. Thắng máy: thắng ở cấp cao nhất bạn đã mở +2 kim cương (và mở cấp kế tiếp), thấp hơn 1 cấp +1, thấp hơn từ 2 cấp trở lên +0. Các ván khác thắng được +1.\n• Chơi với bạn bè: mỗi ván mỗi người -1 kim cương (không dùng lượt miễn phí), người thắng +1 kim cương. Gói tháng hoặc gói năm không mất kim cương.\n• Chuỗi thắng: thắng liên tiếp 3 ván ở một game được +2 kim cương, 5 ván được +3.\n• Thưởng gắn bó: điểm danh liên tục 30 ngày thì mỗi lần điểm danh tiếp theo +2 kim cương (gói tháng: +4 kim cương).\n• Chế độ: chơi với máy (bạn luôn đi trước) hoặc với bạn bè online bằng cách trao đổi mã phòng/QR. Một số game còn hỗ trợ 3-4 người chơi với máy.\n• Cấp độ máy: 7 cấp từ Dễ đến Siêu việt. Lúc đầu chỉ mở cấp Dễ; thắng một cấp sẽ mở cấp kế tiếp của game đó. Gói năm mở ngay mọi cấp và bỏ hẳn kim cương.\n• Thời gian mỗi nước (mọi game): 1 phút, 2 phút, 3 phút, 5 phút, 10 phút, 30 phút hoặc 1 giờ. Chơi với máy thì theo cấp (Dễ 1 phút ... Siêu việt 1 giờ); chơi với người thì chủ phòng chọn một trong 7 mức này. Hết giờ mà chưa đi thì người đang đến lượt bị xử thua.\n• Cửa hàng: bỏ quảng cáo, thêm lượt chơi miễn phí hoặc mua kim cương.\n• Đổi ngôn ngữ và biệt danh trong Cài đặt.\n• Xem quảng cáo có thưởng ở trang chủ: +1 kim cương mỗi lần, tối đa 5 lần mỗi ngày.</string>
     <string name="guide_app_title">Cách dùng Play Mind</string>
     <string name="guide_blindcaro">Mục tiêu: như cờ caro, xếp được 5 quân của mình liên tiếp (ngang, dọc hoặc chéo); dãy bị chặn cả hai đầu thì không tính.\n• Khác biệt: hai bên dùng chung bộ quân 4 màu (xanh, đỏ, tím, vàng). Bàn cờ chỉ hiện màu, không cho biết quân nào của ai.\n• Người đi trước (X) mỗi lượt chọn một màu bất kỳ ở bảng màu góc dưới rồi chạm bàn để đặt quân.\n• Người đi sau (O) phải đáp lại bằng quân cùng màu với quân người đi trước vừa đặt.\n• Bạn phải tự ghi nhớ vị trí quân của mình (và của đối thủ). Hết ván, dấu X / O mới hiện trên từng quân.\n• Mẹo: người đi trước có thể đổi màu liên tục để làm đối thủ rối; người đi sau hãy nhớ theo vị trí, đừng nhớ theo màu.\n• Quyền lợi gói: nút bóng đèn hiện vị trí thật của X và O trong 10 giây; gói tháng 1 lần, gói năm 3 lần mỗi ván.</string>
     <string name="guide_caro">Mục tiêu: xếp năm quân trở lên của bạn liên tiếp theo hàng ngang, dọc hoặc chéo. X (gỗ sẫm) đi trước.\n• Bàn cờ không có giới hạn: kéo một ngón để di chuyển, chụm hai ngón để thu phóng.\n• Nếu cả hai đầu của hàng bị quân đối phương chặn thì không tính thắng.\n• Chạm vào ô trống để đặt quân. Hãy chặn các hàng ba, hàng bốn hở của đối phương!</string>
@@ -240,12 +240,6 @@
     <string name="multi_seat_free">Ghế trống</string>
     <string name="music">Nhạc nền</string>
     <string name="n_players">%d người</string>
-    <string name="nearby">Gần nhau</string>
-    <string name="nearby_card_desc">Qua Bluetooth hoặc Wi-Fi, không cần internet</string>
-    <string name="nearby_host_hint">Nhờ bạn của bạn mở Vào phòng ở cùng game. Phòng của bạn hiển thị với các thiết bị ở gần.</string>
-    <string name="nearby_unavailable">Thiết bị này không dùng được chế độ chơi gần nhau. Hãy kiểm tra Bluetooth và Wi-Fi rồi thử lại.</string>
-    <string name="nearby_why_text">Play Mind chỉ dùng Bluetooth và Wi-Fi để tìm và kết nối với bạn bè ở gần, không bao giờ thu thập hay lưu vị trí của bạn. Android xếp quyền này vào nhóm “thiết bị ở gần” nên hộp thoại tiếp theo có nhắc đến vị trí tương đối.</string>
-    <string name="nearby_why_title">Tìm người chơi ở gần</string>
     <string name="nickname">Biệt danh</string>
     <string name="notice_bad_code">Mã không hợp lệ. Hãy kiểm tra rồi thử lại.</string>
     <string name="notice_conn_failed">Không thể kết nối. Hãy kiểm tra mạng rồi thử lại.</string>
@@ -257,14 +251,13 @@
     <string name="notice_no_hints">Bạn đã hết gợi ý hôm nay. Gói tháng có 10 gợi ý mỗi ngày, gói năm có 20 gợi ý mỗi ngày.</string>
     <string name="notice_not_enough">Bạn cần 1 kim cương để chơi. Hãy điểm danh mỗi ngày, thắng ván hoặc mua thêm trong cửa hàng.</string>
     <string name="notice_opp_left">Đối thủ đã rời phòng.</string>
-    <string name="notice_permission">Cần cấp quyền để tìm người chơi ở gần. Bạn có thể cho phép trong phần cài đặt ứng dụng.</string>
     <string name="notice_room_taken">Phòng đã có người vào trước hoặc đã đóng.</string>
     <string name="notice_stats_locked">Tính năng thống kê mở khi có gói tháng hoặc gói năm.</string>
     <string name="notice_sudoku_done">Bạn đã chơi xong Sudoku hôm nay. Đề mới có lúc 0 giờ ngày mai.</string>
     <string name="notice_title">Thông báo</string>
     <string name="notice_unverified">Không thể đối chiếu kết quả với đối thủ nên không có thưởng.</string>
     <string name="ok">OK</string>
-    <string name="online_two_only">Phòng online và phòng gần nhau hiện chỉ hỗ trợ 2 người. Hãy chọn 2 người ở trên hoặc chơi với máy.</string>
+    <string name="online_two_only">Phòng online hiện chỉ hỗ trợ 2 người. Hãy chọn 2 người ở trên hoặc chơi với máy.</string>
     <string name="other_apps">Ứng dụng khác của FWs Studio</string>
     <string name="paste">Dán</string>
     <string name="paste_invite">Dán mã mời</string>
@@ -276,7 +269,7 @@
     <string name="perk_favorites">Ghim game yêu thích lên trang chủ</string>
     <string name="perk_free3">3 ván miễn phí mỗi game mỗi ngày</string>
     <string name="perk_no_ads">Không còn quảng cáo</string>
-    <string name="perk_rooms_free">Chơi với bạn bè (gần nhau / qua internet) miễn phí</string>
+    <string name="perk_rooms_free">Chơi với bạn bè qua internet miễn phí</string>
     <string name="perk_stats">Thống kê thắng / thua / hòa từng game</string>
     <string name="perk_unlimited">Bỏ hẳn kim cương: chơi không giới hạn, không cần điểm danh</string>
     <string name="plan_active">Đang dùng</string>
@@ -338,7 +331,6 @@
     <string name="search_hint">Tìm game: tên, chủ đề, thẻ…</string>
     <string name="search_none">Không tìm thấy game nào.</string>
     <string name="search_results_n">%d kết quả</string>
-    <string name="searching_rooms">Đang tìm phòng ở gần…</string>
     <string name="see_more">Xem thêm</string>
     <string name="see_more_n">Xem thêm (%d)</string>
     <string name="settings">Cài đặt</string>

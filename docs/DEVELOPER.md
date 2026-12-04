@@ -62,6 +62,7 @@ Cách nhanh hơn nhưng quyền rộng hơn: Firebase Console → ⚙ *Project s
 - [ ] **App content**: Privacy policy URL · Ads = *Yes, contains ads* · Data safety (xem dưới) · Content rating (IARC) · Target audience **13+** (không nhắm tới trẻ em) · Advertising ID = *Yes* (AdMob).
 - [ ] **Data safety gợi ý**: Device or other IDs (Advertising ID) và dữ liệu chẩn đoán/tương tác ứng dụng: *collected & shared với Google AdMob* cho *Advertising*. Không thu thập tên, e-mail, vị trí chính xác. Dữ liệu được mã hóa khi truyền (WebRTC DTLS); người dùng không có tài khoản nên *không có yêu cầu xóa dữ liệu* (dữ liệu chỉ nằm trên máy). Chơi qua internet: gói kết nối WebRTC (có địa chỉ IP) nằm tạm trên Firebase Realtime Database tới khi đối thủ vào, tối đa khoảng 1 ngày (workflow Firebase cleanup), chỉ để kết nối, không chứa tên hay tài khoản.
 - [ ] Mô tả đã nêu rõ có quảng cáo và đối thủ trong phòng có thể do máy điều khiển.
+- [ ] **Quyền vị trí**: app không xin quyền vị trí (bỏ chế độ "Gần nhau" 12/2026; manifest chặn bằng `tools:node="remove"`). Sau khi phát hành bản mới, trong *Policy and programs > App content > Location Permissions* không cần khai báo `ACCESS_FINE_LOCATION`; kiểm tra lại trong *App bundle explorer* rằng bản mới không còn quyền này.
 - [ ] Kiểm thử In-App Update: dùng *Internal app sharing* hoặc một track kiểm thử, cài bản versionCode thấp hơn rồi đẩy bản cao hơn lên track đó.
 - [ ] Tải `mapping.txt` (Play Console → App bundle explorer → Downloads) để đọc stack trace đã làm rối.
 

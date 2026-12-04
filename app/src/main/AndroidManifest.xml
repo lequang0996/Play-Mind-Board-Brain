@@ -7,23 +7,12 @@
     <!-- Mã định danh quảng cáo cho AdMob (khai báo trong Data safety trên Play Console) -->
     <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
 
-    <!-- Google Nearby Connections: quyền theo từng phiên bản Android -->
-    <!-- Hai quyền Wi-Fi này phải có trên MỌI phiên bản Android (kể cả 13+), nếu không Nearby báo lỗi thiếu quyền -->
-    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
-    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
-    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
-    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
-    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" android:maxSdkVersion="28" />
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" android:minSdkVersion="29" android:maxSdkVersion="31" />
-    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" android:minSdkVersion="31" />
-    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" android:minSdkVersion="31" />
-    <!-- neverForLocation: app chỉ dùng Bluetooth để tìm bạn chơi ở gần, không suy ra vị trí người dùng (nên không cần bật Định vị trên Android 12+ trở lên cho Bluetooth) -->
-    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:minSdkVersion="31" android:usesPermissionFlags="neverForLocation" tools:targetApi="s" />
-    <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES" android:usesPermissionFlags="neverForLocation" android:minSdkVersion="32" />
+    <!-- Không dùng vị trí, Bluetooth hay quét Wi-Fi (chế độ "Gần nhau" đã bỏ 12/2026; chơi với bạn chỉ qua mã QR / internet).
+         tools:node="remove" chặn thư viện nào đó tự thêm lại các quyền này khi gộp manifest (chính sách Minimum Scope Location của Play). -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" tools:node="remove" />
 
-    <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
-    <uses-feature android:name="android.hardware.bluetooth_le" android:required="false" />
-    <uses-feature android:name="android.hardware.wifi" android:required="false" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <!-- screenOrientation="portrait" khiến Play coi màn hình dọc là BẮT BUỘC (loại máy tính bảng, Chromebook, PC...). Khai báo không bắt buộc để mở rộng phạm vi cung cấp. -->
     <uses-feature android:name="android.hardware.screen.portrait" android:required="false" />

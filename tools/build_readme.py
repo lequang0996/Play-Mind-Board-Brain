@@ -6,7 +6,7 @@ root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 
 EN = dict(
  title="Play Mind: Board & Brain",
- short="Chess, Xiangqi and Gomoku vs the computer, friends nearby or online.",
+ short="Chess, Xiangqi and Gomoku vs the computer or with friends online via QR.",
  full="""Play Mind: Board & Brain is a polished collection of classic board games and brain games, built around four ways to exercise your mind: Puzzle, Intellect, Calculation and Memory.
 
 AVAILABLE NOW — INTELLECT
@@ -31,7 +31,6 @@ AVAILABLE NOW — CALCULATION
 
 PLAY YOUR WAY
 • Against the computer: 7 levels from Easy to Supreme. Start at Easy and win to unlock the next level; Go is powered by KataGo.
-• With a friend nearby: no internet needed, powered by Google Nearby Connections.
 • Over the internet: peer-to-peer WebRTC. Share a room code or QR code and you are connected. No account, no sign-up.
 • Rooms: create a room and wait for a friend. If nobody joins, an opponent is added automatically (room opponents may be computer-controlled). You can remove an opponent at any time.
 
@@ -50,14 +49,14 @@ DESIGNED WITH CARE
 • In-app updates: new versions download quietly while you play.
 
 ADS AND PRIVACY
-The app contains ads shown by Google AdMob. Only a banner on the home screen and an app-open ad are shown; there are no interstitial or rewarded ads. Where required, you can manage your ad consent at any time in Settings. The privacy policy is available in the app and on this store page.
+The app contains ads shown by Google AdMob. A banner on the home screen and an app-open ad are shown, and you can choose to watch a rewarded ad for one diamond (up to 5 per day); there are no interstitial ads. Where required, you can manage your ad consent at any time in Settings. The privacy policy is available in the app and on this store page.
 
 Questions or ideas? Write to 17eathday@gmail.com. We add new games over time. Thank you for playing!
 FWs""",
 )
 VI = dict(
  title="Play Mind: Board & Brain",
- short="Cờ vua, cờ tướng, cờ caro: chơi với máy, bạn bè ở gần hoặc online.",
+ short="Cờ vua, cờ tướng, cờ caro: chơi với máy hoặc với bạn bè online qua mã QR.",
  full="""Play Mind: Board & Brain là bộ sưu tập game bàn cờ và trí tuệ được chăm chút kỹ lưỡng, xây dựng quanh bốn cách rèn luyện trí óc: Giải đố, Trí tuệ, Tính toán và Ghi nhớ.
 
 ĐÃ CÓ — CHỦ ĐỀ TRÍ TUỆ
@@ -78,7 +77,6 @@ Các game thuộc chủ đề Tính toán sẽ sớm ra mắt.
 
 CHƠI THEO CÁCH CỦA BẠN
 • Với máy: 7 cấp từ Dễ đến Siêu việt. Bắt đầu ở cấp Dễ, thắng để mở khóa cấp kế tiếp; Cờ vây dùng KataGo.
-• Với bạn bè ở gần: không cần internet, dùng Google Nearby Connections.
 • Qua internet: kết nối ngang hàng WebRTC. Chỉ cần chia sẻ mã phòng hoặc mã QR là kết nối được. Không cần tài khoản, không cần đăng ký.
 • Phòng: tạo phòng và chờ bạn bè. Nếu không ai vào, hệ thống tự thêm đối thủ (đối thủ trong phòng có thể do máy điều khiển). Bạn có thể mời đối thủ ra khỏi phòng bất cứ lúc nào.
 
@@ -97,7 +95,7 @@ THIẾT KẾ TINH TẾ
 • Cập nhật trong ứng dụng: phiên bản mới được tải ngầm khi bạn đang chơi.
 
 QUẢNG CÁO VÀ QUYỀN RIÊNG TƯ
-Ứng dụng có quảng cáo do Google AdMob hiển thị. Quảng cáo xen kẽ chỉ hiện giữa các ván, và bạn có thể nhận một kim cương bằng cách chủ động xem quảng cáo có thưởng. Khi pháp luật yêu cầu, bạn có thể quản lý sự đồng ý quảng cáo bất cứ lúc nào trong Cài đặt. Chính sách quyền riêng tư có trong ứng dụng và trên trang cửa hàng này.
+Ứng dụng có quảng cáo do Google AdMob hiển thị. Có biểu ngữ ở trang chủ và quảng cáo khi mở app; bạn có thể chủ động xem quảng cáo có thưởng để nhận 1 kim cương (tối đa 5 lần mỗi ngày). Không có quảng cáo xen kẽ. Khi pháp luật yêu cầu, bạn có thể quản lý sự đồng ý quảng cáo bất cứ lúc nào trong Cài đặt. Chính sách quyền riêng tư có trong ứng dụng và trên trang cửa hàng này.
 
 Có thắc mắc hoặc ý tưởng? Hãy viết cho 17eathday@gmail.com. Chúng tôi sẽ bổ sung game mới theo thời gian. Cảm ơn bạn đã chơi!
 FWs""",

@@ -76,7 +76,6 @@ object Ic {
     val Scan = build("scan", false, "M4 8V5.5A1.5 1.5 0 015.5 4H8M16 4h2.5A1.5 1.5 0 0120 5.5V8M20 16v2.5a1.5 1.5 0 01-1.5 1.5H16M8 20H5.5A1.5 1.5 0 014 18.5V16M4 12h16")
     val Computer = build("computer", false, "M5 8.5h14v10H5zM12 4.5v4M9 12.5v.01M15 12.5v.01M9.5 15.5h5")
     val Wifi = build("wifi", false, "M2.5 9a14 14 0 0119 0M5.5 12.5a9.5 9.5 0 0113 0M8.7 16a5 5 0 016.6 0M12 19.5v.01")
-    val Radar = build("radar", false, "M12 12v.01M8.5 8.5a5 5 0 000 7M15.5 8.5a5 5 0 010 7M5.5 5.5a9 9 0 000 13M18.5 5.5a9 9 0 010 13")
     val Play = build("play", true, "M7 4.5l12 7.5-12 7.5z")
     val Flame = build("flame", false, "M12 3c.8 3.8 5 5.2 5 10a5 5 0 01-10 0c0-2 .9-3.4 2.2-4.4.1 1.6.8 2.6 1.8 2.9C10.5 8.4 10.5 5.6 12 3z")
     val Person = build("person", false, circle(12f, 8f, 3.5f), "M5 20c.8-4 3.5-6 7-6s6.2 2 7 6")
@@ -114,8 +113,6 @@ object Ic {
     val Music = build("music", false, "M9 18V5.5l10-2V16", circle(6.5f, 18f, 2.5f), circle(16.5f, 16f, 2.5f))
     val Home = build("home", false, "M4 11l8-6.5 8 6.5", "M6 9.5V19a1 1 0 001 1h3.5v-5h3v5H17a1 1 0 001-1V9.5")
     val Menu = build("menu", false, "M4.5 7h15M4.5 12h15M4.5 17h9")
-    /** Hai điện thoại kết nối trực tiếp (Bluetooth / Wi-Fi) - chơi gần nhau. */
-    val Nearby = build("nearby", false, "M3.5 6.5h4a1 1 0 011 1v9a1 1 0 01-1 1h-4a1 1 0 01-1-1v-9a1 1 0 011-1zM16.5 6.5h4a1 1 0 011 1v9a1 1 0 01-1 1h-4a1 1 0 01-1-1v-9a1 1 0 011-1z", "M10.6 10.2a2.6 2.6 0 000 3.6M13.4 10.2a2.6 2.6 0 010 3.6", "M5.5 15h.01M18.5 15h.01")
     /** Quả địa cầu có mạng lưới - chơi qua internet. */
     val Internet = build("internet", false, circle(12f, 12f, 8.5f), "M3.5 12h17M12 3.5c2.6 2.4 2.6 14.6 0 17M12 3.5c-2.6 2.4-2.6 14.6 0 17M5 7.5h14M5 16.5h14")
     /** Biểu đồ cột - thống kê. */

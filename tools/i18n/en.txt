@@ -29,7 +29,7 @@ game_xiangqi|Xiangqi (Chinese Chess)
 game_xiangqi_desc|Generals, cannons and a river to cross.
 guide|Guide
 guide_app_title|Using Play Mind
-guide_app|• Home: pick the featured card (it changes every 2 minutes) or any game in the rows below.\n• Diamonds: check in daily for +1 diamond. Each game gives 1 free play per day (monthly plan: 3, yearly plan: unlimited); after that each game costs 1 diamond. Beating the computer: a win at your highest unlocked level gives +2 diamonds (and unlocks the next level), one level below gives +1, two or more levels below gives +0. Other wins earn +1.\n• Playing with friends: each game costs every player 1 diamond (free plays do not apply), and the winner gets +1 diamond. Monthly and yearly plans pay no diamonds.\n• Win streaks: 3 wins in a row in one game give +2 diamonds, 5 in a row give +3.\n• Loyalty bonus: after a 30-day check-in streak, each next check-in gives +2 diamonds (monthly plan: +4).\n• Modes: play the computer (you move first), a friend nearby, or online by exchanging a room code or QR. Some games also support 3-4 players against the computer.\n• Computer levels: 7 levels from Easy to Supreme. Only Easy is open at first; beating a level unlocks the next one for that game. The yearly plan unlocks every level and removes diamonds entirely.\n• Time per move (all games): 1, 2, 3, 5, 10 or 30 minutes, or 1 hour. Against the computer it follows the level (Easy 1 min ... Supreme 1 h); against people the host picks one of these seven. If time runs out, the player to move loses.\n• Shop: remove ads, get more free plays or buy diamonds.\n• Change language and nickname in Settings.\n• Rewarded ads on the home screen: +1 diamond each, up to 5 per day.
+guide_app|• Home: pick the featured card (it changes every 2 minutes) or any game in the rows below.\n• Diamonds: check in daily for +1 diamond. Each game gives 1 free play per day (monthly plan: 3, yearly plan: unlimited); after that each game costs 1 diamond. Beating the computer: a win at your highest unlocked level gives +2 diamonds (and unlocks the next level), one level below gives +1, two or more levels below gives +0. Other wins earn +1.\n• Playing with friends: each game costs every player 1 diamond (free plays do not apply), and the winner gets +1 diamond. Monthly and yearly plans pay no diamonds.\n• Win streaks: 3 wins in a row in one game give +2 diamonds, 5 in a row give +3.\n• Loyalty bonus: after a 30-day check-in streak, each next check-in gives +2 diamonds (monthly plan: +4).\n• Modes: play the computer (you move first), or a friend online by exchanging a room code or QR. Some games also support 3-4 players against the computer.\n• Computer levels: 7 levels from Easy to Supreme. Only Easy is open at first; beating a level unlocks the next one for that game. The yearly plan unlocks every level and removes diamonds entirely.\n• Time per move (all games): 1, 2, 3, 5, 10 or 30 minutes, or 1 hour. Against the computer it follows the level (Easy 1 min ... Supreme 1 h); against people the host picks one of these seven. If time runs out, the player to move loses.\n• Shop: remove ads, get more free plays or buy diamonds.\n• Change language and nickname in Settings.\n• Rewarded ads on the home screen: +1 diamond each, up to 5 per day.
 guide_chess|Goal: checkmate the enemy king.\n• Pawns step forward and capture diagonally. Knights jump in an L. Bishops slide diagonally, rooks slide straight, queens do both, kings step one square.\n• Special moves: castling, en passant and promotion on the last rank.\n• Tap a piece, then a highlighted square. A game is drawn by stalemate, the 50-move rule or too few pieces.\n• Repetition: a move that recreates an earlier position loses for the player who made it.
 guide_xiangqi|Goal: checkmate the enemy general. Red moves first.\n• The general and advisors stay inside the palace. The two generals may never face each other on an open file.\n• Elephants move two points diagonally, cannot cross the river and can be blocked at the midpoint.\n• Horses move like an L but are blocked by an adjacent piece. Chariots slide straight.\n• Cannons slide straight and capture by jumping over exactly one piece. Soldiers step forward, and sideways after crossing the river.\n• A player with no legal move loses. In this app, a move that recreates an earlier position loses for the player who made it.
 guide_caro|Goal: make five or more of your marks in a row, across, down or diagonally. X (dark) moves first.\n• The board is endless: drag with one finger to move around, pinch to zoom.\n• If both ends of your line are blocked by enemy marks, it does not count.\n• Tap an empty cell to place your mark. Block your opponent's open threes and fours!
@@ -44,9 +44,6 @@ language|Language
 leave|Leave
 leave_confirm|If you leave now, you lose this game.
 leave_game|Leave game?
-nearby|Nearby
-nearby_host_hint|Ask your friend to open Join room for the same game. Your room is visible to devices nearby.
-nearby_unavailable|Nearby play is unavailable on this device. Check Bluetooth and Wi-Fi, then try again.
 nickname|Nickname
 notice_bad_code|That code isn't valid. Check it and try again.
 notice_conn_failed|Couldn't connect. Check your network and try again.
@@ -55,7 +52,6 @@ notice_host_left|The host left the room.
 notice_kicked|The host removed you from the room.
 notice_not_enough|You need 1 diamond to play. Check in daily, win games or get more in the shop.
 notice_opp_left|Your opponent left the room.
-notice_permission|Permission is needed to find players nearby. You can allow it in the app settings.
 notice_title|Notice
 notice_unverified|The result couldn't be verified with your opponent, so no reward was given.
 ok|OK
@@ -88,7 +84,6 @@ result_win|You won!
 rewards_paused|Rewards are paused: this device failed a security check.
 room|Room
 scan_qr|Scan QR
-searching_rooms|Looking for nearby rooms…
 settings|Settings
 share|Share
 show_reply|Show my reply code
@@ -154,7 +149,7 @@ leave_confirm_local|Leave this game? Nothing is recorded for same-device games.
 local_no_reward|Same-device games give no diamonds and use no plays.
 manage_sub|Manage subscription
 n_players|%d players
-online_two_only|Online and nearby rooms support 2 players. Choose 2 players above, or play against the computer.
+online_two_only|Online rooms support 2 players. Choose 2 players above, or play against the computer.
 per_month|/ month
 per_year|/ year
 perk_free3|3 free plays per game every day
@@ -206,10 +201,7 @@ other_apps|More apps from FWs Studio
 see_more_n|See more (%d)
 sorted_hint|Sorted by popularity: unusual games first. Pick a tag to bring matching games to the top.
 minutes_n|~%d min
-nearby_card_desc|Bluetooth or Wi-Fi, no internet needed
 internet_card_desc|Share a room code or QR with your friend
-nearby_why_title|Find players nearby
-nearby_why_text|Play Mind only uses Bluetooth and Wi-Fi to find and connect to friends close to you. It never collects or stores your location. Android lists this permission under “nearby devices”, which is why the next prompt mentions relative position.
 continue_label|Continue
 go_end_game|End game
 reason_timeout|Time ran out for a move
@@ -457,7 +449,7 @@ stats_checkin_n|Check-in streak: %d days
 stats_empty|No games yet. Finish a game to see your statistics.
 fav_empty|No favourites yet. Tap the heart on a game's page to add it here.
 notice_stats_locked|Statistics unlock with the monthly or yearly plan.
-perk_rooms_free|Free games with friends (nearby / online)
+perk_rooms_free|Free games with friends (online)
 perk_checkin4|Check-in streak over 30 days: +4 diamonds each time (normally +2)
 perk_favorites|Pin favourite games to the home screen
 perk_stats|Win / loss / draw statistics for every game

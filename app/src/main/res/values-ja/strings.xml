@@ -99,7 +99,7 @@
     <string name="go_place">石を置く</string>
     <string name="go_score">黒 %1$d – 白 %2$d（コミ %3$s）</string>
     <string name="guide">ガイド</string>
-    <string name="guide_app">• ホーム：注目カード（2分ごとに入れ替わり）または下の行のゲームを選びます。\n• ダイヤ：毎日のチェックインで+1ダイヤ。各ゲームは1日1回無料（月額プラン：3回、年額プラン：無制限）、以降は1回につき1ダイヤ。コンピューターに勝つと：開放済みの最高レベルで勝てば +2 ダイヤ（次のレベルも解放）、1 つ下なら +1、2 つ以上下なら +0。そのほかの勝利は +1。\n• 友達と対戦：1局ごとに各プレイヤー -1ダイヤ（無料回数は使いません）、勝者は +1ダイヤ。月額・年額プランではダイヤは減りません。\n• 連勝：同じゲームで3連勝すると +2、5連勝で +3。\n• 継続ボーナス：30日連続でチェックインすると、以降のチェックインごとに+2ダイヤ（月額プラン：+4）。\n• モード：コンピューター戦（先手はあなた）、近くの友達と、ルームコードやQRを交換してオンライン対戦。一部のゲームはコンピューター相手の3〜4人対戦にも対応。\n• コンピューターのレベル：やさしいから至高まで7段階。最初は「やさしい」のみで、勝つとそのゲームの次のレベルが解放されます。年間プランは全レベルを解放し、ダイヤを完全に廃止します。\n• 1手の持ち時間（全ゲーム共通）：1・2・3・5・10・30分または1時間。コンピューター戦はレベル別（やさしい1分…至高1時間）、対人戦はホストがこの7段階から選びます。時間切れになると手番の側が負けです。\n• ショップ：広告の非表示、無料回数の追加、ダイヤの購入。\n• 言語とニックネームは設定で変更できます。\n• ホーム画面のリワード広告：1回ごとにダイヤ +1、1日最大5回。</string>
+    <string name="guide_app">• ホーム：注目カード（2分ごとに入れ替わり）または下の行のゲームを選びます。\n• ダイヤ：毎日のチェックインで+1ダイヤ。各ゲームは1日1回無料（月額プラン：3回、年額プラン：無制限）、以降は1回につき1ダイヤ。コンピューターに勝つと：開放済みの最高レベルで勝てば +2 ダイヤ（次のレベルも解放）、1 つ下なら +1、2 つ以上下なら +0。そのほかの勝利は +1。\n• 友達と対戦：1局ごとに各プレイヤー -1ダイヤ（無料回数は使いません）、勝者は +1ダイヤ。月額・年額プランではダイヤは減りません。\n• 連勝：同じゲームで3連勝すると +2、5連勝で +3。\n• 継続ボーナス：30日連続でチェックインすると、以降のチェックインごとに+2ダイヤ（月額プラン：+4）。\n• モード：コンピューター戦（先手はあなた）、ルームコードやQRを交換して友達とオンライン対戦。一部のゲームはコンピューター相手の3〜4人対戦にも対応。\n• コンピューターのレベル：やさしいから至高まで7段階。最初は「やさしい」のみで、勝つとそのゲームの次のレベルが解放されます。年間プランは全レベルを解放し、ダイヤを完全に廃止します。\n• 1手の持ち時間（全ゲーム共通）：1・2・3・5・10・30分または1時間。コンピューター戦はレベル別（やさしい1分…至高1時間）、対人戦はホストがこの7段階から選びます。時間切れになると手番の側が負けです。\n• ショップ：広告の非表示、無料回数の追加、ダイヤの購入。\n• 言語とニックネームは設定で変更できます。\n• ホーム画面のリワード広告：1回ごとにダイヤ +1、1日最大5回。</string>
     <string name="guide_app_title">Play Mind の使い方</string>
     <string name="guide_blindcaro">目標：五目並べと同じく、自分の石を 5 つ一列に並べます（縦・横・斜め）。両端をふさがれた列は数えません。\n• 違い：両者は 4 色（青・赤・紫・黄）の石を共用します。盤には色だけが表示され、誰の石かは分かりません。\n• 先手（X）は毎手、下のパレットで好きな色を選んでから盤をタップします。\n• 後手（O）は、先手が直前に置いた石と同じ色の石で応じなければなりません。\n• 自分（と相手）の石の位置は自分で覚える必要があります。X / O の印は対局終了後に表示されます。\n• コツ：先手は色を次々に変えて相手を惑わせます。後手は色ではなく位置で覚えましょう。\n• プラン特典：電球ボタンで X と O の本当の位置を 10 秒間表示。月額プランは 1 局 1 回、年額プランは 3 回。</string>
     <string name="guide_caro">目的：縦・横・斜めに自分のマークを 5 つ以上並べること。X（濃い色）が先手です。\n• 盤に端はありません。1 本指でドラッグして移動、ピンチで拡大縮小できます。\n• 並びの両端が相手のマークで塞がれていると無効です。\n• 空いているマスをタップしてマークを置きます。相手の三や四を止めましょう！</string>
@@ -240,12 +240,6 @@
     <string name="multi_seat_free">空席</string>
     <string name="music">BGM</string>
     <string name="n_players">%d人</string>
-    <string name="nearby">近くで対戦</string>
-    <string name="nearby_card_desc">Bluetooth または Wi-Fi、通信不要</string>
-    <string name="nearby_host_hint">友だちに同じゲームで「ルームに参加」を開いてもらってください。近くの端末にルームが表示されます。</string>
-    <string name="nearby_unavailable">この端末では近くで対戦を利用できません。Bluetooth と Wi-Fi を確認して再試行してください。</string>
-    <string name="nearby_why_text">Play Mind は Bluetooth と Wi-Fi を使って近くの友達を見つけて接続するだけで、位置情報の収集・保存は一切行いません。Android ではこの権限が「付近のデバイス」に分類されているため、次の確認画面に相対的な位置という文言が表示されます。</string>
-    <string name="nearby_why_title">近くのプレイヤーを探す</string>
     <string name="nickname">ニックネーム</string>
     <string name="notice_bad_code">このコードは無効です。確認してもう一度お試しください。</string>
     <string name="notice_conn_failed">接続できませんでした。ネットワークを確認して再試行してください。</string>
@@ -257,14 +251,13 @@
     <string name="notice_no_hints">今日のヒントを使い切りました。月額プランは 1 日 10 回、年額プランは 1 日 20 回です。</string>
     <string name="notice_not_enough">プレイにはダイヤが 1 個必要です。毎日のチェックイン、勝利、またはショップで入手できます。</string>
     <string name="notice_opp_left">相手がルームを退出しました。</string>
-    <string name="notice_permission">近くのプレイヤーを探すには権限が必要です。アプリの設定で許可できます。</string>
     <string name="notice_room_taken">ほかの人が先にこのルームに参加したか、ルームが閉じられました。</string>
     <string name="notice_stats_locked">統計は月額または年額プランで使えます。</string>
     <string name="notice_sudoku_done">今日の数独は終了しました。新しい問題は午前 0 時に出ます。</string>
     <string name="notice_title">お知らせ</string>
     <string name="notice_unverified">相手と結果を照合できなかったため、報酬は付与されませんでした。</string>
     <string name="ok">OK</string>
-    <string name="online_two_only">オンライン／近くのルームは2人用です。上で2人を選ぶか、コンピューター戦をお選びください。</string>
+    <string name="online_two_only">オンラインルームは2人用です。上で2人を選ぶか、コンピューター戦をお選びください。</string>
     <string name="other_apps">FWs Studio の他のアプリ</string>
     <string name="paste">貼り付け</string>
     <string name="paste_invite">招待コードを貼り付け</string>
@@ -276,7 +269,7 @@
     <string name="perk_favorites">お気に入りのゲームをホームに固定</string>
     <string name="perk_free3">各ゲーム1日3回まで無料</string>
     <string name="perk_no_ads">広告なし</string>
-    <string name="perk_rooms_free">友だちとの対戦（近く / オンライン）が無料</string>
+    <string name="perk_rooms_free">友だちとのオンライン対戦が無料</string>
     <string name="perk_stats">ゲームごとの勝ち・負け・引き分け統計</string>
     <string name="perk_unlimited">ダイヤ廃止：無制限にプレイ、チェックイン不要</string>
     <string name="plan_active">利用中</string>
@@ -338,7 +331,6 @@
     <string name="search_hint">ゲームを検索：名前・テーマ・タグ…</string>
     <string name="search_none">ゲームが見つかりません。</string>
     <string name="search_results_n">%d 件</string>
-    <string name="searching_rooms">近くのルームを探しています…</string>
     <string name="see_more">すべて</string>
     <string name="see_more_n">もっと見る（%d）</string>
     <string name="settings">設定</string>

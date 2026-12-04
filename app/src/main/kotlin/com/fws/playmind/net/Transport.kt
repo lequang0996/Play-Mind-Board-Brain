@@ -4,7 +4,7 @@ import kotlinx.coroutines.flow.StateFlow
 
 enum class LinkState { IDLE, CONNECTING, CONNECTED, CLOSED, FAILED }
 
-/** Kênh truyền văn bản giữa hai máy. Có hai cài đặt: Nearby (gần nhau) và WebRTC (internet). */
+/** Kênh truyền văn bản giữa hai máy (cài đặt: WebRTC qua internet, xem WebRtcTransport). */
 interface Transport {
     val state: StateFlow<LinkState>
     var onMessage: ((String) -> Unit)?

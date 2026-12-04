@@ -29,7 +29,7 @@ game_xiangqi|Xiangqi (ajedrez chino)
 game_xiangqi_desc|Generales, cañones y un río que cruzar.
 guide|Guía
 guide_app_title|Cómo usar Play Mind
-guide_app|• Inicio: elige la tarjeta destacada (cambia cada 2 minutos) o cualquier juego de las filas de abajo.\n• Diamantes: el registro diario da +1 diamante. Cada juego tiene 1 partida gratis al día (plan mensual: 3, plan anual: ilimitadas); después cada partida cuesta 1 diamante. Ganar a la máquina: ganar en tu nivel desbloqueado más alto da +2 diamantes (y desbloquea el siguiente), un nivel por debajo +1, dos o más niveles por debajo +0. Otras victorias dan +1.\n• Jugar con amigos: cada partida cuesta 1 diamante a cada jugador (no usa partidas gratis) y el ganador recibe +1 diamante. Con plan mensual o anual no se pagan diamantes.\n• Rachas: 3 victorias seguidas en un juego dan +2 diamantes, 5 seguidas dan +3.\n• Bonus de fidelidad: tras 30 días seguidos de registro, cada registro siguiente da +2 diamantes (plan mensual: +4).\n• Modos: juega contra la máquina (empiezas tú), con un amigo cerca, o en línea intercambiando un código de sala o QR. Algunos juegos admiten 3-4 jugadores contra la máquina.\n• Niveles de la máquina: 7 niveles de Fácil a Supremo. Al principio solo está abierto Fácil; ganar un nivel desbloquea el siguiente en ese juego. El plan anual desbloquea todos los niveles y elimina los diamantes.\n• Tiempo por jugada (todos los juegos): 1, 2, 3, 5, 10 o 30 minutos, o 1 hora. Contra la máquina depende del nivel (Fácil 1 min ... Supremo 1 h); contra personas el anfitrión elige uno de estos siete. Si se agota, pierde quien debe mover.\n• Tienda: quita anuncios, consigue más partidas gratis o compra diamantes.\n• Cambia el idioma y el apodo en Ajustes.\n• Anuncios con recompensa en la pantalla principal: +1 diamante cada uno, hasta 5 al día.
+guide_app|• Inicio: elige la tarjeta destacada (cambia cada 2 minutos) o cualquier juego de las filas de abajo.\n• Diamantes: el registro diario da +1 diamante. Cada juego tiene 1 partida gratis al día (plan mensual: 3, plan anual: ilimitadas); después cada partida cuesta 1 diamante. Ganar a la máquina: ganar en tu nivel desbloqueado más alto da +2 diamantes (y desbloquea el siguiente), un nivel por debajo +1, dos o más niveles por debajo +0. Otras victorias dan +1.\n• Jugar con amigos: cada partida cuesta 1 diamante a cada jugador (no usa partidas gratis) y el ganador recibe +1 diamante. Con plan mensual o anual no se pagan diamantes.\n• Rachas: 3 victorias seguidas en un juego dan +2 diamantes, 5 seguidas dan +3.\n• Bonus de fidelidad: tras 30 días seguidos de registro, cada registro siguiente da +2 diamantes (plan mensual: +4).\n• Modos: juega contra la máquina (empiezas tú), o con un amigo en línea intercambiando un código de sala o QR. Algunos juegos admiten 3-4 jugadores contra la máquina.\n• Niveles de la máquina: 7 niveles de Fácil a Supremo. Al principio solo está abierto Fácil; ganar un nivel desbloquea el siguiente en ese juego. El plan anual desbloquea todos los niveles y elimina los diamantes.\n• Tiempo por jugada (todos los juegos): 1, 2, 3, 5, 10 o 30 minutos, o 1 hora. Contra la máquina depende del nivel (Fácil 1 min ... Supremo 1 h); contra personas el anfitrión elige uno de estos siete. Si se agota, pierde quien debe mover.\n• Tienda: quita anuncios, consigue más partidas gratis o compra diamantes.\n• Cambia el idioma y el apodo en Ajustes.\n• Anuncios con recompensa en la pantalla principal: +1 diamante cada uno, hasta 5 al día.
 guide_chess|Objetivo: dar jaque mate al rey rival.\n• Los peones avanzan y capturan en diagonal. Los caballos saltan en L. Los alfiles se deslizan en diagonal, las torres en línea recta, la dama de ambas formas y el rey avanza una casilla.\n• Jugadas especiales: enroque, captura al paso y coronación en la última fila.\n• Toca una pieza y luego una casilla resaltada. Hay tablas por rey ahogado, la regla de los 50 movimientos o material insuficiente.\n• Repetición: quien hace una jugada que repite una posición anterior pierde.
 guide_xiangqi|Objetivo: dar jaque mate al general rival. Empiezan las rojas.\n• El general y los consejeros permanecen en el palacio. Los dos generales nunca pueden quedar frente a frente en una columna libre.\n• Los elefantes se mueven dos puntos en diagonal, no cruzan el río y pueden ser bloqueados en el punto medio.\n• Los caballos se mueven en L pero los bloquea una pieza adyacente. Los carros avanzan en línea recta.\n• Los cañones avanzan en línea recta y capturan saltando exactamente una pieza. Los soldados avanzan y, tras cruzar el río, también van de lado.\n• Quien no tiene movimientos legales pierde. En esta app, quien hace una jugada que repite una posición anterior pierde.
 guide_caro|Objetivo: alinear cinco o más marcas tuyas en horizontal, vertical o diagonal. Empieza X (oscura).\n• El tablero no tiene bordes: arrastra con un dedo para moverte y pellizca para hacer zoom.\n• Si ambos extremos de tu línea están bloqueados por marcas rivales, no cuenta.\n• Toca una casilla vacía para colocar tu marca. ¡Bloquea los tres y cuatro abiertos de tu rival!
@@ -44,9 +44,6 @@ language|Idioma
 leave|Salir
 leave_confirm|Si sales ahora, pierdes esta partida.
 leave_game|¿Salir de la partida?
-nearby|Cercano
-nearby_host_hint|Pide a tu amigo que pulse «Unirse a sala» en el mismo juego. Tu sala es visible para los dispositivos cercanos.
-nearby_unavailable|El juego cercano no está disponible en este dispositivo. Revisa Bluetooth y Wi-Fi e inténtalo de nuevo.
 nickname|Apodo
 notice_bad_code|Ese código no es válido. Compruébalo e inténtalo de nuevo.
 notice_conn_failed|No se pudo conectar. Revisa tu red e inténtalo de nuevo.
@@ -55,7 +52,6 @@ notice_host_left|El anfitrión salió de la sala.
 notice_kicked|El anfitrión te expulsó de la sala.
 notice_not_enough|Necesitas 1 diamante para jugar. Consíguelo con la asistencia diaria, ganando partidas o en la tienda.
 notice_opp_left|Tu rival salió de la sala.
-notice_permission|Se necesita permiso para buscar jugadores cercanos. Puedes concederlo en los ajustes de la app.
 notice_title|Aviso
 notice_unverified|No se pudo verificar el resultado con tu rival, así que no se concedió recompensa.
 ok|Aceptar
@@ -88,7 +84,6 @@ result_win|¡Has ganado!
 rewards_paused|Recompensas en pausa: este dispositivo no superó una comprobación de seguridad.
 room|Sala
 scan_qr|Escanear QR
-searching_rooms|Buscando salas cercanas…
 settings|Ajustes
 share|Compartir
 show_reply|Mostrar mi código de respuesta
@@ -154,7 +149,7 @@ leave_confirm_local|¿Salir de esta partida? Las partidas en un solo dispositivo
 local_no_reward|Las partidas en un solo dispositivo no dan diamantes ni gastan partidas.
 manage_sub|Gestionar suscripción
 n_players|%d jugadores
-online_two_only|Las salas en línea y cercanas admiten 2 jugadores. Elige 2 jugadores arriba o juega contra la máquina.
+online_two_only|Las salas en línea admiten 2 jugadores. Elige 2 jugadores arriba o juega contra la máquina.
 per_month|/ mes
 per_year|/ año
 perk_free3|3 partidas gratis por juego al día
@@ -206,10 +201,7 @@ other_apps|Más apps de FWs Studio
 see_more_n|Ver más (%d)
 sorted_hint|Ordenado por popularidad: primero los juegos más originales. Elige una etiqueta para subir los juegos que coinciden.
 minutes_n|~%d min
-nearby_card_desc|Por Bluetooth o Wi-Fi, sin internet
 internet_card_desc|Comparte un código de sala o QR con tu amigo
-nearby_why_title|Buscar jugadores cercanos
-nearby_why_text|Play Mind solo usa Bluetooth y Wi-Fi para encontrar y conectar con amigos cercanos. Nunca recopila ni guarda tu ubicación. Android incluye este permiso en “dispositivos cercanos”, por eso el siguiente aviso menciona la posición relativa.
 continue_label|Continuar
 go_end_game|Terminar partida
 reason_timeout|Se agotó el tiempo para mover
@@ -457,7 +449,7 @@ stats_checkin_n|Racha de registros: %d días
 stats_empty|Aún no hay partidas. Termina una partida para ver tus estadísticas.
 fav_empty|Aún no hay favoritos. Toca el corazón en la página de un juego para añadirlo.
 notice_stats_locked|Las estadísticas se desbloquean con el plan mensual o anual.
-perk_rooms_free|Partidas gratis con amigos (cerca / en línea)
+perk_rooms_free|Partidas gratis con amigos (en línea)
 perk_checkin4|Racha de más de 30 días: +4 diamantes cada vez (normalmente +2)
 perk_favorites|Fija tus juegos favoritos en la pantalla de inicio
 perk_stats|Estadísticas de victorias / derrotas / empates por juego

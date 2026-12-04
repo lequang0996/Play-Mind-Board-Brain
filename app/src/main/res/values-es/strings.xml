@@ -99,7 +99,7 @@
     <string name="go_place">Colocar piedra</string>
     <string name="go_score">Negro %1$d – Blanco %2$d (+%3$s de komi)</string>
     <string name="guide">Guía</string>
-    <string name="guide_app">• Inicio: elige la tarjeta destacada (cambia cada 2 minutos) o cualquier juego de las filas de abajo.\n• Diamantes: el registro diario da +1 diamante. Cada juego tiene 1 partida gratis al día (plan mensual: 3, plan anual: ilimitadas); después cada partida cuesta 1 diamante. Ganar a la máquina: ganar en tu nivel desbloqueado más alto da +2 diamantes (y desbloquea el siguiente), un nivel por debajo +1, dos o más niveles por debajo +0. Otras victorias dan +1.\n• Jugar con amigos: cada partida cuesta 1 diamante a cada jugador (no usa partidas gratis) y el ganador recibe +1 diamante. Con plan mensual o anual no se pagan diamantes.\n• Rachas: 3 victorias seguidas en un juego dan +2 diamantes, 5 seguidas dan +3.\n• Bonus de fidelidad: tras 30 días seguidos de registro, cada registro siguiente da +2 diamantes (plan mensual: +4).\n• Modos: juega contra la máquina (empiezas tú), con un amigo cerca, o en línea intercambiando un código de sala o QR. Algunos juegos admiten 3-4 jugadores contra la máquina.\n• Niveles de la máquina: 7 niveles de Fácil a Supremo. Al principio solo está abierto Fácil; ganar un nivel desbloquea el siguiente en ese juego. El plan anual desbloquea todos los niveles y elimina los diamantes.\n• Tiempo por jugada (todos los juegos): 1, 2, 3, 5, 10 o 30 minutos, o 1 hora. Contra la máquina depende del nivel (Fácil 1 min ... Supremo 1 h); contra personas el anfitrión elige uno de estos siete. Si se agota, pierde quien debe mover.\n• Tienda: quita anuncios, consigue más partidas gratis o compra diamantes.\n• Cambia el idioma y el apodo en Ajustes.\n• Anuncios con recompensa en la pantalla principal: +1 diamante cada uno, hasta 5 al día.</string>
+    <string name="guide_app">• Inicio: elige la tarjeta destacada (cambia cada 2 minutos) o cualquier juego de las filas de abajo.\n• Diamantes: el registro diario da +1 diamante. Cada juego tiene 1 partida gratis al día (plan mensual: 3, plan anual: ilimitadas); después cada partida cuesta 1 diamante. Ganar a la máquina: ganar en tu nivel desbloqueado más alto da +2 diamantes (y desbloquea el siguiente), un nivel por debajo +1, dos o más niveles por debajo +0. Otras victorias dan +1.\n• Jugar con amigos: cada partida cuesta 1 diamante a cada jugador (no usa partidas gratis) y el ganador recibe +1 diamante. Con plan mensual o anual no se pagan diamantes.\n• Rachas: 3 victorias seguidas en un juego dan +2 diamantes, 5 seguidas dan +3.\n• Bonus de fidelidad: tras 30 días seguidos de registro, cada registro siguiente da +2 diamantes (plan mensual: +4).\n• Modos: juega contra la máquina (empiezas tú), o con un amigo en línea intercambiando un código de sala o QR. Algunos juegos admiten 3-4 jugadores contra la máquina.\n• Niveles de la máquina: 7 niveles de Fácil a Supremo. Al principio solo está abierto Fácil; ganar un nivel desbloquea el siguiente en ese juego. El plan anual desbloquea todos los niveles y elimina los diamantes.\n• Tiempo por jugada (todos los juegos): 1, 2, 3, 5, 10 o 30 minutos, o 1 hora. Contra la máquina depende del nivel (Fácil 1 min ... Supremo 1 h); contra personas el anfitrión elige uno de estos siete. Si se agota, pierde quien debe mover.\n• Tienda: quita anuncios, consigue más partidas gratis o compra diamantes.\n• Cambia el idioma y el apodo en Ajustes.\n• Anuncios con recompensa en la pantalla principal: +1 diamante cada uno, hasta 5 al día.</string>
     <string name="guide_app_title">Cómo usar Play Mind</string>
     <string name="guide_blindcaro">Objetivo: como en el Gomoku, consigue 5 fichas propias en línea (horizontal, vertical o diagonal); una línea bloqueada por ambos extremos no cuenta.\n• La diferencia: los dos jugadores comparten un juego de fichas de 4 colores (azul, rojo, morado, amarillo). El tablero solo muestra colores, nunca de quién es cada ficha.\n• El primer jugador (X) elige cualquier color en la paleta inferior en cada turno y toca el tablero.\n• El segundo jugador (O) debe responder con una ficha del mismo color que la que acaba de colocar el primero.\n• Debes recordar dónde están tus fichas (y las del rival). Las marcas X y O solo aparecen al terminar la partida.\n• Consejo: el primer jugador puede cambiar de color para confundir; como segundo jugador, recuerda posiciones, no colores.\n• Ventaja del plan: el botón de la bombilla muestra las X y O reales durante 10 segundos; plan mensual 1 vez, plan anual 3 veces por partida.</string>
     <string name="guide_caro">Objetivo: alinear cinco o más marcas tuyas en horizontal, vertical o diagonal. Empieza X (oscura).\n• El tablero no tiene bordes: arrastra con un dedo para moverte y pellizca para hacer zoom.\n• Si ambos extremos de tu línea están bloqueados por marcas rivales, no cuenta.\n• Toca una casilla vacía para colocar tu marca. ¡Bloquea los tres y cuatro abiertos de tu rival!</string>
@@ -240,12 +240,6 @@
     <string name="multi_seat_free">Asiento libre</string>
     <string name="music">Música de fondo</string>
     <string name="n_players">%d jugadores</string>
-    <string name="nearby">Cercano</string>
-    <string name="nearby_card_desc">Por Bluetooth o Wi-Fi, sin internet</string>
-    <string name="nearby_host_hint">Pide a tu amigo que pulse «Unirse a sala» en el mismo juego. Tu sala es visible para los dispositivos cercanos.</string>
-    <string name="nearby_unavailable">El juego cercano no está disponible en este dispositivo. Revisa Bluetooth y Wi-Fi e inténtalo de nuevo.</string>
-    <string name="nearby_why_text">Play Mind solo usa Bluetooth y Wi-Fi para encontrar y conectar con amigos cercanos. Nunca recopila ni guarda tu ubicación. Android incluye este permiso en “dispositivos cercanos”, por eso el siguiente aviso menciona la posición relativa.</string>
-    <string name="nearby_why_title">Buscar jugadores cercanos</string>
     <string name="nickname">Apodo</string>
     <string name="notice_bad_code">Ese código no es válido. Compruébalo e inténtalo de nuevo.</string>
     <string name="notice_conn_failed">No se pudo conectar. Revisa tu red e inténtalo de nuevo.</string>
@@ -257,14 +251,13 @@
     <string name="notice_no_hints">Has usado todas las pistas de hoy. El plan mensual da 10 pistas al día y el anual 20.</string>
     <string name="notice_not_enough">Necesitas 1 diamante para jugar. Consíguelo con la asistencia diaria, ganando partidas o en la tienda.</string>
     <string name="notice_opp_left">Tu rival salió de la sala.</string>
-    <string name="notice_permission">Se necesita permiso para buscar jugadores cercanos. Puedes concederlo en los ajustes de la app.</string>
     <string name="notice_room_taken">Otra persona entró primero en esta sala o ya se cerró.</string>
     <string name="notice_stats_locked">Las estadísticas se desbloquean con el plan mensual o anual.</string>
     <string name="notice_sudoku_done">Ya terminaste el Sudoku de hoy. Habrá uno nuevo a medianoche.</string>
     <string name="notice_title">Aviso</string>
     <string name="notice_unverified">No se pudo verificar el resultado con tu rival, así que no se concedió recompensa.</string>
     <string name="ok">Aceptar</string>
-    <string name="online_two_only">Las salas en línea y cercanas admiten 2 jugadores. Elige 2 jugadores arriba o juega contra la máquina.</string>
+    <string name="online_two_only">Las salas en línea admiten 2 jugadores. Elige 2 jugadores arriba o juega contra la máquina.</string>
     <string name="other_apps">Más apps de FWs Studio</string>
     <string name="paste">Pegar</string>
     <string name="paste_invite">Pega el código de invitación</string>
@@ -276,7 +269,7 @@
     <string name="perk_favorites">Fija tus juegos favoritos en la pantalla de inicio</string>
     <string name="perk_free3">3 partidas gratis por juego al día</string>
     <string name="perk_no_ads">Sin anuncios</string>
-    <string name="perk_rooms_free">Partidas gratis con amigos (cerca / en línea)</string>
+    <string name="perk_rooms_free">Partidas gratis con amigos (en línea)</string>
     <string name="perk_stats">Estadísticas de victorias / derrotas / empates por juego</string>
     <string name="perk_unlimited">Sin diamantes: juego ilimitado, sin registro diario</string>
     <string name="plan_active">Activo</string>
@@ -338,7 +331,6 @@
     <string name="search_hint">Buscar juegos: nombre, tema, etiqueta…</string>
     <string name="search_none">No se encontraron juegos.</string>
     <string name="search_results_n">%d resultados</string>
-    <string name="searching_rooms">Buscando salas cercanas…</string>
     <string name="see_more">Ver todo</string>
     <string name="see_more_n">Ver más (%d)</string>
     <string name="settings">Ajustes</string>

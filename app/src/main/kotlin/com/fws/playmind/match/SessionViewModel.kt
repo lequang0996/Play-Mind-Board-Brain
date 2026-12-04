@@ -32,7 +32,6 @@ import com.fws.playmind.core.HexagonMatch
 import com.fws.playmind.core.HexPhase
 import com.fws.playmind.core.AutoOnTimeout
 import com.fws.playmind.core.MeadowPhase
-import com.fws.playmind.net.NearbyHub
 import kotlinx.coroutines.flow.first
 import com.fws.playmind.catalog.GameKind
 import com.fws.playmind.catalog.OptionKind
@@ -44,9 +43,7 @@ import com.fws.playmind.data.MatchOutcome
 import com.fws.playmind.data.Reward
 import com.fws.playmind.data.Plan
 import com.fws.playmind.data.StartCost
-import com.fws.playmind.net.FoundRoom
 import com.fws.playmind.net.LinkState
-import com.fws.playmind.net.NearbyTransport
 import com.fws.playmind.net.Proto
 import com.fws.playmind.net.Relay
 import com.fws.playmind.net.Transport
@@ -61,14 +58,14 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.random.Random
 
-enum class Mode { NONE, BOT, LOCAL, SOLO, HOST_NEARBY, HOST_NET, JOIN_NEARBY, JOIN_NET }
+enum class Mode { NONE, BOT, LOCAL, SOLO, HOST_NET, JOIN_NET }
 enum class Phase { IDLE, ROOM, PLAYING, OVER }
 enum class Opp { NONE, HUMAN, COMPUTER, HIDDEN_BOT }
-enum class Notice { NONE, NOT_ENOUGH, PERMISSION, CONN_LOST, OPP_LEFT, KICKED, BAD_CODE, CONN_FAILED, UNVERIFIED, HOST_LEFT, ROOM_TAKEN, MAGIC_DONE, NO_HINTS, FAV_LOCKED, SUDOKU_DONE, STATS_LOCKED }
+enum class Notice { NONE, NOT_ENOUGH, CONN_LOST, OPP_LEFT, KICKED, BAD_CODE, CONN_FAILED, UNVERIFIED, HOST_LEFT, ROOM_TAKEN, MAGIC_DONE, NO_HINTS, FAV_LOCKED, SUDOKU_DONE, STATS_LOCKED }
 
 /**
  * Điều phối toàn bộ một phiên chơi: phòng chờ → ván đấu → kết quả. Dùng chung cho 3 chế độ:
- * chơi với máy, chơi gần nhau (Nearby), chơi qua internet (WebRTC).
+ * chơi với máy, chơi qua internet (WebRTC, mã QR).
  *
  * Quy ước: mySide/oppSide = 0 (đi trước) hoặc 1 (đi sau).
  * Đối thủ "bot trong phòng" (HIDDEN_BOT) được hiển thị như một người chơi bình thường; việc này
@@ -148,9 +145,6 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
     var guestConnected by mutableStateOf(false); private set  // khách đã kết nối, chờ chủ phòng bắt đầu
     var rematchAsked by mutableStateOf(false); private set
     var oppAskedRematch by mutableStateOf(false); private set
-    val nearbyRooms = MutableStateFlow<List<FoundRoom>>(emptyList())
-    val nearbyError = MutableStateFlow(false)
-    val nearbyErrorCode = MutableStateFlow(0)
     val linkState: StateFlow<LinkState> get() = _link
     private val _link = MutableStateFlow(LinkState.IDLE)
 
@@ -172,7 +166,6 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
     var eliminated by mutableStateOf(false); private set
     var eliminatedReason by mutableStateOf(EndReason.NONE); private set
     private val botSeats = HashSet<Int>()
-    private var hub: NearbyHub? = null
     private var pendingNet: WebRtcTransport? = null
     /** Phòng đang mở trên trạm chuyển mã (Relay) của máy chủ phòng, để xóa khi không dùng nữa. */
     private val relayRooms = ArrayList<String>()
@@ -191,8 +184,8 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
     private var finalized = false
 
     private fun lang(): String = AppCompatDelegate.getApplicationLocales().let { if (it.isEmpty()) "en" else it[0]?.language ?: "en" }
-    val isOnline get() = mode == Mode.HOST_NEARBY || mode == Mode.HOST_NET || mode == Mode.JOIN_NEARBY || mode == Mode.JOIN_NET
-    val isHost get() = mode == Mode.HOST_NEARBY || mode == Mode.HOST_NET
+    val isOnline get() = mode == Mode.HOST_NET || mode == Mode.JOIN_NET
+    val isHost get() = mode == Mode.HOST_NET
     val oppSide get() = 1 - mySide
     /** Số người chơi của ván hiện tại (2 với mọi game không có tùy chọn số người). */
     val playerCount get() = if (info?.optionKind == OptionKind.PLAYERS) option else 2
@@ -202,8 +195,8 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
     /** Bên đang được người dùng điều khiển: khi chơi chung một máy thì là bên đang đến lượt. */
     val actingSide get() = if (mode == Mode.LOCAL) (game?.turn ?: 0) else mySide
     val oppIsMachine get() = opp == Opp.COMPUTER || opp == Opp.HIDDEN_BOT
-    /** Ván trong phòng chơi với bạn (gần nhau / internet): mỗi người -1 kim cương, gói tháng / năm miễn phí. */
-    private val roomMode get() = mode == Mode.HOST_NEARBY || mode == Mode.HOST_NET || mode == Mode.JOIN_NEARBY || mode == Mode.JOIN_NET
+    /** Ván trong phòng chơi với bạn (qua internet, mã QR): mỗi người -1 kim cương, gói tháng / năm miễn phí. */
+    private val roomMode get() = mode == Mode.HOST_NET || mode == Mode.JOIN_NET
 
     // ───────────────────────── vào / thoát ─────────────────────────
     fun open(g: GameInfo) {
@@ -287,7 +280,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
         for (j in peerJobs) j.cancel()
         peerJobs.clear()
         for (pr in peers) { pr.t.onMessage = null; pr.t.close() }
-        peers.clear(); hub?.close(); hub = null; pendingNet?.close(); pendingNet = null
+        peers.clear(); pendingNet?.close(); pendingNet = null
         botSeats.clear(); multi = false; roster = emptyList(); eliminated = false; eliminatedReason = EndReason.NONE
         game = null; opp = Opp.NONE; oppName = ""; botThinking = false; verifying = false
         sudokuJob?.cancel(); sudokuClock?.cancel(); sudoku = null; sudokuLoading = false; sudokuSeconds = 0; seatNames = emptyList()
@@ -298,7 +291,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
         inviteCode = ""; replyCode = ""; inviteBusy = false; inviteOpen = false; guestConnected = false
         relayJob?.cancel(); relayJob = null; dropRelayRooms(); relayJoined = false
         rematchAsked = false; oppAskedRematch = false; localEnd = null; remoteEnd = null; finalized = false
-        nearbyRooms.value = emptyList(); nearbyError.value = false; nearbyErrorCode.value = 0; _link.value = LinkState.IDLE
+        _link.value = LinkState.IDLE
     }
 
     // ───────────────────────── chơi với máy ─────────────────────────
@@ -624,29 +617,22 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     // ───────────────────────── tạo phòng (chủ phòng) ─────────────────────────
-    fun hostRoom(nearby: Boolean): Boolean {
+    fun hostRoom(): Boolean {
         val inf = info ?: return false
         if (!wallet.canStart(inf.id, room = true)) { notice = Notice.NOT_ENOUGH; return false }
         teardown()
-        mode = if (nearby) Mode.HOST_NEARBY else Mode.HOST_NET
+        mode = Mode.HOST_NET
         phase = Phase.ROOM
-        if (playerCount > 2) { startMultiRoom(nearby); return true }
+        if (playerCount > 2) { startMultiRoom(); return true }
         newHostTransport()
         armBotTimer(10)
         return true
     }
 
     // ───────────────────────── phòng 3-4 người (chủ phòng) ─────────────────────────
-    private fun startMultiRoom(nearby: Boolean) {
-        val inf = info ?: return
+    private fun startMultiRoom() {
         multi = true; opp = Opp.HUMAN
-        if (nearby) {
-            val h = NearbyHub(getApplication(), inf.id, playerCount - 1); hub = h
-            h.onPeer = { link -> viewModelScope.launch { attachPeer(link) } }
-            peerJobs += viewModelScope.launch { h.error.collect { nearbyError.value = it } }
-            peerJobs += viewModelScope.launch { h.errorCode.collect { nearbyErrorCode.value = it } }
-            h.start(prefs.nickname)
-        } else newNetInvite()
+        newNetInvite()
     }
 
     /** Số ghế còn trống cho khách. */
@@ -738,7 +724,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
         val live = peers.filter { !it.gone && it.name.isNotEmpty() }.take(n - 1)
         for (pr in peers) if (pr !in live) { pr.t.send(Proto.KICK); pr.gone = true; pr.t.close() }
         peers.retainAll(live.toSet())
-        hub?.lock(); pendingNet?.close(); pendingNet = null; inviteCode = ""
+        pendingNet?.close(); pendingNet = null; inviteCode = ""
         val order = (0 until n).shuffled()
         val names = Array(n) { "" }
         mySide = order[0]; names[mySide] = Proto.clean(prefs.nickname)
@@ -765,22 +751,14 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private fun newHostTransport() {
-        val inf = info ?: return
+        if (info == null) return
         transport?.onMessage = null; linkJob?.cancel(); transport?.close()
-        val ctx = getApplication<Application>()
-        if (mode == Mode.HOST_NEARBY) {
-            val t = NearbyTransport(ctx, inf.id); transport = t
-            t.host(prefs.nickname)
-            viewModelScope.launch { t.error.collect { nearbyError.value = it } }
-            viewModelScope.launch { t.errorCode.collect { nearbyErrorCode.value = it } }
-        } else {
-            val t = WebRtcTransport(ctx); transport = t
-            inviteCode = ""; replyCode = ""; inviteBusy = true
-            relayJob?.cancel(); dropRelayRooms()
-            viewModelScope.launch {
-                try { inviteCode = hostCode(t, t.createInvite()) { relayJob = it } } catch (e: Exception) { notice = Notice.CONN_FAILED }
-                inviteBusy = false
-            }
+        val t = WebRtcTransport(getApplication<Application>()); transport = t
+        inviteCode = ""; replyCode = ""; inviteBusy = true
+        relayJob?.cancel(); dropRelayRooms()
+        viewModelScope.launch {
+            try { inviteCode = hostCode(t, t.createInvite()) { relayJob = it } } catch (e: Exception) { notice = Notice.CONN_FAILED }
+            inviteBusy = false
         }
         attachTransport()
     }
@@ -858,22 +836,6 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     // ───────────────────────── vào phòng (khách) ─────────────────────────
-    fun joinNearby(): Boolean {
-        val inf = info ?: return false
-        if (!wallet.canStart(inf.id, room = true)) { notice = Notice.NOT_ENOUGH; return false }
-        teardown()
-        mode = Mode.JOIN_NEARBY; phase = Phase.ROOM
-        val t = NearbyTransport(getApplication(), inf.id); transport = t
-        t.discover()
-        viewModelScope.launch { t.rooms.collect { nearbyRooms.value = it } }
-        viewModelScope.launch { t.error.collect { nearbyError.value = it } }
-        viewModelScope.launch { t.errorCode.collect { nearbyErrorCode.value = it } }
-        attachTransport()
-        return true
-    }
-
-    fun connectTo(room: FoundRoom) { (transport as? NearbyTransport)?.connect(room, prefs.nickname) }
-
     fun joinNet(): Boolean {
         val inf = info ?: return false
         if (!wallet.canStart(inf.id, room = true)) { notice = Notice.NOT_ENOUGH; return false }

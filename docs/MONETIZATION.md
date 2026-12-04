@@ -10,7 +10,7 @@
 | Quảng cáo có thưởng (tự bấm xem, +1 kim cương, tối đa 5 lần/ngày) | có | có | **không** (không dùng kim cương) |
 | Cấp độ máy | mở dần (thắng cấp L mở cấp L + 1) | mở dần | **mở ngay cả 7 cấp** |
 | Kim cương (tốn, thưởng, điểm danh) | có | có | **bỏ hẳn**: không hiện ở đâu trong app |
-| Chơi với bạn bè (gần nhau / internet) | -1 kim cương mỗi ván | **miễn phí** | **miễn phí** |
+| Chơi với bạn bè (qua internet, mã QR) | -1 kim cương mỗi ván | **miễn phí** | **miễn phí** |
 | Điểm danh liên tục > 30 ngày | +2 mỗi lần | **+4** mỗi lần | (không điểm danh) |
 | Yêu thích (ghim game lên trang chủ, mục Yêu thích trong menu) | khóa | **có** | **có** |
 | Thống kê (thắng / thua / hòa, tỉ lệ thắng, chuỗi thắng, cấp đã mở từng game; mục Thống kê trong menu) | khóa | **có** | **có** |
@@ -21,7 +21,7 @@ App có 3 loại quảng cáo: biểu ngữ (`ADMOB_BANNER`), mở app (`ADMOB_A
 
 Hết lượt miễn phí: mỗi ván tốn 1 kim cương. Thắng +1 kim cương, điểm danh +1, chuỗi thắng và thưởng gắn bó như cũ (xem trong app: Trợ giúp).
 
-**Chơi với bạn bè** (phòng gần nhau / internet, kể cả khi bot vào ghế trống): mỗi ván mỗi người -1 kim cương, không dùng lượt miễn phí; người thắng +1. Gói tháng hoặc gói năm không mất kim cương (`WalletRepo.canStart/startMatch(room = true)`).
+**Chơi với bạn bè** (phòng qua internet, mã QR, kể cả khi bot vào ghế trống): mỗi ván mỗi người -1 kim cương, không dùng lượt miễn phí; người thắng +1. Gói tháng hoặc gói năm không mất kim cương (`WalletRepo.canStart/startMatch(room = true)`).
 Điểm danh +1 mỗi ngày; điểm danh liên tục 30 ngày thì mỗi lần tiếp theo +2 (gói tháng: +4).
 
 **Gói năm bỏ hẳn kim cương** (`WalletRepo.noDiamonds()`): không tốn, không thưởng, không điểm danh; ô kim cương ở trang chủ, chip kim cương, nhãn lượt miễn phí, gói tháng và mục mua kim cương trong cửa hàng đều ẩn. Kim cương không bao giờ tăng (kể cả `addDiamonds`; giao dịch kim cương còn treo không được tiêu thụ). Số kim cương cũ vẫn được giữ trong ví; chỉ khi gói năm bị hủy / hết hạn thì các gói khác hiện lại và kim cương hoạt động lại. Gói năm cũng mở ngay cả 7 cấp độ máy (`Prefs.allLevelsUnlocked`). Đã bỏ chế độ chơi chung một máy.

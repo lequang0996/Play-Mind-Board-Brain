@@ -29,7 +29,7 @@ game_xiangqi|Cờ tướng
 game_xiangqi_desc|Tướng, pháo và con sông phải vượt qua.
 guide|Hướng dẫn
 guide_app_title|Cách dùng Play Mind
-guide_app|• Trang chủ: chọn thẻ nổi bật (đổi mỗi 2 phút) hoặc bất kỳ game nào ở các hàng bên dưới.\n• Kim cương: điểm danh mỗi ngày +1 kim cương. Mỗi game được chơi miễn phí 1 ván/ngày (gói tháng: 3 ván, gói năm: không giới hạn), sau đó mỗi ván tốn 1 kim cương. Thắng máy: thắng ở cấp cao nhất bạn đã mở +2 kim cương (và mở cấp kế tiếp), thấp hơn 1 cấp +1, thấp hơn từ 2 cấp trở lên +0. Các ván khác thắng được +1.\n• Chơi với bạn bè: mỗi ván mỗi người -1 kim cương (không dùng lượt miễn phí), người thắng +1 kim cương. Gói tháng hoặc gói năm không mất kim cương.\n• Chuỗi thắng: thắng liên tiếp 3 ván ở một game được +2 kim cương, 5 ván được +3.\n• Thưởng gắn bó: điểm danh liên tục 30 ngày thì mỗi lần điểm danh tiếp theo +2 kim cương (gói tháng: +4 kim cương).\n• Chế độ: chơi với máy (bạn luôn đi trước), với bạn ở gần hoặc online bằng cách trao đổi mã phòng/QR. Một số game còn hỗ trợ 3-4 người chơi với máy.\n• Cấp độ máy: 7 cấp từ Dễ đến Siêu việt. Lúc đầu chỉ mở cấp Dễ; thắng một cấp sẽ mở cấp kế tiếp của game đó. Gói năm mở ngay mọi cấp và bỏ hẳn kim cương.\n• Thời gian mỗi nước (mọi game): 1 phút, 2 phút, 3 phút, 5 phút, 10 phút, 30 phút hoặc 1 giờ. Chơi với máy thì theo cấp (Dễ 1 phút ... Siêu việt 1 giờ); chơi với người thì chủ phòng chọn một trong 7 mức này. Hết giờ mà chưa đi thì người đang đến lượt bị xử thua.\n• Cửa hàng: bỏ quảng cáo, thêm lượt chơi miễn phí hoặc mua kim cương.\n• Đổi ngôn ngữ và biệt danh trong Cài đặt.\n• Xem quảng cáo có thưởng ở trang chủ: +1 kim cương mỗi lần, tối đa 5 lần mỗi ngày.
+guide_app|• Trang chủ: chọn thẻ nổi bật (đổi mỗi 2 phút) hoặc bất kỳ game nào ở các hàng bên dưới.\n• Kim cương: điểm danh mỗi ngày +1 kim cương. Mỗi game được chơi miễn phí 1 ván/ngày (gói tháng: 3 ván, gói năm: không giới hạn), sau đó mỗi ván tốn 1 kim cương. Thắng máy: thắng ở cấp cao nhất bạn đã mở +2 kim cương (và mở cấp kế tiếp), thấp hơn 1 cấp +1, thấp hơn từ 2 cấp trở lên +0. Các ván khác thắng được +1.\n• Chơi với bạn bè: mỗi ván mỗi người -1 kim cương (không dùng lượt miễn phí), người thắng +1 kim cương. Gói tháng hoặc gói năm không mất kim cương.\n• Chuỗi thắng: thắng liên tiếp 3 ván ở một game được +2 kim cương, 5 ván được +3.\n• Thưởng gắn bó: điểm danh liên tục 30 ngày thì mỗi lần điểm danh tiếp theo +2 kim cương (gói tháng: +4 kim cương).\n• Chế độ: chơi với máy (bạn luôn đi trước) hoặc với bạn bè online bằng cách trao đổi mã phòng/QR. Một số game còn hỗ trợ 3-4 người chơi với máy.\n• Cấp độ máy: 7 cấp từ Dễ đến Siêu việt. Lúc đầu chỉ mở cấp Dễ; thắng một cấp sẽ mở cấp kế tiếp của game đó. Gói năm mở ngay mọi cấp và bỏ hẳn kim cương.\n• Thời gian mỗi nước (mọi game): 1 phút, 2 phút, 3 phút, 5 phút, 10 phút, 30 phút hoặc 1 giờ. Chơi với máy thì theo cấp (Dễ 1 phút ... Siêu việt 1 giờ); chơi với người thì chủ phòng chọn một trong 7 mức này. Hết giờ mà chưa đi thì người đang đến lượt bị xử thua.\n• Cửa hàng: bỏ quảng cáo, thêm lượt chơi miễn phí hoặc mua kim cương.\n• Đổi ngôn ngữ và biệt danh trong Cài đặt.\n• Xem quảng cáo có thưởng ở trang chủ: +1 kim cương mỗi lần, tối đa 5 lần mỗi ngày.
 guide_chess|Mục tiêu: chiếu hết vua đối phương.\n• Tốt đi thẳng một ô và ăn chéo. Mã nhảy hình chữ L. Tượng đi chéo, xe đi thẳng, hậu đi cả hai kiểu, vua đi một ô.\n• Nước đặc biệt: nhập thành, bắt tốt qua đường và phong cấp khi tốt tới hàng cuối.\n• Chạm vào quân rồi chạm ô được tô sáng để đi. Ván hòa khi hết nước đi (hòa cờ), luật 50 nước hoặc không đủ quân để thắng.\n• Lặp thế: nước đi tạo lại một thế cờ đã có thì bên vừa đi bị xử thua.
 guide_xiangqi|Mục tiêu: chiếu bí tướng đối phương. Bên Đỏ đi trước.\n• Tướng và sĩ chỉ đi trong cung. Hai tướng không được đối mặt nhau trên cùng một cột khi không có quân cản.\n• Tượng đi chéo hai ô, không qua sông và bị cản nếu có quân ở giữa đường.\n• Mã đi hình chữ L nhưng bị cản nếu có quân sát chân. Xe đi thẳng.\n• Pháo đi thẳng và ăn quân bằng cách nhảy qua đúng một quân. Tốt đi tới, qua sông thì được đi ngang.\n• Bên hết nước đi hợp lệ là thua. Trong app này, nước đi tạo lại một thế cờ đã có thì bên vừa đi bị xử thua.
 guide_caro|Mục tiêu: xếp năm quân trở lên của bạn liên tiếp theo hàng ngang, dọc hoặc chéo. X (gỗ sẫm) đi trước.\n• Bàn cờ không có giới hạn: kéo một ngón để di chuyển, chụm hai ngón để thu phóng.\n• Nếu cả hai đầu của hàng bị quân đối phương chặn thì không tính thắng.\n• Chạm vào ô trống để đặt quân. Hãy chặn các hàng ba, hàng bốn hở của đối phương!
@@ -44,9 +44,6 @@ language|Ngôn ngữ
 leave|Rời đi
 leave_confirm|Nếu rời đi bây giờ, bạn sẽ thua ván này.
 leave_game|Rời khỏi ván?
-nearby|Gần nhau
-nearby_host_hint|Nhờ bạn của bạn mở Vào phòng ở cùng game. Phòng của bạn hiển thị với các thiết bị ở gần.
-nearby_unavailable|Thiết bị này không dùng được chế độ chơi gần nhau. Hãy kiểm tra Bluetooth và Wi-Fi rồi thử lại.
 nickname|Biệt danh
 notice_bad_code|Mã không hợp lệ. Hãy kiểm tra rồi thử lại.
 notice_conn_failed|Không thể kết nối. Hãy kiểm tra mạng rồi thử lại.
@@ -55,7 +52,6 @@ notice_host_left|Chủ phòng đã rời phòng.
 notice_kicked|Chủ phòng đã mời bạn ra khỏi phòng.
 notice_not_enough|Bạn cần 1 kim cương để chơi. Hãy điểm danh mỗi ngày, thắng ván hoặc mua thêm trong cửa hàng.
 notice_opp_left|Đối thủ đã rời phòng.
-notice_permission|Cần cấp quyền để tìm người chơi ở gần. Bạn có thể cho phép trong phần cài đặt ứng dụng.
 notice_title|Thông báo
 notice_unverified|Không thể đối chiếu kết quả với đối thủ nên không có thưởng.
 ok|OK
@@ -88,7 +84,6 @@ result_win|Bạn đã thắng!
 rewards_paused|Tạm dừng thưởng: thiết bị này không qua được kiểm tra bảo mật.
 room|Phòng
 scan_qr|Quét QR
-searching_rooms|Đang tìm phòng ở gần…
 settings|Cài đặt
 share|Chia sẻ
 show_reply|Hiện mã trả lời của tôi
@@ -154,7 +149,7 @@ leave_confirm_local|Rời ván này? Ván chơi chung một máy không được
 local_no_reward|Ván chơi chung một máy không tặng kim cương và không tốn lượt.
 manage_sub|Quản lý gói đăng ký
 n_players|%d người
-online_two_only|Phòng online và phòng gần nhau hiện chỉ hỗ trợ 2 người. Hãy chọn 2 người ở trên hoặc chơi với máy.
+online_two_only|Phòng online hiện chỉ hỗ trợ 2 người. Hãy chọn 2 người ở trên hoặc chơi với máy.
 per_month|/ tháng
 per_year|/ năm
 perk_free3|3 ván miễn phí mỗi game mỗi ngày
@@ -206,10 +201,7 @@ other_apps|Ứng dụng khác của FWs Studio
 see_more_n|Xem thêm (%d)
 sorted_hint|Xếp theo độ phổ biến: game độc lạ lên trước. Chọn thẻ để đưa game phù hợp lên đầu.
 minutes_n|~%d phút
-nearby_card_desc|Qua Bluetooth hoặc Wi-Fi, không cần internet
 internet_card_desc|Trao đổi mã phòng hoặc QR với bạn
-nearby_why_title|Tìm người chơi ở gần
-nearby_why_text|Play Mind chỉ dùng Bluetooth và Wi-Fi để tìm và kết nối với bạn bè ở gần, không bao giờ thu thập hay lưu vị trí của bạn. Android xếp quyền này vào nhóm “thiết bị ở gần” nên hộp thoại tiếp theo có nhắc đến vị trí tương đối.
 continue_label|Tiếp tục
 go_end_game|Kết thúc ván
 reason_timeout|Hết thời gian đi nước
@@ -457,7 +449,7 @@ stats_checkin_n|Điểm danh liên tục: %d ngày
 stats_empty|Chưa có ván nào. Chơi xong một ván để xem thống kê.
 fav_empty|Chưa có game yêu thích. Bấm biểu tượng trái tim trong trang của một game để thêm vào đây.
 notice_stats_locked|Tính năng thống kê mở khi có gói tháng hoặc gói năm.
-perk_rooms_free|Chơi với bạn bè (gần nhau / qua internet) miễn phí
+perk_rooms_free|Chơi với bạn bè qua internet miễn phí
 perk_checkin4|Điểm danh liên tục trên 30 ngày: +4 kim cương mỗi lần (thường +2)
 perk_favorites|Ghim game yêu thích lên trang chủ
 perk_stats|Thống kê thắng / thua / hòa từng game
