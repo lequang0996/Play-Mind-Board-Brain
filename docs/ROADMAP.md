@@ -94,7 +94,7 @@ Cập nhật lần cuối: 3/12/2026. Chi tiết số đo xem `docs/BOT_GUIDE.md
 | Lục giác trí nhớ | **Đạt** (g39, luật 3 vòng): đấu bot tham chiếu 43,8% | — |
 | Công thức cao thấp | **Đạt** chuẩn game may rủi (g39, luật 4 vòng): 6 cặp kề đều > 50% có ý nghĩa, ×8 48,4% | — |
 | Quoridor | Tổng 1952 (g35), ×8 35,2% (g34); mạng qnn-1 ở Thách đấu, Siêu việt | **Đạt** |
-| Cờ tướng | Thang 7 cấp đạt (1878). Siêu việt ≈ Pikafish 2000 nút (51%, 1 luồng, 2 s); 40k nút chỉ 22,5% | Mục tiêu mới: ngang Pikafish 50k nút. Trước Pikafish 50k: thủ công 15%, xqnn-1 21,9%, xqnn-2 25,9% (g36); Thang 1876 (g38, mạng xqnn-3 ở TĐ/SV). Pikafish 50k: 25,9-28,4% qua 7 lần; 30,8% (208 ván, 3/12). Đổi cách huấn luyện A-D; đợt g49 (4/12): gauge Pikafish 50k, 400 ván mỗi mạng, cùng thế mở đầu: xqnn-7s (đi kèm), xqnn-12, xqnn-13c (val 0,0135). Chờ quyết định thầy cho B |
+| Cờ tướng | Thang 7 cấp đạt (1878). Siêu việt ≈ Pikafish 2000 nút (51%, 1 luồng, 2 s); 40k nút chỉ 22,5% | Mục tiêu mới: ngang Pikafish 50k nút. Trước Pikafish 50k: thủ công 15%, xqnn-1 21,9%, xqnn-2 25,9% (g36); Thang 1876 (g38, mạng xqnn-3 ở TĐ/SV). Pikafish 50k: 25,9-28,4% qua 7 lần; 30,8% (208 ván, 3/12). Đổi cách huấn luyện A-D; g49 (4/12, 408 ván mỗi mạng, cùng thế mở đầu): xqnn-7s 29,2% (2/234/172), xqnn-12 30,8% (0/251/157), xqnn-13c 27,0% (1/218/189); chênh lệch không có ý nghĩa (±2,5% mỗi số) -> **giữ xqnn-7s**. Thêm dữ liệu tự chấm (12) hay đặc trưng ô tướng (C) đều không vượt mốc: nút thắt là chất lượng điểm, cần B. Chờ quyết định thầy cho B |
 | Cờ vây | Dễ b10 8 lượt (g32): TB-Dễ 90,3%; tổng ~1764 | **Đạt** |
 | Wall Go | Tổng 1946, ×8 ở 4 s 32,1% (g34) | **Đạt** |
 | Cờ cối xay | **Đạt** (g30): tổng ~1931, ×8 33,3% | — |
