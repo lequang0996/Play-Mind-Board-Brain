@@ -26,7 +26,7 @@
     <string name="bill_ok_title">購入完了</string>
     <string name="bill_pending">お支払いは保留中です。確認され次第、特典が反映されます。</string>
     <string name="board_3d">3Dボード</string>
-    <string name="board_3d_desc">真珠色と黒漆に金の縁取りの駒。ドラッグで回転。</string>
+    <string name="board_3d_desc">銀と艶やかな黒に金の装飾の駒。ドラッグで回転。</string>
     <string name="board_3d_plan">PlusとProで利用できます。上でプレビュー。</string>
     <string name="bot_level">コンピューターのレベル</string>
     <string name="cancel">キャンセル</string>

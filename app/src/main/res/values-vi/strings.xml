@@ -26,7 +26,7 @@
     <string name="bill_ok_title">Giao dịch thành công</string>
     <string name="bill_pending">Thanh toán của bạn đang chờ xử lý. Quyền lợi sẽ được cộng ngay khi được xác nhận.</string>
     <string name="board_3d">Bàn cờ 3D</string>
-    <string name="board_3d_desc">Quân ngọc trai và sơn mài viền vàng. Kéo để xoay bàn.</string>
+    <string name="board_3d_desc">Quân bạc và đen bóng viền vàng. Kéo để xoay bàn.</string>
     <string name="board_3d_plan">Có trong gói Plus và Pro. Xem trước ở trên.</string>
     <string name="bot_level">Cấp độ máy</string>
     <string name="cancel">Hủy</string>
