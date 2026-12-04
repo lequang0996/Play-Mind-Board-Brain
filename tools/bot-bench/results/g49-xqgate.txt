@@ -1,0 +1,5 @@
+# date: 2026-12-04
+# note: Cách mới (A): nhận mạng cờ tướng chỉ theo Pikafish 50k, 400 ván, cùng đợt với mạng đi kèm. Ứng viên: xqnn-12 (64, ~36 triệu thế), xqnn-13c (9 nhóm theo ô tướng). Mốc: mạng đi kèm xqnn-7s.
+exp gauge xiangqi nodes=50000 ms=2000 threads=3 props=- n=408  W/D/L=2/234/172  S=0.292 [0.267,0.316]  elo=-154  plies~70  {'CHECKMATE': 172, 'NOMOVES': 2, 'REPETITION': 234}  (engine Pikafish 2026-09-06 nodes=50000)
+exp gauge xiangqi nodes=50000 ms=2000 threads=3 props=pm.xq.netfile=tools/nn/results/xqnn-12.bin n=408  W/D/L=0/251/157  S=0.308 [0.284,0.331]  elo=-141  plies~70  {'CHECKMATE': 153, 'NOMOVES': 4, 'REPETITION': 251}  (engine Pikafish 2026-09-06 nodes=50000)
+exp gauge xiangqi nodes=50000 ms=2000 threads=3 props=pm.xq.netfile=tools/nn/results/xqnn-13c.bin n=408  W/D/L=1/218/189  S=0.270 [0.245,0.294]  elo=-173  plies~72  {'CHECKMATE': 180, 'NOMOVES': 10, 'REPETITION': 218}  (engine Pikafish 2026-09-06 nodes=50000)
