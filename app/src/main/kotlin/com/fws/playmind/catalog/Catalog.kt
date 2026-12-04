@@ -158,8 +158,8 @@ object Catalog {
         GameInfo(HEXAGON_ID, Topic.MEMORY, R.string.game_hexagon, R.string.game_hexagon_desc, R.string.guide_hexagon,
             R.string.side_white, R.string.side_black, 0, { 0L }, kind = GameKind.SOLO, order = 2, minutes = 15,
             popularity = 6, contentTags = listOf(Tag.DUEL, Tag.NUMBERS, Tag.MEMORY, Tag.COUNTDOWN)),
-        // Trí tuệ: ghép 7 từ tiếng Anh cùng chủ đề từ các khối gỗ chữ cái, 10 phút
-        GameInfo(WORDS_ID, Topic.MIND, R.string.game_wordblocks, R.string.game_wordblocks_desc, R.string.guide_wordblocks,
+        // Giải đố: ghép 7 từ tiếng Anh cùng chủ đề từ các khối gỗ chữ cái, 10 phút (chuyển từ Trí tuệ 4/12)
+        GameInfo(WORDS_ID, Topic.PUZZLE, R.string.game_wordblocks, R.string.game_wordblocks_desc, R.string.guide_wordblocks,
             R.string.side_white, R.string.side_black, 0, { 0L }, kind = GameKind.SOLO, order = 0, minutes = 10,
             popularity = 15, contentTags = listOf(Tag.SOLO, Tag.WORDS, Tag.COUNTDOWN)),
     )
