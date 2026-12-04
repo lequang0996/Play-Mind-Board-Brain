@@ -138,7 +138,7 @@ fun DrawScope.drawXiangqiBoard(tm: TextMeasurer, flip: Boolean, framed: Boolean 
     // mặt gỗ đỏ cam
     val px = fr; val py = fr; val pw = w - 2 * fr; val ph = h - 2 * fr
     val prr = CornerRadius(if (framed) s * .08f else 0f)
-    drawRoundRect(Brush.linearGradient(0f to Color(0xFFDDA273), .5f to Color(0xFFCB8857), 1f to Color(0xFFBC7646), start = Offset(px, py), end = Offset(px + pw, py + ph)), Offset(px, py), Size(pw, ph), prr)
+    drawRoundRect(Brush.linearGradient(0f to Color(0xFFE2905A), .5f to Color(0xFFD27A45), 1f to Color(0xFFC26836), start = Offset(px, py), end = Offset(px + pw, py + ph)), Offset(px, py), Size(pw, ph), prr)
     // vân gỗ dọc (thớ chạy theo chiều dài bàn) lượn sóng, đậm nhạt xen kẽ
     val grain = Color(0xFF7A3E1C)
     for (k in 0 until 60) {
