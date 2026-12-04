@@ -475,7 +475,7 @@ notice_sd_no_hints|Bạn đã dùng hết gợi ý của đề hôm nay.
 perk_hints_monthly|Có gợi ý trong các game giải đố
 perk_hints_yearly|Nhiều gợi ý hơn gói tháng trong các game giải đố
 board_3d|Bàn cờ 3D
-board_3d_desc|Quân ngọc trai và sơn mài viền vàng. Kéo để xoay bàn.
+board_3d_desc|Quân bạc và đen bóng viền vàng. Kéo để xoay bàn.
 board_3d_plan|Có trong gói Plus và Pro. Xem trước ở trên.
 notice_3d_locked|Bàn cờ 3D dành cho gói tháng hoặc gói năm.
 perk_board3d|Bàn cờ vua 3D

@@ -475,7 +475,7 @@ notice_sd_no_hints|Ya usaste todas las pistas del sudoku de hoy.
 perk_hints_monthly|Pistas en los juegos de puzle
 perk_hints_yearly|Más pistas que el plan mensual en los juegos de puzle
 board_3d|Tablero 3D
-board_3d_desc|Piezas de nácar y laca negra con ribetes dorados. Arrastra para girar.
+board_3d_desc|Piezas plateadas y negro brillante con ribetes dorados. Arrastra para girar.
 board_3d_plan|Incluido en Plus y Pro. Vista previa arriba.
 notice_3d_locked|El tablero 3D viene con el plan mensual o anual.
 perk_board3d|Tablero de ajedrez 3D
