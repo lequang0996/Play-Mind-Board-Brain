@@ -128,7 +128,8 @@ class ChessRenderer : GLSurfaceView.Renderer {
 
         // 2. lớp phủ trên ô (không ghi độ sâu): bóng mềm dưới quân, nước vừa đi, ô chọn, chiếu tướng, ô đích
         if (!noBlend) GLES20.glEnable(GLES20.GL_BLEND)
-        if (!noBlend) GLES20.glBlendFunc(GLES20.GL_SRC_ALPHA, GLES20.GL_ONE_MINUS_SRC_ALPHA)
+        // giữ alpha đích = 1 (view không khai báo đục nên alpha phải luôn đầy)
+        if (!noBlend) GLES20.glBlendFuncSeparate(GLES20.GL_SRC_ALPHA, GLES20.GL_ONE_MINUS_SRC_ALPHA, GLES20.GL_ZERO, GLES20.GL_ONE)
         GLES20.glDepthMask(false)
         GLES20.glUseProgram(overProg)
         GLES20.glUniformMatrix4fv(GLES20.glGetUniformLocation(overProg, "uVP"), 1, false, vp, 0)

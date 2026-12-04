@@ -40,7 +40,9 @@ internal class Chess3DSurface(ctx: Context, val renderer: ChessRenderer) : Textu
 
     init {
         surfaceTextureListener = this
-        isOpaque = true
+        // Không khai báo "đục": view đục bị ghép bằng chế độ SRC, kèm khung bo góc (khử răng cưa) thì Skia dùng trộn màu
+        // hai nguồn (dual-source) mà GPU giả lập của BlueStacks từ chối -> crash "GL errors!". Ảnh vẽ ra vẫn đục (alpha = 1).
+        isOpaque = false
     }
 
     fun redraw() { thread?.request() }
