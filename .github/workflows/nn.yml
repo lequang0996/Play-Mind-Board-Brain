@@ -157,12 +157,13 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           s="${{ matrix.skip }}"
-          for w in 0 60 120 300 600 900 1200; do
+          for w in 0 60; do
             [ $w -gt 0 ] && { echo "Tải lỗi, thử lại sau ${w} s"; sleep $w; }
             rm -rf skip
             gh run download "${s%%:*}" -R "${{ github.repository }}" -n "${s#*:}" -D skip && exit 0
           done
-          exit 1
+          # vòng trước không có artifact này (job hỏng / hết hạn): chấm cả tệp
+          rm -rf skip; echo "::warning::không có ${s#*:}, chấm toàn bộ"
       - name: Chấm điểm
         run: python tools/nn/label_uci.py in out --engine "$TBIN" --evalfile "$TNET" --variant "$TVAR" --nodes "${{ matrix.lnodes }}" --sample "${{ matrix.lsample }}" --procs "$(nproc)" --max-min 300 $( [ -d skip ] && echo "--skip skip" )
       - uses: actions/upload-artifact@v4

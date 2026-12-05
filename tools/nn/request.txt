@@ -39,4 +39,7 @@
 # train tag=xqnn-13b game=xiangqi games=700 nodes=8000 shards=40 hidden=64 epochs=20 buckets=9 selfnet=1 label=fsf lnodes=50000 lsample=0.6 reuse=46948967194:xqnn-9,47038299270:xqnn-11,47121030161:xqnn-12
 # 4/12 người dùng đồng ý dùng Fairy-Stockfish làm thầy, chạy vài vòng xem có tăng không. FSF 50k nút: 38% trước Pikafish 50k, thắng Siêu việt ta ~+100 Elo.
 # Vòng 14 (B riêng, phản hồi nhanh): không sinh mới; FSF chấm lại 50% thế của dữ liệu vòng 9 + 11 + 12 ở 50k nút; mạng 64 như 7s (buckets=1) để so thẳng.
-train tag=xqnn-14 game=xiangqi games=0 nodes=0 shards=0 hidden=64 epochs=20 buckets=1 label=fsf lnodes=50000 lsample=0.5 reuse=46948967194:xqnn-9,47038299270:xqnn-11,47121030161:xqnn-12
+# train tag=xqnn-14 game=xiangqi games=0 nodes=0 shards=0 hidden=64 epochs=20 buckets=1 label=fsf lnodes=50000 lsample=0.5 reuse=46948967194:xqnn-9,47038299270:xqnn-11,47121030161:xqnn-12
+# g50 (5/12, 408 ván mỗi mạng): xqnn-14 35,3% (1/286/121) so 7s 26,7% (0/218/190) trước Pikafish 50k -> thầy FSF có tác dụng rõ (~+70 Elo).
+# Vòng 15: FSF chấm nốt các thế vòng 14 chưa chấm (labskip) + dùng lại nhãn vòng 14 (labreuse) -> ~35 triệu thế nhãn FSF, mạng 64.
+train tag=xqnn-15 game=xiangqi games=0 nodes=0 shards=0 hidden=64 epochs=20 buckets=1 label=fsf lnodes=50000 lsample=1.0 labskip=47248867527:xqnn-14 labreuse=47248867527:xqnn-14 reuse=46948967194:xqnn-9,47038299270:xqnn-11,47121030161:xqnn-12
