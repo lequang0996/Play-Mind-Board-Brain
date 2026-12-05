@@ -27,6 +27,7 @@
     <string name="bill_pending">你的付款正在处理中，确认后将立即发放。</string>
     <string name="board_3d">3D 棋盘</string>
     <string name="board_3d_desc">银色与亮黑金饰棋子。拖动旋转。</string>
+    <string name="board_3d_desc_kn">金边黑漆盒，珍珠白格子，黑色马。拖动可旋转棋盘。</string>
     <string name="board_3d_desc_qd">蓝色底座、铜色格子、银色立墙。拖动可旋转。</string>
     <string name="board_3d_desc_wg">带槽托盘与彩色墙板。拖动可旋转。</string>
     <string name="board_3d_desc_xq">红木茶几，刻字木棋子。拖动可旋转。</string>
@@ -78,6 +79,8 @@
     <string name="game_hexagon_desc">30 秒记住 19 个数字，然后抢答找出一条线上 3 格之和等于目标数。与 7 个等级的电脑对战。</string>
     <string name="game_hilo">高低公式</string>
     <string name="game_hilo_desc">2-8 人用数字牌和运算牌组成接近 20（高）或接近 1（低）的算式，下注筹码，最后留有筹码者获胜。</string>
+    <string name="game_knight">骑士巡游</string>
+    <string name="game_knight_desc">让马走“日”字走遍全部 64 格，每格恰好一次。每天一道新题。</string>
     <string name="game_magic7">七阶幻方</string>
     <string name="game_magic7_desc">把 1 到 49 填入棋盘，使每行、每列和两条对角线的和都是 175。每天一题。</string>
     <string name="game_meadow">草原领地</string>
@@ -113,6 +116,7 @@
     <string name="guide_go">目标：比对手控制更多的棋盘。黑先行。\n• 提子：没有相邻空点（无气）的棋块会被提走。\n• 禁着：不能下让自己的棋块无气的子（提子除外），也不能重复之前出现过的局面。\n• 结束：对手停着且已无有效着法时，点按“结束对局”进行计分。\n• 计分：数子法——你的棋子加上只与你相邻的空地。白棋贴 7.5 目。死子不会自动提走，停着前请先提掉。\n• 点按交叉点预览落子，再按“落子”。</string>
     <string name="guide_hexagon">目标：3 轮后得分高于对手。\n• 棋盘：19 个六边形按 3-4-5-4-3 排列。每格有一个数字和一个 A 到 S 的字母。\n• 记忆（30 秒）：棋盘显示数字。\n• 寻找：格子翻成字母并公布目标数。在一条直线上（横向或两条斜向）找连续 3 格，数字之和等于目标。\n• 抢答：先按铃者答题，有 10 秒点出 3 格（按字母）。\n• 计分：答对 +1，答错 −1。答错包括和不对、重复已被答过的组合、或超过 10 秒。\n• 已答组合不会标记，需要自己记住。每轮答案数量不公布。找出全部答案或 90 秒无人按铃（每次作答后重新计时）即结束本轮。\n• 3 轮后平分则为平局。</string>
     <string name="guide_hilo">目标：5 手牌后筹码最多者获胜（中途筹码用完即出局）。每人开局 50 枚筹码。只有获胜者获得钻石。\n• 牌组：数字牌 0 到 10，共 4 种颜色（金 &gt; 银 &gt; 铜 &gt; 黑，仅用于比平局），4 张 × 和 4 张 √。每人固定持有 + − ÷。\n• 第 1 轮：每人交 1 枚筹码。每人发 1 张暗牌数字（只有自己能看）和 1 张明牌数字，然后下注。\n• 第 2、3 轮：每轮再发 1 张明牌，然后下注。抽到 √：保留 √ 并立即补 1 张数字牌。抽到 ×：保留 ×，立即补 1 张数字牌，并放弃 + 或 −（不能放弃 ÷）。同时抽到 √ 和 ×：弃掉 ×，保留 √ 并补 1 张数字牌。\n• 下注：过牌 / 跟注、加注（每轮最多 3 次；下注不得超过本手筹码最少者的筹码）或弃牌。筹码用完即全押，仍可争夺自己跟到的那部分底池。\n• 第 3 轮之后（暗牌仍不公开）：秘密选择高（接近 20）、低（接近 1）或摇摆（两者），并在 90 秒内列出算式：正好 4 个数字，用你手上正好 3 个运算符连接；必须用完所有 √，每张 √ 放在一个数字前开平方。先乘除后加减，再从左到右；没有括号，不能除以 0。超时或未提交则输掉这一手。\n• 第 4 轮摊牌：最接近 20 者赢得高方一半底池，最接近 1 者赢得低方一半（若某方无人，另一方独得全部）。摇摆必须两方都赢才能通吃，输一方则一无所获。\n• 距离相同：高方比最大的数字牌，低方比最小的数字牌，数字相同再比颜色。\n• 每回合最多 90 秒；下注超时则能过牌就过牌，否则弃牌。</string>
+    <string name="guide_knight">目标：让马走遍 8×8 棋盘的全部 64 格，每格恰好经过一次。\n• 走法：马走“日”字，和国际象棋完全相同：朝一个方向走 2 格，再横向走 1 格。\n• 题目：每天一道，马已站在当天的起点格上。点带蓝点的格子即可走棋。\n• 棋盘：白格表示还没走过；马走到或经过的格子会变成红色（2D 棋盘上还会显示步数）。\n• 悔棋：可一步步悔棋，或从起点重新开始，次数不限。\n• 解题技巧：月度和年度方案。下一步提示：年度方案，每天 3 次。\n• 3D 棋盘：月度和年度方案，在游戏大厅中开启。\n• 中途退出不会有损失：当天回来可继续。解完后，下一道题明天更新。</string>
     <string name="guide_levels">• 简单：适合新手。电脑只看一两步，经常随意落子；懂规则就能赢。\n• 中等：能避开明显失误，但仍常犯错。下棋要有目的。\n• 良好：懂基本战术。需要提前算几步，不留破绽。\n• 优秀：很少出错，有短期计划。需要清晰的策略才能取胜。\n• 高手：下得稳健，极少失误。只有经验丰富的玩家才能稳定取胜。\n• 挑战者：几乎不犯战术错误。能赢下这一级值得骄傲。\n• 超凡：电脑全力以赴。国际象棋中相当于 2800 等级分的引擎（CCRL 引擎等级分）：人类几乎无法战胜。\n• 每一级都明显强于下一级：高一级赢下大多数对局（约 65% 到 98%）。\n• 挑战你的智慧：你能攀登到哪一级？从简单开始，逐级征服，直达超凡。</string>
     <string name="guide_levels_title">电脑的 7 个难度</string>
     <string name="guide_magic7">目标：把 1 到 49 填入 7×7 棋盘，每个数恰好用一次，使每行、每列和两条主对角线的和都等于 175。\n• 题目：每天一题，开局时某一格已给出一个数。题目一定有解，任何符合规则的填法都算获胜。\n• 填数：点一格再点数字。选择棋盘上已有的数字时，它会移到当前格。\n• 和：右侧一列显示每行的和，下方一行显示每列的和，顶部显示两条对角线的和。绿色：7 格已满且正好 175；红色：超过 175，或已满但不对。\n• 提示：月度方案每天 10 次，年度方案每天 20 次。被提示的格子会锁定。\n• 中途退出不会有损失：当天回来可以继续。解完后，第二天才有新题。\n• 窍门：175 = 7 × 25，25 正好在 1 和 49 中间。可以尝试把和为 50 的数对（1 + 49、2 + 48……）关于中心对称放置。</string>
@@ -177,6 +181,18 @@
     <string name="join_net_hint">扫描房主手机上的二维码即可直接加入，或输入邀请码。</string>
     <string name="join_room">加入房间</string>
     <string name="kick">移除对手</string>
+    <string name="kn_hint">提示</string>
+    <string name="kn_hint_n">提示（%d）</string>
+    <string name="kn_how">点带蓝点的格子让马走过去。</string>
+    <string name="kn_plan_note">解题技巧：月度和年度方案。走法提示：年度方案每天 3 次。</string>
+    <string name="kn_progress">今日题目进行中：%d/64 格。</string>
+    <string name="kn_reset">重来</string>
+    <string name="kn_stuck">马已无路可走。请悔几步棋。</string>
+    <string name="kn_tips">技巧</string>
+    <string name="kn_tips_text">• 瓦恩斯多夫规则：总是走到后续出路最少的格子（数一数从那一格马能跳到的未走格子）。若数量相同，选更靠近棋盘边缘的那一格。\n• 先走边和角，把中间留到后面：角格只有 2 个入口，错过就会被困住。\n• 如果某个未走格只剩一个入口，就要尽快走进去。\n• 不要把未走区域分割成互不相连的两块。\n• 被困住时，悔棋回到最近一次走错的地方，而不是从头再来。</string>
+    <string name="kn_undo">悔棋</string>
+    <string name="kn_won">骑士巡游完成！</string>
+    <string name="kn_won_text">用时 %1$s · 提示 %2$d 次。下一道题明天更新。</string>
     <string name="language">语言</string>
     <string name="leave">离开</string>
     <string name="leave_confirm">现在离开将判负。</string>
@@ -253,6 +269,11 @@
     <string name="notice_fav_locked">收藏功能需开通月度或年度套餐。</string>
     <string name="notice_host_left">房主已离开房间。</string>
     <string name="notice_kicked">房主已将你移出房间。</string>
+    <string name="notice_kn_hints_locked">走法提示需要年度方案（每天 3 次）。</string>
+    <string name="notice_kn_no_hints">今天的 3 次提示已用完。</string>
+    <string name="notice_kn_no_path">从这里已无法走遍整个棋盘。请悔几步后再使用提示（不计次数）。</string>
+    <string name="notice_kn_tips_locked">骑士巡游解题技巧需要月度或年度方案。</string>
+    <string name="notice_knight_done">你已解完今天的骑士巡游。明天再来挑战新题吧。</string>
     <string name="notice_magic_done">你已解完今天的幻方，明天再来挑战新题吧。</string>
     <string name="notice_no_hints">今天的提示已用完。月度方案每天 10 次提示，年度方案每天 20 次。</string>
     <string name="notice_not_enough">需要 1 颗钻石才能游戏。每天签到、获胜或在商店获取钻石。</string>

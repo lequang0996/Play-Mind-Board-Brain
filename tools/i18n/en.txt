@@ -481,3 +481,24 @@ board_3d_desc_xq|Rosewood tea table, carved wooden pieces. Drag to rotate.
 board_3d_plan|Included with Plus and Pro. Preview above.
 notice_3d_locked|The 3D board comes with the monthly or yearly plan.
 perk_board3d|3D boards: chess, xiangqi, Quoridor, Wall Go
+game_knight|Knight's Tour
+game_knight_desc|Move the knight in L-shapes across all 64 squares, landing on each exactly once. A new puzzle every day.
+guide_knight|Goal: move the knight across all 64 squares of the 8×8 board, landing on each square exactly once.\n• Moves: the knight moves in an L-shape, exactly as in chess: 2 squares in one direction, then 1 square to the side.\n• Puzzle: one per day, with the knight already on the day's starting square. Tap a square with a blue dot to move.\n• Board: white squares are unvisited; every square the knight lands on turns red (the 2D board also shows the move number).\n• Undo: take back moves one at a time or restart from the starting square, as often as you like.\n• Solving tips: monthly and yearly plans. Next-move hints: yearly plan, 3 per day.\n• 3D board: monthly and yearly plans, switch it on in the game lobby.\n• Leaving midway costs nothing: come back the same day to continue. Once solved, the next puzzle arrives tomorrow.
+kn_progress|Today's puzzle in progress: %d/64 squares.
+kn_plan_note|Solving tips: monthly and yearly plans. Move hints: yearly plan, 3 per day.
+kn_stuck|The knight has no moves left. Take back a few moves.
+kn_how|Tap a square with a blue dot to move the knight.
+kn_undo|Undo
+kn_reset|Restart
+kn_tips|Tips
+kn_tips_text|• Warnsdorff's rule: always move to the square with the fewest onward moves (count the unvisited squares the knight could reach from it). On a tie, pick the one closer to the edge.\n• Cover the edges and corners first and leave the middle for later: a corner has only 2 ways in, so missing it gets you stuck.\n• If an unvisited square has only one way in left, go there as soon as you can.\n• Don't split the board into two separate unvisited areas.\n• When stuck, take back moves to the last wrong turn instead of restarting.
+kn_hint|Hint
+kn_hint_n|Hint (%d)
+kn_won|Knight's Tour complete!
+kn_won_text|Time %1$s · %2$d hints. A new puzzle arrives tomorrow.
+notice_knight_done|You've solved today's Knight's Tour. Come back tomorrow for a new puzzle.
+notice_kn_tips_locked|Knight's Tour solving tips come with the monthly or yearly plan.
+notice_kn_hints_locked|Move hints come with the yearly plan (3 per day).
+notice_kn_no_hints|You've used all 3 hints for today.
+notice_kn_no_path|There's no way to cover the whole board from here. Take back a few moves and try the hint again (it won't be counted).
+board_3d_desc_kn|Black lacquer box with gold trim, pearl-white squares, black knight. Drag to rotate.

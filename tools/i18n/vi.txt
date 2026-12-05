@@ -481,3 +481,24 @@ board_3d_desc_xq|Bàn trà gỗ hồng, quân gỗ khắc chữ. Kéo để xoay
 board_3d_plan|Có trong gói Plus và Pro. Xem trước ở trên.
 notice_3d_locked|Bàn cờ 3D dành cho gói tháng hoặc gói năm.
 perk_board3d|Bàn 3D: cờ vua, cờ tướng, Quoridor, Wall Go
+game_knight|Mã đi tuần
+game_knight_desc|Cho quân mã đi hình chữ L qua hết 64 ô của bàn cờ, mỗi ô đúng một lần. Mỗi ngày một đề.
+guide_knight|Mục tiêu: cho quân mã đi qua tất cả 64 ô của bàn 8×8, mỗi ô đúng một lần.\n• Cách đi: quân mã đi hình chữ L giống hệt trong cờ vua: 2 ô theo một hướng rồi rẽ 1 ô.\n• Đề: mỗi ngày một đề, mã đứng sẵn ở ô xuất phát của ngày. Chạm các ô có chấm xanh để đi.\n• Bàn: ô trắng là ô chưa đi; mã đi tới hoặc đi qua ô nào thì ô đó chuyển sang màu đỏ (bàn 2D ghi thêm số thứ tự).\n• Đi lại: lùi từng nước hoặc làm lại từ ô xuất phát, không giới hạn.\n• Mẹo giải: gói tháng và gói năm. Gợi ý nước đi tiếp theo: gói năm, 3 lần mỗi ngày.\n• Bàn 3D: gói tháng và gói năm, bật ở sảnh game.\n• Thoát ra giữa chừng không mất gì: vào lại trong ngày đi tiếp. Giải xong thì đề mới có vào ngày mai.
+kn_progress|Đề hôm nay đang giải dở: %d/64 ô.
+kn_plan_note|Mẹo giải: gói tháng và gói năm. Gợi ý nước đi: gói năm 3 lần mỗi ngày.
+kn_stuck|Mã hết đường đi. Hãy đi lại vài nước.
+kn_how|Chạm ô có chấm xanh để cho mã đi.
+kn_undo|Đi lại
+kn_reset|Làm lại
+kn_tips|Mẹo
+kn_tips_text|• Quy tắc Warnsdorff: luôn đi tới ô có ít lối đi tiếp nhất (đếm số ô chưa đi mà mã nhảy tới được từ ô đó). Gặp hai ô bằng nhau thì chọn ô sát mép bàn hơn.\n• Đi vòng quanh mép và góc trước, để vùng giữa bàn lại sau: ô góc chỉ có 2 lối vào, bỏ lỡ là bị kẹt.\n• Nếu một ô chưa đi chỉ còn đúng một lối vào, phải đi vào nó ngay khi có thể.\n• Đừng chia bàn thành hai vùng chưa đi tách rời nhau.\n• Kẹt thì lùi lại tới chỗ rẽ sai gần nhất, đừng làm lại từ đầu.
+kn_hint|Gợi ý
+kn_hint_n|Gợi ý (%d)
+kn_won|Hoàn thành Mã đi tuần!
+kn_won_text|Thời gian %1$s · %2$d gợi ý. Đề mới sẽ có vào ngày mai.
+notice_knight_done|Bạn đã giải xong Mã đi tuần hôm nay. Hãy quay lại vào ngày mai để nhận đề mới.
+notice_kn_tips_locked|Mẹo giải Mã đi tuần dành cho gói tháng hoặc gói năm.
+notice_kn_hints_locked|Gợi ý nước đi dành cho gói năm (3 lần mỗi ngày).
+notice_kn_no_hints|Bạn đã dùng hết 3 gợi ý hôm nay.
+notice_kn_no_path|Từ thế này không còn đường đi hết bàn. Hãy đi lại vài nước rồi thử gợi ý lại (không tính lượt).
+board_3d_desc_kn|Hộp sơn mài đen viền vàng, ô trắng ngọc, quân mã đen. Kéo để xoay bàn.

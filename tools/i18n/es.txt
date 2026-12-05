@@ -481,3 +481,24 @@ board_3d_desc_xq|Mesa de té de palisandro y fichas de madera talladas. Arrastra
 board_3d_plan|Incluido en Plus y Pro. Vista previa arriba.
 notice_3d_locked|El tablero 3D viene con el plan mensual o anual.
 perk_board3d|Tableros 3D: ajedrez, xiangqi, Quoridor, Wall Go
+game_knight|Recorrido del caballo
+game_knight_desc|Mueve el caballo en forma de L por las 64 casillas, pisando cada una exactamente una vez. Un reto nuevo cada día.
+guide_knight|Objetivo: mueve el caballo por las 64 casillas del tablero 8×8, pisando cada casilla exactamente una vez.\n• Movimiento: el caballo se mueve en L, igual que en el ajedrez: 2 casillas en una dirección y luego 1 hacia un lado.\n• Reto: uno por día, con el caballo ya colocado en la casilla de salida del día. Toca una casilla con un punto azul para mover.\n• Tablero: las casillas blancas no se han visitado; cada casilla que pisa el caballo se vuelve roja (el tablero 2D también muestra el número de jugada).\n• Deshacer: retrocede jugada a jugada o vuelve a empezar desde la casilla de salida, sin límite.\n• Consejos: planes mensual y anual. Pistas de la siguiente jugada: plan anual, 3 al día.\n• Tablero 3D: planes mensual y anual; actívalo en la sala del juego.\n• Salir a mitad no cuesta nada: vuelve el mismo día para continuar. Cuando lo resuelvas, el siguiente reto llega mañana.
+kn_progress|Reto de hoy a medias: %d/64 casillas.
+kn_plan_note|Consejos: planes mensual y anual. Pistas de jugada: plan anual, 3 al día.
+kn_stuck|El caballo no tiene más jugadas. Deshaz algunas jugadas.
+kn_how|Toca una casilla con un punto azul para mover el caballo.
+kn_undo|Deshacer
+kn_reset|Reiniciar
+kn_tips|Consejos
+kn_tips_text|• Regla de Warnsdorff: muévete siempre a la casilla con menos salidas (cuenta las casillas sin visitar a las que podría saltar el caballo desde ella). Si hay empate, elige la más cercana al borde.\n• Recorre primero los bordes y las esquinas y deja el centro para después: una esquina solo tiene 2 entradas y si la saltas te quedas atascado.\n• Si a una casilla sin visitar solo le queda una entrada, ve a ella en cuanto puedas.\n• No dividas el tablero en dos zonas sin visitar separadas.\n• Si te atascas, retrocede hasta el último giro equivocado en lugar de empezar de nuevo.
+kn_hint|Pista
+kn_hint_n|Pista (%d)
+kn_won|¡Recorrido del caballo completado!
+kn_won_text|Tiempo %1$s · %2$d pistas. El siguiente reto llega mañana.
+notice_knight_done|Ya resolviste el recorrido del caballo de hoy. Vuelve mañana para un reto nuevo.
+notice_kn_tips_locked|Los consejos del recorrido del caballo vienen con el plan mensual o anual.
+notice_kn_hints_locked|Las pistas de jugada vienen con el plan anual (3 al día).
+notice_kn_no_hints|Ya usaste las 3 pistas de hoy.
+notice_kn_no_path|Desde aquí no hay forma de recorrer todo el tablero. Deshaz algunas jugadas y vuelve a pedir pista (no se contará).
+board_3d_desc_kn|Caja lacada negra con ribete dorado, casillas blanco perla y caballo negro. Arrastra para girar.

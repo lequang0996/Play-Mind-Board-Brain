@@ -481,3 +481,24 @@ board_3d_desc_xq|Mesa de chá de jacarandá e peças de madeira entalhadas. Arra
 board_3d_plan|Incluído no Plus e no Pro. Prévia acima.
 notice_3d_locked|O tabuleiro 3D vem com o plano mensal ou anual.
 perk_board3d|Tabuleiros 3D: xadrez, xiangqi, Quoridor, Wall Go
+game_knight|Passeio do cavalo
+game_knight_desc|Mova o cavalo em L por todas as 64 casas, passando por cada uma exatamente uma vez. Um desafio novo por dia.
+guide_knight|Objetivo: mova o cavalo por todas as 64 casas do tabuleiro 8×8, passando por cada casa exatamente uma vez.\n• Movimento: o cavalo anda em L, igual ao xadrez: 2 casas numa direção e depois 1 para o lado.\n• Desafio: um por dia, com o cavalo já na casa inicial do dia. Toque numa casa com um ponto azul para mover.\n• Tabuleiro: casas brancas ainda não foram visitadas; cada casa onde o cavalo para fica vermelha (o tabuleiro 2D também mostra o número do lance).\n• Desfazer: volte lance a lance ou recomece da casa inicial, sem limite.\n• Dicas: planos mensal e anual. Sugestões do próximo lance: plano anual, 3 por dia.\n• Tabuleiro 3D: planos mensal e anual; ative no saguão do jogo.\n• Sair no meio não custa nada: volte no mesmo dia para continuar. Depois de resolver, o próximo desafio chega amanhã.
+kn_progress|Desafio de hoje em andamento: %d/64 casas.
+kn_plan_note|Dicas: planos mensal e anual. Sugestões de lance: plano anual, 3 por dia.
+kn_stuck|O cavalo não tem mais lances. Desfaça alguns lances.
+kn_how|Toque numa casa com um ponto azul para mover o cavalo.
+kn_undo|Desfazer
+kn_reset|Recomeçar
+kn_tips|Dicas
+kn_tips_text|• Regra de Warnsdorff: vá sempre para a casa com menos saídas (conte as casas não visitadas que o cavalo alcançaria a partir dela). Em caso de empate, escolha a mais perto da borda.\n• Percorra primeiro as bordas e os cantos e deixe o meio para depois: um canto só tem 2 entradas e, se você o perder, fica preso.\n• Se uma casa não visitada tiver só uma entrada restante, vá até ela assim que puder.\n• Não divida o tabuleiro em duas áreas não visitadas separadas.\n• Se ficar preso, volte até a última escolha errada em vez de recomeçar.
+kn_hint|Sugestão
+kn_hint_n|Sugestão (%d)
+kn_won|Passeio do cavalo concluído!
+kn_won_text|Tempo %1$s · %2$d sugestões. O próximo desafio chega amanhã.
+notice_knight_done|Você já resolveu o passeio do cavalo de hoje. Volte amanhã para um desafio novo.
+notice_kn_tips_locked|As dicas do passeio do cavalo vêm com o plano mensal ou anual.
+notice_kn_hints_locked|As sugestões de lance vêm com o plano anual (3 por dia).
+notice_kn_no_hints|Você já usou as 3 sugestões de hoje.
+notice_kn_no_path|Daqui não há como percorrer o tabuleiro inteiro. Desfaça alguns lances e peça a sugestão de novo (não será contada).
+board_3d_desc_kn|Caixa laqueada preta com friso dourado, casas branco-pérola e cavalo preto. Arraste para girar.

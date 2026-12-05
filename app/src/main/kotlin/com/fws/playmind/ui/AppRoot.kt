@@ -132,7 +132,7 @@ fun AppRoot(app: PlayMindApp, vm: SessionViewModel, update: UpdateManager) {
             is Screen.TopicList -> TopicScreen(app, s.topic, { pop() }) { vm.open(it); push(Screen.Lobby(it.id)) }
             is Screen.Lobby -> LobbyScreen(app, vm, Catalog.byId(s.gameId), { pop() }, { push(Screen.Room) }, { push(Screen.Guide(s.gameId)) })
             Screen.Room -> RoomScreen(vm) { exitSession() }
-            Screen.Play -> vm.info?.let { if (it.id == Catalog.MAGIC_ID) MagicScreen(app, vm, it) { exitSession() } else if (it.id == Catalog.TANGRAM_ID) TangramScreen(app, vm, it) { exitSession() } else if (it.id == Catalog.WORDS_ID) WordBlocksScreen(app, vm, it) { exitSession() } else if (it.id == Catalog.HEXAGON_ID) HexagonScreen(app, vm, it) { exitSession() } else if (it.kind == GameKind.SOLO) SudokuScreen(app, vm, it) { exitSession() } else GameScreen(app, vm, it) { exitSession() } }
+            Screen.Play -> vm.info?.let { if (it.id == Catalog.MAGIC_ID) MagicScreen(app, vm, it) { exitSession() } else if (it.id == Catalog.KNIGHT_ID) KnightScreen(app, vm, it) { exitSession() } else if (it.id == Catalog.TANGRAM_ID) TangramScreen(app, vm, it) { exitSession() } else if (it.id == Catalog.WORDS_ID) WordBlocksScreen(app, vm, it) { exitSession() } else if (it.id == Catalog.HEXAGON_ID) HexagonScreen(app, vm, it) { exitSession() } else if (it.kind == GameKind.SOLO) SudokuScreen(app, vm, it) { exitSession() } else GameScreen(app, vm, it) { exitSession() } }
             Screen.Settings -> SettingsScreen(app, { pop() }, { push(Screen.Guide(null)) }, { push(Screen.Shop) })
             Screen.Shop -> ShopScreen(app) { pop() }
             Screen.Favorites -> FavoritesScreen(app, { pop() }) { vm.open(it); push(Screen.Lobby(it.id)) }
@@ -158,6 +158,11 @@ fun AppRoot(app: PlayMindApp, vm: SessionViewModel, update: UpdateManager) {
             Notice.HOST_LEFT -> R.string.notice_host_left
             Notice.ROOM_TAKEN -> R.string.notice_room_taken
             Notice.MAGIC_DONE -> R.string.notice_magic_done
+            Notice.KNIGHT_DONE -> R.string.notice_knight_done
+            Notice.KN_TIPS_LOCKED -> R.string.notice_kn_tips_locked
+            Notice.KN_HINTS_LOCKED -> R.string.notice_kn_hints_locked
+            Notice.KN_NO_HINTS -> R.string.notice_kn_no_hints
+            Notice.KN_NO_PATH -> R.string.notice_kn_no_path
             Notice.SUDOKU_DONE -> R.string.notice_sudoku_done
             Notice.NO_HINTS -> R.string.notice_no_hints
             Notice.FAV_LOCKED -> R.string.notice_fav_locked
@@ -167,7 +172,7 @@ fun AppRoot(app: PlayMindApp, vm: SessionViewModel, update: UpdateManager) {
             Notice.SD_NO_HINTS -> R.string.notice_sd_no_hints
             Notice.NONE -> R.string.empty
         }
-        if (n == Notice.NOT_ENOUGH || n == Notice.FAV_LOCKED || n == Notice.STATS_LOCKED || n == Notice.SD_HINTS_LOCKED || n == Notice.BOARD3D_LOCKED) {
+        if (n == Notice.NOT_ENOUGH || n == Notice.FAV_LOCKED || n == Notice.STATS_LOCKED || n == Notice.SD_HINTS_LOCKED || n == Notice.BOARD3D_LOCKED || n == Notice.KN_TIPS_LOCKED || n == Notice.KN_HINTS_LOCKED) {
             SimpleDialog(
                 stringResource(R.string.notice_title), stringResource(msg),
                 stringResource(R.string.shop), { vm.notice = Notice.NONE; if (stack.last() !is Screen.Shop) push(Screen.Shop) },

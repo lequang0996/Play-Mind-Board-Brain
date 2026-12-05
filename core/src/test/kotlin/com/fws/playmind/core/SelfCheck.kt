@@ -411,6 +411,41 @@ fun main() {
         expect("meadow: Sieu viet + Thach dau diem cao hon De + TB", pts[6] + pts[5] > pts[0] + pts[1])
     }
 
+    // ── Mã đi tuần ──
+    run {
+        val g = KnightTourGame()
+        expect("knight: chua dat ma thi moi o deu choi duoc", g.moves().size == 64)
+        expect("knight: dat ma o goc a8 (o 0)", g.play(0) && g.knight == 0 && g.order[0] == 1)
+        expect("knight: tu goc chi 2 nuoc", g.moves().sorted() == listOf(10, 17))
+        expect("knight: nuoc khong phai hinh L bi tu choi", !g.play(1) && !g.play(9))
+        expect("knight: di toi o 17", g.play(17) && g.order[17] == 2)
+        expect("knight: khong quay lai o da di", !g.play(0))
+        expect("knight: lui nuoc", g.undo() && g.knight == 0 && g.order[17] == 0)
+        expect("knight: khong lui duoc o xuat phat", !g.undo() && g.knight == 0)
+        val dd = KnightTourGame.daily(20000)
+        expect("knight: de moi ngay = o xuat phat co dinh theo ngay", dd.steps == 1 && dd.knight == KnightTourGame.daily(20000).knight && (20000L..20030L).map { KnightTourGame.daily(it).knight }.toSet().size > 10)
+        // goi y lien tiep phai di het ban tu moi o xuat phat
+        var all = true; val t0 = System.nanoTime(); var worst = 0L
+        for (s in 0 until 64) {
+            val h = KnightTourGame(); h.play(s)
+            while (!h.solved) {
+                val a = System.nanoTime()
+                val mv = h.hint(); worst = maxOf(worst, System.nanoTime() - a)
+                if (mv < 0 || !h.play(mv)) { all = false; break }
+            }
+        }
+        println("      knight: goi y di het ban tu 64 o trong ${(System.nanoTime() - t0) / 1_000_000} ms, goi y cham nhat ${worst / 1_000_000} ms")
+        expect("knight: goi y luon dan toi loi giai tron ven tu moi o", all)
+        // ngo cut: o goc 0 chi co 2 loi vao (10, 17); di qua ca hai ma khong vao 0 thi khong con duong di het ban
+        val d = KnightTourGame()
+        expect("knight: di 10-25-19-2-17", d.play(10) && d.play(25) && d.play(19) && d.play(2) && d.play(17))
+        expect("knight: the khong con duong di het ban -> goi y -1, khong tinh luot", d.hint() == -1 && d.hintsUsed == 0)
+        val enc = KnightTourGame.decode(d.encode())
+        expect("knight: luu / khoi phuc giu nguyen duong di", enc != null && enc.pathCopy().contentEquals(d.pathCopy()) && enc.hintsUsed == d.hintsUsed)
+        val w = KnightTourGame(); w.play(0); while (!w.solved) w.play(w.hint())
+        expect("knight: du 64 o thi thang, het nuoc", w.solved && w.moves().isEmpty() && !w.stuck && (0 until 64).all { w.order[it] in 1..64 })
+    }
+
     // ── Khối gỗ ghép chữ ──
     run {
         val okLists = WordBlocks.THEMES.all { th -> th.words.size >= 25 && th.words.all { Regex("[A-Z]{3,8}").matches(it) } }

@@ -40,6 +40,9 @@ import com.fws.playmind.match.Notice
 import com.fws.playmind.match.SessionViewModel
 import com.fws.playmind.ui.chess3d.Chess3DBoard
 import com.fws.playmind.ui.chess3d.Chess3DState
+import com.fws.playmind.ui.chess3d.Knight3DBoard
+import com.fws.playmind.ui.chess3d.Knight3DState
+import com.fws.playmind.ui.chess3d.knight3dSupported
 import com.fws.playmind.ui.chess3d.Quoridor3DBoard
 import com.fws.playmind.ui.chess3d.Quoridor3DState
 import com.fws.playmind.ui.chess3d.WallGo3DBoard
@@ -51,7 +54,7 @@ import com.fws.playmind.ui.chess3d.xiangqi3dSupported
 import kotlin.math.abs
 
 /** Các game có bàn 3D. */
-val BOARD3D_GAMES = setOf("chess", "xiangqi", "quoridor", "wallgo")
+val BOARD3D_GAMES = setOf("chess", "xiangqi", "quoridor", "wallgo", com.fws.playmind.catalog.Catalog.KNIGHT_ID)
 
 /** Bàn 3D chỉ dùng được khi có gói tháng / năm và người dùng đã bật cho game đó. */
 fun board3dOn(app: PlayMindApp, game: String) = app.prefs.board3d(game) && app.wallet.currentPlan() != Plan.NONE
@@ -115,7 +118,7 @@ fun Chess3DGameView(vm: SessionViewModel, modifier: Modifier = Modifier) {
 @Composable
 fun Board3DCard(app: PlayMindApp, vm: SessionViewModel, game: String = "chess") {
     val ctx = androidx.compose.ui.platform.LocalContext.current
-    val can3d = remember(game) { game == "chess" || (if (game == "xiangqi") xiangqi3dSupported(ctx) else toy3dSupported(ctx)) }
+    val can3d = remember(game) { game == "chess" || (if (game == "xiangqi") xiangqi3dSupported(ctx) else if (game == com.fws.playmind.catalog.Catalog.KNIGHT_ID) knight3dSupported(ctx) else toy3dSupported(ctx)) }
     if (!can3d) return
     val locked = app.wallet.currentPlan() == Plan.NONE
     var on by remember { mutableStateOf(app.prefs.board3d(game)) }
@@ -129,6 +132,7 @@ fun Board3DCard(app: PlayMindApp, vm: SessionViewModel, game: String = "chess") 
                 "quoridor" -> Quoridor3DBoard(remember { quoridorPreview() }, onTap = null, modifier = Modifier.fillMaxSize(), autoRotate = true)
                 "xiangqi" -> Xiangqi3DBoard(remember { Xiangqi3DState(com.fws.playmind.core.XiangqiGame().board.copyOf()) }, onTap = null, modifier = Modifier.fillMaxSize(), autoRotate = true)
                 "wallgo" -> WallGo3DBoard(remember { wallGoPreview() }, onTap = null, modifier = Modifier.fillMaxSize(), autoRotate = true)
+                com.fws.playmind.catalog.Catalog.KNIGHT_ID -> Knight3DBoard(remember { knightPreview() }, onTap = null, modifier = Modifier.fillMaxSize(), autoRotate = true)
                 else -> Chess3DBoard(remember { Chess3DState(ChessGame().board.copyOf(), false) }, onTap = null, modifier = Modifier.fillMaxSize(), autoRotate = true)
             }
         }
@@ -139,7 +143,7 @@ fun Board3DCard(app: PlayMindApp, vm: SessionViewModel, game: String = "chess") 
             Icon(if (locked) Ic.Lock else Ic.Cube, null, Modifier.size(20.dp), tint = pm.gold)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(stringResource(R.string.board_3d), style = MaterialTheme.typography.titleSmall, color = pm.ink)
-                val desc = when (game) { "quoridor" -> R.string.board_3d_desc_qd; "wallgo" -> R.string.board_3d_desc_wg; "xiangqi" -> R.string.board_3d_desc_xq; else -> R.string.board_3d_desc }
+                val desc = when (game) { "quoridor" -> R.string.board_3d_desc_qd; "wallgo" -> R.string.board_3d_desc_wg; "xiangqi" -> R.string.board_3d_desc_xq; com.fws.playmind.catalog.Catalog.KNIGHT_ID -> R.string.board_3d_desc_kn; else -> R.string.board_3d_desc }
                 Text(stringResource(if (locked) R.string.board_3d_plan else desc), style = MaterialTheme.typography.bodySmall, color = pm.inkSoft)
             }
             Switch(
@@ -151,6 +155,13 @@ fun Board3DCard(app: PlayMindApp, vm: SessionViewModel, game: String = "chess") 
             )
         }
     }
+}
+
+/** Thế mẫu cho thẻ xem trước Mã đi tuần: mã đã đi 12 ô từ góc. */
+private fun knightPreview(): Knight3DState {
+    val g = com.fws.playmind.core.KnightTourGame(0)
+    repeat(11) { g.play(g.hint()) }
+    return Knight3DState(g.order.copyOf(), g.knight)
 }
 
 /** Thế cờ mẫu cho thẻ xem trước Quoridor: hai quân giữa ván, vài bức tường đã đặt. */

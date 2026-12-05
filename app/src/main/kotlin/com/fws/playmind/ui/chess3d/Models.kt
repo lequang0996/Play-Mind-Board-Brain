@@ -452,7 +452,8 @@ internal object Models {
     const val BOARD_DEPTH = 0.85f
 
     /** Bàn cờ: hộp sơn mài đen dày, chỉ vàng trên mặt khung và quanh thành, 64 ô (trắng ngọc / đen bóng), sàn xám. */
-    fun board(withFloor: Boolean = true): FloatArray {
+    /** Bàn cờ vua 3D; [allLight] = mọi ô trắng ngọc (bàn Mã đi tuần). */
+    fun board(withFloor: Boolean = true, allLight: Boolean = false): FloatArray {
         val b = Builder()
         val top = 0.0f
         val frameTop = 0.02f      // thấp hơn mặt ô (0.027) để khung không che ô
@@ -480,7 +481,7 @@ internal object Models {
         val gap = 0.012f
         for (f in 0 until 8) for (r in 0 until 8) {
             val x0 = f - 4f; val z0 = 3f - r
-            val light = (f + r) % 2 == 1
+            val light = allLight || (f + r) % 2 == 1
             b.box(x0 + 0.5f, top + 0.012f, z0 + 0.5f, 1f - gap, 0.03f, 1f - gap, if (light) MARBLE else LACQUER, if (light) M_MARBLE else M_LACQUER)
         }
         return b.toArray()

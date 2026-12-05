@@ -172,9 +172,10 @@ fun LobbyScreen(app: PlayMindApp, vm: SessionViewModel, info: GameInfo, onBack: 
     val free = app.wallet.freeLeft(info.id)
     val solo = info.kind == GameKind.SOLO
     val magic = info.id == Catalog.MAGIC_ID
-    val sudokuDaily = solo && info.id !in setOf(Catalog.MAGIC_ID, Catalog.TANGRAM_ID, Catalog.WORDS_ID, Catalog.HEXAGON_ID)
-    val magicDone = (magic && vm.magicSolvedToday()) || (sudokuDaily && vm.sudokuDoneToday())
-    val magicOpened = (magic && vm.magicOpenedToday()) || (sudokuDaily && vm.sudokuOpenedToday())
+    val knight = info.id == Catalog.KNIGHT_ID
+    val sudokuDaily = solo && info.id !in setOf(Catalog.MAGIC_ID, Catalog.KNIGHT_ID, Catalog.TANGRAM_ID, Catalog.WORDS_ID, Catalog.HEXAGON_ID)
+    val magicDone = (magic && vm.magicSolvedToday()) || (sudokuDaily && vm.sudokuDoneToday()) || (knight && vm.knightSolvedToday())
+    val magicOpened = (magic && vm.magicOpenedToday()) || (sudokuDaily && vm.sudokuOpenedToday()) || (knight && vm.knightOpenedToday())
     val hasOptions = info.options.isNotEmpty()
     val optIndex = info.options.indexOf(vm.option).coerceAtLeast(0)
     val onlineOk = !solo
@@ -279,6 +280,20 @@ fun LobbyScreen(app: PlayMindApp, vm: SessionViewModel, info: GameInfo, onBack: 
                     val allowance = vm.magicHintAllowance()
                     Text(
                         if (allowance == 0) stringResource(R.string.mg_hints_plan) else stringResource(R.string.mg_hints_left, vm.magicHintsLeft(), allowance),
+                        style = MaterialTheme.typography.bodySmall, color = pm.gold,
+                    )
+                }
+                if (knight) {
+                    // Mã đi tuần: mỗi ngày một đề (ô xuất phát); mẹo theo gói tháng / năm, gợi ý nước đi gói năm
+                    val text = when {
+                        magicDone -> stringResource(R.string.mg_done_today)
+                        magicOpened -> stringResource(R.string.kn_progress, vm.knightProgressToday())
+                        else -> stringResource(R.string.mg_daily_note)
+                    }
+                    Text(text, style = MaterialTheme.typography.bodySmall, color = if (magicDone) pm.good else pm.inkSoft)
+                    val allowance = vm.knightHintAllowance()
+                    Text(
+                        if (allowance == 0) stringResource(R.string.kn_plan_note) else stringResource(R.string.mg_hints_left, vm.knightHintsLeft(), allowance),
                         style = MaterialTheme.typography.bodySmall, color = pm.gold,
                     )
                 }

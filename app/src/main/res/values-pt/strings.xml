@@ -27,6 +27,7 @@
     <string name="bill_pending">Seu pagamento está pendente. O benefício chegará assim que for confirmado.</string>
     <string name="board_3d">Tabuleiro 3D</string>
     <string name="board_3d_desc">Peças prateadas e preto brilhante com detalhes dourados. Arraste para girar.</string>
+    <string name="board_3d_desc_kn">Caixa laqueada preta com friso dourado, casas branco-pérola e cavalo preto. Arraste para girar.</string>
     <string name="board_3d_desc_qd">Base azul, casas de cobre e muros prateados. Arraste para girar.</string>
     <string name="board_3d_desc_wg">Bandeja com ranhuras e muros coloridos. Arraste para girar.</string>
     <string name="board_3d_desc_xq">Mesa de chá de jacarandá e peças de madeira entalhadas. Arraste para girar.</string>
@@ -78,6 +79,8 @@
     <string name="game_hexagon_desc">Memorize 19 números em 30 segundos e aperte a campainha para achar 3 casas em linha que somem o alvo. Jogue contra a máquina em 7 níveis.</string>
     <string name="game_hilo">Fórmula Alta-Baixa</string>
     <string name="game_hilo_desc">De 2 a 8 jogadores montam com cartas de números e operações uma expressão perto de 20 (Alta) ou de 1 (Baixa), apostam fichas e vence o último com fichas.</string>
+    <string name="game_knight">Passeio do cavalo</string>
+    <string name="game_knight_desc">Mova o cavalo em L por todas as 64 casas, passando por cada uma exatamente uma vez. Um desafio novo por dia.</string>
     <string name="game_magic7">Quadrado mágico 7×7</string>
     <string name="game_magic7_desc">Coloque os números de 1 a 49 para que cada linha, coluna e as duas diagonais somem 175. Um desafio novo por dia.</string>
     <string name="game_meadow">Reino da campina</string>
@@ -113,6 +116,7 @@
     <string name="guide_go">Objetivo: controlar mais do tabuleiro que o oponente. As pretas começam.\n• Captura: um grupo de pedras sem pontos vazios adjacentes (sem liberdades) é retirado.\n• Proibido: não pode jogar se o seu grupo ficar sem liberdades (a não ser que capture) nem repetir uma posição anterior.\n• Fim: quando o oponente passa e não resta nada útil, toque em Encerrar partida para contar os pontos.\n• Pontuação: por área - suas pedras mais as regiões vazias que só você cerca. As brancas recebem 7,5 de komi. Pedras mortas não saem sozinhas: capture-as antes de passar.\n• Toque numa interseção para ver a pedra e pressione Colocar pedra.</string>
     <string name="guide_hexagon">Objetivo: fazer mais pontos que o adversário em 3 rodadas.\n• Tabuleiro: 19 hexágonos em fileiras de 3-4-5-4-3. Cada casa tem um número e uma letra de A a S.\n• Memorizar (30 segundos): o tabuleiro mostra os números.\n• Procurar: as casas viram letras e o alvo aparece. Ache 3 casas seguidas numa linha reta (horizontal ou uma das diagonais) que somem o alvo.\n• Campainha: quem aperta primeiro responde e tem 10 segundos para tocar as 3 casas (pela letra).\n• Pontos: acerto +1, erro −1. Erro inclui soma errada, repetir um trio já dito ou passar de 10 segundos.\n• Trios ditos não são marcados: você precisa lembrar. O número de respostas não é anunciado. A rodada acaba quando todas são achadas ou ninguém aperta por 90 segundos (reinicia após cada resposta).\n• Após 3 rodadas, empate é empate.</string>
     <string name="guide_hilo">Objetivo: após 5 mãos vence quem tiver mais fichas (quem fica sem fichas é eliminado). Todos começam com 50 fichas. Só o vencedor ganha diamantes.\n• Baralho: cartas de número de 0 a 10 em 4 cores (ouro &gt; prata &gt; bronze &gt; preto, só para desempate), 4 cartas × e 4 cartas √. Todos têm sempre + − ÷.\n• Rodada 1: todos pagam 1 ficha. Cada jogador recebe 1 carta de número virada para baixo (só você vê) e 1 carta de número virada para cima, e há aposta.\n• Rodadas 2 e 3: mais uma carta virada para cima em cada rodada, depois aposta. Saiu √: fique com a √ e receba na hora uma carta de número. Saiu ×: fique com a ×, receba uma carta de número e abra mão de + ou − (nunca de ÷). Saíram √ e ×: descarte a ×, fique com a √ e receba uma carta de número.\n• Apostas: passar / pagar, aumentar (até 3 aumentos por rodada; nenhuma aposta pode passar das fichas de quem tem menos fichas na mão) ou desistir. Sem fichas você fica all-in e ainda pode ganhar a parte do pote que cobriu.\n• Após a rodada 3 (sua carta virada para baixo continua escondida): escolha em segredo Alta (perto de 20), Baixa (perto de 1) ou Swing (ambos) e monte a expressão em 90 segundos: exatamente 4 números ligados por exatamente seus 3 sinais; você deve usar todas as √, cada uma antes de um número diferente para tirar a raiz. × e ÷ antes de + e −, depois da esquerda para a direita; sem parênteses, sem dividir por 0. Tempo esgotado ou sem envio perde a mão.\n• Rodada 4, revelação: o mais perto de 20 ganha a metade Alta do pote e o mais perto de 1 a metade Baixa (se ninguém joga um lado, o outro leva tudo). Swing precisa vencer os dois lados para levar tudo; perdendo um, não ganha nada.\n• Mesma distância: Alta compara a maior carta de número, Baixa a menor; mesmo número, depois a cor.\n• 90 segundos por vez; se o tempo acabar na aposta, você passa se puder, senão desiste.</string>
+    <string name="guide_knight">Objetivo: mova o cavalo por todas as 64 casas do tabuleiro 8×8, passando por cada casa exatamente uma vez.\n• Movimento: o cavalo anda em L, igual ao xadrez: 2 casas numa direção e depois 1 para o lado.\n• Desafio: um por dia, com o cavalo já na casa inicial do dia. Toque numa casa com um ponto azul para mover.\n• Tabuleiro: casas brancas ainda não foram visitadas; cada casa onde o cavalo para fica vermelha (o tabuleiro 2D também mostra o número do lance).\n• Desfazer: volte lance a lance ou recomece da casa inicial, sem limite.\n• Dicas: planos mensal e anual. Sugestões do próximo lance: plano anual, 3 por dia.\n• Tabuleiro 3D: planos mensal e anual; ative no saguão do jogo.\n• Sair no meio não custa nada: volte no mesmo dia para continuar. Depois de resolver, o próximo desafio chega amanhã.</string>
     <string name="guide_levels">• Fácil: para iniciantes. A máquina olha só uma ou duas jogadas e muitas vezes joga ao acaso; conhecer as regras basta para vencer.\n• Médio: evita erros óbvios, mas ainda erra bastante. Jogue com um plano.\n• Bom: conhece táticas básicas. Calcule algumas jogadas à frente e não deixe fraquezas.\n• Forte: raramente erra e planeja. Você precisa de uma estratégia clara para vencer.\n• Mestre: sólido, pouquíssimos erros. Só jogadores experientes vencem com frequência.\n• Desafiante: quase nunca comete erros táticos. Vencê-lo é motivo de orgulho.\n• Supremo: a máquina com força total. No xadrez joga como um motor de 2800 Elo (escala de motores CCRL): quase imbatível para humanos.\n• Cada nível é claramente mais forte que o anterior: o nível de cima vence a maioria das partidas (de 65% a 98%).\n• Desafie sua mente: até onde você chega? Comece no Fácil, conquiste cada nível e alcance o Supremo.</string>
     <string name="guide_levels_title">Os 7 níveis da máquina</string>
     <string name="guide_magic7">Objetivo: preencha o tabuleiro 7×7 com os números de 1 a 49, cada um uma única vez, de modo que cada linha, cada coluna e as duas diagonais principais somem 175.\n• Desafio: um por dia, começando com um número dado em uma casa. Sempre tem solução e qualquer arranjo dentro das regras vence.\n• Colocar: toque numa casa e depois num número. Escolher um número que já está no tabuleiro move-o para a casa selecionada.\n• Somas: a coluna da direita mostra a soma de cada linha, a linha de baixo a de cada coluna e a barra superior as duas diagonais. Verde: 7 casas preenchidas e exatamente 175. Vermelho: acima de 175, ou cheia mas errada.\n• Dicas: 10 por dia no plano mensal e 20 por dia no plano anual. Casas com dica ficam bloqueadas.\n• Sair no meio não custa nada: volte no mesmo dia para continuar. Depois de resolver, o próximo desafio chega amanhã.\n• Dica: 175 = 7 × 25, então 25 fica no meio entre 1 e 49. Tente colocar pares que somam 50 (1 + 49, 2 + 48...) simétricos em relação ao centro.</string>
@@ -177,6 +181,18 @@
     <string name="join_net_hint">Escaneie o QR code no celular do anfitrião para entrar na hora, ou digite o código de convite.</string>
     <string name="join_room">Entrar na sala</string>
     <string name="kick">Remover adversário</string>
+    <string name="kn_hint">Sugestão</string>
+    <string name="kn_hint_n">Sugestão (%d)</string>
+    <string name="kn_how">Toque numa casa com um ponto azul para mover o cavalo.</string>
+    <string name="kn_plan_note">Dicas: planos mensal e anual. Sugestões de lance: plano anual, 3 por dia.</string>
+    <string name="kn_progress">Desafio de hoje em andamento: %d/64 casas.</string>
+    <string name="kn_reset">Recomeçar</string>
+    <string name="kn_stuck">O cavalo não tem mais lances. Desfaça alguns lances.</string>
+    <string name="kn_tips">Dicas</string>
+    <string name="kn_tips_text">• Regra de Warnsdorff: vá sempre para a casa com menos saídas (conte as casas não visitadas que o cavalo alcançaria a partir dela). Em caso de empate, escolha a mais perto da borda.\n• Percorra primeiro as bordas e os cantos e deixe o meio para depois: um canto só tem 2 entradas e, se você o perder, fica preso.\n• Se uma casa não visitada tiver só uma entrada restante, vá até ela assim que puder.\n• Não divida o tabuleiro em duas áreas não visitadas separadas.\n• Se ficar preso, volte até a última escolha errada em vez de recomeçar.</string>
+    <string name="kn_undo">Desfazer</string>
+    <string name="kn_won">Passeio do cavalo concluído!</string>
+    <string name="kn_won_text">Tempo %1$s · %2$d sugestões. O próximo desafio chega amanhã.</string>
     <string name="language">Idioma</string>
     <string name="leave">Sair</string>
     <string name="leave_confirm">Se sair agora, você perde esta partida.</string>
@@ -253,6 +269,11 @@
     <string name="notice_fav_locked">Os favoritos são liberados com o plano mensal ou anual.</string>
     <string name="notice_host_left">O anfitrião saiu da sala.</string>
     <string name="notice_kicked">O anfitrião removeu você da sala.</string>
+    <string name="notice_kn_hints_locked">As sugestões de lance vêm com o plano anual (3 por dia).</string>
+    <string name="notice_kn_no_hints">Você já usou as 3 sugestões de hoje.</string>
+    <string name="notice_kn_no_path">Daqui não há como percorrer o tabuleiro inteiro. Desfaça alguns lances e peça a sugestão de novo (não será contada).</string>
+    <string name="notice_kn_tips_locked">As dicas do passeio do cavalo vêm com o plano mensal ou anual.</string>
+    <string name="notice_knight_done">Você já resolveu o passeio do cavalo de hoje. Volte amanhã para um desafio novo.</string>
     <string name="notice_magic_done">Você já resolveu o quadrado mágico de hoje. Volte amanhã para um novo desafio.</string>
     <string name="notice_no_hints">Você usou todas as dicas de hoje. O plano mensal dá 10 dicas por dia e o anual 20.</string>
     <string name="notice_not_enough">Você precisa de 1 diamante para jogar. Ganhe um com o check-in diário, vencendo partidas ou na loja.</string>

@@ -95,6 +95,18 @@ class Prefs(ctx: Context) {
             .putBoolean("sd_done", done).putBoolean("sd_paid", paid).apply()
     }
 
+    // ── Mã đi tuần: mỗi ngày một đề (ô xuất phát) như Ma phương; lưu đường đi đang dở ──
+    val knightDay: Long get() = sp.getLong("kt_day", -1L)
+    /** Ván đã lưu (KnightTourGame.encode()). */
+    val knightData: String? get() = sp.getString("kt_data", null)
+    val knightSeconds: Int get() = sp.getInt("kt_sec", 0)
+    val knightSolved: Boolean get() = sp.getBoolean("kt_done", false)
+    val knightPaid: Boolean get() = sp.getBoolean("kt_paid", false)
+    fun knightSave(day: Long, data: String, seconds: Int, solved: Boolean, paid: Boolean) {
+        sp.edit().putLong("kt_day", day).putString("kt_data", data).putInt("kt_sec", seconds)
+            .putBoolean("kt_done", solved).putBoolean("kt_paid", paid).apply()
+    }
+
     fun magicSave(day: Long, data: String, seconds: Int, solved: Boolean, paid: Boolean) {
         sp.edit().putLong("mg_day", day).putString("mg_data", data).putInt("mg_sec", seconds)
             .putBoolean("mg_done", solved).putBoolean("mg_paid", paid).apply()

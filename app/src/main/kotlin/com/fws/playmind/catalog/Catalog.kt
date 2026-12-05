@@ -67,7 +67,7 @@ data class GameInfo(
      * Độ độc lạ: số nhỏ xếp trước ở trang chủ đề, bằng nhau thì ván ngắn hơn trước.
      * Trí tuệ: thứ hạng do chủ dự án quyết định (4/12/2026): Cờ cối xay 1, Wall Go 2, Quoridor 3, Lãnh địa đồng cỏ 4, Cờ caro 5,
      * Cờ tướng 6, Cờ vua 7, Cờ vây 8. Các mục khác: số phiên bản ngôn ngữ Wikipedia có bài về game (Wikidata, 4/12/2026;
-     * game tự thiết kế = 0): Sudoku Q44914 90, ma phương Q192089 56, Tangram Q245336 50. Game mới: hỏi chủ dự án vị trí.
+     * game tự thiết kế = 0): Sudoku Q44914 90, ma phương Q192089 56, Tangram Q245336 50, Mã đi tuần 40 (tạm, chờ chủ dự án xác nhận). Game mới: hỏi chủ dự án vị trí.
      */
     val popularity: Int = 0,
     /** Thẻ nội dung (không gồm thẻ thời lượng, xem [tags]). */
@@ -98,6 +98,9 @@ object Catalog {
     const val MORRIS_ID = "morris"
     /** Lục giác trí nhớ: nhớ 19 số trong 30 giây rồi bấm chuông tìm bộ 3 ô có tổng bằng mục tiêu, đấu với máy 7 cấp (core Hexagon). */
     const val HEXAGON_ID = "hexagon"
+    /** Mã đi tuần 8x8: mỗi ngày một đề (ô xuất phát) như Ma phương (core KnightTourGame). Mẹo: gói tháng / năm; gợi ý nước đi: gói năm 3 lần / ngày. */
+    const val KNIGHT_ID = "knighttour"
+    const val KNIGHT_HINTS_YEARLY = 3
     const val MAGIC_HINTS_MONTHLY = 10
     const val MAGIC_HINTS_YEARLY = 20
     /** Gợi ý Sudoku mỗi đề (mỗi ngày một đề) theo gói: không gói 0, gói tháng 5, gói năm 10. */
@@ -148,6 +151,9 @@ object Catalog {
         GameInfo(MAGIC_ID, Topic.PUZZLE, R.string.game_magic7, R.string.game_magic7_desc, R.string.guide_magic7,
             R.string.side_white, R.string.side_black, 0, { 0L }, kind = GameKind.SOLO, order = 2, minutes = 30,
             popularity = 56, contentTags = listOf(Tag.SOLO, Tag.NUMBERS, Tag.DAILY)),
+        GameInfo(KNIGHT_ID, Topic.PUZZLE, R.string.game_knight, R.string.game_knight_desc, R.string.guide_knight,
+            R.string.side_white, R.string.side_black, 0, { 0L }, kind = GameKind.SOLO, order = 4, minutes = 15,
+            popularity = 40, contentTags = listOf(Tag.SOLO, Tag.BOARD, Tag.DAILY, Tag.CLASSIC)),
         // Trí tuệ: Lãnh địa đồng cỏ, 2-8 người (chơi với máy mặc định 8 người: bạn và 7 máy)
         GameInfo(MEADOW_ID, Topic.MIND, R.string.game_meadow, R.string.game_meadow_desc, R.string.guide_meadow,
             R.string.side_red, R.string.side_blue, 10, { 3000L },

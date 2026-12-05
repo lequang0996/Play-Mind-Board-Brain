@@ -17,6 +17,7 @@ import com.fws.playmind.core.LeveledEngine
 import com.fws.playmind.catalog.Catalog
 import com.fws.playmind.core.MagicSquareGame
 import com.fws.playmind.core.MagicStatus
+import com.fws.playmind.core.KnightTourGame
 import com.fws.playmind.core.SudokuGame
 import com.fws.playmind.core.Tangram
 import com.fws.playmind.core.TangramPuzzle
@@ -61,7 +62,7 @@ import kotlin.random.Random
 enum class Mode { NONE, BOT, LOCAL, SOLO, HOST_NET, JOIN_NET }
 enum class Phase { IDLE, ROOM, PLAYING, OVER }
 enum class Opp { NONE, HUMAN, COMPUTER, HIDDEN_BOT }
-enum class Notice { NONE, NOT_ENOUGH, CONN_LOST, OPP_LEFT, KICKED, BAD_CODE, CONN_FAILED, UNVERIFIED, HOST_LEFT, ROOM_TAKEN, MAGIC_DONE, NO_HINTS, FAV_LOCKED, SUDOKU_DONE, STATS_LOCKED, SD_HINTS_LOCKED, SD_NO_HINTS, BOARD3D_LOCKED }
+enum class Notice { NONE, NOT_ENOUGH, CONN_LOST, OPP_LEFT, KICKED, BAD_CODE, CONN_FAILED, UNVERIFIED, HOST_LEFT, ROOM_TAKEN, MAGIC_DONE, NO_HINTS, FAV_LOCKED, SUDOKU_DONE, STATS_LOCKED, SD_HINTS_LOCKED, SD_NO_HINTS, BOARD3D_LOCKED, KNIGHT_DONE, KN_TIPS_LOCKED, KN_HINTS_LOCKED, KN_NO_HINTS, KN_NO_PATH }
 
 /**
  * Điều phối toàn bộ một phiên chơi: phòng chờ → ván đấu → kết quả. Dùng chung cho 3 chế độ:
@@ -105,6 +106,16 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
     var magicSeconds by mutableIntStateOf(0); private set
     private var magicClock: Job? = null
     private var magicDay = -1L
+    // Mã đi tuần (game một người, mỗi ngày một đề)
+    var knight by mutableStateOf<KnightTourGame?>(null); private set
+    var knightTick by mutableIntStateOf(0); private set
+    var knightSeconds by mutableIntStateOf(0); private set
+    /** Ô gợi ý đang hiện (-1 nếu không), và đang tìm gợi ý. */
+    var knightHintSq by mutableIntStateOf(-1); private set
+    var knightHintBusy by mutableStateOf(false); private set
+    private var knightClock: Job? = null
+    private var knightHintJob: Job? = null
+    private var knightDay = -1L
     // Xếp hình 7 mảnh: 10 hình mỗi lượt, mỗi hình 3 phút
     /** Các đề đã sinh xong (sinh lần lượt ở nền; đề i hiện khi đã có). */
     var tangram by mutableStateOf<List<TangramPuzzle>>(emptyList()); private set
@@ -285,6 +296,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
         game = null; opp = Opp.NONE; oppName = ""; botThinking = false; verifying = false
         sudokuJob?.cancel(); sudokuClock?.cancel(); sudoku = null; sudokuLoading = false; sudokuSeconds = 0; seatNames = emptyList()
         magicClock?.cancel(); saveMagic(); magic = null; magicSeconds = 0
+        knightClock?.cancel(); knightHintJob?.cancel(); saveKnight(); knight = null; knightSeconds = 0; knightHintSq = -1; knightHintBusy = false
         tgJob?.cancel(); tgClock?.cancel(); tangram = emptyList(); tgIndex = 0; tgSeconds = Tangram.SECONDS_PER_PUZZLE; tgTotal = 0; tgSolved = false
         wbClock?.cancel(); words = null; wbSeconds = WordBlocks.SECONDS
         hexJob?.cancel(); hex = null
@@ -366,6 +378,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
     /** Bắt đầu game một người đang chọn (Sudoku hoặc Ma phương 7x7). */
     fun startSolo(): Boolean = when (info?.id) {
         Catalog.MAGIC_ID -> startMagic()
+        Catalog.KNIGHT_ID -> startKnight()
         Catalog.TANGRAM_ID -> startTangram()
         Catalog.WORDS_ID -> startWords()
         Catalog.HEXAGON_ID -> startHexagon()
@@ -601,6 +614,88 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
         var cell = -1
         magicEdit { cell = it.hint(selected, Random) }
         return cell
+    }
+
+    // ───────────────────────── Mã đi tuần (mỗi ngày một đề) ─────────────────────────
+    /** Mẹo giải: gói tháng và gói năm. */
+    fun knightTipsAllowed(): Boolean = wallet.currentPlan() != Plan.NONE
+
+    /** Gợi ý nước tiếp theo mỗi ngày: chỉ gói năm, 3 lần. */
+    fun knightHintAllowance(): Int = if (wallet.currentPlan() == Plan.YEARLY) Catalog.KNIGHT_HINTS_YEARLY else 0
+
+    private fun knightHintsUsedToday(): Int =
+        knight?.hintsUsed ?: if (prefs.knightDay == wallet.today()) prefs.knightData?.let { KnightTourGame.decode(it)?.hintsUsed } ?: 0 else 0
+
+    fun knightHintsLeft(): Int = (knightHintAllowance() - knightHintsUsedToday()).coerceAtLeast(0)
+    fun knightSolvedToday(): Boolean = prefs.knightDay == wallet.today() && prefs.knightSolved
+    fun knightOpenedToday(): Boolean = prefs.knightDay == wallet.today() && prefs.knightPaid
+    fun knightProgressToday(): Int =
+        if (prefs.knightDay == wallet.today()) prefs.knightData?.let { KnightTourGame.decode(it)?.steps } ?: 0 else 0
+
+    fun startKnight(): Boolean {
+        val inf = info ?: return false
+        val day = wallet.today()
+        if (knightSolvedToday()) { notice = Notice.KNIGHT_DONE; return false }
+        val sameDay = prefs.knightDay == day
+        val paid = sameDay && prefs.knightPaid
+        if (!paid && !wallet.canStart(inf.id)) { notice = Notice.NOT_ENOUGH; return false }
+        teardown()
+        if (!paid) {
+            if (wallet.startMatch(inf.id) == StartCost.INSUFFICIENT) { notice = Notice.NOT_ENOUGH; return false }
+            // đề giữ nguyên tới hết ngày: thoát giữa chừng không tính thua, vào lại giải tiếp
+            wallet.cancelMatch()
+        }
+        val g = (if (sameDay) prefs.knightData?.let { KnightTourGame.decode(it) } else null)
+            ?.takeIf { !it.solved && it.steps > 0 } ?: KnightTourGame.daily(day)
+        knightDay = day
+        knight = g; knightSeconds = if (sameDay) prefs.knightSeconds else 0
+        saveKnight()
+        mode = Mode.SOLO; reward = null; finalized = false
+        phase = Phase.PLAYING; tick++; knightTick++
+        knightClock = viewModelScope.launch {
+            while (true) {
+                delay(1000)
+                if (knight?.solved == false) { knightSeconds++; if (knightSeconds % 10 == 0) saveKnight() }
+            }
+        }
+        return true
+    }
+
+    private fun saveKnight() {
+        val g = knight ?: return
+        if (knightDay < 0) return
+        prefs.knightSave(knightDay, g.encode(), knightSeconds, g.solved, true)
+    }
+
+    /** Mọi thao tác trên bàn Mã đi tuần đi qua đây: vẽ lại, lưu ván, chốt kết quả khi đi đủ 64 ô. */
+    fun knightEdit(block: (KnightTourGame) -> Boolean) {
+        val g = knight ?: return
+        if (phase != Phase.PLAYING || knightHintBusy) return
+        if (!block(g)) return
+        knightHintSq = -1
+        knightTick++
+        saveKnight()
+        if (g.solved) {
+            phase = Phase.OVER
+            settle(MatchOutcome.WIN, true)
+        }
+    }
+
+    /** Tìm nước tiếp theo nằm trên một lời giải trọn vẹn (chạy nền) và tô sáng ô đó; không còn đường thì báo lùi lại. */
+    fun knightHint() {
+        val g = knight ?: return
+        if (phase != Phase.PLAYING || knightHintBusy) return
+        if (knightHintAllowance() == 0) { notice = Notice.KN_HINTS_LOCKED; return }
+        if (knightHintsLeft() <= 0) { notice = Notice.KN_NO_HINTS; return }
+        knightHintBusy = true
+        val my = epoch
+        knightHintJob = viewModelScope.launch {
+            val mv = withContext(Dispatchers.Default) { g.hint() }
+            if (my != epoch) return@launch
+            knightHintBusy = false
+            if (mv < 0) notice = Notice.KN_NO_PATH else { knightHintSq = mv; saveKnight() }
+            knightTick++
+        }
     }
 
     /** Mọi thao tác trên bàn Sudoku đi qua đây để bàn được vẽ lại và kết quả được chốt. */
@@ -1282,7 +1377,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
         val inf = info ?: return
         if (phase != Phase.OVER) return
         if (mode == Mode.LOCAL) { beginMatch(); return }
-        if (mode == Mode.SOLO) { when (inf.id) { Catalog.MAGIC_ID -> {}; Catalog.TANGRAM_ID -> startTangram(); Catalog.WORDS_ID -> startWords(); Catalog.HEXAGON_ID -> startHexagon(); else -> startSudoku(option) }; return }
+        if (mode == Mode.SOLO) { when (inf.id) { Catalog.MAGIC_ID, Catalog.KNIGHT_ID -> {}; Catalog.TANGRAM_ID -> startTangram(); Catalog.WORDS_ID -> startWords(); Catalog.HEXAGON_ID -> startHexagon(); else -> startSudoku(option) }; return }
         if (multi) return                                       // phòng nhiều người: về phòng chờ để tạo ván mới
         if (!wallet.canStart(inf.id, roomMode)) { notice = Notice.NOT_ENOUGH; return }
         if (isOnline && opp == Opp.HUMAN) { rematchAsked = true; transport?.send(Proto.REMATCH); maybeRematch() }

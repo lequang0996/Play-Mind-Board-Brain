@@ -348,6 +348,17 @@ fun GameArt(gameId: String, modifier: Modifier = Modifier) {
             "hilo" -> drawHiLoArt(ox, oy, s)
             "morris" -> drawMorrisArt(ox, oy, s)
             "hexagon" -> drawHexagonArt(ox, oy, s)
+            "knighttour" -> {
+                // bàn 4x4 ô trắng, đường mã đã đi tô đỏ, quân mã đen đứng ở ô cuối
+                val c = s * .2f; val x0 = ox + s * .1f; val y0 = oy + s * .12f
+                val red = setOf(0, 6, 15, 9, 2)
+                for (i in 0 until 16) {
+                    val tl = Offset(x0 + (i % 4) * c, y0 + (i / 4) * c)
+                    drawRect(if (i in red) androidx.compose.ui.graphics.Color(0xFFD12E2E) else androidx.compose.ui.graphics.Color(0xFFF7F5F0), tl, androidx.compose.ui.geometry.Size(c, c))
+                    drawRect(androidx.compose.ui.graphics.Color(0xFFCFC8BA), tl, androidx.compose.ui.geometry.Size(c, c), style = androidx.compose.ui.graphics.drawscope.Stroke(c * .03f))
+                }
+                drawChessPiece(2, false, Offset(x0 + 1.6f * c, y0 + 1.1f * c), c * 2.1f)
+            }
             else -> {
                 drawCaroPiece(Offset(ox + s * .66f, oy + s * .64f), s * .62f, false)
                 drawCaroPiece(Offset(ox + s * .36f, oy + s * .36f), s * .66f, true)
