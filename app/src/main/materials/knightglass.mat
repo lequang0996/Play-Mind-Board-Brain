@@ -39,7 +39,14 @@ fragment {
         float3 base = float3(0.93, 0.94, 0.96);
         float metal = 1.0;
         float rough = mix(0.06, 0.14, bevel);
-        float3 emit = float3(0.0);
+        // vệt phản chiếu chéo như gương (dải rộng mờ + dải mảnh sắc), đổi nhẹ theo hướng nhìn; mỗi ô sáng dần về mép xa
+        float3 rv = getWorldReflectedVector();
+        float d = xz.x * 0.8 + xz.y * 0.6 + rv.x * 1.5 + rv.z * 0.8;
+        float wide = 1.0 - smoothstep(0.0, 1.6, abs(d - 0.6));
+        float thin = 1.0 - smoothstep(0.0, 0.22, abs(d + 1.9));
+        float tile = 1.0 - l.y;
+        float3 emit = float3(0.92, 0.94, 0.98) * (0.10 + 0.22 * tile + 0.45 * wide + 0.55 * thin) * (topFace ? 1.0 : 0.5)
+            + float3(0.5) * bevel;
 
         if (visited) {
             // ô đã đi: kính đỏ phát sáng từ trong, mép rực hơn
