@@ -1,0 +1,4 @@
+# date: 2026-12-05
+# note: Vòng 14: xqnn-14 (lớp ẩn 64) học từ nhãn Fairy-Stockfish 50k nút (thầy mới, dữ liệu thế vòng 9/11/12), đo trước Pikafish 50k cùng đợt với mạng đi kèm xqnn-7s.
+exp gauge xiangqi nodes=50000 ms=2000 threads=3 props=- n=408  W/D/L=0/218/190  S=0.267 [0.243,0.291]  elo=-175  plies~70  {'CHECKMATE': 184, 'FIFTY': 1, 'NOMOVES': 6, 'REPETITION': 217}  (engine Pikafish 2026-09-06 nodes=50000)
+exp gauge xiangqi nodes=50000 ms=2000 threads=3 props=pm.xq.netfile=tools/nn/results/xqnn-14.bin n=408  W/D/L=1/286/121  S=0.353 [0.331,0.375]  elo=-105  plies~77  {'CHECKMATE': 110, 'FIFTY': 2, 'NOMOVES': 12, 'REPETITION': 284}  (engine Pikafish 2026-09-06 nodes=50000)
