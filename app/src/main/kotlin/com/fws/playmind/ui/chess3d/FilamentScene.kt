@@ -147,7 +147,9 @@ internal abstract class FilamentSceneView(ctx: Context, private val cam: Camera3
             r.renderer.setClearOptions(Renderer.ClearOptions().apply { setClearColor(0.80, 0.80, 0.81, 1.0); clear = true })
             val light = dbg and 32 != 0
             r.view.setPostProcessingEnabled(true)
-            r.view.setAntiAliasing(View.AntiAliasing.FXAA)
+            // không dùng FXAA: MSAA 4x đã khử răng cưa; shader fxaa không biên dịch được trên GPU phần mềm (swiftshader)
+            // và Filament dừng cả app (Postcondition panic) thay vì báo lỗi
+            r.view.setAntiAliasing(View.AntiAliasing.NONE)
             r.view.setColorGrading(ColorGrading.Builder().toneMapper(ToneMapper.PBRNeutral()).build(engine))
             r.view.setShadowType(View.ShadowType.PCF)
             if (!light) {
@@ -510,6 +512,8 @@ internal abstract class FilamentSceneView(ctx: Context, private val cam: Camera3
         /** Máy có OpenGL ES 3, có vật liệu đã biên dịch và nạp được thư viện Filament. */
         fun supported(ctx: Context, material: String = "chess"): Boolean {
             if (gl3dDebugFlags() and 16 != 0) return false
+            // máy ảo Android (ranchu / goldfish, GPU phần mềm): shader hậu kỳ của Filament có thể lỗi native làm chết app
+            if (android.os.Build.HARDWARE.let { it == "ranchu" || it == "goldfish" }) return false
             val am = ctx.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager ?: return false
             if (am.deviceConfigurationInfo.reqGlEsVersion < 0x30000) return false
             val mats = runCatching { ctx.assets.list("materials")?.toList() ?: emptyList() }.getOrDefault(emptyList())
