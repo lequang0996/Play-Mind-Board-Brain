@@ -5,7 +5,13 @@
 #   ab     <game> <A> <B> games=<số ván> ms=<ms/nước> shards=<số máy> [nodes=<giới hạn nút>]   (A, B: new | smpN | ref | old; thêm @spec, ví dụ new@corr64)
 #   Mọi dòng thêm được props=k1=v1;k2=v2 (thuộc tính hệ thống, ví dụ pm.level.chess.5=n15000 để thử cấu hình cấp).
 # Cấp: 0 Dễ, 1 Trung bình, 2 Khá, 3 Giỏi, 4 Cao thủ, 5 Thách đấu, 6 Siêu việt.
-tag=g50-xqnn14
-note=Vòng 14: xqnn-14 (lớp ẩn 64) học từ nhãn Fairy-Stockfish 50k nút (thầy mới, dữ liệu thế vòng 9/11/12), đo trước Pikafish 50k cùng đợt với mạng đi kèm xqnn-7s.
+# tag=g50-xqnn14
+# note=Vòng 14: xqnn-14 (lớp ẩn 64) học từ nhãn Fairy-Stockfish 50k nút (thầy mới, dữ liệu thế vòng 9/11/12), đo trước Pikafish 50k cùng đợt với mạng đi kèm xqnn-7s.
+# gauge xiangqi nodes=50000 games=400 ms=2000 sfms=2000 shards=12 threads=3
+# gauge xiangqi nodes=50000 games=400 ms=2000 sfms=2000 shards=12 threads=3 props=pm.xq.netfile=tools/nn/results/xqnn-14.bin
+
+tag=g51-xqnn15
+note=Vòng 15: xqnn-15 (lớp ẩn 64) học thêm ~35 triệu thế do Fairy-Stockfish 50k nút chấm (val 0,01598 so 0,01607 của xqnn-14); đo trước Pikafish 50k cùng đợt với xqnn-14 và mạng đi kèm xqnn-7s.
 gauge xiangqi nodes=50000 games=400 ms=2000 sfms=2000 shards=12 threads=3
 gauge xiangqi nodes=50000 games=400 ms=2000 sfms=2000 shards=12 threads=3 props=pm.xq.netfile=tools/nn/results/xqnn-14.bin
+gauge xiangqi nodes=50000 games=400 ms=2000 sfms=2000 shards=12 threads=3 props=pm.xq.netfile=tools/nn/results/xqnn-15.bin
