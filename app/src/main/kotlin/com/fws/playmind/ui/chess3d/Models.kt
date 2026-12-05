@@ -486,7 +486,7 @@ internal object Models {
         ring(4.42f, 4.47f, frameTop + 0.001f)
         // ô cờ: hơi thấp hơn khung, mỗi ô là một tấm có khe mảnh
         val gap = 0.012f
-        if (!tiles) { b.quadY(-4f, -4f, 4f, 4f, GLASS_BED + 0.001f, GLASS_BED_COLOR, 6f); return b.toArray() }
+        if (!tiles) { b.quadY(-4f, -4f, 4f, 4f, GLASS_BED + 0.001f, LACQUER, M_LACQUER); return b.toArray() }
         for (f in 0 until 8) for (r in 0 until 8) {
             val x0 = f - 4f; val z0 = 3f - r
             val light = allLight || (f + r) % 2 == 1
@@ -497,15 +497,13 @@ internal object Models {
 
     /** Mặt nền dưới ô kính (bàn Mã đi tuần). */
     const val GLASS_BED = -0.06f
-    /** Nền xám lạnh bóng dưới ô kính (cho kính có chiều sâu, ô đỏ không bị loãng thành hồng). */
-    val GLASS_BED_COLOR = floatArrayOf(0.42f, 0.46f, 0.52f)
     /** Mã vật liệu ô kính (vật liệu knightglass). */
     const val M_GLASS = 11f
 
-    /** 64 khối kính dày của bàn Mã đi tuần (mặt trên ở mặt ô cờ 0.027, đáy ở [GLASS_BED]), khe giữa ô rộng để thấy cạnh kính. */
+    /** 64 khối bạc gương dày của bàn Mã đi tuần (mặt trên ở mặt ô cờ 0.027, đáy ở [GLASS_BED]), khe đen rộng giữa các ô. */
     fun glassTiles(): FloatArray {
         val b = Builder()
-        val top = 0.027f; val gap = 0.05f
+        val top = 0.027f; val gap = 0.07f
         for (f in 0 until 8) for (r in 0 until 8)
             b.box(f - 3.5f, (top + GLASS_BED) / 2, 3.5f - r, 1f - gap, top - GLASS_BED - 0.002f, 1f - gap, MARBLE, M_GLASS)
         return b.toArray()

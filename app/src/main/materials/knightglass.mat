@@ -1,12 +1,10 @@
-// Ô kính trong suốt của bàn Mã đi tuần 3D (Filament). Biên dịch: matc -p mobile -a opengl -o knightglass.filamat knightglass.mat.
+// Ô bạc gương (mẫu A người dùng duyệt 5/12) của bàn Mã đi tuần 3D (Filament). Biên dịch: matc -p mobile -a opengl -o knightglass.filamat knightglass.mat.
 // Đỉnh: uv0 = (x, z) gốc của lưới (ô cờ vua: cột f = floor(x + 4), hàng r = floor(4 - z), hàng game = 7 - r).
 // stateTex: 8 x 8 điểm ảnh theo ô của game (hàng 0 ở xa), R = thứ tự đi tới (0 = chưa đi) / 255, G = 1 ô mã đang đứng.
 // glyphTex: bản đồ số 1..64 (8 x 8 ô, kênh alpha), số n ở ô (n - 1) % 8, (n - 1) / 8. pulse: 0..1 nhịp sáng ô mã đứng.
 material {
     name : knightglass,
     shadingModel : lit,
-    blending : transparent,
-    transparency : twoPassesOneSide,
     requires : [ uv0, uv1, tangents, color ],
     flipUV : false,
     specularAntiAliasing : true,
@@ -36,19 +34,19 @@ fragment {
         float3 n = getWorldGeometricNormalVector();
         bool topFace = n.y > 0.5;
 
-        // kính trắng hơi xanh: giữa ô trong, mép ô (vát) đục và sáng hơn như cạnh khối thủy tinh
+        // bạc gương: kim loại bóng phản chiếu phòng chụp (vệt sáng chéo từ hộp đèn), mép vát sáng hơn
         float bevel = smoothstep(0.80, 0.97, edge);
-        float3 base = float3(0.95, 0.97, 1.0);
-        float alpha = mix(0.58, 0.85, bevel);
-        if (!topFace) alpha = 0.70;
-        // ánh băng rất nhẹ giữa ô + vệt sáng sắc ở mép vát
-        float3 emit = float3(0.05, 0.06, 0.08) + float3(0.30, 0.34, 0.40) * bevel;
+        float3 base = float3(0.93, 0.94, 0.96);
+        float metal = 1.0;
+        float rough = mix(0.06, 0.14, bevel);
+        float3 emit = float3(0.0);
 
         if (visited) {
             // ô đã đi: kính đỏ phát sáng từ trong, mép rực hơn
             float rim = smoothstep(0.55, 1.0, edge);
-            base = float3(0.80, 0.02, 0.02);
-            alpha = mix(0.90, 0.97, rim);
+            base = float3(0.75, 0.02, 0.02);
+            metal = 0.0;
+            rough = 0.12;
             float glow = 0.9 + 1.6 * rim;
             if (knight) glow *= 1.5 + 0.5 * materialParams.pulse;
             emit = float3(1.0, 0.05, 0.03) * glow + float3(0.6, 0.25, 0.2) * bevel;
@@ -56,16 +54,15 @@ fragment {
                 float2 cell = float2(mod(order - 1.0, 8.0), floor((order - 1.0) / 8.0));
                 float g = texture(materialParams_glyphTex, (cell + gl) / 8.0).a;
                 base = mix(base, float3(1.0), g);
-                alpha = mix(alpha, 1.0, g);
                 emit = mix(emit, float3(1.6, 1.5, 1.45), g);
             }
         }
 
-        material.baseColor = float4(base * alpha, alpha);
-        material.metallic = 0.0;
-        material.roughness = visited ? 0.12 : 0.05;
-        material.reflectance = 0.75;
-        material.clearCoat = 1.0;
+        material.baseColor = float4(base, 1.0);
+        material.metallic = metal;
+        material.roughness = rough;
+        material.reflectance = 0.6;
+        material.clearCoat = visited ? 1.0 : 0.0;
         material.clearCoatRoughness = 0.03;
         material.emissive = float4(emit, 1.0);
     }

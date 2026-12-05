@@ -52,8 +52,8 @@ internal class KnightLogic : Board3DLogic() {
 }
 
 /**
- * Bàn Mã đi tuần 3D Filament: hộp sơn mài đen viền vàng, lòng bàn là 64 khối kính trong suốt (vật liệu knightglass) trên nền
- * trắng; ô mã đã đi thành kính đỏ phát sáng từ trong kèm số thứ tự, ô mã đứng sáng rực nhất; quân mã đen của cờ vua 3D.
+ * Bàn Mã đi tuần 3D Filament (mẫu A "bạc gương" người dùng duyệt): hộp sơn mài đen viền vàng, lòng bàn là 64 khối bạc gương
+ * (vật liệu knightglass) cách nhau khe đen; ô mã đã đi thành kính đỏ phát sáng kèm số thứ tự, ô mã đứng sáng rực nhất.
  * Trạng thái ô đưa lên GPU qua ảnh 8 x 8 ([stateTex]), số 1..64 lấy từ bản đồ chữ vẽ một lần.
  */
 @SuppressLint("ViewConstructor")
