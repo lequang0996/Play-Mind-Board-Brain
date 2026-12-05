@@ -31,30 +31,33 @@ fragment {
         bool visited = order > 0.5;
         bool knight = st.g > 0.5;
         float2 l = float2(fract(xz.x + 4.0), fract(xz.y));
+        float2 gl = float2(1.0) - l;                                    // chữ quay về phía người xem
         float edge = max(abs(l.x - 0.5), abs(l.y - 0.5)) * 2.0;        // 0 giữa ô, 1 mép ô
         float3 n = getWorldGeometricNormalVector();
         bool topFace = n.y > 0.5;
 
         // kính trắng hơi xanh: giữa ô trong, mép ô (vát) đục và sáng hơn như cạnh khối thủy tinh
-        float3 base = float3(0.94, 0.97, 1.0);
-        float alpha = mix(0.30, 0.62, smoothstep(0.70, 0.98, edge));
-        if (!topFace) alpha = 0.55;
-        float3 emit = float3(0.0);
+        float bevel = smoothstep(0.80, 0.97, edge);
+        float3 base = float3(0.95, 0.97, 1.0);
+        float alpha = mix(0.58, 0.85, bevel);
+        if (!topFace) alpha = 0.70;
+        // ánh băng rất nhẹ giữa ô + vệt sáng sắc ở mép vát
+        float3 emit = float3(0.05, 0.06, 0.08) + float3(0.30, 0.34, 0.40) * bevel;
 
         if (visited) {
             // ô đã đi: kính đỏ phát sáng từ trong, mép rực hơn
             float rim = smoothstep(0.55, 1.0, edge);
-            base = float3(0.92, 0.06, 0.05);
-            alpha = mix(0.72, 0.90, rim);
-            float glow = 0.55 + 0.9 * rim;
+            base = float3(0.80, 0.02, 0.02);
+            alpha = mix(0.90, 0.97, rim);
+            float glow = 0.9 + 1.6 * rim;
             if (knight) glow *= 1.5 + 0.5 * materialParams.pulse;
-            emit = float3(1.0, 0.07, 0.04) * glow;
+            emit = float3(1.0, 0.05, 0.03) * glow + float3(0.6, 0.25, 0.2) * bevel;
             if (topFace && !knight) {
                 float2 cell = float2(mod(order - 1.0, 8.0), floor((order - 1.0) / 8.0));
-                float g = texture(materialParams_glyphTex, (cell + l) / 8.0).a;
+                float g = texture(materialParams_glyphTex, (cell + gl) / 8.0).a;
                 base = mix(base, float3(1.0), g);
                 alpha = mix(alpha, 1.0, g);
-                emit = mix(emit, float3(1.25, 1.15, 1.1), g);
+                emit = mix(emit, float3(1.6, 1.5, 1.45), g);
             }
         }
 
