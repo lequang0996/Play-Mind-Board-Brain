@@ -29,7 +29,6 @@ fragment {
         bool visited = order > 0.5;
         bool knight = st.g > 0.5;
         float2 l = float2(fract(xz.x + 4.0), fract(xz.y));
-        float2 gl = float2(1.0) - l;                                    // chữ quay về phía người xem
         float edge = max(abs(l.x - 0.5), abs(l.y - 0.5)) * 2.0;        // 0 giữa ô, 1 mép ô
         float3 n = getWorldGeometricNormalVector();
         bool topFace = n.y > 0.5;
@@ -59,7 +58,7 @@ fragment {
             emit = float3(1.0, 0.05, 0.03) * glow + float3(0.6, 0.25, 0.2) * bevel;
             if (topFace && !knight) {
                 float2 cell = float2(mod(order - 1.0, 8.0), floor((order - 1.0) / 8.0));
-                float g = texture(materialParams_glyphTex, (cell + gl) / 8.0).a;
+                float g = texture(materialParams_glyphTex, (cell + l) / 8.0   /* chữ quay về người chơi (máy quay trong ván nhìn từ phía z dương) */).a;
                 base = mix(base, float3(1.0), g);
                 emit = mix(emit, float3(1.6, 1.5, 1.45), g);
             }
