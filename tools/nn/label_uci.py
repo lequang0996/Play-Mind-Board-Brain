@@ -5,8 +5,9 @@
 Chỉ chạy trên GitHub Actions (workflow nn.yml); engine thầy không được đưa vào app.
 
 Dùng: python label_uci.py <thư mục vào> <thư mục ra> --engine <tệp chạy> [--evalfile <tệp .nnue>] [--variant xiangqi]
-      [--nodes 50000] [--procs 4] [--sample 1.0] [--max-min 300]
+      [--nodes 50000] [--procs 4] [--sample 1.0] [--max-min 300] [--skip <thư mục>]
 Mỗi tiến trình con chạy một engine (Threads=1). Quá --max-min phút thì dừng, giữ các thế đã chấm.
+--skip: bỏ qua các thế đã có trong tệp đã chấm của một vòng trước (chấm nốt phần còn lại, không chấm lại).
 """
 import argparse
 import glob
@@ -16,6 +17,7 @@ import random
 import subprocess
 import sys
 import time
+import zlib
 
 
 class Uci:
@@ -71,8 +73,9 @@ class Uci:
 def work(job):
     fin, fout, a = job
     eng = Uci(a["engine"], a["evalfile"], a["variant"])
-    rnd = random.Random(hash(os.path.basename(fin)) & 0xffffffff)
-    seen = set(); n = 0; t_end = a["t_end"]
+    # hạt giống cố định theo tên tệp (hash() của Python đổi mỗi lần chạy)
+    rnd = random.Random(zlib.crc32(os.path.basename(fin).encode()))
+    seen = set(a["skip"]); n = 0; t_end = a["t_end"]
     with open(fin, encoding="utf-8") as fh, open(fout, "w", encoding="utf-8") as out:
         for line in fh:
             if time.time() > t_end:
@@ -103,12 +106,19 @@ def main():
     ap.add_argument("--procs", type=int, default=os.cpu_count() or 4)
     ap.add_argument("--sample", type=float, default=1.0)
     ap.add_argument("--max-min", type=float, default=300)
+    ap.add_argument("--skip", default="")
     a = ap.parse_args()
     files = sorted(glob.glob(os.path.join(a.indir, "**", "*.txt"), recursive=True))
     if not files:
         sys.exit("không có tệp dữ liệu")
     os.makedirs(a.outdir, exist_ok=True)
-    opts = {"engine": a.engine, "evalfile": a.evalfile, "variant": a.variant, "nodes": a.nodes, "sample": a.sample,
+    skip = set()
+    if a.skip:
+        for f in glob.glob(os.path.join(a.skip, "**", "*.txt"), recursive=True):
+            with open(f, encoding="utf-8") as fh:
+                skip.update(line.split("|", 1)[0] for line in fh if "|" in line)
+        print(f"bỏ qua {len(skip)} thế đã chấm ở vòng trước", flush=True)
+    opts = {"skip": skip, "engine": a.engine, "evalfile": a.evalfile, "variant": a.variant, "nodes": a.nodes, "sample": a.sample,
             "t_end": time.time() + a.max_min * 60}
     jobs = [(f, os.path.join(a.outdir, f"lab-{i}-" + os.path.basename(f)), opts) for i, f in enumerate(files)]
     t0 = time.time(); total = 0
