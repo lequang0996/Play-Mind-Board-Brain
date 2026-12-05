@@ -63,7 +63,7 @@ private val KtRedDeep = Color(0xFF9E1C1C)    // ô mã đang đứng
 private val KtTarget = Color(0xFF2F7FD8)     // chấm ô đi tới được
 private val KtHint = Color(0xFF1E8C4E)       // ô gợi ý
 
-private fun fmtClock(sec: Int) = if (sec >= 3600) "%d:%02d:%02d".format(sec / 3600, sec / 60 % 60, sec % 60) else "%d:%02d".format(sec / 60, sec % 60)
+private fun ktClock(sec: Int) = if (sec >= 3600) "%d:%02d:%02d".format(sec / 3600, sec / 60 % 60, sec % 60) else "%d:%02d".format(sec / 60, sec % 60)
 
 /**
  * Màn hình Mã đi tuần (mỗi ngày một đề): bàn 8x8 ô trắng, ô mã đã đi chuyển đỏ (kèm số thứ tự trên bàn 2D), chấm xanh ở các ô
@@ -84,7 +84,7 @@ fun KnightScreen(app: PlayMindApp, vm: SessionViewModel, info: GameInfo, onExit:
         TopBar(stringResource(info.name), onExit)
         if (g == null) { Spacer(Modifier.weight(1f)); return@Column }
         Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)) {
-            KtChip { Icon(Ic.Hourglass, null, Modifier.size(16.dp), tint = pm.gold); Text(fmtClock(vm.knightSeconds), style = MaterialTheme.typography.titleSmall, color = pm.ink) }
+            KtChip { Icon(Ic.Hourglass, null, Modifier.size(16.dp), tint = pm.gold); Text(ktClock(vm.knightSeconds), style = MaterialTheme.typography.titleSmall, color = pm.ink) }
             KtChip { Icon(Ic.Target, null, Modifier.size(16.dp), tint = pm.gold); Text("${g.steps}/${KnightTourGame.CELLS}", style = MaterialTheme.typography.titleSmall, color = pm.ink) }
         }
         val use3d = board3dOn(app, Catalog.KNIGHT_ID)
@@ -127,7 +127,7 @@ fun KnightScreen(app: PlayMindApp, vm: SessionViewModel, info: GameInfo, onExit:
         val reward = vm.reward
         PmDialog(
             title = stringResource(R.string.kn_won),
-            text = stringResource(R.string.kn_won_text, fmtClock(vm.knightSeconds), g.hintsUsed),
+            text = stringResource(R.string.kn_won_text, ktClock(vm.knightSeconds), g.hintsUsed),
             confirm = stringResource(R.string.back_to_lobby), onConfirm = onExit,
             tone = DialogTone.GEM, icon = Ic.Trophy,
             body = {
