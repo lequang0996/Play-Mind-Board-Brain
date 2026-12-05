@@ -1,0 +1,5 @@
+# date: 2026-12-05
+# note: Vòng 15: xqnn-15 (lớp ẩn 64) học thêm ~35 triệu thế do Fairy-Stockfish 50k nút chấm (val 0,01598 so 0,01607 của xqnn-14); đo trước Pikafish 50k cùng đợt với xqnn-14 và mạng đi kèm xqnn-7s.
+exp gauge xiangqi nodes=50000 ms=2000 threads=3 props=- n=408  W/D/L=1/229/178  S=0.283 [0.259,0.307]  elo=-161  plies~69  {'CHECKMATE': 176, 'NOMOVES': 3, 'REPETITION': 229}  (engine Pikafish 2026-09-06 nodes=50000)
+exp gauge xiangqi nodes=50000 ms=2000 threads=3 props=pm.xq.netfile=tools/nn/results/xqnn-14.bin n=408  W/D/L=0/264/144  S=0.324 [0.300,0.347]  elo=-128  plies~85  {'CHECKMATE': 124, 'FIFTY': 1, 'NOMOVES': 20, 'REPETITION': 263}  (engine Pikafish 2026-09-06 nodes=50000)
+exp gauge xiangqi nodes=50000 ms=2000 threads=3 props=pm.xq.netfile=tools/nn/results/xqnn-15.bin n=408  W/D/L=1/276/131  S=0.341 [0.318,0.364]  elo=-115  plies~79  {'CHECKMATE': 121, 'FIFTY': 1, 'NOMOVES': 11, 'REPETITION': 275}  (engine Pikafish 2026-09-06 nodes=50000)
