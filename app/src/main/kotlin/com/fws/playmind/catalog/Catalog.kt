@@ -67,7 +67,7 @@ data class GameInfo(
      * Độ độc lạ: số nhỏ xếp trước ở trang chủ đề, bằng nhau thì ván ngắn hơn trước.
      * Trí tuệ: thứ hạng do chủ dự án quyết định (4/12/2026): Cờ cối xay 1, Wall Go 2, Quoridor 3, Lãnh địa đồng cỏ 4, Cờ caro 5,
      * Cờ tướng 6, Cờ vua 7, Cờ vây 8. Các mục khác: số phiên bản ngôn ngữ Wikipedia có bài về game (Wikidata, 4/12/2026;
-     * game tự thiết kế = 0): Sudoku Q44914 90, ma phương Q192089 56, Tangram Q245336 50, Mã đi tuần 40 (tạm, chờ chủ dự án xác nhận). Game mới: hỏi chủ dự án vị trí.
+     * game tự thiết kế = 0). Giải đố do chủ dự án quyết (5/12/2026): Tangram 1, Mã đi tuần 2, rồi Khối gỗ 3, Ma phương 4, Sudoku 5. Game mới: hỏi chủ dự án vị trí.
      */
     val popularity: Int = 0,
     /** Thẻ nội dung (không gồm thẻ thời lượng, xem [tags]). */
@@ -144,16 +144,16 @@ object Catalog {
             popularity = 0, contentTags = listOf(Tag.DUEL, Tag.BOARD, Tag.MEMORY)),
         GameInfo("sudoku", Topic.PUZZLE, R.string.game_sudoku, R.string.game_sudoku_desc, R.string.guide_sudoku,
             R.string.side_white, R.string.side_black, 0, { 0L }, kind = GameKind.SOLO, order = 1, minutes = 10,
-            popularity = 90, contentTags = listOf(Tag.SOLO, Tag.NUMBERS, Tag.CLASSIC)),
+            popularity = 5, contentTags = listOf(Tag.SOLO, Tag.NUMBERS, Tag.CLASSIC)),
         GameInfo(TANGRAM_ID, Topic.PUZZLE, R.string.game_tangram, R.string.game_tangram_desc, R.string.guide_tangram,
             R.string.side_white, R.string.side_black, 0, { 0L }, kind = GameKind.SOLO, order = 3, minutes = 30,
-            popularity = 50, contentTags = listOf(Tag.SOLO, Tag.SHAPES, Tag.COUNTDOWN, Tag.CLASSIC)),
+            popularity = 1, contentTags = listOf(Tag.SOLO, Tag.SHAPES, Tag.COUNTDOWN, Tag.CLASSIC)),
         GameInfo(MAGIC_ID, Topic.PUZZLE, R.string.game_magic7, R.string.game_magic7_desc, R.string.guide_magic7,
             R.string.side_white, R.string.side_black, 0, { 0L }, kind = GameKind.SOLO, order = 2, minutes = 30,
-            popularity = 56, contentTags = listOf(Tag.SOLO, Tag.NUMBERS, Tag.DAILY)),
+            popularity = 4, contentTags = listOf(Tag.SOLO, Tag.NUMBERS, Tag.DAILY)),
         GameInfo(KNIGHT_ID, Topic.PUZZLE, R.string.game_knight, R.string.game_knight_desc, R.string.guide_knight,
             R.string.side_white, R.string.side_black, 0, { 0L }, kind = GameKind.SOLO, order = 4, minutes = 15,
-            popularity = 40, contentTags = listOf(Tag.SOLO, Tag.BOARD, Tag.DAILY, Tag.CLASSIC)),
+            popularity = 2, contentTags = listOf(Tag.SOLO, Tag.BOARD, Tag.DAILY, Tag.CLASSIC)),
         // Trí tuệ: Lãnh địa đồng cỏ, 2-8 người (chơi với máy mặc định 8 người: bạn và 7 máy)
         GameInfo(MEADOW_ID, Topic.MIND, R.string.game_meadow, R.string.game_meadow_desc, R.string.guide_meadow,
             R.string.side_red, R.string.side_blue, 10, { 3000L },
@@ -175,7 +175,7 @@ object Catalog {
         // Giải đố: ghép 7 từ tiếng Anh cùng chủ đề từ các khối gỗ chữ cái, 10 phút (chuyển từ Trí tuệ 4/12)
         GameInfo(WORDS_ID, Topic.PUZZLE, R.string.game_wordblocks, R.string.game_wordblocks_desc, R.string.guide_wordblocks,
             R.string.side_white, R.string.side_black, 0, { 0L }, kind = GameKind.SOLO, order = 0, minutes = 10,
-            popularity = 0, contentTags = listOf(Tag.SOLO, Tag.WORDS, Tag.COUNTDOWN)),
+            popularity = 3, contentTags = listOf(Tag.SOLO, Tag.WORDS, Tag.COUNTDOWN)),
     )
 
     fun byId(id: String) = games.first { it.id == id }
