@@ -452,8 +452,8 @@ internal object Models {
     const val BOARD_DEPTH = 0.85f
 
     /** Bàn cờ: hộp sơn mài đen dày, chỉ vàng trên mặt khung và quanh thành, 64 ô (trắng ngọc / đen bóng), sàn xám. */
-    /** Bàn cờ vua 3D; [allLight] = mọi ô trắng ngọc (bàn Mã đi tuần). */
-    fun board(withFloor: Boolean = true, allLight: Boolean = false): FloatArray {
+    /** Bàn cờ vua 3D; [allLight] = mọi ô trắng ngọc; [tiles] = false: không dựng ô, thay bằng nền trắng dưới ô kính (bàn Mã đi tuần). */
+    fun board(withFloor: Boolean = true, allLight: Boolean = false, tiles: Boolean = true): FloatArray {
         val b = Builder()
         val top = 0.0f
         val frameTop = 0.02f      // thấp hơn mặt ô (0.027) để khung không che ô
@@ -461,7 +461,14 @@ internal object Models {
         val depth = BOARD_DEPTH
         if (withFloor) b.quadY(-40f, -40f, 40f, 40f, -depth, FLOOR, M_FLOOR)
         // nắp trên (dày 0.22) và thân hộp hơi lùi vào 0.02, giữa hai phần là chỉ vàng
-        b.box(0f, (frameTop - 0.22f) / 2 + 0f, 0f, outer * 2, frameTop + 0.22f, outer * 2, LACQUER, M_LACQUER)
+        if (tiles) b.box(0f, (frameTop - 0.22f) / 2 + 0f, 0f, outer * 2, frameTop + 0.22f, outer * 2, LACQUER, M_LACQUER)
+        else {
+            // nắp có lòng sâu 8 x 8 (đáy ở GLASS_BED) để đặt ô kính dày
+            val w = outer - 4f; val cy = (frameTop - 0.22f) / 2; val h = frameTop + 0.22f
+            b.box(0f, cy, 4f + w / 2, outer * 2, h, w, LACQUER, M_LACQUER); b.box(0f, cy, -4f - w / 2, outer * 2, h, w, LACQUER, M_LACQUER)
+            b.box(4f + w / 2, cy, 0f, w, h, 8f, LACQUER, M_LACQUER); b.box(-4f - w / 2, cy, 0f, w, h, 8f, LACQUER, M_LACQUER)
+            b.box(0f, (GLASS_BED - 0.22f) / 2, 0f, 8f, GLASS_BED + 0.22f, 8f, LACQUER, M_LACQUER)
+        }
         val inner = outer - 0.02f
         b.box(0f, (-0.25f - depth) / 2, 0f, inner * 2, depth - 0.25f, inner * 2, LACQUER, M_LACQUER)
         fun band(y0: Float, y1: Float, half: Float) {
@@ -479,11 +486,26 @@ internal object Models {
         ring(4.42f, 4.47f, frameTop + 0.001f)
         // ô cờ: hơi thấp hơn khung, mỗi ô là một tấm có khe mảnh
         val gap = 0.012f
+        if (!tiles) { b.quadY(-4f, -4f, 4f, 4f, GLASS_BED + 0.001f, MARBLE, M_MARBLE); return b.toArray() }
         for (f in 0 until 8) for (r in 0 until 8) {
             val x0 = f - 4f; val z0 = 3f - r
             val light = allLight || (f + r) % 2 == 1
             b.box(x0 + 0.5f, top + 0.012f, z0 + 0.5f, 1f - gap, 0.03f, 1f - gap, if (light) MARBLE else LACQUER, if (light) M_MARBLE else M_LACQUER)
         }
+        return b.toArray()
+    }
+
+    /** Mặt nền dưới ô kính (bàn Mã đi tuần). */
+    const val GLASS_BED = -0.06f
+    /** Mã vật liệu ô kính (vật liệu knightglass). */
+    const val M_GLASS = 11f
+
+    /** 64 khối kính dày của bàn Mã đi tuần (mặt trên ở mặt ô cờ 0.027, đáy ở [GLASS_BED]), khe giữa ô rộng để thấy cạnh kính. */
+    fun glassTiles(): FloatArray {
+        val b = Builder()
+        val top = 0.027f; val gap = 0.05f
+        for (f in 0 until 8) for (r in 0 until 8)
+            b.box(f - 3.5f, (top + GLASS_BED) / 2, 3.5f - r, 1f - gap, top - GLASS_BED - 0.002f, 1f - gap, MARBLE, M_GLASS)
         return b.toArray()
     }
 

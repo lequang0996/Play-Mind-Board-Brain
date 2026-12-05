@@ -66,9 +66,9 @@ private val KtHint = Color(0xFF1E8C4E)       // ô gợi ý
 private fun ktClock(sec: Int) = if (sec >= 3600) "%d:%02d:%02d".format(sec / 3600, sec / 60 % 60, sec % 60) else "%d:%02d".format(sec / 60, sec % 60)
 
 /**
- * Màn hình Mã đi tuần (mỗi ngày một đề): bàn 8x8 ô trắng, ô mã đã đi chuyển đỏ (kèm số thứ tự trên bàn 2D), chấm xanh ở các ô
+ * Màn hình Mã đi tuần (mỗi ngày một đề): bàn 8x8 ô trắng, ô mã đã đi chuyển đỏ kèm số thứ tự, chấm xanh ở các ô
  * đi tới được. Đi lại / làm lại không giới hạn; Mẹo (gói tháng / năm); Gợi ý nước đi (gói năm, 3 lần mỗi ngày).
- * Bàn 3D khi có gói và đã bật ở sảnh.
+ * Bàn 3D (ô kính, gói tháng / năm) đổi qua lại với 2D bằng nút trên thanh tiêu đề.
  */
 @Composable
 fun KnightScreen(app: PlayMindApp, vm: SessionViewModel, info: GameInfo, onExit: () -> Unit) {
@@ -81,13 +81,21 @@ fun KnightScreen(app: PlayMindApp, vm: SessionViewModel, info: GameInfo, onExit:
     BackHandler { onExit() }
 
     Column(Modifier.fillMaxSize()) {
-        TopBar(stringResource(info.name), onExit)
+        var board3d by remember { mutableStateOf(app.prefs.board3d(Catalog.KNIGHT_ID)) }
+        val planOk = app.wallet.currentPlan() != com.fws.playmind.data.Plan.NONE
+        TopBar(stringResource(info.name), onExit) {
+            // đổi bàn 2D / 3D ngay khi đang giải (3D cần gói tháng / năm)
+            PmIconButton(if (planOk) Ic.Cube else Ic.Lock, stringResource(R.string.board_3d), {
+                if (!planOk) vm.notice = Notice.BOARD3D_LOCKED
+                else { board3d = !board3d; app.prefs.setBoard3d(Catalog.KNIGHT_ID, board3d) }
+            }, tint = if (board3d && planOk) pm.gold else pm.inkSoft)
+        }
         if (g == null) { Spacer(Modifier.weight(1f)); return@Column }
         Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)) {
             KtChip { Icon(Ic.Hourglass, null, Modifier.size(16.dp), tint = pm.gold); Text(ktClock(vm.knightSeconds), style = MaterialTheme.typography.titleSmall, color = pm.ink) }
             KtChip { Icon(Ic.Target, null, Modifier.size(16.dp), tint = pm.gold); Text("${g.steps}/${KnightTourGame.CELLS}", style = MaterialTheme.typography.titleSmall, color = pm.ink) }
         }
-        val use3d = board3dOn(app, Catalog.KNIGHT_ID)
+        val use3d = board3d && planOk
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 12.dp), contentAlignment = Alignment.Center) {
             val side = if (maxWidth < maxHeight - 150.dp) maxWidth else (maxHeight - 150.dp).coerceAtLeast(200.dp)
             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {

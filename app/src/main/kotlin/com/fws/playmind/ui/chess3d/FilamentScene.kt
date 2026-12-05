@@ -35,8 +35,8 @@ import kotlin.math.acos
 import kotlin.math.max
 import kotlin.math.sqrt
 
-/** Một lưới cần dựng: dữ liệu theo định dạng [Models], [idOffset] cộng vào mã vật liệu (100 = thuộc quân cờ). */
-internal class MeshSrc(val data: FloatArray, val idOffset: Float = 0f, val cast: Boolean = true, val receive: Boolean = true)
+/** Một lưới cần dựng: dữ liệu theo định dạng [Models], [idOffset] cộng vào mã vật liệu (100 = thuộc quân cờ); [alt] = vẽ bằng vật liệu phụ. */
+internal class MeshSrc(val data: FloatArray, val idOffset: Float = 0f, val cast: Boolean = true, val receive: Boolean = true, val alt: Boolean = false)
 
 /** Lưới của một cảnh: [statics] luôn hiện (bàn, sàn); [dynamic] đặt mỗi khung qua [FilamentSceneView.Frame.place]. */
 internal class SceneMeshes(val statics: List<MeshSrc>, val dynamic: List<MeshSrc?>)
@@ -61,6 +61,7 @@ internal abstract class FilamentSceneView(ctx: Context, private val cam: Camera3
         val camera: Camera = engine.createCamera(camEntity)
         lateinit var litMat: Material
         lateinit var overMat: Material
+        var altMat: Material? = null
         var swapChain: SwapChain? = null
         lateinit var ui: UiHelper
         val entities = ArrayList<Int>()
@@ -100,6 +101,15 @@ internal abstract class FilamentSceneView(ctx: Context, private val cam: Camera3
 
     /** Gán tham số (ảnh mặt bàn, bản đồ chữ...) cho vật liệu sau khi nạp; ảnh tạo ra phải thêm vào [textures] để dọn. */
     protected open fun prepareMaterial(engine: Engine, mi: MaterialInstance, textures: MutableList<Texture>) {}
+
+    /** Vật liệu phụ (ví dụ kính trong suốt) cho các lưới tĩnh có [MeshSrc.alt]; null = không có. */
+    protected open val altMaterialName: String? get() = null
+
+    /** Gán tham số cho vật liệu phụ sau khi nạp (mỗi lần gắn vào cửa sổ). */
+    protected open fun prepareAlt(engine: Engine, mi: MaterialInstance, textures: MutableList<Texture>) {}
+
+    /** Độ mạnh hiệu ứng tỏa sáng (bloom). */
+    protected open val bloomStrength: Float get() = 0.05f
 
     /** Đưa ảnh [bmp] (ARGB_8888) lên GPU thành texture có mipmap; [srgb] = ảnh màu (không phải mặt nạ). */
     protected fun bitmapTexture(engine: Engine, bmp: android.graphics.Bitmap, srgb: Boolean): Texture {
@@ -155,10 +165,11 @@ internal abstract class FilamentSceneView(ctx: Context, private val cam: Camera3
             if (!light) {
                 r.view.setMultiSampleAntiAliasingOptions(View.MultiSampleAntiAliasingOptions().apply { enabled = true; sampleCount = 4 })
                 r.view.setAmbientOcclusionOptions(View.AmbientOcclusionOptions().apply { enabled = true; radius = 0.22f; intensity = 1.1f; power = 1.2f })
-                r.view.setBloomOptions(View.BloomOptions().apply { enabled = true; strength = 0.05f })
+                r.view.setBloomOptions(View.BloomOptions().apply { enabled = true; strength = bloomStrength })
             }
             r.litMat = loadMaterial(engine, litMaterialName)
             prepareMaterial(engine, r.litMat.defaultInstance, r.textures)
+            altMaterialName?.let { r.altMat = loadMaterial(engine, it).also { m -> prepareAlt(engine, m.defaultInstance, r.textures) } }
             r.overMat = loadMaterial(engine, "overlay")
             setupLights(r)
             r.quad = quadMesh(r)
@@ -213,7 +224,7 @@ internal abstract class FilamentSceneView(ctx: Context, private val cam: Camera3
             for (ib in r.ibs) e.destroyIndexBuffer(ib)
             r.ibl?.let { e.destroyIndirectLight(it) }
             for (t in r.textures) e.destroyTexture(t)
-            e.destroyMaterial(r.litMat); e.destroyMaterial(r.overMat)
+            e.destroyMaterial(r.litMat); e.destroyMaterial(r.overMat); r.altMat?.let { e.destroyMaterial(it) }
             r.swapChain?.let { e.destroySwapChain(it) }
             e.destroyRenderer(r.renderer); e.destroyView(r.view); e.destroyScene(r.scene)
             e.destroyCameraComponent(r.camEntity); EntityManager.get().destroy(r.camEntity)
@@ -372,7 +383,7 @@ internal abstract class FilamentSceneView(ctx: Context, private val cam: Camera3
 
     private fun uploadMeshes(r: Res, statics: List<Pair<MeshSrc, MeshData>>, dyn: List<Pair<MeshSrc, MeshData>?>) {
         val mi = r.litMat.defaultInstance
-        for ((s, d) in statics) r.scene.addEntity(renderable(r, upload(r, d), mi, s.cast, s.receive))
+        for ((s, d) in statics) r.scene.addEntity(renderable(r, upload(r, d), if (s.alt) r.altMat?.defaultInstance ?: mi else mi, s.cast, s.receive))
         for (p in dyn) {
             r.meshes += p?.let { upload(r, it.second) }
             r.cast += p?.first?.cast ?: true

@@ -1,0 +1,69 @@
+// Ô kính trong suốt của bàn Mã đi tuần 3D (Filament). Biên dịch: matc -p mobile -a opengl -o knightglass.filamat knightglass.mat.
+// Đỉnh: uv0 = (x, z) gốc của lưới (ô cờ vua: cột f = floor(x + 4), hàng r = floor(4 - z), hàng game = 7 - r).
+// stateTex: 8 x 8 điểm ảnh theo ô của game (hàng 0 ở xa), R = thứ tự đi tới (0 = chưa đi) / 255, G = 1 ô mã đang đứng.
+// glyphTex: bản đồ số 1..64 (8 x 8 ô, kênh alpha), số n ở ô (n - 1) % 8, (n - 1) / 8. pulse: 0..1 nhịp sáng ô mã đứng.
+material {
+    name : knightglass,
+    shadingModel : lit,
+    blending : transparent,
+    transparency : twoPassesOneSide,
+    requires : [ uv0, uv1, tangents, color ],
+    flipUV : false,
+    specularAntiAliasing : true,
+    specularAntiAliasingVariance : 0.15,
+    specularAntiAliasingThreshold : 0.2,
+    parameters : [
+        { type : sampler2d, name : stateTex },
+        { type : sampler2d, name : glyphTex },
+        { type : float, name : pulse }
+    ]
+}
+
+fragment {
+    void material(inout MaterialInputs material) {
+        prepareMaterial(material);
+        float2 xz = getUV0();
+        float f = clamp(floor(xz.x + 4.0), 0.0, 7.0);
+        float r = clamp(floor(4.0 - xz.y), 0.0, 7.0);
+        float gr = 7.0 - r;
+        float4 st = texture(materialParams_stateTex, (float2(f, gr) + 0.5) / 8.0);
+        float order = floor(st.r * 255.0 + 0.5);
+        bool visited = order > 0.5;
+        bool knight = st.g > 0.5;
+        float2 l = float2(fract(xz.x + 4.0), fract(xz.y));
+        float edge = max(abs(l.x - 0.5), abs(l.y - 0.5)) * 2.0;        // 0 giữa ô, 1 mép ô
+        float3 n = getWorldGeometricNormalVector();
+        bool topFace = n.y > 0.5;
+
+        // kính trắng hơi xanh: giữa ô trong, mép ô (vát) đục và sáng hơn như cạnh khối thủy tinh
+        float3 base = float3(0.94, 0.97, 1.0);
+        float alpha = mix(0.30, 0.62, smoothstep(0.70, 0.98, edge));
+        if (!topFace) alpha = 0.55;
+        float3 emit = float3(0.0);
+
+        if (visited) {
+            // ô đã đi: kính đỏ phát sáng từ trong, mép rực hơn
+            float rim = smoothstep(0.55, 1.0, edge);
+            base = float3(0.92, 0.06, 0.05);
+            alpha = mix(0.72, 0.90, rim);
+            float glow = 0.55 + 0.9 * rim;
+            if (knight) glow *= 1.5 + 0.5 * materialParams.pulse;
+            emit = float3(1.0, 0.07, 0.04) * glow;
+            if (topFace && !knight) {
+                float2 cell = float2(mod(order - 1.0, 8.0), floor((order - 1.0) / 8.0));
+                float g = texture(materialParams_glyphTex, (cell + l) / 8.0).a;
+                base = mix(base, float3(1.0), g);
+                alpha = mix(alpha, 1.0, g);
+                emit = mix(emit, float3(1.25, 1.15, 1.1), g);
+            }
+        }
+
+        material.baseColor = float4(base * alpha, alpha);
+        material.metallic = 0.0;
+        material.roughness = visited ? 0.12 : 0.05;
+        material.reflectance = 0.75;
+        material.clearCoat = 1.0;
+        material.clearCoatRoughness = 0.03;
+        material.emissive = float4(emit, 1.0);
+    }
+}
