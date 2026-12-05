@@ -1,0 +1,4 @@
+# date: 2026-12-05
+# note: Mạng đi kèm đổi xqnn-7s -> xqnn-15 (g51: 34,1% so 28,3% trước Pikafish 50k; xqnn-14 gộp g50+g51 33,8%). Đo lại thang cờ tướng ở hai cặp dùng mạng: 5v4 và 6v5 (g45 với 7s: 92,5% và 73,3%, tổng 1874).
+xiangqi A=5 B=4 ms=2000 n=120  W/D/L=114/0/6  S=0.950 [0.911,0.989]  elo=-  first=0.98 second=0.92  plies~102  {'CHECKMATE': 84, 'NOMOVES': 8, 'REPETITION': 28}  ci
+xiangqi A=6 B=5 ms=2000 n=120  W/D/L=73/35/12  S=0.754 [0.694,0.814]  elo=195  first=0.82 second=0.69  plies~203  {'CHECKMATE': 54, 'FIFTY': 35, 'NOMOVES': 12, 'REPETITION': 19}  ci
