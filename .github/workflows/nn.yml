@@ -74,7 +74,7 @@ jobs:
     timeout-minutes: 340
     strategy:
       fail-fast: false
-      max-parallel: 20
+      max-parallel: 16
       matrix: ${{ fromJSON(needs.plan.outputs.gen) }}
     steps:
       - uses: actions/checkout@v5
@@ -105,7 +105,7 @@ jobs:
     permissions: { actions: read, contents: read }
     strategy:
       fail-fast: false
-      max-parallel: 20
+      max-parallel: 16
       matrix: ${{ fromJSON(needs.plan.outputs.lab) }}
     steps:
       - uses: actions/checkout@v5
