@@ -5,8 +5,7 @@
 #   ab     <game> <A> <B> games=<số ván> ms=<ms/nước> shards=<số máy> [nodes=<giới hạn nút>]   (A, B: new | smpN | ref | old; thêm @spec, ví dụ new@corr64)
 #   Mọi dòng thêm được props=k1=v1;k2=v2 (thuộc tính hệ thống, ví dụ pm.level.chess.5=n15000 để thử cấu hình cấp).
 # Cấp: 0 Dễ, 1 Trung bình, 2 Khá, 3 Giỏi, 4 Cao thủ, 5 Thách đấu, 6 Siêu việt.
-tag=g49-xqgate
-note=Cách mới (A): nhận mạng cờ tướng chỉ theo Pikafish 50k, 400 ván, cùng đợt với mạng đi kèm. Ứng viên: xqnn-12 (64, ~36 triệu thế), xqnn-13c (9 nhóm theo ô tướng). Mốc: mạng đi kèm xqnn-7s.
+tag=g50-xqnn14
+note=Vòng 14: xqnn-14 (lớp ẩn 64) học từ nhãn Fairy-Stockfish 50k nút (thầy mới, dữ liệu thế vòng 9/11/12), đo trước Pikafish 50k cùng đợt với mạng đi kèm xqnn-7s.
 gauge xiangqi nodes=50000 games=400 ms=2000 sfms=2000 shards=12 threads=3
-gauge xiangqi nodes=50000 games=400 ms=2000 sfms=2000 shards=12 threads=3 props=pm.xq.netfile=tools/nn/results/xqnn-12.bin
-gauge xiangqi nodes=50000 games=400 ms=2000 sfms=2000 shards=12 threads=3 props=pm.xq.netfile=tools/nn/results/xqnn-13c.bin
+gauge xiangqi nodes=50000 games=400 ms=2000 sfms=2000 shards=12 threads=3 props=pm.xq.netfile=tools/nn/results/xqnn-14.bin
